@@ -219,7 +219,7 @@ window.CHAPITRES = [
   { t: 'La courroie plate', sch: 'courroie', h: `<p>Le brin qui tire est tendu ($\\cP{T}$), l’autre est mou ($t$). Si l’on demande plus que ce rapport, la courroie <b>patine</b>.</p>`, reg: ['th', 'mu'],
     f: p => { const r = C.corde(p); return [[`\\cP{T}=t${X}e^{\\,${mu}\\,\\theta}`, `100${X}e^{\\,${n(p.mu, 2)}${X}${n(r.th, 2)}}=${res(n(r.T, 0) + u('N'))}`, 1], [`\\cX{C}=(\\cP{T}-t)${X}r`, `(${n(r.T, 0)}-100)${X}0{,}06=${res(n((r.T - 100) * .06, 1) + u('N·m'))}`, 1]]; },
     s: { on: { T: 1, t: 1, F: 1, th: 1 }, p: { mu: .3, th: 180, t: 100, gorge: 0, r: 60 } } },
-  { t: 'La courroie trapézoïdale', sch: 'gorge', h: `<p>La courroie se coince dans la gorge comme un <b>coin</b>. Les flancs appuient plus fort : elle adhère environ trois fois mieux.</p>`, reg: ['gorge', 'mu'], lien: ['Module Courroies et chaînes', 'https://claude.ai/artifact/WjNXtLJom37N99Awfn9gvB'],
+  { t: 'La courroie trapézoïdale', sch: 'gorge', h: `<p>La courroie se coince dans la gorge comme un <b>coin</b>. Les flancs appuient plus fort : elle adhère environ trois fois mieux.</p>`, reg: ['gorge', 'mu'], lien: ['Module Courroies et chaînes', '../courroies-chaines/index.html'],
     f: p => { const m = p.mu / Math.sin(p.gorge / 2 * D); return [[`${mu}'=\\dfrac{${mu}}{\\sin(\\beta/2)}`, `\\dfrac{${n(p.mu, 2)}}{\\sin ${deg(p.gorge / 2, 1)}}=${res(n(m, 2))}`, 1], [`\\dfrac{\\cP{T}}{t}=e^{\\,${mu}'\\theta}`, `e^{\\,${n(m, 2)}${X}\\pi}=${res(n(Math.exp(m * Math.PI), 1))}\\ \\text{(plate : }${n(Math.exp(p.mu * Math.PI), 1)})`, 1]]; },
     s: { on: { F: 1, N: [1, .3], g: 1 }, p: { mu: .3, gorge: 38 } } }
 ] },
