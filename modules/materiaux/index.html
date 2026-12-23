@@ -220,7 +220,16 @@ h1 a{color:inherit;text-decoration:none}h1 span{opacity:.75}
 </head>
 <body>
 <header class="top"><div class="wrap"><h1><a href="#programme">Module matériaux <span>CQPM</span></a></h1><div class="srch"><label class="vh" for="q">Chercher un matériau, un nom ou un mot technique</label><input id="q" type="search" placeholder="Chercher : 42CrMo4, trempe, joint…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="q-r" hidden></div></div></div></header>
-<nav class="tabs" aria-label="Onglets du module"><div role="tablist">
+<!-- Retour à l'accueil : le même bouton dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;box-sizing:border-box;position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#0f4c8a;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-2px}
+#retour-accueil svg{all:unset;display:block;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover{background-color:#1a64ae}#retour-accueil:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px}
+/* Sa place ici */
+.tabs{--m:max(0px,(100% - 1240px)/2);display:flex;align-items:center;gap:8px;padding-inline:calc(var(--m) + max(16px,4vw)) var(--m)}.tabs [role=tablist]{flex:1;margin:0}
+</style>
+<nav class="tabs" aria-label="Onglets du module"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a><div role="tablist">
 <button type="button" role="tab" id="b-cours" data-tab="cours" aria-controls="t-cours" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg>Cours</button>
 <button type="button" role="tab" id="b-train" data-tab="train" aria-controls="t-train" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>S'entraîner</button>
 <button type="button" role="tab" id="b-fiches" data-tab="fiches" aria-controls="t-fiches" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg>Fiches</button>

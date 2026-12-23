@@ -64,6 +64,7 @@ Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ress
 - **Clair et sombre** : les couleurs passent par des variables CSS avec `light-dark()`. Toute nouvelle couleur doit être lisible dans les deux. Trois pages font exception : l'accueil reste bleu, le réducteur et les abonnements IA restent sombres.
 - **Téléphone et ordinateur** : tout doit tenir à 390 px de large, sans défilement horizontal de la page.
 - **Accessibilité** : une animation respecte `prefers-reduced-motion`, un réglage s'utilise aussi au clavier, un dessin a un `aria-label`, une couleur n'est jamais seule à porter une information.
+- **Bouton de retour** : chaque module porte le même bouton « Retour à l'accueil » (`#retour-accueil`, une maison blanche sur un carré bleu), en premier dans la barre qui reste en haut de l'écran. Le bouton et son style sont copiés dans chaque page. Seule la partie « Sa place ici » est propre au module ; le reste change dans tous les modules à la fois, ou pas du tout. C'est la seule exception à la règle 1.
 - **Bibliothèques** : three.js et KaTeX viennent de cdnjs ou jsDelivr, à une version figée. Ne la change pas : les versions récentes de three.js ont supprimé des fonctions utilisées ici. Si la 3D ne charge pas, un message s'affiche et le cours reste lisible.
 - **Mémoire du navigateur** : tous les modules partagent le même `localStorage`. Une nouvelle clé commence par le nom du module.
 - **Restes de claude.ai** : la balise `claude:search` et le code `window.claude` ne font rien ici. Laisse-les.
@@ -83,7 +84,7 @@ Si tu ne peux pas lancer un navigateur, dis-le dans la pull request au lieu d'é
 ## Ajouter un module
 
 1. Crée `modules/<nom>/`, en français, en minuscules, sans accent, avec des tirets (`roulements`, `cotation-iso`).
-2. Mets-y `index.html` et tous ses fichiers. Reprends l'en-tête d'un module existant : `lang="fr"`, `viewport`, `<title>`, thème clair et sombre.
+2. Mets-y `index.html` et tous ses fichiers. Reprends l'en-tête d'un module existant : `lang="fr"`, `viewport`, `<title>`, thème clair et sombre. Reprends aussi son bouton de retour, du commentaire « Retour à l'accueil » jusqu'au lien `#retour-accueil`, et adapte « Sa place ici ».
 3. Écris `modules/<nom>/README.md` sur le plan des autres fiches.
 4. Dans `index.html` à la racine, copie un `<li>` existant dans le thème qui convient : `data-m` = nom du dossier, `--c` = couleur de la pièce désignée, `href="modules/<nom>/index.html"`, le numéro de repère suivant dans `rep`, une icône SVG de 120 × 120 qui montre le sujet, le nom en `<b>`, et dans `<small>` ce que la page contient vraiment. Les `id` d'un SVG doivent être uniques dans la page. Si une pièce du plan d'ensemble illustre le module, ajoute-lui un repère (groupe `bl`) avec le même `data-m` ; sinon, ajoute la classe `hors` à `rep`.
 5. Dans la même page, mets à jour le nombre de modules et la date du cartouche `<dl>`, et le résumé `claude:search`.

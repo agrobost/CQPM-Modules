@@ -50,4 +50,4 @@ Ces couleurs existent deux fois : dans `COL` (`moteur.js`, pour la 3D) et dans l
 
 - Une formule se corrige dans `calculs.js` : le cours et les schémas s'en servent. Relis ensuite les exercices, leurs corrigés et le mémo dans `entrainement.js`, où des formules et des nombres sont écrits à la main.
 - Une étape est un objet de `CHAPITRES` : `t` titre, `h` texte, `reg` réglages visibles, `s` état du schéma, `f` formule calculée.
-- Deux liens sortent du module : l'accueil (`../../index.html`) et le module Courroies (`../courroies-chaines/index.html`).
+- Deux liens sortent du module : l'accueil (`../../index.html`, par le bouton `#retour-accueil` commun à tous les modules) et le module Courroies (`../courroies-chaines/index.html`).
