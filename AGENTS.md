@@ -71,11 +71,21 @@ Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ress
 - **Restes de claude.ai** : la balise `claude:search` et le code `window.claude` ne font rien ici. Laisse-les.
 - **Fichiers générés** : `reducteur-cycloidal/parts.json` et `materiaux/courbes.json` contiennent des données calculées. Ne les modifie pas à la main.
 
+## Un beau site
+
+Le site doit être beau, bien illustré, bien structuré et bien organisé. C'est une exigence, au même titre que l'exactitude. Elle porte sur ce que tu crées et sur ce qu'on te demande de changer. Elle ne t'autorise pas à refaire l'apparence du reste (règle 3) : si un passage te paraît en dessous, signale-le à la personne.
+
+- **Le niveau à atteindre** : avant de dessiner, ouvre l'accueil (le plan d'ensemble), `mecanismes` (la vis à billes), `frottement` et `ressorts` (les pièces en 3D). Égale leur soin sans copier leur style : chaque module garde le sien.
+- **Une belle illustration** montre le vrai objet, qu'on reconnaît sans lire la légende : bonnes proportions, volume, matière, repères lisibles. Chaque idée importante a la sienne. Un mot dans un rectangle n'est pas une illustration.
+- **Un diagramme** (bête à cornes, pieuvre, FAST, organigramme) demande autant de soin qu'une pièce : formes alignées, espaces réguliers, traits qui s'arrêtent au bord des formes, aucun texte touché ni recouvert, et l'objet étudié dessiné, pas seulement nommé.
+- **Une animation** sert quand le mouvement explique : une pièce qui tourne, un effort qui augmente, un montage étape par étape. Sinon, une image fixe suffit. Pas de mouvement pour décorer.
+- **Une page bien organisée** traite une idée par section, sous un titre qui dit cette idée, avec le dessin tout près du texte qu'il explique. Le menu montre tout le contenu du module. Pas de long bloc de texte sans image.
+
 ## Vérifier avant de proposer
 
 1. Lance un serveur à la racine du dépôt : `python3 -m http.server 8000` (sous Windows : `py -m http.server 8000`), puis ouvre http://localhost:8000/.
 2. Ouvre le module depuis l'accueil, puis chaque onglet ou étape que tu as touché. La console du navigateur ne doit montrer aucune erreur.
-3. Regarde la page en 390 px de large et en 1280 px, en thème clair et en thème sombre.
+3. Regarde la page en 390 px de large et en 1280 px, en thème clair et en thème sombre. Si tu as touché à l'apparence, fais des captures d'écran, regarde-les vraiment et compare-les aux pages citées dans « Un beau site ». Un texte recouvert, un trait qui dépasse ou un dessin pauvre se corrige avant de proposer.
 4. Refais à la main au moins un calcul que tu as modifié.
 5. Relis `git diff` : il ne montre que ce qui était demandé, et aucun lien vers `claude.ai/artifact`.
 6. Si tu as changé un nom, un fichier, une couleur ou une notation, mets à jour la fiche du module.
