@@ -264,12 +264,23 @@ dl.res2{grid-template-columns:1fr 1fr}
 </style>
 </head>
 <body>
+<!-- Retour à l'accueil : le même bouton dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;box-sizing:border-box;position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#0f4c8a;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-2px}
+#retour-accueil svg{all:unset;display:block;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover{background-color:#1a64ae}#retour-accueil:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px}
+/* Sa place ici */
+.retour{position:sticky;left:calc(-1*max(16px,4vw));z-index:1;flex:none;display:flex;align-items:end;background:var(--cob);margin:-4px -8px -10px calc(-1*max(16px,4vw));padding:4px 8px 12px max(16px,4vw)}
+@media(min-width:1100px){.retour{left:-14px;top:-16px;margin:-16px -14px -8px;padding:12px 14px 8px}}
+</style>
 <header class="top">
 <h1>Les engrenages</h1>
 <p>Tous les types d’engrenages, chacun animé en 3D ou en 2D, avec son principe, ses formules, ses avantages et ses usages. Code couleur : <span class="key"><i style="background:#ff6a1a"></i><b>orange</b> = menant</span><span class="key"><i style="background:#dbe2e9"></i><b>acier</b> = mené</span><span class="key"><i style="background:#ffd23f"></i><b>jaune</b> = efforts et repères</span></p>
 </header>
 <div class="wrap">
 <nav class="tabs" id="tabs" aria-label="Types d’engrenages">
+<div class="retour"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a></div>
 <div class="grp"><span class="gl">Pour commencer</span><div class="gt"><a href="#bases">Les bases</a></div></div>
 <div class="grp"><span class="gl">Axes parallèles</span><div class="gt"><a href="#droit">Denture droite</a><a href="#helicoidal">Hélicoïdal</a><a href="#chevrons">Chevrons</a><a href="#interieur">Intérieur</a><a href="#cremaillere">Crémaillère</a></div></div>
 <div class="grp"><span class="gl">Axes concourants</span><div class="gt"><a href="#conique-droit">Conique droit</a><a href="#conique-spiral">Conique spiral</a></div></div>
