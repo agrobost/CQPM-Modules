@@ -6,7 +6,7 @@ const el = h => { const t = document.createElement('template'); t.innerHTML = h.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const nb = '\u00a0', fin = '\u202f';
 /* coupures interdites : ponctuation haute, guillemets, unités, normes, « peut-on » */
-const txt = h => h.replace(/ ([:;?!»%€])/g, nb + '$1').replace(/« /g, '«' + nb).replace(/([a-zé])-(t-)?(il|elle|on|ce|tu|je|moi|toi|le|la|les|y)(?![a-zé-])/g, (m, a, t, c) => a + '-\u2060' + (t ? 't-\u2060' : '') + c).replace(/\b(NF|FD|XP|EN|IEC) (?=[A-Z0-9])/g, '$1' + nb).replace(/(\d) (mm|cm³|g|kg|N|min|ans|pièces|pages|h|m|W|Wh|lux|points?)(?![a-zéè])/g, '$1' + nb + '$2');
+const txt = h => h.replace(/ ([:;?!»%€])/g, nb + '$1').replace(/« /g, '«' + nb).replace(/([a-zé])-(t-)?(il|elle|on|ce|tu|je|moi|toi|le|la|les|y)(?![a-zé-])/g, (m, a, t, c) => a + '-\u2060' + (t ? 't-\u2060' : '') + c).replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + fin).replace(/Tr (\d+) × (\d)/g, `Tr${nb}$1${nb}×${nb}$2`).replace(/\b(NF|FD|XP|EN|IEC) (?=[A-Z0-9])/g, '$1' + nb).replace(/(\d) (mm|cm³|g|kg|N|min|ans|pièces|pages|h|m|W|Wh|lux|points?)(?![a-zéè])/g, '$1' + nb + '$2');
 const num = (x, d = 0) => { const [a, b] = Math.abs(x).toFixed(d).split('.'); return (x < 0 && +x.toFixed(d) !== 0 ? '−' : '') + a.replace(/\B(?=(\d{3})+$)/g, fin) + (b ? ',' + b : ''); };
 const ic = (c, n, d) => `<svg class="ic ${c}" viewBox="0 0 18 18" role="img" aria-label="${n}"><path d="${d}"/></svg>`, oui = ic('ok', 'Oui', 'M3.5 9.5 7.5 13.5 14.5 5'), non = ic('no', 'Non', 'M4.5 4.5l9 9M13.5 4.5l-9 9'), reste = ic('mi', 'À prouver', 'M9 3v7M9 14.5v.1');
 const img = n => (n ? `<span class="img">${pic(n)}</span>` : '');  /* une image d'images.js dans sa case */
