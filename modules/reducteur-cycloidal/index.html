@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réducteur cycloïdal 11:1</title>
+<meta name="claude:search" content="Aperçu 3D animé d'un réducteur cycloïdal imprimable en 3D, posé sur un socle de 70 × 70 mm, avec un rapport 11:1. On fait tourner la molette, on regarde le disque orange osciller entre les colonnes, on écarte les pièces en vue éclatée et on essaie des couleurs de filament. La page contient aussi la liste des pièces STL, l'ordre de montage et les réglages d'impression. Aussi appelé cycloidal drive, réducteur à came ou fidget mécanique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+/* VOICE  maker project, calm and exact: a desk object you will print tonight
+   IDEA   a workshop sheet for a printed mechanism: the live part on a dark turntable, then the bill of parts
+   PICTURE the 3D cycloidal drive turning on its 70 mm base, full width, about 60% of the first screen
+   COLOUR graphite ground, PLA orange as the one accent, warm white for the output plate, steel greys for text
+   TYPE   Barlow Semi Condensed 700 (DIN-like drawing lettering) + Barlow
+   LAYOUT title row with two key figures; stage full width; control strip; parts table beside assembly steps; stacks under 600px */
+:root{color-scheme:dark;--bg:#121417;--panel:#1b1e22;--line:#2c3036;--ink:#eceae4;--dim:#a3a8ae;--acc:#ff6a13}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:14px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.top h1{font-size:clamp(32px,4.4vw,48px)}
+.top p{margin:6px 0 0;color:var(--dim);max-width:60ch}
+.figs{display:flex;gap:28px}
+.figs div{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;font-size:32px;line-height:1;white-space:nowrap}
+.figs span{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--dim);margin-top:6px}
+.figs div:first-child{color:var(--acc)}
+</style>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Réducteur cycloïdal 11:1</h1>
+    <p>Aperçu animé des fichiers STL : 12 colonnes, disque à 11 lobes, plateau de sortie à 6 doigts, monté sur un socle de 70 × 70 mm.</p>
+  </div>
+  <div class="figs"><div>11:1<span>rapport molette → sortie</span></div><div>70 × 70<span>socle, 31 mm de haut</span></div></div>
+</div></header>
+
+<style>
+.stagewrap{padding:0 max(4vw,16px)}
+.stage{position:relative;max-width:1240px;margin:0 auto;height:clamp(340px,60vh,640px);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2a2e34 0%,#17191c 60%,#0e1012 100%);border:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:15px;text-align:center;padding:16px}
+.read{position:absolute;left:16px;bottom:14px;display:flex;gap:22px;pointer-events:none}
+.read div{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read span{display:block;font:500 13px/1.2 Barlow,sans-serif;color:var(--dim);margin-bottom:4px}
+.read .o{color:var(--acc)}
+.hint{position:absolute;right:14px;top:12px;font-size:13px;color:var(--dim);pointer-events:none}
+@media(max-width:600px){.hint{display:none}.read div{font-size:22px}}
+</style>
+<div class="stagewrap"><div class="stage" id="stage">
+  <canvas id="cv" aria-label="Modèle 3D du réducteur cycloïdal"></canvas>
+  <div class="load" id="load">Chargement du modèle…</div>
+  <div class="read"><div><span>Molette</span><b id="rk">0,0 tr</b></div><div class="o"><span>Plateau de sortie</span><b id="ro">0°</b></div></div>
+  <div class="hint">Glisser : orbiter · molette : zoom · clic droit : déplacer</div>
+</div></div>
+
+<style>
+.ctl{padding-top:14px;padding-bottom:8px}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.btn:hover{border-color:#4a5058}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#1a0d04;font-weight:600;min-width:110px}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+.rng{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--dim)}
+.rng output{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.5em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);margin-top:-8px;border:3px solid var(--bg)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.cols{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:6px}
+.sw{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.sw b{font-weight:500;font-size:14px;color:var(--dim);width:7.2em}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;margin:7px 2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+@media(max-width:600px){.sw b{width:100%}.sw button{margin:4px 1px}.cols{gap:4px 0}}
+</style>
+<section class="band ctl"><div class="wrap">
+  <button class="btn main" id="play">Pause</button>
+  <label class="rng">Vitesse <input type="range" id="spd" min="0.1" max="3" step="0.05" value="0.6"><output id="spdo">0,6 tr/s</output></label>
+  <label class="rng">Vue éclatée <input type="range" id="exp" min="0" max="1" step="0.01" value="0"><output id="expo">assemblé</output></label>
+  <div class="grp"><button class="btn" data-v="34">3/4</button><button class="btn" data-v="top">Dessus</button><button class="btn" data-v="face">Face</button></div>
+</div>
+<div class="wrap cols" id="cols"></div></section>
+
+<style>
+.info .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px}
+.info h2{font-size:26px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--dim);font-size:13px;border-bottom:1px solid var(--line);padding:6px 8px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 8px 9px 0;vertical-align:top}
+td code{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+ol{margin:0;padding-left:1.3em}
+ol li{margin-bottom:10px}
+ol li::marker{color:var(--acc);font-weight:600}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:4px 28px;margin:0;padding:0;list-style:none;font-size:15px}
+.specs li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
+.specs li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--dim);font-size:14px;margin:14px 0 0}
+@media(max-width:820px){.info .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--dim);font-size:13px}}
+</style>
+<section class="band info"><div class="wrap">
+  <div>
+    <h2>Pièces à imprimer</h2>
+    <table class="stack">
+      <thead><tr><th>Pièce</th><th>Fichier</th><th>Sur le plateau</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Pièce"><span><span class="dot" style="background:#2b2e33"></span>Socle + colonnes + axe</span></td><td data-l="Fichier"><code>1_socle_70x70.stl</code></td><td data-l="Sur le plateau">tel quel, à plat</td></tr>
+        <tr><td data-l="Pièce"><span><span class="dot" style="background:#ff6a13"></span>Disque cycloïdal</span></td><td data-l="Fichier"><code>2_disque_cycloidal.stl</code></td><td data-l="Sur le plateau">doigts vers le haut</td></tr>
+        <tr><td data-l="Pièce"><span><span class="dot" style="background:#ff6a13"></span>Rotor + molette</span></td><td data-l="Fichier"><code>3_rotor_molette.stl</code></td><td data-l="Sur le plateau">molette en bas (déjà retourné)</td></tr>
+        <tr><td data-l="Pièce"><span><span class="dot" style="background:#efede6"></span>Plateau de sortie</span></td><td data-l="Fichier"><code>4_plateau_sortie.stl</code></td><td data-l="Sur le plateau">face fléchée en bas</td></tr>
+        <tr><td data-l="Pièce"><span><span class="dot" style="background:#2b2e33"></span>Capuchon</span></td><td data-l="Fichier"><code>5_capuchon.stl</code></td><td data-l="Sur le plateau">face lisse en bas</td></tr>
+      </tbody>
+    </table>
+    <p class="note">PLA, couches de 0,2 mm, 3 parois, 15 % de remplissage gyroïde, aucun support. <code>0_assemblage_apercu.stl</code> sert seulement à visualiser l'ensemble monté.</p>
+  </div>
+  <div>
+    <h2>Montage</h2>
+    <ol>
+      <li>Pose le disque entre les colonnes, doigts vers le haut. Fais-le tourner jusqu'à ce qu'il tombe sur la plateforme : il reste décalé de 1,75 mm, c'est normal.</li>
+      <li>Pose le plateau de sortie sur le disque, flèche vers le haut, les 6 doigts dans les trous.</li>
+      <li>Descends le rotor sur l'axe à travers le plateau en tournant doucement la molette, jusqu'à ce que la came entre dans le disque.</li>
+      <li>Enfonce le capuchon sur le téton de l'axe. S'il est lâche, mets une goutte de colle sur le téton seulement.</li>
+      <li>Tourne la molette : 11 tours font 1 tour de plateau, en sens inverse.</li>
+    </ol>
+  </div>
+  <div style="grid-column:1/-1">
+    <h2>Jeux de fonctionnement</h2>
+    <ul class="specs">
+      <li><span>Disque ↔ colonnes</span><span>0,25 mm</span></li>
+      <li><span>Came ↔ disque</span><span>0,22 mm</span></li>
+      <li><span>Rotor ↔ axe Ø7</span><span>0,25 mm</span></li>
+      <li><span>Plateau ↔ rotor</span><span>0,25 mm</span></li>
+      <li><span>Doigts ↔ trous</span><span>0,30 mm</span></li>
+      <li><span>Jeux verticaux</span><span>0,4 à 0,6 mm</span></li>
+      <li><span>Excentricité</span><span>1,75 mm</span></li>
+      <li><span>Colonnes</span><span>12 × Ø6,5 sur Ø55</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const K = {E: 1.75, LOB: 11, ZD: 6.6};
+const PAL = [["Noir","#1f2023"],["Anthracite","#2b2e33"],["Gris","#8f949a"],["Blanc","#efede6"],["Orange","#ff6a13"],["Rouge","#d0312d"],["Bleu","#1f6fd1"],["Vert","#2f9e55"],["Jaune","#ffc61a"],["Or","#c9a24a"]];
+const GROUPS = [["base","Socle"],["disc","Disque"],["plate","Plateau"],["rotor","Molette"],["cap","Capuchon"]];
+const DEF = {base:"#2b2e33", disc:"#ff6a13", plate:"#efede6", rotor:"#ff6a13", cap:"#2b2e33"};
+let cols = {...DEF};
+try { const s = JSON.parse(localStorage.getItem("cyclo-cols") || "null"); if (s) for (const k in DEF) if (/^#[0-9a-f]{6}$/i.test(s[k] || "")) cols[k] = s[k]; } catch (e) {}
+const stage = $("#stage"), cv = $("#cv"), load = $("#load");
+const fmt = (x, d) => x.toFixed(d).replace(".", ",");
+let renderer, scene, cam, ctl, group, mats = {}, meshes = {};
+let phi = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, speed = 0.6, expl = 0, last = performance.now();
+
+function swatches() {
+  $("#cols").innerHTML = GROUPS.map(([k, n]) => `<div class="sw" data-k="${k}"><b>${n}</b>` +
+    PAL.map(([pn, c]) => `<button title="${pn}" aria-label="${n} : ${pn}" aria-pressed="${c === cols[k]}" data-c="${c}" style="background:${c}"></button>`).join("") + `</div>`).join("");
+}
+$("#cols").addEventListener("click", e => {
+  const b = e.target.closest("button[data-c]"); if (!b) return;
+  const k = b.closest(".sw").dataset.k; cols[k] = b.dataset.c;
+  if (mats[k]) mats[k].color.set(cols[k]);
+  try { localStorage.setItem("cyclo-cols", JSON.stringify(cols)); } catch (e2) {}
+  swatches();
+});
+swatches();
+
+function setPlay(p) { playing = p; $("#play").textContent = p ? "Pause" : "Lecture"; last = performance.now(); }
+$("#play").addEventListener("click", () => setPlay(!playing));
+setPlay(playing);
+$("#spd").addEventListener("input", e => { speed = +e.target.value; $("#spdo").textContent = fmt(speed, speed < 1 ? 2 : 1) + " tr/s"; });
+$("#exp").addEventListener("input", e => {
+  const n = +e.target.value, d = n - expl; expl = n;
+  $("#expo").textContent = expl < 0.02 ? "assemblé" : Math.round(expl * 100) + " %";
+  if (cam) { const dir = cam.position.clone().sub(ctl.target).normalize(); cam.position.addScaledVector(dir, 70 * d); cam.position.y += 24 * d; ctl.target.y += 24 * d; }
+});
+
+const VIEWS = {"34": [[86, 80, 112], [0, 8, 0]], top: [[0, 160, 0.01], [0, 10, 0]], face: [[0, 28, 150], [0, 14, 0]]};
+function view(v) { if (!cam) return; const [p, t] = VIEWS[v]; cam.position.set(...p); ctl.target.set(...t); ctl.update(); }
+document.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => view(b.dataset.v)));
+
+function resize() {
+  if (!renderer) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); cam.aspect = w / h;
+  cam.fov = w < 560 ? 40 : 30; cam.updateProjectionMatrix();
+}
+
+function b64(s) { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+
+function build(parts) {
+  for (const p of parts) {
+    const q = new Int16Array(b64(p.pos)), pos = new Float32Array(q.length);
+    for (let i = 0; i < q.length; i++) pos[i] = q[i] * p.scale;
+    const idx = p.i32 ? new Uint32Array(b64(p.idx)) : new Uint16Array(b64(p.idx));
+    let g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g = THREE.BufferGeometryUtils.toCreasedNormals(g, Math.PI / 7);
+    const m = new THREE.MeshStandardMaterial({color: cols[p.id], roughness: p.id === "plate" ? 0.42 : 0.5, metalness: 0});
+    mats[p.id] = m;
+    const mesh = new THREE.Mesh(g, m); mesh.castShadow = mesh.receiveShadow = true;
+    meshes[p.id] = mesh; group.add(mesh);
+  }
+}
+
+function init() {
+  if (THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
+  renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene = new THREE.Scene();
+  cam = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+  ctl = new THREE.OrbitControls(cam, cv);
+  ctl.enableDamping = true; ctl.minDistance = 55; ctl.maxDistance = 420; ctl.maxPolarAngle = Math.PI * 0.49;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2d33, 0.6));
+  const key = new THREE.DirectionalLight(0xffffff, 1.7);
+  key.position.set(-70, 150, 90); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, {left: -75, right: 75, top: 75, bottom: -75, near: 20, far: 420});
+  key.shadow.bias = -0.0003; key.shadow.normalBias = 0.03;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffe3cc, 0.55); rim.position.set(130, 50, -90); scene.add(rim);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.ShadowMaterial({opacity: 0.4}));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  group = new THREE.Group(); group.rotation.x = -Math.PI / 2; scene.add(group);
+  view("34");
+  const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+}
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) phi += speed * 2 * Math.PI * dt;
+  const th = -phi / K.LOB, M = meshes;
+  if (M.rotor) {
+    M.rotor.rotation.z = phi; M.rotor.position.z = 44 * expl;
+    M.disc.rotation.z = th; M.disc.position.set(K.E * Math.cos(phi), K.E * Math.sin(phi), K.ZD + 12 * expl);
+    M.plate.rotation.z = th; M.plate.position.z = 25 * expl;
+    M.cap.position.z = 60 * expl;
+    $("#rk").textContent = fmt(phi / (2 * Math.PI), 1) + " tr";
+    $("#ro").textContent = Math.round(((phi / K.LOB) * 180 / Math.PI) % 360) + "°";
+  }
+  ctl.update(); renderer.render(scene, cam);
+  requestAnimationFrame(tick);
+}
+
+async function start() {
+  if (!window.THREE || !THREE.OrbitControls || !THREE.BufferGeometryUtils) { load.textContent = "La bibliothèque 3D n'a pas pu se charger. Recharge la page."; return; }
+  try { init(); } catch (e) { load.textContent = "WebGL n'est pas disponible dans ce navigateur."; return; }
+  try {
+    const r = await fetch("parts.json");
+    if (!r.ok) throw new Error(r.status);
+    const reader = r.body.getReader(), chunks = []; let got = 0;
+    for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; load.textContent = "Chargement du modèle… " + Math.round(got / 1024) + " Ko reçus"; }
+    const all = new Uint8Array(got); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+    build(JSON.parse(new TextDecoder().decode(all)));
+    load.remove();
+    requestAnimationFrame(t => { last = t; tick(t); });
+  } catch (e) { load.textContent = "Le modèle n'a pas pu être chargé (" + e.message + ")."; }
+}
+start();
+}
+</script>
+</body>
+</html>

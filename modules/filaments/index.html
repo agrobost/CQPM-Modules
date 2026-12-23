@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filaments et remplissage</title>
+<meta name="claude:search" content="Guide interactif à onglets sur les filaments d'impression 3D (PLA, PETG, ABS, ASA, TPU, PC, nylon, PPS, chargés fibre) : fiches illustrées, comparateur en barres, choix selon l'usage. Motifs de remplissage animés couche par couche sur une vue de dessus, avec conseils de densité. Fond blanc, titres condensés noirs, accent vermillon, repères pour une imprimante Bambu Lab X2D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ece6);--mute:light-dark(#5f5850,#b4aaa0);--line:light-dark(#e7e2dc,#33291f);--soft:light-dark(#f4f1ed,#1d1612);--acc:light-dark(#ff4a1c,#ff6235);--plate:light-dark(#ece8e2,#1f1814);--dot:light-dark(#d3ccc4,#3b2f26);--wall:light-dark(#1b1b1f,#ece6df);--noz:light-dark(#4a4a52,#c9c4be);--ok:light-dark(#14784b,#4cc38a);--warn:light-dark(#9a5a00,#f0a44a);--no:light-dark(#c2141b,#ff6b6b);--deep:light-dark(#17120f,#0a0706);--hd:"Sofia Sans Condensed","Arial Narrow",sans-serif;--tx:"Instrument Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--tx);overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:var(--hd);font-weight:800;line-height:1.05;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(38px,6vw,52px)}
+h2{font-size:clamp(30px,4.2vw,44px);max-width:22em}
+h3{font-size:clamp(24px,2.8vw,30px)}
+h4{font:700 15px/1.3 var(--tx);margin:20px 0 8px}
+p{margin:10px 0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-bottom:22px}
+.sub{color:var(--mute);font-size:17px;max-width:64ch;margin:12px 0 0}
+.small{font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,48px);align-items:start}
+.pan{border-top:2px solid var(--ink);padding-top:16px}
+.pan h3{margin-bottom:4px}
+nav{border-block:1px solid var(--line);background:var(--bg);padding-inline:max(5vw,16px)}
+nav .wrap{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;font:600 16px/1 var(--tx);color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:15px 12px 13px;min-height:50px;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.chip{font:600 15px/1.1 var(--tx);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 16px;min-height:44px;cursor:pointer}
+.soft .chip{background:var(--bg)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{font:700 15px/1.1 var(--tx);background:var(--acc);color:#160b06;border:0;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;font:600 13px/1.2 var(--tx);padding:5px 10px;border-radius:99px;border:1.5px solid currentColor;margin:0 6px 6px 0}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.no{color:var(--no)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.shelf{background:var(--deep);color:#f3ece6}
+.shelf .sub{color:#b9aea4}
+.spools{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:26px;align-items:end}
+.sp{background:none;border:0;padding:12px 2px 8px;cursor:pointer;display:grid;justify-items:center;gap:10px;border-radius:14px;transition:transform .25s ease;color:#f3ece6}
+.sp svg{width:100%;max-width:118px;height:auto;display:block}
+.sp span{font:700 14px/1.1 var(--tx);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.sp:hover{transform:translateY(-4px)}
+.sp[aria-pressed=true]{transform:translateY(-10px)}
+.sp[aria-pressed=true] span{background:#ff5a2e;color:#160b06}
+@media(max-width:780px){.spools{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;padding:10px 0 6px;scrollbar-width:thin}.sp{flex:0 0 100px;scroll-snap-align:center}}
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,52px);align-items:start}
+@media(max-width:780px){.detail{grid-template-columns:minmax(0,1fr)}}
+.art{background:radial-gradient(var(--dot) 1px,transparent 1.6px) 0 0/16px 16px,var(--plate);border-radius:18px;padding:14px;display:grid;place-items:center}
+.art svg{width:100%;height:auto;display:block}
+.k{font-weight:600;color:var(--mute);margin:0 0 6px}
+.detail h3{font-size:clamp(36px,5vw,52px)}
+.lead{font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 6px;border-block:1px solid var(--line);padding:14px 0}
+.facts b{display:block;font:800 clamp(22px,2.6vw,28px)/1.05 var(--hd)}
+.facts span{font-size:13px;color:var(--mute)}
+@media(max-width:480px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.list li{padding-left:22px;position:relative}
+.list li::before{content:"+";position:absolute;left:2px;top:-1px;font-weight:800;color:var(--ok)}
+.list.neg li::before{content:"–";color:var(--no)}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.uses span{background:var(--soft);border-radius:8px;padding:5px 10px;font-size:14px}
+.pn{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:18px}
+.soft .note{background:var(--bg)}
+.bars{display:grid;gap:4px;margin-top:14px;--bv:5.5em;--bn:9.5em}
+.bar{display:grid;grid-template-columns:var(--bn) minmax(0,1fr) var(--bv);align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 10px;min-height:44px}
+button.bar{cursor:pointer}
+button.bar:hover{background:var(--soft)}
+.soft button.bar:hover{background:var(--bg)}
+.bar.hl{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.soft .bar.hl{background:var(--bg)}
+.bar.dim{opacity:.6}
+.bn{display:flex;align-items:center;gap:8px;font-weight:600;line-height:1.2}
+.tr{position:relative;height:14px;background:var(--soft);border-radius:99px;overflow:hidden}
+.soft .tr,.bar.hl .tr{background:var(--bg)}
+.soft .bar.hl .tr{background:var(--soft)}
+.tr i{position:absolute;top:0;bottom:0;left:0;background:var(--ink);border-radius:99px}
+.tr i.ext{background:var(--mute);opacity:.4}
+.bar.hl .tr i:not(.ext){background:var(--acc)}
+.bv{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+#rk{--bn:9.5em;--bv:7.5em}.cmp{--bv:8.6em}.hum{--bv:8.6em}.dz{--bn:6em;--bv:9.5em}.px{--bn:11em;--bv:5.5em}
+.tr b.mk{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--acc);border-radius:2px}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.bar .tr{grid-column:1/-1;grid-row:2}}
+.px .tr{overflow:visible}
+.px .tr::after{content:"";position:absolute;left:90.9%;top:-7px;bottom:-7px;border-left:2px dashed var(--acc)}
+.bud .tr{background:none;height:22px;overflow:visible}
+.bud .tr::after{display:none}
+.bud em{position:absolute;left:90.9%;transform:translateX(-50%);font:600 13px/22px var(--tx);font-style:normal;color:var(--ink);white-space:nowrap}
+.reco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,52px);margin-top:26px;align-items:start}
+@media(max-width:780px){.reco{grid-template-columns:minmax(0,1fr)}}
+.rm{background:radial-gradient(var(--dot) 1px,transparent 1.6px) 0 0/16px 16px,var(--plate);border-radius:18px;padding:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pick{background:none;border:0;cursor:pointer;display:grid;justify-items:center;gap:8px;padding:8px;border-radius:14px;flex:1 1 140px;max-width:220px}
+.pick:hover{background:var(--soft)}
+.pick svg{width:100%;max-width:170px;height:auto}
+.pick b{font:800 26px/1 var(--hd)}
+.pick small{display:block;font-size:14px;color:var(--mute);text-align:center}
+.inf{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;border-block:1px solid var(--line);padding:14px 0;margin:16px 0}
+.inf b{display:block;font:800 28px/1.05 var(--hd)}
+.lk{background:none;border:0;padding:0;font-weight:700;text-decoration:underline;cursor:pointer;min-height:24px}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:24px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.cv{background:var(--plate);border-radius:18px;overflow:hidden}
+.cv canvas{display:block;width:100%}
+.ctl{display:grid;gap:14px}
+.rng{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;align-items:center;gap:10px;font-weight:600}
+.rng output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acc);font-size:16px;background:none}
+#pinfo h3{margin:4px 0 2px}
+.kit{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.kit li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center}
+.kit .ic svg{width:58px;height:auto;display:block}
+.kit b{font:800 22px/1.05 var(--hd);display:block}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:26px 0 34px;border-block:1px solid var(--line);padding:18px 0}
+.figs b{display:block;font:800 clamp(32px,4.4vw,48px)/1 var(--hd)}
+.figs span{font-size:14px;color:var(--mute)}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ill{width:100%;max-width:520px;height:auto;display:block;margin:12px auto 4px}
+.ill .hd{fill:var(--wall)}.ill .hd-t{fill:var(--bg);font:600 15px var(--tx)}.ill .nz{fill:var(--noz)}.ill .bed{fill:var(--ink);opacity:.85}.ill .lb{fill:var(--ink);font:600 15px var(--tx)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer h3{color:var(--ink);font-size:24px}
+footer ul{columns:2 280px;padding-left:18px;margin:12px 0}
+footer li{margin-bottom:6px;break-inside:avoid}
+@media(min-width:900px){.art,.cv{position:sticky;top:66px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Filaments et remplissage</h1>
+<p class="sub">Dix familles de filaments, ce qu'elles encaissent et où les utiliser, puis les motifs de remplissage tracés couche par couche. Repères pour une Bambu Lab X2D.</p>
+</div></header>
+
+<nav aria-label="Sections"><div class="wrap" id="tabs" role="tablist">
+<button role="tab" id="b-materiaux" data-t="materiaux" aria-controls="t-materiaux" aria-selected="true">Matériaux</button>
+<button role="tab" id="b-comparer" data-t="comparer" aria-controls="t-comparer" aria-selected="false" tabindex="-1">Comparer</button>
+<button role="tab" id="b-choisir" data-t="choisir" aria-controls="t-choisir" aria-selected="false" tabindex="-1">Quel filament ?</button>
+<button role="tab" id="b-remplissage" data-t="remplissage" aria-controls="t-remplissage" aria-selected="false" tabindex="-1">Remplissage</button>
+<button role="tab" id="b-imprimante" data-t="imprimante" aria-controls="t-imprimante" aria-selected="false" tabindex="-1">Imprimante X2D</button>
+</div></nav>
+
+<main>
+<section id="t-materiaux" role="tabpanel" aria-labelledby="b-materiaux">
+<div class="band shelf"><div class="wrap">
+<h2>Dix familles, une bobine chacune</h2>
+<p class="sub">Touche une bobine pour ouvrir sa fiche : à quoi elle sert, ce qu'elle encaisse, ce qu'elle coûte et si ta X2D sait l'imprimer.</p>
+<div class="spools" id="spools" role="group" aria-label="Familles de filaments"></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="detail" id="detail" aria-live="polite"></div></div></div>
+</section>
+
+<section id="t-comparer" role="tabpanel" aria-labelledby="b-comparer" hidden>
+<div class="band"><div class="wrap">
+<div class="row" id="crit" role="group" aria-label="Critère de comparaison"></div>
+<h2 id="cmpT" style="margin-top:26px">Le PLA reste le plus facile</h2>
+<p class="small" id="cmpD"></p>
+<div class="bars cmp" id="cmp"></div>
+<p class="note">Notes indicatives, à lire les unes par rapport aux autres : la marque et les réglages comptent aussi. Touche une ligne pour ouvrir la fiche du filament.</p>
+</div></div>
+</section>
+
+<section id="t-choisir" role="tabpanel" aria-labelledby="b-choisir" hidden>
+<div class="band"><div class="wrap">
+<h2>Ta pièce doit…</h2>
+<div class="row" id="scen" role="group" aria-label="Usage de la pièce" style="margin-top:18px"></div>
+<div class="reco" id="reco" aria-live="polite"></div>
+</div></div>
+</section>
+
+<section id="t-remplissage" role="tabpanel" aria-labelledby="b-remplissage" hidden>
+<div class="band"><div class="wrap">
+<h2>Le motif de remplissage décide de la solidité, du temps et de la matière</h2>
+<p class="sub">Vue de dessus d'une pièce percée : deux parois, puis le remplissage tracé par la buse. Les motifs 2D sont identiques à chaque couche, les motifs 3D se transforment en montant.</p>
+<div class="lab">
+<div class="cv" id="cvbox"><canvas id="cv" role="img" aria-label="Motif de remplissage vu de dessus, tracé par la buse"></canvas></div>
+<div class="ctl">
+<div class="row" id="pats" role="group" aria-label="Motif de remplissage"></div>
+<div class="rng"><label for="dens">Densité</label><input type="range" id="dens" min="5" max="100" step="5" value="15"><output id="densV" for="dens">15 %</output></div>
+<div class="rng"><label for="layer">Couche</label><input type="range" id="layer" min="1" max="200" step="1" value="100"><output id="layV" for="layer">100</output></div>
+<div class="row"><button class="btn" id="play" aria-pressed="true">Pause</button><button class="btn ghost" id="replay">Rejouer le tracé</button></div>
+<div id="pinfo" aria-live="polite"></div>
+</div>
+</div>
+</div></div>
+<div class="band soft"><div class="wrap grid2">
+<div class="pan">
+<h3>Quelle densité ?</h3>
+<p class="small">Le trait vermillon suit le réglage de densité choisi plus haut.</p>
+<div class="bars dz" id="dz"></div>
+<p id="dzt"></p>
+<p class="note">Passer de 2 à 4 parois renforce souvent plus qu'ajouter 20 % de remplissage : la solidité d'une pièce vient d'abord de ses parois et de ses couches pleines.</p>
+</div>
+<div class="pan">
+<h3>Classement des motifs</h3>
+<div class="row" id="rkC" role="group" aria-label="Critère de classement" style="margin-top:12px"></div>
+<div class="bars" id="rk"></div>
+<p class="small">Notes du wiki OrcaSlicer, de « très faible » à « élevée ». Gyroïde : estimation, ce wiki ne le note pas. Nid d'abeille : environ 25 % de matière en plus selon le wiki Bambu Lab.</p>
+</div>
+</div></div>
+</section>
+
+<section id="t-imprimante" role="tabpanel" aria-labelledby="b-imprimante" hidden>
+<div class="band"><div class="wrap">
+<h2>Sous 1 000 €, la X2D Combo est la Bambu Lab la plus complète</h2>
+<p class="sub">Sortie en avril 2026 : deux buses, une enceinte chauffée active et l'AMS 2 Pro qui sèche les bobines. La P2S coûte moins cher mais n'a qu'une buse ; la H2S dépasse le budget.</p>
+<div class="figs">
+<div><b>2 buses</b><span>une principale, une auxiliaire pour les supports</span></div>
+<div><b>65 °C</b><span>enceinte chauffée : ABS, ASA, PC, nylon</span></div>
+<div><b>300 °C</b><span>température maximale de buse</span></div>
+<div><b>849 €</b><span>en Combo avec l'AMS 2 Pro</span></div>
+</div>
+<div class="grid2">
+<div class="pan">
+<h3>Les prix face au budget de 1 000 €</h3>
+<div class="bars px">
+<div class="bar bud" aria-hidden="true"><span></span><span class="tr"><em>budget 1 000 €</em></span><span></span></div>
+<div class="bar"><span class="bn">X2D seule</span><span class="tr"><i style="width:57.2%"></i></span><span class="bv">629 €</span></div>
+<div class="bar"><span class="bn">P2S Combo</span><span class="tr"><i style="width:63.5%"></i></span><span class="bv">≈699 €</span></div>
+<div class="bar"><span class="bn">X2D Combo AMS</span><span class="tr"><i style="width:77.2%"></i></span><span class="bv">849 €</span></div>
+<div class="bar hl"><span class="bn">X2D Print with Care</span><span class="tr"><i style="width:80.8%"></i></span><span class="bv">889 €</span></div>
+<div class="bar dim"><span class="bn">H2S</span><span class="tr"><i style="width:99.9%"></i></span><span class="bv">≈1 099 €</span></div>
+</div>
+<p>Le pack <b>Print with Care</b> ajoute 4 bobines de PLA Pure pour 40 € de plus que le Combo : c'est le meilleur point de départ.</p>
+<p class="small">Prix publics Bambu Lab relevés en décembre 2026, hors promotions ponctuelles.</p>
+</div>
+<div class="pan">
+<h3>Deux buses, deux matières dans la même couche</h3>
+<svg class="ill" viewBox="0 0 360 280" role="img" aria-label="Tête à deux buses : la buse principale imprime la pièce en PLA, la buse auxiliaire relevée sert au matériau de support">
+<rect x="198" y="0" width="5" height="26" fill="#2f5bea"/>
+<rect x="297.5" y="0" width="5" height="26" fill="#efe7d8" stroke="#9a9086" stroke-width="1"/>
+<rect class="hd" x="150" y="24" width="200" height="60" rx="10"/>
+<text class="hd-t" x="200" y="50" text-anchor="middle">Principale</text>
+<text class="hd-t" x="200" y="70" text-anchor="middle">PLA</text>
+<text class="hd-t" x="300" y="50" text-anchor="middle">Auxiliaire</text>
+<text class="hd-t" x="300" y="70" text-anchor="middle">Support</text>
+<rect class="nz" x="186" y="84" width="28" height="28" rx="3"/>
+<path class="nz" d="M190 112h20l-10 36z"/>
+<rect class="nz" x="286" y="84" width="28" height="18" rx="3"/>
+<path class="nz" d="M290 102h20l-10 26z"/>
+<circle cx="200" cy="149" r="5" fill="#ff4a1c" opacity=".55"/>
+<path d="M136 262 146 184 156 262 166 184 176 262 186 184 196 262 206 184 216 262 226 184" fill="none" stroke="#9aa1ab" stroke-width="3" stroke-linejoin="round"/>
+<rect x="130" y="176" width="102" height="8" fill="#efe7d8"/>
+<path d="M30 262V150h202v26H130v86z" fill="#2f5bea"/>
+<path d="M30 164h202M30 178h100M30 192h100M30 206h100M30 220h100M30 234h100M30 248h100" stroke="#fff" stroke-opacity=".16"/>
+<text x="80" y="208" text-anchor="middle" fill="#fff" style="font:600 15px var(--tx)">Pièce</text>
+<text x="80" y="227" text-anchor="middle" fill="#fff" style="font:600 15px var(--tx)">en PLA</text>
+<text class="lb" x="240" y="186">Interface</text>
+<text class="lb" x="240" y="236">Support</text>
+<rect class="bed" x="0" y="262" width="360" height="12" rx="3"/>
+</svg>
+<p>La buse principale imprime la pièce. L'auxiliaire dépose une fine <b>interface en Support for PLA</b> sous les surplombs : le support se détache à la main et laisse une surface propre. Cette buse imprime un peu moins finement, et Bambu Lab y conseille ses filaments officiels.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band soft"><div class="wrap grid2">
+<div class="pan">
+<h3>Le kit pour démarrer</h3>
+<ul class="kit">
+<li><span class="ic" data-ic="pla"></span><span><b>4 × PLA</b>Inclus dans le pack Print with Care : déco, prototypes, rangements.</span></li>
+<li><span class="ic" data-ic="petg"></span><span><b>1 ou 2 × PETG</b>Pour les pièces utiles qui doivent encaisser un peu.</span></li>
+<li><span class="ic" data-ic="sup"></span><span><b>1 × Support for PLA</b>Dans la buse auxiliaire, pour des supports qui se détachent net.</span></li>
+<li><span class="ic" data-ic="asa"></span><span><b>Plus tard : ASA ou TPU for AMS</b>Pour l'extérieur, ou pour les pièces souples.</span></li>
+</ul>
+<h4>Payer moins cher</h4>
+<ul class="list">
+<li>Remise sur les filaments dès 4 bobines achetées ensemble.</li>
+<li>Recharges sans bobine : 22,99 € au lieu de 25,99 € avec bobine, en réutilisant une bobine vide.</li>
+</ul>
+</div>
+<div class="pan">
+<h3>Qui craint l'humidité ?</h3>
+<p class="small">Plus la barre est longue, plus le filament absorbe l'eau de l'air. À droite, le séchage conseillé.</p>
+<div class="bars hum" id="hum"></div>
+<ul class="list" style="margin-top:14px">
+<li>L'AMS 2 Pro sèche jusqu'à 65 °C et garde les bobines au sec pendant des semaines.</li>
+<li>Sécher pendant une impression demande l'adaptateur dédié (≈32 €), un par AMS supplémentaire.</li>
+<li>65 °C suffit pour le PLA, le PETG et le TPU ; nylon et PC sèchent mieux à 80 °C, dans un sécheur dédié.</li>
+</ul>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h3>Ce que la X2D imprime</h3>
+<table class="stack">
+<thead><tr><th>Filament</th><th>X2D</th><th>AMS 2 Pro</th><th>À savoir</th></tr></thead>
+<tbody>
+<tr><td>PLA</td><td>Oui</td><td>Oui</td><td>Sur les deux buses.</td></tr>
+<tr><td>Spéciaux</td><td>Oui</td><td>Oui</td><td>Silk avec prudence en buse auxiliaire ; paillettes, bois, métal : buse en acier trempé.</td></tr>
+<tr><td>PETG</td><td>Oui</td><td>Oui</td><td>Sur les deux buses.</td></tr>
+<tr><td>ABS, ASA</td><td>Oui</td><td>Oui</td><td>L'enceinte à 65 °C limite le warping ; aère la pièce.</td></tr>
+<tr><td>TPU</td><td>Oui</td><td>TPU for AMS</td><td>Un TPU plus souple (95A) passe par l'entrée externe.</td></tr>
+<tr><td>PC</td><td>Oui</td><td>Oui, sec</td><td>Enceinte chauffée et bobine bien sèche.</td></tr>
+<tr><td>PA, PET</td><td>Oui</td><td>Oui, sec</td><td>Buse auxiliaire : pas de PPA, PA6-CF avec prudence.</td></tr>
+<tr><td>PPS</td><td>Non</td><td>Non</td><td>Il faut une buse à 310–340 °C ; la X2D plafonne à 300 °C.</td></tr>
+<tr><td>Supports</td><td>Oui</td><td>Oui</td><td>Support for PLA ou for PLA/PETG, idéal en buse auxiliaire.</td></tr>
+</tbody>
+</table>
+</div></div>
+</section>
+</main>
+
+<div id="pal" hidden><i style="color:var(--plate)"></i><i style="color:var(--dot)"></i><i style="color:var(--wall)"></i><i style="color:var(--acc)"></i><i style="color:var(--noz)"></i><i style="color:var(--ink)"></i><i style="color:var(--mute)"></i></div>
+
+<footer class="band"><div class="wrap">
+<h3>Sources</h3>
+<ul>
+<li><a href="https://wiki.bambulab.com/en/software/bambu-studio/fill-patterns">Bambu Lab Wiki : motifs de remplissage</a></li>
+<li><a href="https://www.orcaslicer.com/wiki/print_settings/strength/strength_settings_patterns.html">OrcaSlicer Wiki : notes des motifs</a></li>
+<li><a href="https://www.innoaddi.com/blogs/news/the-full-bambu-lab-printer-lineup-in-2026-every-model-side-by-side">Innoaddi : la gamme Bambu Lab 2026</a></li>
+<li><a href="https://le-createlier.com/black-friday-bambu-lab-2026/">Le Createlier : prix Bambu Lab fin 2026</a></li>
+<li><a href="https://eu.store.bambulab.com/">Boutique Bambu Lab Europe : filaments et packs</a></li>
+</ul>
+<p>Prix, températures et notes indicatifs, relevés en décembre 2026 : vérifie avant d'acheter.</p>
+</div></footer>
+<script>{
+const M=[
+{id:"pla",n:"PLA",k:"Le point de départ",c:"#2f5bea",f:"gloss",t:[55],tl:"≈55 °C",p:[11,23],pl:"11–23 €",s:{fac:5,cho:2,rig:4,ext:1,hum:1},x:"ok",xt:"Sur les deux buses, compatible AMS.",dry:"55 °C · 8 h",
+d:"Le filament le plus facile : presque pas de déformation, impression rapide et propre, sans odeur notable. Rigide mais cassant, et il ramollit dès 55 °C environ : pas pour une voiture au soleil.",
+plus:["S'imprime sans réglage, même en grande pièce","Énorme choix de couleurs et de finitions","Précis : idéal pour les détails fins"],
+moins:["Ramollit vers 55 °C","Cassant en cas de choc","Vieillit mal dehors (UV, chaleur)"],
+use:["Déco et figurines","Prototypes","Rangements d'intérieur","Cadeaux"]},
+{id:"spe",n:"Spéciaux",k:"Pour l'effet",c:"#9b7fd1",f:"silk",t:[55],tl:"≈55 °C",p:[16,30],pl:"16–30 €",s:{fac:4,cho:2,rig:3,ext:1,hum:1},x:"warn",xt:"OK en buse principale ; Silk avec prudence en buse auxiliaire. Paillettes, bois ou métal : buse en acier trempé.",dry:"55 °C · 8 h",
+d:"Des PLA à effet : Silk brillant, mat, marbre, galaxie, phosphorescent, bois, métal, multicolore… Presque aussi faciles que le PLA, avec un rendu qui fait tout le travail.",
+plus:["Rendu spectaculaire sans peinture","Cache les lignes de couche (mat, Silk)","Presque aussi simple que le PLA"],
+moins:["Silk : couches moins soudées, plus fragile","Certaines charges usent la buse","Plus cher que le PLA de base"],
+use:["Vases et objets déco","Cosplay","Cadeaux","Lampes et veilleuses"]},
+{id:"petg",n:"PETG",k:"Le polyvalent du quotidien",c:"#14a6be",f:"clear",t:[70],tl:"≈70 °C",p:[11,23],pl:"11–23 €",s:{fac:4,cho:3,rig:3,ext:3,hum:3},x:"ok",xt:"Sur les deux buses, compatible AMS.",dry:"65 °C · 8 h",
+d:"Plus souple et plus résistant que le PLA, il tient environ 70 °C et supporte l'eau comme la plupart des produits ménagers. Le meilleur choix par défaut pour une pièce utile.",
+plus:["Un peu souple : il casse moins","Résiste à l'eau et à l'humidité","Peu de déformation, pas besoin d'enceinte chaude"],
+moins:["Fils et petites bavures (stringing)","Colle très fort sur un plateau lisse","Ponts et surplombs moins nets"],
+use:["Supports et fixations","Pièces d'atelier","Pots et contenants","Pièces mécaniques légères"]},
+{id:"abs",n:"ABS",k:"Le plastique des LEGO",c:"#9aa1ab",f:"satin",t:[90],tl:"≈90 °C",p:[11,23],pl:"11–23 €",s:{fac:3,cho:4,rig:3,ext:2,hum:2},x:"ok",xt:"L'enceinte chauffée à 65 °C limite le warping ; aère la pièce.",dry:"80 °C · 8 h",
+d:"Le plastique des briques LEGO : il tient environ 90 °C, encaisse les chocs, se ponce et se lisse à l'acétone. Il demande une enceinte chaude et dégage une odeur à l'impression.",
+plus:["Résiste à la chaleur et aux chocs","Se ponce, se perce, se lisse à l'acétone","Bon marché"],
+moins:["Se déforme sans enceinte chaude","Odeur et particules : aérer","Jaunit et se fragilise aux UV"],
+use:["Intérieur de voiture","Boîtiers électroniques","Pièces mécaniques","Outillage"]},
+{id:"asa",n:"ASA",k:"L'ABS qui vit dehors",c:"#f0a020",f:"matte",t:[100],tl:"≈100 °C",p:[25,32],pl:"25–32 €",s:{fac:3,cho:4,rig:3,ext:5,hum:2},x:"ok",xt:"L'enceinte chauffée à 65 °C limite le warping ; aère la pièce.",dry:"80 °C · 8 h",
+d:"Le cousin de l'ABS qui résiste aux UV et aux intempéries : la couleur et la solidité tiennent dehors pendant des années. Il supporte environ 100 °C.",
+plus:["Résiste aux UV, à la pluie et au gel","Tient la chaleur (≈100 °C)","Finition mate qui cache les couches"],
+moins:["Enceinte chaude nécessaire","Odeur à l'impression","Plus cher que le PETG"],
+use:["Pièces extérieures","Accessoires de vélo et de voiture","Jardin et balcon","Boîtiers de capteurs"]},
+{id:"tpu",n:"TPU",k:"Le caoutchouc",c:"#e2457c",f:"flex",t:[60],tl:"≈60 °C",p:[40],pl:"≈40 €",s:{fac:3,cho:5,rig:1,ext:3,hum:4},x:"warn",xt:"Seul le TPU for AMS (68D) passe dans l'AMS ; un TPU plus souple (95A) passe par l'entrée externe.",dry:"70 °C · 8 h",
+d:"Souple comme du caoutchouc : il plie, amortit et ne casse presque jamais. Le TPU for AMS, plus dur (68D), imprime jusqu'à 60 % plus vite qu'un TPU 95A HF.",
+plus:["Absorbe chocs et vibrations","Quasi incassable","Accroche : antidérapant"],
+moins:["Lent à imprimer s'il est très souple","Fils, supports difficiles","Boit l'humidité : à sécher"],
+use:["Coques et protections","Pieds antidérapants","Joints, butées, amortisseurs","Protections de cadre de vélo"]},
+{id:"pc",n:"PC",k:"Le costaud transparent",c:"#8fbcdc",f:"clear",t:[115],tl:"≈115 °C",p:[43,57],pl:"43–57 €",s:{fac:2,cho:5,rig:4,ext:3,hum:4},x:"ok",xt:"Enceinte chauffée et bobine bien sèche indispensables.",dry:"80 °C · 8 h",
+d:"Le polycarbonate : très résistant aux chocs et à la chaleur (environ 115 °C), il existe en transparent et en version ignifugée (PC FR, 56,99 €). Exigeant : enceinte chaude, séchage, plateau adapté.",
+plus:["Très résistant aux chocs","Tient environ 115 °C","Existe en transparent et en ignifugé"],
+moins:["Se déforme facilement (warping)","Doit être parfaitement sec","Cher"],
+use:["Pièces près d'une source de chaleur","Carters et protections","Pièces transparentes","Supports de lampe"]},
+{id:"pa",n:"PA / PET",k:"Les techniques",c:"#cdbb96",f:"satin",t:[80,180],tl:"80–180 °C",p:[45],pl:"dès ≈45 €",s:{fac:2,cho:5,rig:4,ext:3,hum:5},x:"ok",xt:"Bien sec. Buse auxiliaire : pas de PPA, PA6-CF avec prudence.",dry:"80 °C · 8–12 h",
+d:"Nylons (PA6, PA12, PAHT) et PET techniques : très résistants à l'usure et à la fatigue, ils glissent bien et tiennent jusqu'à 180 °C selon la version. Souvent chargés de fibres. Ils boivent l'humidité : séchage obligatoire.",
+plus:["Résiste à l'usure et au frottement","Encaisse la fatigue (clips, charnières)","Tient la chaleur selon la version"],
+moins:["Absorbe l'humidité en quelques heures","Se déforme : enceinte chaude conseillée","Prix élevé"],
+use:["Engrenages et poulies","Charnières et clips","Pièces mécaniques sollicitées","Outillage d'atelier"]},
+{id:"pps",n:"PPS",k:"L'extrême",c:"#7a4f1d",f:"matte",t:[260],tl:"≈260 °C",p:[134],pl:"≈134 € (750 g)",s:{fac:1,cho:3,rig:5,ext:5,hum:2},x:"no",xt:"Il faut une buse à 310–340 °C : la X2D plafonne à 300 °C. Pas compatible AMS.",dry:"Peu sensible",
+d:"Un polymère haute performance : il tient environ 260 °C, résiste aux produits chimiques et n'absorbe presque pas l'humidité (≈0,05 %). Il faut une buse capable de 310 à 340 °C.",
+plus:["Tient environ 260 °C","Résiste aux produits chimiques et carburants","Très stable dans le temps"],
+moins:["Buse à 310–340 °C nécessaire","Très cher","Hors de portée de la X2D"],
+use:["Pièces près d'un moteur","Milieu chimique","Usage industriel"]},
+{id:"cf",n:"Chargés fibre",k:"Rigide et mat",c:"#34343a",f:"carbon",t:[55,180],tl:"55–180 °C",p:[22,40],pl:"22–40 €",s:{fac:3,cho:3,rig:5,ext:3,hum:3},x:"warn",xt:"Buse en acier trempé ; certains (PA6-CF) avec prudence en buse auxiliaire.",dry:"55–80 °C · 8 h",
+d:"PLA, PETG, ABS ou nylon mélangés à des fibres courtes de carbone ou de verre : plus rigides, plus stables, avec une finition mate qui cache les couches. La température tenue dépend de la base.",
+plus:["Très rigide, se déforme peu","Finition mate très propre","Plus léger à rigidité égale"],
+moins:["Abrasif : use buse et galets","Plus cassant que sa base aux chocs","Plus cher que sa base"],
+use:["Gabarits et supports","Drones et modélisme","Équerres et bras","Pièces de vélo non critiques"]}
+];
+const SUP={id:"sup",n:"Support",c:"#efe7d8",f:"matte"};
+const CR=[
+{id:"fac",n:"Facilité",t:"Le PLA reste le plus facile ; nylon, PC et PPS demandent de l'expérience",d:"Note de 1 à 5 : réglages, déformation, besoin d'une enceinte chaude."},
+{id:"cho",n:"Chocs",t:"TPU, PC et nylon encaissent le mieux les chocs",d:"Note de 1 à 5 : résistance à l'impact et à la casse."},
+{id:"rig",n:"Rigidité",t:"Chargés fibre et PPS sont les plus rigides, le TPU plie",d:"Note de 1 à 5 : la pièce garde-t-elle sa forme sous la charge ?"},
+{id:"heat",n:"Chaleur",t:"Le PLA lâche vers 55 °C, le PPS tient jusqu'à 260 °C",d:"Température approximative à laquelle la pièce commence à ramollir. Partie claire : selon la version.",max:260},
+{id:"ext",n:"Extérieur",t:"L'ASA est fait pour dehors ; PLA et spéciaux souffrent au soleil",d:"Note de 1 à 5 : UV, pluie, écarts de température."},
+{id:"hum",n:"Humidité",t:"Le nylon boit tout : séchage et stockage au sec obligatoires",d:"Note de 1 à 5 : plus la barre est longue, plus le filament absorbe l'eau de l'air."},
+{id:"price",n:"Prix",t:"PLA, PETG et ABS dès 11 € la bobine ; les techniques coûtent bien plus",d:"Prix d'une bobine chez Bambu Lab, en euros. Partie claire : du prix remisé au prix normal.",max:134,asc:1}
+];
+const S=[
+{id:"deco",n:"Être jolie",m:["pla","spe"],why:"Pour un objet qu'on regarde plus qu'on ne l'utilise, le PLA et les filaments à effet donnent le plus beau rendu, sans aucun réglage.",inf:["lightning",10],w:"2"},
+{id:"out",n:"Vivre dehors",m:["asa"],alt:"petg",why:"Soleil, pluie et gel : l'ASA garde sa couleur et sa solidité pendant des années. Le PETG tient aussi, mais vieillit plus vite au soleil.",inf:["gyroid",20],w:"3"},
+{id:"car",n:"Aller dans la voiture",m:["asa","pc"],why:"Un habitacle peut dépasser 60 °C en été et le PLA s'y déforme. L'ASA (≈100 °C) ou le PC (≈115 °C) tiennent sans broncher.",inf:["cubic",25],w:"4"},
+{id:"flex",n:"Plier ou amortir",m:["tpu"],why:"Le TPU plie et revient en place : coques, butées, joints, pieds antidérapants. Moins de remplissage le rend plus souple.",inf:["gyroid",15],w:"2 à 3"},
+{id:"wear",n:"Résister à l'usure",m:["pa"],why:"Engrenages, charnières, clips : le nylon encaisse le frottement et la fatigue. À sécher avant l'impression.",inf:["cubic",40],w:"4 à 5"},
+{id:"stiff",n:"Être très rigide",m:["cf"],why:"Les fibres de carbone ou de verre rendent la pièce plus rigide et plus stable. Prévois une buse en acier trempé.",inf:["triangles",20],w:"3"},
+{id:"water",n:"Toucher l'eau",m:["petg"],why:"Le PETG résiste à l'eau et à la plupart des produits ménagers. Pour l'étanchéité, les parois comptent plus que le remplissage.",inf:["gyroid",20],w:"4"},
+{id:"daily",n:"Servir tous les jours",m:["petg"],alt:"pla",why:"Supports, rangements, pièces d'atelier : le PETG casse moins que le PLA et supporte mieux la chaleur. Le PLA suffit pour une pièce qui reste au frais.",inf:["grid",20],w:"3"}
+];
+const PT=[
+{id:"grid",n:"Grille",e:"Grid",t:"2D",xy:5,z:5,sp:4,ec:3,d:"Deux familles de lignes croisées à 90° dans chaque couche. Solide et rapide, mais la buse repasse sur chaque croisement, où un peu de matière s'accumule.",b:"Pièces courantes à imprimer vite"},
+{id:"rect",n:"Rectiligne",e:"Rectilinear",t:"2D",xy:2,z:1,sp:4,ec:3,d:"Une seule famille de lignes, qui tourne de 90° à chaque couche. Aucun croisement dans la couche, mais chacune ne tient que dans un sens.",b:"Remplissage plein et pièces plates"},
+{id:"triangles",n:"Triangles",e:"Triangles",t:"2D",xy:5,z:3,sp:4,ec:3,d:"Trois familles de lignes qui se croisent en triangles. Très rigide dans le plan de la couche.",b:"Pièces rigides, chargées à plat"},
+{id:"trihex",n:"Tri-hexagonal",e:"Tri-hexagon",t:"2D",xy:5,z:4,sp:4.5,ec:3,d:"Trois familles décalées qui dessinent triangles et hexagones. Moins de croisements que la grille, solide et rapide.",b:"Bon compromis solidité et vitesse"},
+{id:"honey",n:"Nid d'abeille",e:"Honeycomb",t:"2D",xy:5,z:5,sp:1,ec:2.5,d:"Des hexagones réguliers. Très solide dans tous les sens, mais lent, avec environ 25 % de matière en plus.",b:"Pièces très sollicitées, si le temps compte peu"},
+{id:"cubic",n:"Cubique",e:"Cubic",t:"3D",xy:5,z:5,sp:4,ec:3,d:"Des cubes posés sur une pointe : les lignes glissent d'une couche à l'autre. Solide dans les trois directions et rapide.",b:"Pièces fonctionnelles, le bon réflexe"},
+{id:"adaptive",n:"Cubique adaptatif",e:"Adaptive Cubic",t:"3D",xy:4,z:4,sp:4.5,ec:4,d:"Comme le cubique, mais serré près des parois et lâche au cœur de la pièce. Économise du temps et de la matière.",b:"Grosses pièces"},
+{id:"gyroid",n:"Gyroïde",e:"Gyroid",t:"3D",xy:5,z:5,sp:2,ec:3,d:"Une surface ondulée continue qui se transforme à chaque couche, sans aucun croisement. Résistance égale dans toutes les directions, avec un peu de souplesse.",b:"Pièces en TPU et pièces fonctionnelles"},
+{id:"lightning",n:"Éclair",e:"Lightning",t:"3D",xy:1,z:1,sp:5,ec:5,d:"Des branches qui ne servent qu'à soutenir le dessus de la pièce : elles se multiplient en approchant du haut. Ultra rapide et économe, sans aucune solidité.",b:"Déco, figurines, prototypes visuels"},
+{id:"conc",n:"Concentrique",e:"Concentric",t:"2D",xy:1,z:3,sp:3,ec:2,d:"Des boucles qui suivent le contour de la pièce. Peu solide, mais régulier et souple.",b:"Pièces souples et objets fins"}
+];
+const RK=[{id:"xy",n:"Solidité à plat"},{id:"z",n:"Solidité en hauteur"},{id:"sp",n:"Vitesse"},{id:"ec",n:"Économie"}];
+const DZ=[[0,10,"Déco","Figurines, vases, maquettes : un remplissage Éclair suffit."],[10,20,"Usage courant","La plage par défaut (≈15 %) pour la plupart des objets."],[20,40,"Fonctionnel","Supports, fixations, pièces qui portent une charge."],[40,100,"Très sollicité","Pièces mécaniques : ajoute aussi des parois."]];
+
+const $=id=>document.getElementById(id);
+const ls={get(k,d){try{const v=localStorage.getItem("fil."+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem("fil."+k,String(v))}catch(e){}}};
+const MB={},CRB={},SB={},PTB={};
+M.forEach(m=>MB[m.id]=m);CR.forEach(c=>CRB[c.id]=c);S.forEach(s=>SB[s.id]=s);PT.forEach(p=>PTB[p.id]=p);
+const TABS=["materiaux","comparer","choisir","remplissage","imprimante"];
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+let uid=0,tab="materiaux";
+let cm=ls.get("m","pla");if(!MB[cm])cm="pla";
+let cc=ls.get("c","fac");if(!CRB[cc])cc="fac";
+let cs=ls.get("s","daily");if(!SB[cs])cs="daily";
+let crk=ls.get("r","xy");if(!RK.some(r=>r.id===crk))crk="xy";
+const st={p:ls.get("p","gyroid"),d:+ls.get("d",15)||15,z:100,play:!RM.matches};
+if(!PTB[st.p])st.p="gyroid";
+st.d=Math.min(100,Math.max(5,Math.round(st.d/5)*5));
+const nav=$("tabs"),dens=$("dens"),layer=$("layer");
+
+function hex(c){const n=parseInt(c.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
+function mix(a,b,t){const x=hex(a),y=hex(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function lum(c){const h=hex(c);return(h[0]*.3+h[1]*.59+h[2]*.11)/255}
+
+function spool(m,at){
+  const g="sg"+(uid++),c=m.c,f=m.f;
+  const lt=mix(c,"#ffffff",f==="silk"?.6:f==="matte"?.12:.32),dk=mix(c,"#000000",f==="matte"?.16:.4);
+  const hl=f==="silk"?.8:f==="gloss"||f==="clear"?.5:f==="matte"?.08:f==="carbon"?.18:.28;
+  const rc=lum(c)<.35?"#ffffff":"#000000",ro=lum(c)<.35?.12:.1;
+  return`<svg viewBox="0 0 120 132" aria-hidden="true" ${at||""}><defs><radialGradient id="${g}" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="${lt}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${dk}"/></radialGradient></defs>`+
+  `<circle cx="60" cy="60" r="57" fill="#2b2521" stroke="#6a6058" stroke-width="2"/>`+
+  `<circle cx="60" cy="60" r="50" fill="url(#${g})" fill-opacity="${f==="clear"?.82:1}"/>`+
+  [26,32,38,44].map(r=>`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${rc}" stroke-opacity="${ro}"/>`).join("")+
+  (f==="carbon"?`<circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="5" stroke-dasharray="2 3"/>`:"")+
+  `<path d="M25.6 35.9A42 42 0 0 1 52.7 18.6" fill="none" stroke="#fff" stroke-opacity="${hl}" stroke-width="4" stroke-linecap="round"/>`+
+  `<circle cx="60" cy="60" r="20" fill="#2b2521" stroke="#6a6058" stroke-width="1.5"/><circle cx="60" cy="60" r="7" fill="#120d0b"/>`+
+  `<circle cx="60" cy="47" r="3.2" fill="#120d0b"/><circle cx="71.3" cy="66.5" r="3.2" fill="#120d0b"/><circle cx="48.7" cy="66.5" r="3.2" fill="#120d0b"/>`+
+  `<path d="M95 92c8 12-3 22 5 38" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+}
+
+function art(m){
+  const c=m.c,f=m.f,top=mix(c,"#ffffff",.3),rt=mix(c,"#000000",.25);let piece;
+  if(f==="flex"){
+    piece=`<ellipse cx="262" cy="200" rx="66" ry="9" fill="#000" opacity=".12"/><path d="M206 192C206 116 314 108 318 174" fill="none" stroke="${rt}" stroke-width="30" stroke-linecap="round"/><path d="M206 182C206 106 314 98 318 164" fill="none" stroke="${c}" stroke-width="26" stroke-linecap="round"/><path d="M204 170C206 100 310 92 316 150" fill="none" stroke="${top}" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  }else{
+    const x=262,y=122,s=62,w=s*.866,L=[];
+    for(let i=1;i<10;i++){const t=i/10*s;L.push(`M${x-w} ${y-s/2+t}L${x} ${y+t}L${x+w} ${y-s/2+t}`)}
+    piece=`<ellipse cx="${x}" cy="196" rx="60" ry="9" fill="#000" opacity=".12"/><g fill-opacity="${f==="clear"?.72:1}"><path d="M${x} ${y-s}L${x+w} ${y-s/2}L${x} ${y}L${x-w} ${y-s/2}Z" fill="${top}"/><path d="M${x-w} ${y-s/2}L${x} ${y}L${x} ${y+s}L${x-w} ${y+s/2}Z" fill="${c}"/><path d="M${x} ${y}L${x+w} ${y-s/2}L${x+w} ${y+s/2}L${x} ${y+s}Z" fill="${rt}"/></g>`+
+    (f==="clear"?`<path d="M${x} ${y}V${y-s}M${x} ${y}L${x-w} ${y+s/2}M${x} ${y}L${x+w} ${y+s/2}" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>`:"")+
+    `<path d="${L.join("")}" fill="none" stroke="${lum(c)<.35?"#fff":"#000"}" stroke-opacity="${f==="matte"||f==="carbon"?.09:.13}"/>`+
+    (f==="gloss"||f==="silk"||f==="clear"?`<path d="M${x-w+7} ${y-s/2+1}L${x-3} ${y-s+5}" stroke="#fff" stroke-opacity="${f==="silk"?.9:.55}" stroke-width="3" stroke-linecap="round"/>`:"");
+  }
+  return`<svg viewBox="0 0 340 230" role="img" aria-label="Bobine de ${m.n} et pièce imprimée"><ellipse cx="92" cy="206" rx="72" ry="8" fill="#000" opacity=".12"/>${spool(m,'x="12" y="24" width="160" height="176"')}${piece}</svg>`;
+}
+
+const XT={ok:"oui",warn:"oui, avec réserves",no:"non"};
+function tag(m){return`<span class="tag ${m.x}">${m.n} sur X2D : ${XT[m.x]}</span>`}
+const SC=[["fac","Facilité"],["cho","Résistance aux chocs"],["rig","Rigidité"],["ext","Tenue dehors"],["hum","Craint l'humidité"]];
+
+function detail(){
+  const m=MB[cm];
+  $("detail").innerHTML=`<div class="art">${art(m)}</div><div><p class="k">${m.k}</p><h3>${m.n}</h3><p class="lead">${m.d}</p>`+
+  `<div class="facts"><div><b>${m.tl}</b><span>avant de ramollir</span></div><div><b>${m.pl}</b><span>la bobine</span></div><div><b>${m.dry}</b><span>séchage conseillé</span></div></div>`+
+  `<div class="bars" style="--bn:11em;--bv:3em">${SC.map(([k,n])=>`<div class="bar"><span class="bn">${n}</span><span class="tr"><i style="width:${m.s[k]*20}%"></i></span><span class="bv">${m.s[k]}/5</span></div>`).join("")}</div>`+
+  `<div class="two"><div><h4>Points forts</h4><ul class="list">${m.plus.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>Limites</h4><ul class="list neg">${m.moins.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`+
+  `<h4>Idéal pour</h4><p class="uses">${m.use.map(x=>`<span>${x}</span>`).join("")}</p>`+
+  `<h4>Sur ta X2D</h4><p>${tag(m)}<br>${m.xt}</p>`+
+  `<div class="pn"><button class="btn ghost" data-step="-1">← Précédent</button><button class="btn ghost" data-step="1">Suivant →</button></div></div>`;
+}
+
+function pick(id,focus){
+  if(!MB[id])return;cm=id;ls.set("m",id);
+  const box=$("spools");
+  for(const b of box.children){const on=b.dataset.m===id;b.setAttribute("aria-pressed",on);b.tabIndex=on?0:-1}
+  const b=$("sp-"+id);
+  if(box.scrollWidth>box.clientWidth)box.scrollTo({left:b.offsetLeft-(box.clientWidth-b.offsetWidth)/2,behavior:RM.matches?"auto":"smooth"});
+  if(focus)b.focus({preventScroll:true});
+  detail();cmp();
+}
+function step(d,focus){const i=M.findIndex(m=>m.id===cm);pick(M[(i+d+M.length)%M.length].id,focus)}
+
+function val(c,m){return c.id==="heat"?m.t:c.id==="price"?m.p:[m.s[c.id]]}
+function cmp(){
+  const c=CRB[cc],mx=c.max||5;
+  for(const b of $("crit").children)b.setAttribute("aria-pressed",b.dataset.c===cc);
+  $("cmpT").textContent=c.t;$("cmpD").textContent=c.d;
+  const r=M.map(m=>({m,v:val(c,m)}));
+  r.sort((a,b)=>c.asc?(a.v[0]-b.v[0])||(a.v[a.v.length-1]-b.v[b.v.length-1]):(b.v[b.v.length-1]-a.v[a.v.length-1])||(b.v[0]-a.v[0]));
+  $("cmp").innerHTML=r.map(({m,v})=>{const lo=v[0]/mx*100,hi=v[v.length-1]/mx*100,lab=c.id==="heat"?m.tl:c.id==="price"?m.pl:v[0]+"/5";
+    return`<button class="bar${m.id===cm?" hl":""}" data-mat="${m.id}"><span class="bn"><i class="dot" style="background:${m.c}"></i>${m.n}</span><span class="tr"><i style="width:${lo}%"></i>${hi>lo?`<i class="ext" style="left:${lo}%;width:${hi-lo}%"></i>`:""}</span><span class="bv">${lab}</span></button>`}).join("");
+}
+
+function reco(){
+  const s=SB[cs],p=PTB[s.inf[0]];
+  for(const b of $("scen").children)b.setAttribute("aria-pressed",b.dataset.s===cs);
+  $("reco").innerHTML=`<div class="rm">${s.m.map(id=>{const m=MB[id];return`<button class="pick" data-mat="${id}">${spool(m)}<b>${m.n}</b><small>${m.k}</small></button>`}).join("")}</div>`+
+  `<div><h3>${s.m.map(id=>MB[id].n).join(" ou ")}</h3><p class="lead">${s.why}</p>`+
+  (s.alt?`<p>Autre option : <button class="lk" data-mat="${s.alt}">${MB[s.alt].n}</button>, ${MB[s.alt].k.toLowerCase()}.</p>`:"")+
+  `<div class="inf"><div><span class="small">Remplissage conseillé</span><b>${p.n} ${s.inf[1]} %</b><span class="small">avec ${s.w} parois</span></div><button class="btn" data-pat="${p.id}" data-d="${s.inf[1]}">Voir ce motif</button></div>`+
+  `<p>${s.m.map(id=>tag(MB[id])).join("")}</p><p class="small">Touche une bobine pour ouvrir sa fiche complète.</p></div>`;
+}
+
+function lab(k,v){
+  if(k==="sp")return v>=5?"Très rapide":v>=4.5?"Rapide":v>=4?"Assez rapide":v>=3?"Moyenne":v>=2?"Lente":"Très lente";
+  if(k==="ec")return v>=5?"Ultra économe":v>=4?"Économe":v>=3?"Normale":v>=2.5?"Assez gourmand":"Gourmand";
+  return["","Très faible","Faible","Moyenne","Bonne","Élevée"][Math.round(v)];
+}
+function info(){
+  const p=PTB[st.p];
+  for(const b of $("pats").children)b.setAttribute("aria-pressed",b.dataset.p===st.p);
+  $("pinfo").innerHTML=`<p class="small" style="margin:0">${p.t==="2D"?"Motif 2D : identique à chaque couche":"Motif 3D : change à chaque couche"} · « ${p.e} » dans Bambu Studio</p><h3>${p.n}</h3><p>${p.d}</p><p><b>Idéal pour :</b> ${p.b}</p>`+
+  `<div class="bars" style="--bn:9.5em;--bv:7.5em">${RK.map(r=>`<div class="bar"><span class="bn">${r.n}</span><span class="tr"><i style="width:${p[r.id]*20}%"></i></span><span class="bv">${lab(r.id,p[r.id])}</span></div>`).join("")}</div>`;
+}
+function rank(){
+  for(const b of $("rkC").children)b.setAttribute("aria-pressed",b.dataset.r===crk);
+  $("rk").innerHTML=[...PT].sort((a,b)=>b[crk]-a[crk]).map(p=>`<button class="bar${p.id===st.p?" hl":""}" data-p="${p.id}"><span class="bn">${p.n}</span><span class="tr"><i style="width:${p[crk]*20}%"></i></span><span class="bv">${lab(crk,p[crk])}</span></button>`).join("");
+}
+function densUI(){
+  $("densV").textContent=st.d+" %";
+  const i=Math.max(0,DZ.findIndex(z=>st.d<=z[1]));
+  $("dz").innerHTML=DZ.map((z,j)=>`<div class="bar${j===i?" hl":""}"><span class="bn">${z[0]}–${z[1]} %</span><span class="tr"><i class="ext" style="left:${z[0]}%;width:${z[1]-z[0]}%"></i><b class="mk" style="left:${st.d}%"></b></span><span class="bv">${z[2]}</span></div>`).join("");
+  $("dzt").innerHTML=`<b>${DZ[i][2]} :</b> ${DZ[i][3]}`;
+}
+function setPlay(v){st.play=v;const b=$("play");b.setAttribute("aria-pressed",v);b.textContent=v?"Pause":"Lecture";if(v)kick()}
+function setPat(id,d){
+  if(!PTB[id])return;st.p=id;ls.set("p",id);
+  if(d){st.d=d;dens.value=d;ls.set("d",d)}
+  info();densUI();rank();reveal();
+}
+
+function show(id){
+  if(!TABS.includes(id))id="materiaux";
+  tab=id;
+  for(const b of nav.children){const on=b.dataset.t===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-16})}
+  for(const t of TABS)$("t-"+t).hidden=t!==id;
+  if(id==="remplissage")labOn();else labOff();
+}
+function go(id){
+  show(id);
+  if(location.hash!=="#"+id)location.hash=id;
+  const top=document.querySelector("header").offsetHeight;
+  if(scrollY>top)scrollTo(0,top);
+}
+
+$("spools").innerHTML=M.map(m=>`<button class="sp" id="sp-${m.id}" data-m="${m.id}" aria-pressed="false" tabindex="-1">${spool(m)}<span>${m.n}</span></button>`).join("");
+$("crit").innerHTML=CR.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="false">${c.n}</button>`).join("");
+$("scen").innerHTML=S.map(s=>`<button class="chip" data-s="${s.id}" aria-pressed="false">${s.n}</button>`).join("");
+$("pats").innerHTML=PT.map(p=>`<button class="chip" data-p="${p.id}" aria-pressed="false">${p.n}</button>`).join("");
+$("rkC").innerHTML=RK.map(r=>`<button class="chip" data-r="${r.id}" aria-pressed="false">${r.n}</button>`).join("");
+$("hum").innerHTML=[...M].sort((a,b)=>b.s.hum-a.s.hum).map(m=>`<button class="bar" data-mat="${m.id}"><span class="bn"><i class="dot" style="background:${m.c}"></i>${m.n}</span><span class="tr"><i style="width:${m.s.hum*20}%"></i></span><span class="bv">${m.dry}</span></button>`).join("");
+for(const e of document.querySelectorAll("[data-ic]"))e.innerHTML=spool(e.dataset.ic==="sup"?SUP:MB[e.dataset.ic]);
+
+$("spools").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)pick(b.dataset.m)});
+$("spools").addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();step(d,true)}});
+$("detail").addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(b)step(+b.dataset.step)});
+$("crit").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cc=b.dataset.c;ls.set("c",cc);cmp()}});
+$("scen").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){cs=b.dataset.s;ls.set("s",cs);reco()}});
+$("pats").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)setPat(b.dataset.p)});
+$("rkC").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){crk=b.dataset.r;ls.set("r",crk);rank()}});
+$("rk").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){setPat(b.dataset.p);$("cvbox").scrollIntoView({block:"nearest",behavior:RM.matches?"auto":"smooth"})}});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-mat]");if(a){pick(a.dataset.mat);go("materiaux");return}
+  const p=e.target.closest("[data-pat]");if(p){setPat(p.dataset.pat,+p.dataset.d||0);go("remplissage")}
+});
+nav.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
+nav.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();const n=TABS[(TABS.indexOf(tab)+d+TABS.length)%TABS.length];go(n);$("b-"+n).focus()});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==tab&&TABS.includes(h))show(h)});
+dens.addEventListener("input",()=>{st.d=+dens.value;ls.set("d",st.d);densUI();rev=1;draw()});
+layer.addEventListener("input",()=>{st.z=+layer.value;zf=st.z;$("layV").textContent=st.z;setPlay(false);draw()});
+$("play").addEventListener("click",()=>setPlay(!st.play));
+$("replay").addEventListener("click",()=>reveal());
+
+const cv=$("cv"),cx=cv.getContext("2d"),box=$("cvbox"),pal=$("pal"),C={},cache=new Map();
+let W=0,H=0,dpr=1,lw=3,G=null,on=false,raf=0,rev=RM.matches?1:0,t0=0,lastT=0,zf=100,cur={runs:null,len:[],tot:0};
+function cols(){const k=["plate","dot","wall","acc","noz","ink","mute"];[...pal.children].forEach((e,i)=>C[k[i]]=getComputedStyle(e).color)}
+function rgba(c,a){const n=(c||"").match(/[\d.]+/g)||[0,0,0];return`rgba(${n[0]},${n[1]},${n[2]},${a})`}
+function size(){
+  const w=Math.round(box.clientWidth);if(!w)return false;
+  if(w===W&&G)return true;
+  W=w;H=Math.round(w*.62);dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px";
+  lw=Math.max(2.2,W/210);
+  const m=Math.max(34,W*.06),x0=m,y0=m,x1=W-m,y1=H-m,mn=Math.min(W,H);
+  G={x0,y0,x1,y1,r:mn*.12,hx:x0+(x1-x0)*.72,hy:(y0+y1)/2,hr:mn*.11,E:lw*2.4};
+  cache.clear();cur={runs:null,len:[],tot:0};return true;
+}
+function sdr(x,y){const g=G,hw=(g.x1-g.x0)/2-g.r,hh=(g.y1-g.y0)/2-g.r,dx=Math.abs(x-(g.x0+g.x1)/2)-hw,dy=Math.abs(y-(g.y0+g.y1)/2)-hh;return Math.hypot(Math.max(dx,0),Math.max(dy,0))+Math.min(Math.max(dx,dy),0)-g.r}
+function edge(x,y){return Math.max(sdr(x,y),G.hr-Math.hypot(x-G.hx,y-G.hy))}
+function inR(x,y){return edge(x,y)<-G.E}
+
+function pl(o,P,ok){
+  const t=ok?(x,y)=>inR(x,y)&&ok(x,y):inR;
+  let run=null,p=null,pi=false;
+  const keep=r=>{let l=0;for(let i=1;i<r.length;i++)l+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);if(l>lw*2)o.push(r)};
+  const cut=(a,b)=>{let i=a,u=b;for(let k=0;k<7;k++){const q=[(i[0]+u[0])/2,(i[1]+u[1])/2];if(t(q[0],q[1]))i=q;else u=q}return i};
+  const stp=q=>{const qi=t(q[0],q[1]);
+    if(!p){if(qi)run=[q]}
+    else if(qi&&pi)run.push(q);
+    else if(qi)run=[cut(q,p),q];
+    else if(pi){run.push(cut(p,q));keep(run);run=null}
+    p=q;pi=qi};
+  for(let i=0;i<P.length;i++){
+    if(!i){stp(P[0]);continue}
+    const a=P[i-1],b=P[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6));
+    for(let j=1;j<=n;j++)stp([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);
+  }
+  if(run)keep(run);
+}
+function fam(o,deg,sp,off,ok){
+  const a=deg*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),nx=-dy,ny=dx,D=Math.hypot(W,H)/2+sp,ux=W/2,uy=H/2,c0=nx*ux+ny*uy;
+  const k0=Math.floor((c0-D-off)/sp),k1=Math.ceil((c0+D-off)/sp);
+  for(let k=k0;k<=k1;k++){const s=off+k*sp-c0,px=ux+nx*s,py=uy+ny*s;let A=[px-dx*D,py-dy*D],B=[px+dx*D,py+dy*D];if(k&1)[A,B]=[B,A];pl(o,[A,B],ok)}
+}
+function honey(o,a){
+  const w=Math.sqrt(3)*a,h=1.5*a,V=[150,210,270,330].map(d=>[Math.cos(d*Math.PI/180)*a,Math.sin(d*Math.PI/180)*a]);
+  for(let j=-1;j*h<H+2*a;j++)for(let i=-1;i*w<W+2*a;i++){const x=i*w+(j&1?w/2:0),y=j*h;pl(o,V.map(v=>[x+v[0],y+v[1]]))}
+}
+function gyroid(o,P,z){
+  const Z=z*6*Math.PI,sZ=Math.sin(Z),cZ=Math.cos(Z),k=2*Math.PI/P,hor=Math.abs(sZ)<=Math.abs(cZ),U=hor?W:H,V=hor?H:W,n=Math.ceil(U/4);
+  for(let q=-1;q<=Math.ceil(V/P)+1;q++)for(const sg of[1,-1]){
+    const pts=[];
+    for(let i=0;i<=n;i++){
+      const u=i*U/n,X=u*k;let A,B,C0;
+      if(hor){A=Math.sin(X);B=cZ;C0=-sZ*Math.cos(X)}else{A=sZ;B=Math.cos(X);C0=-cZ*Math.sin(X)}
+      const R=Math.hypot(A,B);let ph=Math.atan2(B,A);if(!hor&&A<0&&ph<0)ph+=2*Math.PI;
+      const v=(ph+sg*Math.acos(Math.max(-1,Math.min(1,R?C0/R:0)))+2*Math.PI*q)/k;
+      pts.push(hor?[u,v]:[v,u]);
+    }
+    if(q&1)pts.reverse();
+    pl(o,pts);
+  }
+}
+function rnd(a){return()=>{let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function tree(f){
+  const R=rnd(97+Math.round(f*100)),n=3+Math.round(f*14),out=[],base=Math.min(W,H)*.22,e=1.5,roots=[];
+  for(let k=0;k<6000&&roots.length<n;k++){const x=G.x0+R()*(G.x1-G.x0),y=G.y0+R()*(G.y1-G.y0),d=edge(x,y);if(d<-G.E-1&&d>-G.E-lw*2)roots.push([x,y])}
+  const grow=(x,y,a,g,len)=>{
+    const pts=[[x,y]],steps=Math.max(2,Math.round(len/6));
+    for(let i=0;i<steps;i++){a+=(R()-.5)*.3;const nx=x+Math.cos(a)*6,ny=y+Math.sin(a)*6;if(!inR(nx,ny))break;x=nx;y=ny;pts.push([x,y])}
+    if(pts.length>1)out.push({g,pts});
+    if(g<5&&pts.length>steps*.6){const s=.32+R()*.3;grow(x,y,a-s,g+1,len*.7);grow(x,y,a+s,g+1,len*.7)}
+  };
+  for(const[x,y]of roots){const gx=edge(x+e,y)-edge(x-e,y),gy=edge(x,y+e)-edge(x,y-e);grow(x,y,Math.atan2(-gy,-gx),0,base*(.8+R()*.5))}
+  return out;
+}
+function chain(S,P,o){
+  const adj=new Map();
+  S.forEach((s,i)=>{for(const k of s){const l=adj.get(k);if(l)l.push(i);else adj.set(k,[i])}});
+  const used=new Uint8Array(S.length);
+  for(let i=0;i<S.length;i++){if(used[i])continue;used[i]=1;const line=[S[i][0],S[i][1]];
+    for(const back of[0,1]){let k=back?line[0]:line[line.length-1];
+      for(;;){const l=adj.get(k);let nx=-1;for(const s of l)if(!used[s]){nx=s;break}if(nx<0)break;used[nx]=1;const s=S[nx],k2=s[0]===k?s[1]:s[0];if(back)line.unshift(k2);else line.push(k2);k=k2}}
+    if(line.length>2)o.push(line.map(k=>P.get(k)))}
+}
+function conc(o,sp){
+  const g=4,nx=Math.ceil(W/g),ny=Math.ceil(H/g),N=nx+1,F=new Float32Array(N*(ny+1));let mn=0;
+  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const v=edge(i*g,j*g);F[j*N+i]=v;if(v<mn)mn=v}
+  for(let lv=G.E;lv<-mn;lv+=sp){
+    const S=[],P=new Map();
+    const pt=(i,j,h)=>{const k=(j*N+i)*2+h;if(!P.has(k)){const a=F[j*N+i]+lv,b=(h?F[(j+1)*N+i]:F[j*N+i+1])+lv,t=a/(a-b);P.set(k,h?[i*g,(j+t)*g]:[(i+t)*g,j*g])}return k};
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const q=(F[j*N+i]+lv<0?8:0)|(F[j*N+i+1]+lv<0?4:0)|(F[(j+1)*N+i+1]+lv<0?2:0)|(F[(j+1)*N+i]+lv<0?1:0);
+      if(!q||q===15)continue;
+      const T=()=>pt(i,j,0),Rt=()=>pt(i+1,j,1),B=()=>pt(i,j+1,0),Lf=()=>pt(i,j,1);
+      switch(q){case 1:case 14:S.push([Lf(),B()]);break;case 2:case 13:S.push([B(),Rt()]);break;case 3:case 12:S.push([Lf(),Rt()]);break;case 4:case 11:S.push([T(),Rt()]);break;case 5:S.push([Lf(),T()],[B(),Rt()]);break;case 6:case 9:S.push([T(),B()]);break;case 7:case 8:S.push([Lf(),T()]);break;case 10:S.push([T(),Rt()],[Lf(),B()]);break}
+    }
+    chain(S,P,o);
+  }
+}
+function gen(){
+  const p=st.p,f=st.d/100,L=lw,z=st.z/200;
+  if(p==="lightning"){const tk="T"+st.d;let T=cache.get(tk);if(!T){T=tree(f);cache.set(tk,T)}const gm=Math.round(1+z*4),key="L"+st.d+"|"+gm;let o=cache.get(key);if(!o){o=T.filter(b=>b.g<=gm).map(b=>b.pts);cache.set(key,o)}return o}
+  const dyn=p==="cubic"||p==="adaptive"||p==="gyroid",key=p+"|"+st.d+"|"+(p==="rect"?st.z&1:dyn?st.z:"");
+  let o=cache.get(key);if(o)return o;o=[];
+  if(p==="grid"){const s=2*L/f;fam(o,45,s,0);fam(o,135,s,0)}
+  else if(p==="rect")fam(o,st.z&1?135:45,L/f,0);
+  else if(p==="triangles"){const s=3*L/f;for(const a of[0,60,120])fam(o,a,s,0)}
+  else if(p==="trihex"){const s=3*L/f;fam(o,0,s,0);fam(o,60,s,0);fam(o,120,s,s/2)}
+  else if(p==="honey")honey(o,2*L/(Math.sqrt(3)*f));
+  else if(p==="cubic"){const s=3*L/f,t=z*s*4;for(const a of[0,60,120])fam(o,a,s,t)}
+  else if(p==="adaptive"){const s=3*L/f,t=z*s*4,band=Math.min(W,H)*.15,nb=(x,y)=>edge(x,y)>-(G.E+band);for(const a of[0,60,120])fam(o,a,2*s,t);for(const a of[0,60,120])fam(o,a,2*s,t+s,nb)}
+  else if(p==="gyroid")gyroid(o,2*L/f,z);
+  else if(p==="conc")conc(o,L/f);
+  if(cache.size>80)cache.clear();
+  cache.set(key,o);return o;
+}
+function measure(runs){const len=runs.map(r=>{let s=0;for(let i=1;i<r.length;i++)s+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);return s});return{runs,len,tot:len.reduce((a,b)=>a+b,0)}}
+function rr(c,o){const x0=G.x0+o,y0=G.y0+o,x1=G.x1-o,y1=G.y1-o,r=Math.max(0,G.r-o);c.moveTo(x0+r,y0);c.arcTo(x1,y0,x1,y1,r);c.arcTo(x1,y1,x0,y1,r);c.arcTo(x0,y1,x0,y0,r);c.arcTo(x0,y0,x1,y0,r);c.closePath()}
+function hole(c,o){c.moveTo(G.hx+G.hr+o,G.hy);c.arc(G.hx,G.hy,G.hr+o,0,Math.PI*2)}
+function render(prog){
+  const c=cx;c.setTransform(dpr,0,0,dpr,0,0);
+  c.fillStyle=C.plate;c.fillRect(0,0,W,H);
+  c.fillStyle=C.dot;for(let y=9;y<H;y+=18)for(let x=9;x<W;x+=18)c.fillRect(x-1,y-1,2,2);
+  c.beginPath();rr(c,0);hole(c,0);c.fillStyle=rgba(C.ink,.05);c.fill("evenodd");
+  c.save();c.beginPath();rr(c,2*lw);hole(c,2*lw);c.clip("evenodd");
+  c.lineWidth=lw*.85;c.lineCap="round";c.lineJoin="round";c.strokeStyle=C.acc;
+  const R=cur.runs,lim=prog*cur.tot;let acc=0,tip=null;
+  c.beginPath();
+  for(let i=0;i<R.length;i++){const r=R[i],l=cur.len[i];
+    if(prog>=1||acc+l<=lim){c.moveTo(r[0][0],r[0][1]);for(let j=1;j<r.length;j++)c.lineTo(r[j][0],r[j][1]);acc+=l;continue}
+    let rem=lim-acc;c.moveTo(r[0][0],r[0][1]);tip=r[0];
+    for(let j=1;j<r.length;j++){const a=r[j-1],b=r[j],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=rem){const t=d?rem/d:0;tip=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];c.lineTo(tip[0],tip[1]);break}c.lineTo(b[0],b[1]);rem-=d}
+    break}
+  c.stroke();c.restore();
+  c.lineWidth=lw*.9;c.strokeStyle=C.wall;c.beginPath();for(const i of[0,1]){rr(c,(i+.5)*lw);hole(c,(i+.5)*lw)}c.stroke();
+  const ly=G.y0-11,tx=G.x0+G.r,fn='"Instrument Sans",system-ui,sans-serif';
+  c.font="600 13px "+fn;c.textBaseline="alphabetic";c.fillStyle=C.mute;c.strokeStyle=C.mute;c.lineWidth=1;
+  c.textAlign="left";c.fillText("2 parois",tx+8,ly);
+  c.beginPath();c.moveTo(tx+2,ly-9);c.lineTo(tx+2,G.y0+lw*1.5);c.stroke();
+  c.textAlign="center";c.fillText("trou",G.hx,G.hy+4);
+  c.textAlign="left";c.fillText("vue de dessus",G.x0,G.y1+24);
+  c.textAlign="right";c.fillText("couche "+st.z+" / 200",G.x1,G.y1+24);
+  c.font="700 13px "+fn;c.fillStyle=C.ink;c.fillText(PTB[st.p].n+" · "+st.d+" %",G.x1,ly);
+  if(tip&&prog<1){const[x,y]=tip,gr=c.createRadialGradient(x,y,0,x,y,18);gr.addColorStop(0,rgba(C.acc,.5));gr.addColorStop(1,rgba(C.acc,0));c.fillStyle=gr;c.beginPath();c.arc(x,y,18,0,Math.PI*2);c.fill();
+    c.fillStyle=C.noz;c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6;c.lineTo(x+Math.cos(a)*7.5,y+Math.sin(a)*7.5)}c.closePath();c.fill();
+    c.fillStyle=C.acc;c.beginPath();c.arc(x,y,2.4,0,Math.PI*2);c.fill()}
+}
+function draw(){if(!on||!G)return;const r=gen();if(r!==cur.runs)cur=measure(r);render(rev)}
+function frame(t){
+  raf=0;if(!on)return;
+  let need=false;
+  if(rev<1){rev=Math.min(1,(t-t0)/1800);need=true}
+  else if(st.play){zf+=Math.min(.1,(t-lastT)/1000)*(st.p==="rect"?1.5:6);if(zf>=201)zf=1;const z=Math.floor(zf);if(z!==st.z){st.z=z;layer.value=z;$("layV").textContent=z;need=true}}
+  lastT=t;
+  if(need)draw();
+  if(rev<1||st.play)raf=requestAnimationFrame(frame);
+}
+function kick(){if(on&&!raf){lastT=performance.now();raf=requestAnimationFrame(frame)}}
+function reveal(){rev=RM.matches?1:0;t0=performance.now();draw();kick()}
+function labOn(){on=true;if(!size())return;if(rev<1)t0=performance.now();draw();kick()}
+function labOff(){on=false;if(raf){cancelAnimationFrame(raf);raf=0}}
+
+const ro=new ResizeObserver(()=>{if(!on)return;const w=W;size();if(W!==w)draw()});ro.observe(box);
+const mo=new MutationObserver(()=>{cols();draw()});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class","style"]});
+const mq=matchMedia("(prefers-color-scheme: dark)");try{mq.addEventListener("change",()=>{cols();draw()})}catch(e){}
+
+cols();
+pick(cm);reco();info();densUI();rank();
+dens.value=st.d;layer.value=st.z;$("layV").textContent=st.z;setPlay(st.play);
+show(location.hash.slice(1));
+if(document.fonts)document.fonts.ready.then(()=>draw());
+}</script>
+</body>
+</html>
