@@ -1,11 +1,11 @@
 /* entrainement.js — mémo, lexique, normes, sources, et une petite page d'exercices facultatifs.
-   EXERCICES : { t: titre, h: énoncé, sol: [la solution, étape par étape], ou: section du cours }. Rien n'est noté : l'énoncé, puis la solution à déplier. */
+   EXERCICES : { t: titre, i: image, h: énoncé, sol: [la solution, étape par étape], ou: section du cours }. Rien n'est noté : l'énoncé, puis la solution à déplier. */
 window.EXERCICES = [
-{ t: 'Trouver le besoin', ou: 'besoin-1', h: '<p>Un atelier de vélos demande : « Il nous faut un pied avec un vérin électrique. » Quel besoin peut se cacher derrière ?</p>', sol: ['Le pied électrique est une solution. On demande pourquoi : « Pour monter le vélo à hauteur. »', 'Pourquoi ? « Pour travailler debout. » Pourquoi ? « Parce qu’on a mal au dos à force de se pencher. »', 'Le besoin : <b>réparer un vélo sans se faire mal au dos</b>. Un crochet au plafond ou un établi plus haut y répondent aussi.'] },
-{ t: 'Écrire une bête à cornes', ou: 'bete-a-cornes-1', h: '<p>Écris les trois réponses de la bête à cornes pour un <b>sac à dos</b>.</p>', sol: ['À qui ? À la personne qui se déplace.', 'Sur quoi ? Sur ses affaires. Pas sur les bretelles : ce sont des pièces du sac.', 'Dans quel but ? <b>Transporter ses affaires en gardant les mains libres.</b>'] },
-{ t: 'Calculer un prix accepté', ou: 'criteres-2', h: '<p>Un chariot doit peser 12 kg au plus, limite 15 kg, avec un taux d’échange de 2 € par kg. Le client accepte 90 € à 12 kg. Quel prix accepte-t-il pour un chariot de 13,5 kg ?</p>', sol: ['13,5 kg reste sous la limite de 15 kg : on peut négocier.', 'Dépassement : 13,5 − 12 = 1,5 kg.', 'Baisse du prix : 1,5 × 2 = 3 €. Prix accepté : 90 − 3 = <b>87 €</b>.'] },
-{ t: 'Calculer un poids', ou: 'cahier-3', h: '<p>Après un tri croisé, FP1 a 9 points, FC1 en a 5, FC2 en a 4 et FC3 en a 2. Quel est le poids de FC1 ?</p>', sol: ['Total : 9 + 5 + 4 + 2 = 20 points.', 'FC1 : 5 ÷ 20 × 100 = <b>25 %</b>.', 'Contrôle : 45 + 25 + 20 + 10 = 100 %.'] },
-{ t: 'Calculer une note', ou: 'choix-2', h: '<p>Trois critères ont pour poids 5, 3 et 2. Une solution reçoit les notes 4, 2 et 3. Quelle est sa note finale ?</p>', sol: ['Notes multipliées par les poids : 4 × 5 + 2 × 3 + 3 × 2 = 20 + 6 + 6 = 32.', 'Somme des poids : 5 + 3 + 2 = 10.', 'Note finale : 32 ÷ 10 = <b>3,2 sur 4</b>.'] }
+{ t: 'Trouver le besoin', i: 'velo', ou: 'besoin-1', h: '<p>Un atelier de vélos demande : « Il nous faut un pied avec un vérin électrique. » Quel besoin peut se cacher derrière ?</p>', sol: ['Le pied électrique est une solution. On demande pourquoi : « Pour monter le vélo à hauteur. »', 'Pourquoi ? « Pour travailler debout. » Pourquoi ? « Parce qu’on a mal au dos à force de se pencher. »', 'Le besoin : <b>réparer un vélo sans se faire mal au dos</b>. Un crochet au plafond ou un établi plus haut y répondent aussi.'] },
+{ t: 'Écrire une bête à cornes', i: 'sac', ou: 'bete-a-cornes-1', h: '<p>Écris les trois réponses de la bête à cornes pour un <b>sac à dos</b>.</p>', sol: ['À qui ? À la personne qui se déplace.', 'Sur quoi ? Sur ses affaires. Pas sur les bretelles : ce sont des pièces du sac.', 'Dans quel but ? <b>Transporter ses affaires en gardant les mains libres.</b>'] },
+{ t: 'Calculer un prix accepté', i: 'chariot', ou: 'criteres-2', h: '<p>Un chariot doit peser 12 kg au plus, limite 15 kg, avec un taux d’échange de 2 € par kg. Le client accepte 90 € à 12 kg. Quel prix accepte-t-il pour un chariot de 13,5 kg ?</p>', sol: ['13,5 kg reste sous la limite de 15 kg : on peut négocier.', 'Dépassement : 13,5 − 12 = 1,5 kg.', 'Baisse du prix : 1,5 × 2 = 3 €. Prix accepté : 90 − 3 = <b>87 €</b>.'] },
+{ t: 'Calculer un poids', i: 'balance', ou: 'cahier-3', h: '<p>Après un tri croisé, FP1 a 9 points, FC1 en a 5, FC2 en a 4 et FC3 en a 2. Quel est le poids de FC1 ?</p>', sol: ['Total : 9 + 5 + 4 + 2 = 20 points.', 'FC1 : 5 ÷ 20 × 100 = <b>25 %</b>.', 'Contrôle : 45 + 25 + 20 + 10 = 100 %.'] },
+{ t: 'Calculer une note', i: 'calcul', ou: 'choix-2', h: '<p>Trois critères ont pour poids 5, 3 et 2. Une solution reçoit les notes 4, 2 et 3. Quelle est sa note finale ?</p>', sol: ['Notes multipliées par les poids : 4 × 5 + 2 × 3 + 3 × 2 = 20 + 6 + 6 = 32.', 'Somme des poids : 5 + 3 + 2 = 10.', 'Note finale : 32 ÷ 10 = <b>3,2 sur 4</b>.'] }
 ];
 
 /* [nom, 'vig' | 'ann' | 'mix', état affiché, de quoi elle parle, ce qu'il faut citer, citée par le référentiel pour ce module] */
@@ -19,22 +19,23 @@ window.NORMES = [
 ['NF EN 1325', 'vig', 'en vigueur', 'Management par la valeur : vocabulaire. Avril 2014.', 'Pour définir tes termes.', 0],
 ['NF EN 12973', 'vig', 'en vigueur', 'Management par la valeur. Janvier 2020.', 'Pour la démarche générale et ses outils.', 0],
 ['NF X50-152', 'vig', 'en vigueur', 'Analyse de la valeur, caractéristiques fondamentales. Septembre 2007.', 'Pour l’analyse de la valeur.', 0],
-['NF EN IEC 62430', 'vig', 'en vigueur', 'Éco-conception : principes, exigences et recommandations. Décembre 2019.', 'Pour l’éco-conception, traitée avec la compétence 5.', 0]
+['NF EN IEC 62430', 'vig', 'en vigueur', 'Éco-conception : principes, exigences et recommandations. Décembre 2019.', 'Pour l’éco-conception, traitée avec la compétence&nbsp;5.', 0]
 ];
 
+/* [titre, texte, section du cours] ; l'image est celle du chapitre */
 window.MEMO = [
-['Bête à cornes', 'be', '<ol><li>À qui rend-il service ?</li><li>Sur quoi agit-il ?</li><li>Dans quel but ?</li></ol><p>Contrôle : pourquoi le besoin existe, ce qui peut le faire disparaître ou évoluer.</p>', 'bete-a-cornes-1'],
-['Pieuvre', 'fp', '<p><b class="code fp">FP</b> relie <b>deux</b> milieux à travers le produit.</p><p><b class="code fc">FC</b> relie le produit à <b>un seul</b> milieu.</p><p>Une par phase de vie.</p>', 'pieuvre-2'],
-['Écrire une fonction', 'fp', '<p><b>Verbe à l’infinitif + complément.</b></p><p>Jamais de pièce, de matière ni de cote.</p>', 'pieuvre-4'],
-['Caractériser', 'fc', '<p><b>Critère</b> : ce qu’on mesure.<br><b>Niveau</b> : la valeur attendue.<br><b>Flexibilité</b> : F0 impératif, F1 faible, F2 moyenne, F3 forte.</p><p>Limite d’acceptation, taux d’échange.</p>', 'criteres-1'],
-['FAST', 'so', '<p>Vers la droite : <b>comment ?</b><br>Vers la gauche : <b>pourquoi ?</b></p><p>Fonction de service, fonctions techniques, solutions.</p>', 'fast-1'],
-['Cahier des charges', 'be', '<p>Contexte, besoin, cadre, fonctions, règles, options, validation.</p><p>Il dit <b>quoi</b>, jamais <b>comment</b>. Norme : NF EN 16271.</p>', 'cahier-1'],
-['Tri croisé', 'fc', '<p>Poids = points de la fonction ÷ total des points × 100</p><p>Duel : 1 un peu, 2 nettement, 3 beaucoup.</p>', 'cahier-3'],
-['Créativité', 'so', '<p><b>Brainstorming</b> : produire, puis juger.<br><b>Tableau morphologique</b> : une solution par fonction, on multiplie.<br><b>TRIZ</b> : trouver la contradiction, essayer les 40 principes.</p>', 'idees-1'],
-['Protections', 'so', '<p>Brevet : 20 ans.<br>Certificat d’utilité : 10 ans.<br>Marque : 10 ans, renouvelable.<br>Dessin ou modèle : 5 à 25 ans.</p><p>Pas de publication avant le dépôt.</p>', 'brevets-1'],
-['Analyse de la valeur', 'fc', '<p>Valeur = service rendu comparé au coût.</p><p>Chercher les fonctions peu importantes qui coûtent beaucoup.</p>', 'valeur-2'],
-['Matrice de choix', 'so', '<p>Note = somme des (note × poids) ÷ somme des poids</p><p>Éliminer d’abord ce qui rate une exigence F0.</p>', 'choix-2'],
-['Avant-projet', 'so', '<p>Architecture, nomenclature, composants, coût, risques.</p><p>Exigences en face des résultats, avec ce qui reste à prouver.</p>', 'avant-projet-1']
+['Bête à cornes', '<ol><li>À qui rend-il service ?</li><li>Sur quoi agit-il ?</li><li>Dans quel but ?</li></ol><p>Contrôle : pourquoi le besoin existe, ce qui peut le faire disparaître ou évoluer.</p>', 'bete-a-cornes-1'],
+['Pieuvre', '<p><b class="code fp">FP</b> relie <b>deux</b> milieux à travers le produit.</p><p><b class="code fc">FC</b> relie le produit à <b>un seul</b> milieu.</p><p>Une par phase de vie.</p>', 'pieuvre-2'],
+['Écrire une fonction', '<p><b>Verbe à l’infinitif + complément.</b></p><p>Jamais de pièce, de matière ni de cote.</p>', 'pieuvre-4'],
+['Caractériser', '<p><b>Critère</b> : ce qu’on mesure.<br><b>Niveau</b> : la valeur attendue.<br><b>Flexibilité</b> : F0 impératif, F1 faible, F2 moyenne, F3 forte.</p><p>Limite d’acceptation, taux d’échange.</p>', 'criteres-1'],
+['FAST', '<p>Vers la droite : <b>comment ?</b><br>Vers la gauche : <b>pourquoi ?</b></p><p>Fonction de service, fonctions techniques, solutions.</p>', 'fast-1'],
+['Cahier des charges', '<p>Contexte, besoin, cadre, fonctions, règles, options, validation.</p><p>Il dit <b>quoi</b>, jamais <b>comment</b>. Norme : NF EN 16271.</p>', 'cahier-1'],
+['Tri croisé', '<p>Poids = points de la fonction ÷ total des points × 100</p><p>Duel : 1 un peu, 2 nettement, 3 beaucoup.</p>', 'cahier-3'],
+['Créativité', '<p><b>Brainstorming</b> : produire, puis juger.<br><b>Tableau morphologique</b> : une solution par fonction, on multiplie.<br><b>TRIZ</b> : trouver la contradiction, essayer les 40 principes.</p>', 'idees-1'],
+['Protections', '<p>Brevet : 20 ans.<br>Certificat d’utilité : 10 ans.<br>Marque : 10 ans, renouvelable.<br>Dessin ou modèle : 5 à 25 ans.</p><p>Pas de publication avant le dépôt.</p>', 'brevets-1'],
+['Analyse de la valeur', '<p>Valeur = service rendu comparé au coût.</p><p>Chercher les fonctions peu importantes qui coûtent beaucoup.</p>', 'valeur-2'],
+['Matrice de choix', '<p>Note = somme des (note × poids) ÷ somme des poids</p><p>Éliminer d’abord ce qui rate une exigence F0.</p>', 'choix-2'],
+['Avant-projet', '<p>Architecture, nomenclature, composants, coût, risques.</p><p>Exigences en face des résultats, avec ce qui reste à prouver.</p>', 'avant-projet-1']
 ];
 
 window.LEXIQUE = [

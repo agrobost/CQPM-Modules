@@ -54,7 +54,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `tolerances-geometriques` | tu | bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
 | `abonnements-ia` | vous | comparatif neutre ; chaque donnée est datée et sourcée |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
-| `besoin-solution` | tu | rose = besoin, bleu = fonction principale FP, ambre = contrainte FC, violet = solution ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple de la lampe de poche inventé |
+| `besoin-solution` | tu | jaune = produit et solution, bleu = fonction principale FP, gris = contrainte FC, vert = besoin et but ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple de la lampe de poche inventé |
 
 Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ressorts, le cône de frottement dans Frottement. L'entraxe s'écrit a dans Engrenages et E dans Courroies. Les deux sont justes.
 

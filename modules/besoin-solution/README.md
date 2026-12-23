@@ -23,9 +23,12 @@ C'est la demande d'origine, à respecter dans toute modification :
 |---|---|
 | `index.html` | cadre de la page et styles, presque pas de texte |
 | `exemple.js` | **les données de l'exemple** (`EXEMPLE`) : milieux, fonctions, tri croisé, solutions notées, nomenclature, coûts |
-| `lampe.js` | la lampe de poche, allumée ou en vue éclatée, dessinée en canvas 2D (`Lampe`) |
+| `dessins.js` | outils de dessin en SVG (`DES`) et la lampe de poche en pièces (`LampeSVG`) : assemblée ou éclatée |
+| `images.js` | 82 petites images de 64 × 64 (`PIC`) : `pic('bougie')` en renvoie une |
+| `vignettes.js` | la grande illustration de chaque chapitre, reprise au sommaire et dans le mémo (`VIGNETTES`) |
+| `diagrammes.js` | les trois diagrammes de la méthode (`DIA`) : bête à cornes, pieuvre, FAST ; et la lampe éclatée avec ses repères |
 | `outils.js` | présentations qui ne connaissent pas le sujet (`OUTILS`) : comparer, blocs, reecrire, tableau |
-| `outils-besoin.js` | schémas propres au sujet : pieuvre, FAST, tri croisé, matrice de choix, TRIZ, brevet, valeur… |
+| `outils-besoin.js` | les autres schémas du sujet : tri croisé, balance, tableau morphologique, lampe en coupe, matrice de choix, valeur… |
 | `cours.js` | les 3 parties (`PARTIES`) et les 11 chapitres (`CHAPITRES`) |
 | `entrainement.js` | exercices facultatifs, mémo, lexique, normes, sources |
 | `projet.js` | la feuille « Mon projet » |
@@ -35,15 +38,22 @@ Aucune bibliothèque. Un double-clic sur `index.html` suffit pour l'essayer.
 
 ## Couleurs
 
-| Couleur | Sens | Variable |
+| Couleur | Sens | Variables |
 |---|---|---|
-| Rose | besoin, milieux extérieurs | `--be` |
-| Bleu | fonction principale, FP | `--fp` |
-| Ambre | fonction contrainte, FC | `--fc` |
-| Violet | solution, pièce du produit | `--so` |
-| Vert citron | fond et repères de la page, aucun sens technique | `--citron` |
+| Jaune | le produit, ses pièces, la solution | `--amb-*`, texte `--so` |
+| Bleu | fonction principale FP, fonctions techniques, et les milieux qu'une FP relie | `--fp`, `--blu-*` |
+| Gris | fonction contrainte FC, et les milieux qu'elle touche | `--fc`, `--gri-*` |
+| Vert | besoin, but à atteindre | `--be`, `--ver-*` |
+| Bleu nuit | fond des titres et boutons, aucun sens technique | `--nuit` |
 
-Ce qui n'a pas ce sens (exigence, option, brevet, marque…) reste noir. Le vert et le rouge disent « convient » ou « ne convient pas », toujours avec un signe.
+Le vert et le rouge disent aussi « convient » ou « ne convient pas », toujours avec un signe. Dans les images, un objet jaune est toujours une lampe ou une pièce de lampe : les autres objets sont bleus, métal, bois ou carton.
+
+## Dessins
+
+- Tout est en SVG, écrit dans le code : aucune image à télécharger, et le trait suit le thème clair ou sombre.
+- Chaque idée a son image, et chaque chapitre son illustration. Une nouvelle image se dessine dans `images.js`, dans une case de 64 × 64, avec les mêmes dégradés (`g-j` jaune, `g-m` métal, `g-b` bleu…) et le même trait.
+- Les diagrammes se recalculent selon la largeur : `toile` redessine quand la place change, et `texte` coupe les lignes pour rester dans sa forme. Rien ne doit toucher un texte.
+- La bête à cornes garde un trait « à la main » léger. La pieuvre et le FAST ont un trait net.
 
 ## Notations
 
@@ -66,7 +76,7 @@ Deux exceptions, avec leur source dans `SOURCES` : la taille et la masse de la p
 
 - Un chapitre est un objet de `CHAPITRES` : `intro`, les sections `et`, puis `retenir` et `dossier`. Une section : `t` titre, `h` texte, `o` nom du schéma, `s` son état, `plus` texte à déplier.
 - Les votes (`duels`), les notes (`solutions`) et les coûts (`nomenclature`) sont dans `exemple.js`. Les poids, les moyennes et les parts se calculent tout seuls. Les textes qui les commentent, eux, sont écrits à la main : relis `cahier-3`, `valeur-2`, `choix-2`, `choix-3`, `avant-projet-1`, `avant-projet-3` et `avant-projet-4`.
-- Les cotes de la lampe sont dans `COTES`, au début de `lampe.js`. Les interfaces (`jeux`) les reprennent.
+- Les cotes de la lampe sont dessinées à deux endroits : la vue éclatée (`LampeSVG.pieces`, dans `dessins.js`) et la coupe (`O.coupe`, dans `outils-besoin.js`). Les interfaces (`jeux`) les reprennent, dans l'ordre des repères de la coupe, de gauche à droite.
 - L'état des normes (`NORMES`) porte sa date de vérification. Revérifie sur la boutique AFNOR avant d'y toucher, et change la date.
 - L'AMDEC n'a volontairement qu'une section (`fast-3`) : elle appartient à la compétence 5.
 
@@ -75,8 +85,8 @@ Deux exceptions, avec leur source dans `SOURCES` : la taille et la masse de la p
 Pour un nouveau module de méthode :
 
 1. Copie le dossier sous son nouveau nom, puis suis « Ajouter un module » dans [AGENTS.md](../../AGENTS.md#ajouter-un-module).
-2. **Garde** `outils.js` et `page.js`. Ce sont des copies : chaque module a la sienne, on ne partage aucun fichier. Dans `page.js`, change la clé `CLE`, le titre et le grand dessin de l'accueil (`HEROS`).
-3. **Réécris** `exemple.js`, `cours.js` et `entrainement.js`. Remplace `outils-besoin.js` et `lampe.js` par les schémas du nouveau sujet. Retire `projet.js` s'il ne sert pas.
+2. **Garde** `outils.js`, `page.js`, `dessins.js` (sans `LampeSVG`) et les images de `images.js` qui te servent. Ce sont des copies : chaque module a la sienne, on ne partage aucun fichier. Dans `page.js`, change la clé `CLE`, le titre et le grand dessin de l'accueil (`heros`).
+3. **Réécris** `exemple.js`, `cours.js` et `entrainement.js`. Remplace `vignettes.js`, `diagrammes.js` et `outils-besoin.js` par les dessins du nouveau sujet : une illustration par chapitre, et l'objet étudié dessiné, pas seulement nommé. Retire `projet.js` s'il ne sert pas.
 4. **Choisis un autre objet simple** comme exemple, connu de tous et sans rapport avec les projets de l'équipe. S'il est inventé, dis-le.
-5. **Choisis d'autres couleurs** : une par notion du sujet, écrites dans la fiche avant de commencer. Change aussi la couleur de fond, pour qu'on reconnaisse le module.
+5. **Choisis d'autres couleurs** : une par notion du sujet, écrites dans la fiche avant de commencer. Change aussi le bleu nuit des titres, pour qu'on reconnaisse le module.
 6. **Suis « Un cours, pas un contrôle »** ci-dessus : c'est ce qui fait la méthode, avec deux à cinq sections par chapitre, un seul exemple suivi du début à la fin, une source datée pour chaque norme, « À retenir » et « Pour ton rapport » en fin de chapitre.

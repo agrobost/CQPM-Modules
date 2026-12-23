@@ -1,49 +1,54 @@
 /* page.js — navigation, chapitres, exercices, mémo, et le dernier chapitre lu.
-   Rien de propre à ce module, sauf CLE et l'accueil : à recopier dans un nouveau module en changeant ces deux points.
+   Rien de propre à ce module, sauf CLE et le haut de l'accueil : à recopier dans un nouveau module en changeant ces deux points.
    Adresses : #accueil, #<chapitre>, #<chapitre>-<section>, #exercices, #mon-projet, #memo (et #lexique, #normes, #sources dedans). */
 {
 const CLE = 'besoin-solution-progression';  /* garde seulement l'identifiant du dernier chapitre ouvert, pour « Reprendre la lecture » */
-const { $, $$, txt } = K, CH = CHAPITRES, main = $('main');
+const { $, $$, txt, img } = K, CH = CHAPITRES, main = $('main');
 let lu = ''; try { lu = localStorage.getItem(CLE) || ''; } catch (e) {}
 let arrets = [], page = null, avant = null;
 const ferme = () => { arrets.forEach(f => f()); arrets = []; }, monte = (b, o, s) => { if (!OUTILS[o]) { b.textContent = 'Schéma introuvable : ' + o; return; } const f = OUTILS[o](b, s || {}); if (f) arrets.push(f); };
 const deplie = p => p ? `<details class="plus"><summary>${txt(p[0])}</summary><div>${txt(p[1])}</div></details>` : '';
 
-/* ---------- accueil ---------- */
-const HEROS = [
-  ['Éclairer', ['led', 'reflecteur', 'vitre'], 'fp', 'Fonction principale. La <b>LED</b>, le <b>réflecteur</b> et la <b>vitre</b> existent parce que la personne veut voir une zone sombre.'],
-  ['Redonner de l’énergie', ['bouchon', 'ressort', 'pile'], 'fp', 'Fonction principale. Le <b>bouchon</b> se dévisse parce qu’il faut pouvoir changer la pile.'],
-  ['Tenir dans une main', ['corps'], 'fc', 'Contrainte. Le <b>corps</b> est fin et rainuré parce que la main doit le serrer.'],
-  ['Résister à la pluie', ['joint'], 'fc', 'Contrainte. Le <b>joint</b> existe parce que l’eau ne doit pas entrer.']
-];
+/* le bandeau bleu nuit en haut d'une page : fil, titre, introduction, image */
+const bandeau = (v, titre, intro, fil = '', suite = '') => `<header class="entete"><div class="cadre">${vignette(v)}<div>${fil ? `<p class="fil">${fil}</p>` : ''}<h1 tabindex="-1">${txt(titre)}</h1><p class="intro">${txt(intro)}</p>${suite}</div></div></header>`;
+
+/* ---------- accueil : la lampe éclaire le titre ---------- */
+function heros(N) {
+  const D = $('.dit', N), { S } = DES, dessine = () => {
+    const w = N.clientWidth, tel = w < 900; if (!w) return; const t = D.offsetHeight, L = tel ? 190 : Math.min(400, w * .3), h = tel ? t + L + 60 : Math.max(430, Math.min(540, w * .37)), ech = L / 98, [x, y, a] = tel ? [w / 2, h + 34, 180] : [w - Math.max(40, (w - 1240) / 2 + w * .02), h * .54, 90], r = 11.8 * ech, bx = tel ? x : x - L, by = tel ? y - L : y;
+    const cone = tel ? (c, e) => `M${bx - r} ${by}L${-w * c} -20H${w * (1 + c)}L${bx + r} ${by}Z` : (c, e) => `M${bx} ${by - r}L-20 ${-h * e}V${h * (1 + e)}L${bx} ${by + r}Z`;
+    const s = S('svg', { viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' }); N.style.height = h + 'px';
+    s.innerHTML = `<defs><linearGradient id="fx" ${tel ? 'x1="0" x2="0" y1="1" y2="0"' : 'x1="1" x2="0" y1="0" y2="0"'}><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffeb9c"/><stop offset="1" stop-color="#ffdd6b"/></linearGradient></defs><path d="${cone(.75, .42)}" fill="#1c4b94"/><path d="${cone(.36, .12)}" fill="url(#fx)"/>`;
+    s.append(S('g', { transform: `translate(${x} ${y}) rotate(${a})` }, LampeSVG.assemblee(L))); const v = $(':scope>svg', N); v ? v.replaceWith(s) : N.prepend(s);
+  };
+  const ro = new ResizeObserver(dessine); ro.observe(D); ro.observe(N.parentNode); dessine(); return () => ro.disconnect();
+}
 function accueil() {
   const r = CH.find(c => c.id === lu); main.className = 'accueil';
-  main.innerHTML = `<section class="tete"><div class="cadre"><div class="dit"><h1>Du <span class="be">besoin</span> à la <span class="so">solution</span></h1><p>${txt('Comment passer d’un problème à un bon produit : l’analyse fonctionnelle, le cahier des charges et le choix d’une solution, expliqués en onze chapitres. Une simple lampe de poche sert d’exemple.')}</p><div class="btns"><a class="btn plein" href="#${r ? r.id : CH[0].id}">${r ? 'Reprendre : ' + r.t : 'Commencer le cours'}</a></div></div><div class="heros"><div class="vue3" id="heros"></div><div class="fonc" role="group" aria-label="Fonctions de la lampe">${HEROS.map((h, i) => `<button data-i="${i}" aria-pressed="false" style="--c:var(--${h[2]})">${h[0]}</button>`).join('')}</div><p id="heros-t" role="status"></p></div></div></section>
-  <div class="cadre">${PARTIES.map((p, k) => `<section class="partie"><header><p>${p.c}</p><h2>${p.t}</h2><p>${txt(p.r)}.</p></header><ol>${CH.map((c, i) => [c, i]).filter(([c]) => c.p === k).map(([c, i]) => `<li><a href="#${c.id}"><b>${i + 1}</b><span><strong>${c.t}</strong>${c.r}</span></a></li>`).join('')}</ol></section>`).join('')}
-  <nav class="apres" aria-label="En plus du cours"><a href="#memo"><strong>Mémo</strong>L’essentiel, le lexique et l’état des normes</a><a href="#mon-projet"><strong>Mon projet</strong>Une feuille à remplir pour ton propre dossier</a><a href="#exercices"><strong>Exercices</strong>${EXERCICES.length} exercices facultatifs, avec leurs solutions</a></nav></div>`;
-  const R = new Lampe($('#heros'), { eclat: 0, allumee: true, label: 'Une lampe de poche. Choisir une fonction l’ouvre et colore les pièces qui la réalisent.' }); let on = -1;
-  const va = i => { on = i === on ? -1 : i; const h = HEROS[on]; $$('.fonc button', main).forEach((b, j) => b.setAttribute('aria-pressed', j === on)); R.regle(h ? { eclat: 1, allumee: false, sur: Object.fromEntries(h[1].map(p => [p, h[2]])), noms: innerWidth < 350 ? [] : h[1] } : { eclat: 0, allumee: true, sur: {}, noms: [] }); $('#heros-t').innerHTML = txt(h ? h[3] : 'Touche une fonction : la lampe s’ouvre et montre les pièces qui la réalisent.'); }; va(-1);
-  $('.fonc', main).onclick = e => { const b = e.target.closest('button'); if (b) va(+b.dataset.i); }; arrets.push(() => R.stop());
+  main.innerHTML = `<section class="nuit"><div class="dit"><h1>Du besoin<br>à la solution</h1><p>${txt('Comment passer d’un problème à un bon produit, expliqué en onze chapitres avec une simple lampe de poche.')}</p><a class="btn" href="#${r ? r.id : CH[0].id}">${r ? 'Reprendre : ' + r.t : 'Commencer le cours'}</a></div></section>
+  <div class="cadre">${PARTIES.map((p, k) => { const L = CH.map((c, i) => [c, i]).filter(([c]) => c.p === k); return `<section class="partie"><header><p>${p.c}</p><h2>${p.t}</h2><p>${txt(p.r)}.</p></header><ol>${L.map(([c, i]) => `<li><a class="carte" href="#${c.id}">${vignette(c.id)}<strong><i>${i + 1}</i>${c.t}</strong><span>${txt(c.r)}</span>${L.length === 1 ? `<ul>${c.et.map(e => `<li>${txt(e.t)}</li>`).join('')}</ul>` : ''}</a></li>`).join('')}</ol></section>`; }).join('')}
+  <nav class="apres" aria-label="En plus du cours"><a href="#memo">${pic('revendications')}<span><strong>Mémo</strong>L’essentiel, le lexique et l’état des normes</span></a><a href="#mon-projet">${pic('dessins')}<span><strong>Mon projet</strong>Une feuille à remplir pour ton propre dossier</span></a><a href="#exercices">${pic('calcul')}<span><strong>Exercices</strong>${EXERCICES.length} exercices facultatifs, avec leurs solutions</span></a></nav></div>`;
+  arrets.push(heros($('.nuit', main)));
 }
 
 /* ---------- un chapitre : une page à lire de haut en bas ---------- */
 function chapitre(c) {
   const k = CH.indexOf(c), p = CH[k - 1], s = CH[k + 1]; lu = c.id; try { localStorage.setItem(CLE, lu); } catch (e) {} main.className = 'chapitre';
-  main.innerHTML = `<header class="entete"><div class="cadre"><p class="fil"><a href="#accueil">${PARTIES[c.p].c}</a><span>Chapitre ${k + 1} sur ${CH.length}</span></p><h1 tabindex="-1">${txt(c.t)}</h1><p class="intro">${txt(c.intro)}</p><ol class="plan" aria-label="Dans ce chapitre">${c.et.map((e, i) => `<li><a href="#${c.id}-${i + 1}">${txt(e.t)}</a></li>`).join('')}</ol></div></header>
-  ${c.et.map((e, i) => `<section class="section" id="s-${c.id}-${i + 1}"><div class="cadre"><div class="texte"><h2 tabindex="-1">${txt(e.t)}</h2>${txt(e.h)}</div><div class="outil"></div>${deplie(e.plus)}</div></section>`).join('')}
-  <div class="fin"><div class="cadre"><section><h2>À retenir</h2><ul>${c.retenir.map(x => `<li>${txt(x)}</li>`).join('')}</ul></section><section class="garder"><h2>Pour ton rapport</h2><p>Ce chapitre t’aide à préparer :</p><ul>${c.dossier.map(x => `<li>${txt(x)}</li>`).join('')}</ul></section>
+  main.innerHTML = `${bandeau(c.id, c.t, c.intro, `<a href="#accueil">${PARTIES[c.p].c}</a><span>Chapitre ${k + 1} sur ${CH.length}</span>`, `<ol class="plan" aria-label="Dans ce chapitre">${c.et.map((e, i) => `<li><a href="#${c.id}-${i + 1}">${txt(e.t)}</a></li>`).join('')}</ol>`)}
+  ${c.et.map((e, i) => `<section class="section${e.large ? ' large' : ''}" id="s-${c.id}-${i + 1}"><div class="cadre"><div class="texte"><h2 tabindex="-1">${txt(e.t)}</h2>${txt(e.h)}</div><div class="outil"></div>${deplie(e.plus)}</div></section>`).join('')}
+  <div class="fin"><div class="cadre"><section><h2>À retenir</h2><ul>${c.retenir.map(x => `<li>${K.oui}${txt(x)}</li>`).join('')}</ul></section><section class="garder"><h2>Pour ton rapport</h2><p>Ce chapitre t’aide à préparer :</p><ul>${c.dossier.map(x => `<li>${K.oui}${txt(x)}</li>`).join('')}</ul></section>
   <nav class="voisins" aria-label="Chapitres voisins"><a class="btn" href="#${p ? p.id : 'accueil'}">${p ? `Chapitre ${k} : ${txt(p.t)}` : 'Tous les chapitres'}</a><a class="btn plein" href="#${s ? s.id : 'memo'}">${s ? `Chapitre ${k + 2} : ${txt(s.t)}` : 'Le mémo du cours'}</a></nav></div></div>`;
   $$('.outil', main).forEach((b, i) => monte(b, c.et[i].o, c.et[i].s));
 }
 
 /* ---------- exercices facultatifs : un énoncé, puis sa solution à déplier ---------- */
 function exercices() {
-  main.className = 'liste'; main.innerHTML = `<div class="cadre"><h1 tabindex="-1">Exercices</h1><p class="chapo">Ils sont facultatifs : le cours se suffit à lui-même. Rien n’est noté ni enregistré.</p><ol class="exos">${EXERCICES.map(x => `<li><h2>${txt(x.t)}</h2>${txt(x.h)}<details class="plus"><summary>Voir la solution</summary><ol>${x.sol.map(c => `<li>${txt(c)}</li>`).join('')}</ol><p><a href="#${x.ou}">Le passage du cours</a></p></details></li>`).join('')}</ol></div>`;
+  main.className = 'liste'; main.innerHTML = `${bandeau('exercices', 'Exercices', 'Ils sont facultatifs : le cours se suffit à lui-même. Rien n’est noté ni enregistré.')}<div class="cadre"><ol class="exos">${EXERCICES.map(x => `<li>${img(x.i)}<h2>${txt(x.t)}</h2>${txt(x.h)}<details class="plus"><summary>Voir la solution</summary><ol>${x.sol.map(c => `<li>${txt(c)}</li>`).join('')}</ol><p><a href="#${x.ou}">Le passage du cours</a></p></details></li>`).join('')}</ol></div>`;
 }
 
 /* ---------- mémo, lexique, normes, sources ---------- */
 function memo() {
-  main.className = 'memo'; main.innerHTML = `<div class="cadre"><h1 tabindex="-1">Mémo</h1><nav class="ancres" aria-label="Dans cette page"><a href="#memo">L’essentiel</a><a href="#lexique">Lexique</a><a href="#normes">Normes</a><a href="#sources">Sources</a></nav><div class="mm">${MEMO.map(m => `<section style="--c:var(--${m[1]})"><h2><a href="#${m[3]}">${m[0]}</a></h2>${txt(m[2])}</section>`).join('')}</div><h2 id="s-lexique">Lexique</h2><dl class="lex">${LEXIQUE.map(l => `<div><dt>${l[0]}</dt><dd>${txt(l[1])}</dd></div>`).join('')}</dl><h2 id="s-normes">Normes</h2><div id="no"></div><h2 id="s-sources">Sources</h2><ul class="src">${SOURCES.map(s => `<li><b>${s[2] ? `<a href="${s[2]}">${s[0]}</a>` : s[0]}</b> ${txt(s[1])}</li>`).join('')}</ul></div>`;
+  main.className = 'memo'; main.innerHTML = `${bandeau('memo', 'Mémo', 'L’essentiel de chaque chapitre, les mots du métier, l’état des normes et les sources du cours.')}<div class="cadre"><nav class="ancres" aria-label="Dans cette page"><a href="#memo">L’essentiel</a><a href="#lexique">Lexique</a><a href="#normes">Normes</a><a href="#sources">Sources</a></nav><div class="mm">${MEMO.map(m => `<section>${vignette(m[2].replace(/-\d+$/, ''))}<h2><a href="#${m[2]}">${m[0]}</a></h2><div>${txt(m[1])}</div></section>`).join('')}</div><h2 id="s-lexique">Lexique</h2><dl class="lex">${LEXIQUE.map(l => `<div><dt>${l[0]}</dt><dd>${txt(l[1])}</dd></div>`).join('')}</dl><h2 id="s-normes">Normes</h2><div id="no"></div><h2 id="s-sources">Sources</h2><ul class="src">${SOURCES.map(s => `<li><b>${s[2] ? `<a href="${s[2]}">${s[0]}</a>` : s[0]}</b> ${txt(s[1])}</li>`).join('')}</ul></div>`;
   monte($('#no'), 'normes', {});
 }
 
