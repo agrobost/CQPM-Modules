@@ -210,9 +210,20 @@ footer{margin-top:40px}
  </div>
 </header>
 
+<!-- Retour à l'accueil : le même bouton discret dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;position:relative;flex:none;display:block;width:22px;height:22px;opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-11px -8px -11px -14px}
+#retour-accueil svg{all:unset;display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover,#retour-accueil:focus-visible{opacity:1}#retour-accueil:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+/* Sa place ici */
+.rang{--m:max(0px,(100% - 1180px)/2);display:flex;align-items:center;padding-inline:calc(var(--m) + max(16px,4vw)) var(--m)}.rang .mtr{flex:1;margin:0;padding-left:10px}#retour-accueil{margin-top:5px}
+</style>
 <div class="tabs" id="tabs">
+ <div class="rang"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a>
  <div class="mtr wrap" role="tablist" aria-label="Parties">
   <button type="button" class="mt" role="tab" data-g="cours" aria-selected="true">Le cours</button><button type="button" class="mt" role="tab" data-g="ex" aria-selected="false" tabindex="-1">Exemples</button><button type="button" class="mt" role="tab" data-g="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+ </div>
  </div>
  <div class="str" data-g="cours" role="tablist" aria-label="Chapitres du cours">
   <button type="button" class="st" role="tab" data-v="cours-bases" aria-selected="true">Les bases</button><button type="button" class="st" role="tab" data-v="cours-vocabulaire" aria-selected="false" tabindex="-1">Vocabulaire</button><button type="button" class="st" role="tab" data-v="cours-cadre" aria-selected="false" tabindex="-1">Lire le cadre</button><button type="button" class="st" role="tab" data-v="cours-symboles" aria-selected="false" tabindex="-1">Les 14 symboles</button><button type="button" class="st" role="tab" data-v="cours-familles" aria-selected="false" tabindex="-1">Les familles</button><button type="button" class="st" role="tab" data-v="cours-modificateurs" aria-selected="false" tabindex="-1">Modificateurs</button><button type="button" class="st" role="tab" data-v="cours-methode" aria-selected="false" tabindex="-1">Méthode</button>

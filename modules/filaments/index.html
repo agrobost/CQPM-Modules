@@ -155,7 +155,16 @@ footer li{margin-bottom:6px;break-inside:avoid}
 <p class="sub">Dix familles de filaments, ce qu'elles encaissent et où les utiliser, puis les motifs de remplissage tracés couche par couche. Repères pour une Bambu Lab X2D.</p>
 </div></header>
 
-<nav aria-label="Sections"><div class="wrap" id="tabs" role="tablist">
+<!-- Retour à l'accueil : le même bouton discret dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;position:relative;flex:none;display:block;width:22px;height:22px;opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-11px -8px -11px -14px}
+#retour-accueil svg{all:unset;display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover,#retour-accueil:focus-visible{opacity:1}#retour-accueil:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+/* Sa place ici */
+nav{display:flex;align-items:center;gap:8px;padding-inline:max(5vw,16px,(100% - 1240px)/2)}nav .wrap{flex:1;margin:0}
+</style>
+<nav aria-label="Sections"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a><div class="wrap" id="tabs" role="tablist">
 <button role="tab" id="b-materiaux" data-t="materiaux" aria-controls="t-materiaux" aria-selected="true">Matériaux</button>
 <button role="tab" id="b-comparer" data-t="comparer" aria-controls="t-comparer" aria-selected="false" tabindex="-1">Comparer</button>
 <button role="tab" id="b-choisir" data-t="choisir" aria-controls="t-choisir" aria-selected="false" tabindex="-1">Quel filament ?</button>

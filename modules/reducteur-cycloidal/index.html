@@ -38,9 +38,18 @@ button{font:inherit;color:inherit}
 .figs span{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--dim);margin-top:6px}
 .figs div:first-child{color:var(--acc)}
 </style>
+<!-- Retour à l'accueil : le même bouton discret dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;position:relative;flex:none;display:block;width:22px;height:22px;opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-11px -8px -11px -14px}
+#retour-accueil svg{all:unset;display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover,#retour-accueil:focus-visible{opacity:1}#retour-accueil:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+/* Sa place ici */
+.titre{display:flex;align-items:center;gap:12px}
+</style>
 <header class="band top"><div class="wrap">
   <div>
-    <h1>Réducteur cycloïdal 11:1</h1>
+    <div class="titre"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a><h1>Réducteur cycloïdal 11:1</h1></div>
     <p>Aperçu animé des fichiers STL : 12 colonnes, disque à 11 lobes, plateau de sortie à 6 doigts, monté sur un socle de 70 × 70 mm.</p>
   </div>
   <div class="figs"><div>11:1<span>rapport molette → sortie</span></div><div>70 × 70<span>socle, 31 mm de haut</span></div></div>

@@ -128,8 +128,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .p-tx{fill:var(--ink);font:500 13.5px Barlow,sans-serif}
 @media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:14px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);text-align:left;flex:none;max-width:46%}.stack td:first-child{font-weight:700;text-align:left;font-size:16px}.stack td:first-child::before{display:none}}
 </style>
+<!-- Retour à l'accueil : le même bouton discret dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;position:relative;flex:none;display:block;width:22px;height:22px;opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-11px -8px -11px -14px}
+#retour-accueil svg{all:unset;display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover,#retour-accueil:focus-visible{opacity:1}#retour-accueil:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+/* Sa place ici */
+#retour-accueil{align-self:center}
+</style>
 <header class="top">
- <div class="topin"><a class="brand" href="#essentiel">Courroies et chaînes</a><span>Transmissions par lien flexible, CQPM concepteur bureau d'études</span></div>
+ <div class="topin"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a><a class="brand" href="#essentiel">Courroies et chaînes</a><span>Transmissions par lien flexible, CQPM concepteur bureau d'études</span></div>
  <nav class="tabs" aria-label="Chapitres du cours">
   <a href="#essentiel">L'essentiel</a>
   <a href="#courroies">Courroies</a>
