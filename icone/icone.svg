@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- L'icône du site : une roue dentée en demi-vue. À gauche le trait du plan, à droite la pièce finie, l'axe en trait mixte. -->
+<path d="M0 0H512V512H0Z" fill="#0f4c8a"/>
+<path d="M32 0V512M0 32H512M64 0V512M0 64H512M96 0V512M0 96H512M160 0V512M0 160H512M192 0V512M0 192H512M224 0V512M0 224H512M288 0V512M0 288H512M320 0V512M0 320H512M352 0V512M0 352H512M416 0V512M0 416H512M448 0V512M0 448H512M480 0V512M0 480H512" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
+<path d="M128 0V512M0 128H512M256 0V512M0 256H512M384 0V512M0 384H512" stroke="#fff" stroke-opacity=".16" stroke-width="2.5"/>
+<defs><clipPath id="g"><path d="M-256 -256H0V256H-256Z"/></clipPath><clipPath id="d"><path d="M0 -256H256V256H0Z"/></clipPath><path id="r" d="M143.7 -25.9L195 -19.8A196 196 0 0 1 195 19.8L143.7 25.9Q132.3 35.5 137.4 49.5L137.4 49.5L178.8 80.3A196 196 0 0 1 159 114.7L111.5 94.2Q96.9 96.9 94.2 111.5L94.2 111.5L114.7 159A196 196 0 0 1 80.3 178.8L49.5 137.4Q35.5 132.3 25.9 143.7L25.9 143.7L19.8 195A196 196 0 0 1 -19.8 195L-25.9 143.7Q-35.5 132.3 -49.5 137.4L-49.5 137.4L-80.3 178.8A196 196 0 0 1 -114.7 159L-94.2 111.5Q-96.9 96.9 -111.5 94.2L-111.5 94.2L-159 114.7A196 196 0 0 1 -178.8 80.3L-137.4 49.5Q-132.3 35.5 -143.7 25.9L-143.7 25.9L-195 19.8A196 196 0 0 1 -195 -19.8L-143.7 -25.9Q-132.3 -35.5 -137.4 -49.5L-137.4 -49.5L-178.8 -80.3A196 196 0 0 1 -159 -114.7L-111.5 -94.2Q-96.9 -96.9 -94.2 -111.5L-94.2 -111.5L-114.7 -159A196 196 0 0 1 -80.3 -178.8L-49.5 -137.4Q-35.5 -132.3 -25.9 -143.7L-25.9 -143.7L-19.8 -195A196 196 0 0 1 19.8 -195L25.9 -143.7Q35.5 -132.3 49.5 -137.4L49.5 -137.4L80.3 -178.8A196 196 0 0 1 114.7 -159L94.2 -111.5Q96.9 -96.9 111.5 -94.2L111.5 -94.2L159 -114.7A196 196 0 0 1 178.8 -80.3L137.4 -49.5Q132.3 -35.5 143.7 -25.9Z"/></defs>
+<g transform="translate(256 256)" stroke-width="20" stroke-linejoin="round">
+<g clip-path="url(#g)" fill="#17589c" stroke="#fff"><use href="#r"/><circle r="52" fill="#0f4c8a"/></g>
+<g clip-path="url(#d)"><use href="#r" fill="#ff6a1a" stroke="#ff6a1a"/><circle r="100" fill="#ff8a45"/><circle r="42" fill="#0f4c8a"/></g>
+<path d="M0 -240V-108M0 -85V-80M0 -24V24M0 80V85M0 108V240" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</g>
+</svg>
