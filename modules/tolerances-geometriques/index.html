@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolérances géométriques animées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a mechanics student, precise like a metrology lab
+   IDEA a lab control sheet: drawing callout, part on the granite surface plate, dial gauge reading
+   PICTURE the parallelism check, gauge sweeping the part while zone and reading update live
+   COLOUR drawing-paper white or graphite night, granite bands, steel greys, drafting blue zones, signal red out of tolerance
+   TYPE Barlow Semi Condensed (drawing lettering) + Barlow
+   LAYOUT laptop: granite title band with title block, scene beside its fiche; phone: title, scene, controls, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101215);--ink:light-dark(#16181b,#e8eaed);--mute:light-dark(#59616a,#a5adb6);--rule:light-dark(#dde1e6,#2a2f36);--panel:light-dark(#f2f4f6,#181b20);--draw:light-dark(#16181b,#dfe3e7);--zone:light-dark(#1d4fd7,#7ea4ff);--zf:light-dark(rgba(29,79,215,.13),rgba(126,164,255,.17));--zf2:light-dark(rgba(29,79,215,.05),rgba(126,164,255,.07));--bad:light-dark(#cf2a1b,#ff6d5c);--badf:light-dark(rgba(207,42,27,.12),rgba(255,109,92,.16));--steel:light-dark(#c2c8cf,#56606b);--steel2:light-dark(#9fa7b0,#3f4751);--steelhi:light-dark(#eef0f2,#8a939d);--edge:light-dark(#69717a,#a3acb6);--granite:light-dark(#2b2e33,#2c3036);--hole:light-dark(#4b525a,#08090b);--stone:#25282c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+@media(min-width:900px){html{scroll-padding-top:140px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,54px)}
+h2{font-size:clamp(27px,4vw,36px)}
+h3{font-size:25px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.stone{background-color:var(--stone);background-image:radial-gradient(circle,rgba(255,255,255,.07) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(0,0,0,.35) 0 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.05) 0 .8px,transparent 1.3px);background-size:23px 19px,31px 27px,13px 17px;background-position:0 0,7px 11px,3px 5px;color:#f1f3f5}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 48px;align-items:end;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(24px,4vw,40px)}
+.lead{font-size:18px;max-width:58ch;margin-top:14px;color:#d5dade}
+.cart{border-collapse:collapse;font:500 15px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;color:#f1f3f5}
+.cart td{border:1px solid rgba(255,255,255,.55);padding:7px 12px}
+.cart td:first-child{color:#bcc3ca}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}.cart{justify-self:start}}
+@media(max-width:600px){.top{padding-top:24px;gap:16px}.lead{font-size:16.5px;margin-top:10px}.cart{font-size:14px}.cart td{padding:5px 10px}}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(16px,4vw);border-bottom:1.5px solid var(--draw);background:var(--bg);scrollbar-width:none}
+.nav a{flex:none;display:flex;align-items:center;min-height:42px;padding:0 13px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--panel)}
+.nav a:focus-visible,button:focus-visible{outline:3px solid var(--zone);outline-offset:2px}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;justify-content:center}}
+section{padding-top:clamp(30px,4.5vw,60px);padding-bottom:clamp(8px,2vw,20px)}
+.sh{max-width:68ch}
+.sh p{margin-top:10px;color:var(--mute)}
+.fiche{border-top:1.5px solid var(--draw);margin-top:28px;padding-top:20px}
+.fh{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.symb{flex:none;width:46px;height:46px;border:1.5px solid var(--draw);display:grid;place-items:center;color:var(--draw)}
+.symb svg{width:28px;height:28px}
+.fam{color:var(--mute);margin-top:3px}
+.fg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+@media(max-width:820px){.fg{grid-template-columns:minmax(0,1fr)}}
+.stage{margin:0;background:var(--panel);border-radius:12px;padding:12px 12px 14px}
+@media(max-width:600px){.stage{padding:8px 8px 12px}}
+.sc{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.seg{display:inline-flex;border:1.5px solid var(--draw);border-radius:10px;overflow:hidden}
+.seg button,.btn{font:500 15.5px Barlow,system-ui,sans-serif;min-height:44px;padding:0 15px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--draw)}
+.seg button[aria-pressed=true]{background:var(--draw);color:var(--bg)}
+.btn{border:1.5px solid var(--draw);border-radius:10px}
+.btn:hover,.seg button[aria-pressed=false]:hover{background:var(--zf2)}
+.verdict{display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border-radius:999px;font-weight:500;font-size:15.5px}
+.ok{background:var(--zf);color:var(--zone)}
+.ko{background:var(--badf);color:var(--bad)}
+.read{margin-top:8px;font-size:15px;color:var(--mute)}
+.read b{color:var(--ink);font-weight:600;white-space:nowrap}
+.dessin{margin:0 0 6px;border:1px solid var(--rule);border-radius:10px;padding:12px 14px 10px;background:var(--bg)}
+.dessin svg{display:block;width:100%;max-width:300px;height:auto}
+.dessin figcaption{font-size:15px;color:var(--mute);margin-top:6px}
+dl{margin:0}
+dt{font-weight:600;margin-top:14px}
+dd{margin:2px 0 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px;align-items:start}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.steps li{padding:8px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);transition:background-color .3s,border-color .3s}
+.steps li.on{border-color:var(--zone);background:var(--zf)}
+.q{border-top:1px solid var(--rule);padding:16px 0}
+.q>p:first-child{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 14px;border:1.5px solid var(--draw);border-radius:10px;background:var(--bg);color:var(--ink);font:500 15.5px/1.3 Barlow,system-ui,sans-serif;cursor:pointer;text-align:left}
+.opts button:hover:not(:disabled){background:var(--zf2)}
+.opts button:disabled{cursor:default}
+.opts button.good{background:var(--zf);border-color:var(--zone);color:var(--zone)}
+.opts button.bad{background:var(--badf);border-color:var(--bad);color:var(--bad)}
+.expl{margin-top:10px;color:var(--mute)}
+.qend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-top:1px solid var(--rule);padding:16px 0 8px}
+#score{font-weight:600}
+.foot{padding-top:22px;padding-bottom:26px;color:#cbd0d5;font-size:15px}
+footer{margin-top:40px}
+.cb{border-top:1.5px solid var(--draw);margin-top:30px;padding-top:20px}
+.cb>h3{margin-bottom:14px}
+.cp{max-width:68ch}
+.two p+p{margin-top:12px}
+.cp+.fig2,.fig2+.cp{margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0}
+@media(max-width:820px){.gl{grid-template-columns:minmax(0,1fr)}}
+.gl>div{padding:10px 0;border-bottom:1px solid var(--rule)}
+.gl dt{margin:0}
+.fig2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.fig2{grid-template-columns:minmax(0,1fr)}}
+.fig2 figure{margin:0;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.fig2 svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+.fig2 figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--draw);padding:8px 12px 8px 0;vertical-align:bottom}
+.tbl td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;vertical-align:top}
+.view a{color:var(--zone);text-underline-offset:2px}
+.ico{display:inline-grid;place-items:center;width:32px;height:32px;border:1.3px solid var(--draw);color:var(--draw)}
+.ico svg{width:22px;height:22px}
+.mi{width:1.15em;height:1.15em;vertical-align:-.22em;color:var(--ink)}
+.mf{display:inline-flex;border:1.3px solid var(--draw);font:500 15px "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}
+.mf>span{display:grid;place-items:center;padding:2px 7px;min-width:24px}
+.mf>span+span{border-left:1.3px solid var(--draw)}
+.mf svg{width:16px;height:16px;color:var(--draw)}
+.note{font-size:15px;color:var(--mute);margin-top:8px}
+.meth{margin:0;padding-left:22px}
+.meth li+li{margin-top:8px}
+.memo{border:1.5px solid var(--zone);background:var(--zf2);border-radius:12px;padding:18px 20px;margin-top:30px}
+.memo ul{margin:10px 0 0;padding-left:20px}
+.memo li+li{margin-top:6px}
+.ft2{font:500 17px "Barlow Semi Condensed",Barlow,sans-serif;fill:var(--draw)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute);font-size:14px;padding-top:1px}}
+[hidden]{display:none!important}
+.tabs{background:var(--bg);border-bottom:1.5px solid var(--draw)}
+@media(min-width:900px){.tabs{position:sticky;top:0;z-index:5}}
+.mtr{display:flex;gap:4px;padding-top:8px}
+.mt{flex:1 1 0;max-width:240px;min-height:50px;padding:0 10px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:600 18px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer}
+.mt:hover{color:var(--ink)}
+.mt[aria-selected=true]{color:var(--ink);border-bottom-color:var(--zone)}
+.str{display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,4vw);border-top:1px solid var(--rule);scrollbar-width:none;max-width:1180px;margin:0 auto}
+.str::-webkit-scrollbar{display:none}
+.st{flex:none;min-height:40px;padding:0 14px;border:1.3px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:500 15.5px Barlow,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.st:hover{border-color:var(--draw)}
+.st[aria-selected=true]{background:var(--draw);border-color:var(--draw);color:var(--bg)}
+.mt:focus-visible,.st:focus-visible,.pn a:focus-visible{outline:3px solid var(--zone);outline-offset:2px}
+.view{padding-top:clamp(24px,3.5vw,44px);padding-bottom:8px}
+.view>.sh{margin-bottom:18px}
+.sh+.cb{border-top:0;margin-top:0;padding-top:0}
+.pn{display:flex;flex-wrap:wrap;gap:8px 16px;border-top:1.5px solid var(--draw);margin-top:36px;padding-top:14px}
+.pn a{display:inline-flex;align-items:center;min-height:44px;color:var(--zone);font-weight:600;text-decoration:none}
+.pn a:hover{text-decoration:underline}
+.pn .nx{margin-left:auto;text-align:right}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:12px}
+.sl label{font-size:15px;color:var(--mute);white-space:nowrap}
+.sl output{color:var(--ink);font-weight:600;margin-left:4px}
+.sl input{width:100%;min-height:36px;accent-color:var(--zone);cursor:pointer}
+@media(max-width:520px){.sl{grid-template-columns:minmax(0,1fr)}}
+.seg .mi{color:currentColor}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.lab{font:500 14.5px "Barlow Semi Condensed",Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lab2{fill:var(--mute)}
+.onstone{fill:#e9ecef;stroke:none}
+.ft{font:500 12.5px "Barlow Semi Condensed",Barlow,sans-serif;fill:var(--draw)}
+.dw{fill:none;stroke:var(--draw);stroke-width:1.4}
+.tn{fill:none;stroke:var(--draw);stroke-width:.8}
+.cl{fill:none;stroke:var(--draw);stroke-width:.7;stroke-dasharray:9 2.5 2 2.5}
+.cl2{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:12 3 2 3}
+.dz{fill:var(--zf)}
+.ze{fill:none;stroke:var(--zone);stroke-width:1.4;stroke-dasharray:6 4}
+.box{fill:var(--bg);stroke:var(--draw);stroke-width:.9}
+.fr{color:var(--draw)}
+.pa{fill:var(--zf);stroke:var(--zone);stroke-width:.8}
+.pb{fill:var(--zf2);stroke:var(--zone);stroke-width:.8;stroke-opacity:.55}
+.dial{fill:#fbfbfa;stroke:var(--edge);stroke-width:2}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+<pattern id="gran" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" style="fill:var(--granite)"/><circle cx="4" cy="5" r="1.1" fill="#fff" opacity=".16"/><circle cx="14" cy="10" r="1.4" fill="#000" opacity=".3"/><circle cx="8" cy="17" r=".9" fill="#fff" opacity=".12"/><circle cx="18" cy="19" r="1" fill="#fff" opacity=".09"/><circle cx="19" cy="3" r=".8" fill="#000" opacity=".3"/></pattern>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--steel)"/><path d="M0 0V7" style="stroke:var(--edge)" stroke-width="1"/></pattern>
+<linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--steelhi)"/><stop offset="1" style="stop-color:var(--steel)"/></linearGradient>
+<linearGradient id="cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--steel2)"/><stop offset=".3" style="stop-color:var(--steelhi)"/><stop offset="1" style="stop-color:var(--steel2)"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3L10 5L0 8.7Z" fill="currentColor"/></marker>
+<symbol id="s-flat" viewBox="0 0 24 24"><path d="M8 7H21L16 17H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="s-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="s-par" viewBox="0 0 24 24"><path d="M5 19L11 5M13 19L19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-perp" viewBox="0 0 24 24"><path d="M4 19H20M12 19V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-pos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3V21M3 12H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-coax" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="s-sym" viewBox="0 0 24 24"><path d="M7 7H17M3 12H21M7 17H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-run" viewBox="0 0 24 24"><path d="M6 18L16.2 7.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19 5L17.4 9.1L14.9 6.6Z" fill="currentColor" stroke="currentColor" stroke-width="1"/></symbol>
+<symbol id="s-str" viewBox="0 0 24 24"><path d="M3 12H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-cyl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20.3 7.6L12.3 21.4M11.7 2.6L3.7 16.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-pl" viewBox="0 0 24 24"><path d="M4 16A8 8 0 0 1 20 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-ps" viewBox="0 0 24 24"><path d="M4 16A8 8 0 0 1 20 16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="s-ang" viewBox="0 0 24 24"><path d="M4 19H20M4 19L18 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="s-runt" viewBox="0 0 24 24"><path d="M3 20H10M3 20L10.2 12.8M10 20L17.2 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13 10L11.4 14.1L8.9 11.6ZM20 10L18.4 14.1L15.9 11.6Z" fill="currentColor" stroke="currentColor" stroke-width="1"/></symbol>
+<symbol id="m-E" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="12" y="16.4" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Barlow, system-ui, sans-serif" fill="currentColor">E</text></symbol>
+<symbol id="m-M" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="12" y="16.4" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Barlow, system-ui, sans-serif" fill="currentColor">M</text></symbol>
+<symbol id="m-L" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="12" y="16.4" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Barlow, system-ui, sans-serif" fill="currentColor">L</text></symbol>
+<symbol id="m-P" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="12" y="16.4" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Barlow, system-ui, sans-serif" fill="currentColor">P</text></symbol>
+</defs></svg>
+
+<header class="stone">
+ <div class="top wrap">
+  <div>
+   <h1>Tolérances géométriques</h1>
+   <p class="lead">Un cadre de tolérance définit une zone, et la surface réelle de la pièce doit tenir dedans. Le cours avec toutes les définitions, des exemples animés sur des pièces posées sur le marbre et contrôlées au comparateur, puis un quiz.</p>
+  </div>
+  <table class="cart" aria-label="Cartouche"><tbody>
+   <tr><td>Normes</td><td>ISO 1101 et ISO 5459</td></tr>
+   <tr><td>Unités</td><td>mm</td></tr>
+   <tr><td>Défauts</td><td>très exagérés pour être visibles</td></tr>
+  </tbody></table>
+ </div>
+</header>
+
+<div class="tabs" id="tabs">
+ <div class="mtr wrap" role="tablist" aria-label="Parties">
+  <button type="button" class="mt" role="tab" data-g="cours" aria-selected="true">Le cours</button><button type="button" class="mt" role="tab" data-g="ex" aria-selected="false" tabindex="-1">Exemples</button><button type="button" class="mt" role="tab" data-g="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+ </div>
+ <div class="str" data-g="cours" role="tablist" aria-label="Chapitres du cours">
+  <button type="button" class="st" role="tab" data-v="cours-bases" aria-selected="true">Les bases</button><button type="button" class="st" role="tab" data-v="cours-vocabulaire" aria-selected="false" tabindex="-1">Vocabulaire</button><button type="button" class="st" role="tab" data-v="cours-cadre" aria-selected="false" tabindex="-1">Lire le cadre</button><button type="button" class="st" role="tab" data-v="cours-symboles" aria-selected="false" tabindex="-1">Les 14 symboles</button><button type="button" class="st" role="tab" data-v="cours-familles" aria-selected="false" tabindex="-1">Les familles</button><button type="button" class="st" role="tab" data-v="cours-modificateurs" aria-selected="false" tabindex="-1">Modificateurs</button><button type="button" class="st" role="tab" data-v="cours-methode" aria-selected="false" tabindex="-1">Méthode</button>
+ </div>
+ <div class="str" data-g="ex" role="tablist" aria-label="Familles d'exemples" hidden>
+  <button type="button" class="st" role="tab" data-v="ex-references">Références</button><button type="button" class="st" role="tab" data-v="ex-forme">Forme</button><button type="button" class="st" role="tab" data-v="ex-orientation">Orientation</button><button type="button" class="st" role="tab" data-v="ex-position">Position</button><button type="button" class="st" role="tab" data-v="ex-battement">Battement</button><button type="button" class="st" role="tab" data-v="ex-modificateurs">Modificateurs</button>
+ </div>
+</div>
+
+<main>
+<section class="view wrap" id="cours-bases" data-g="cours">
+ <div class="sh"><h2>Une cote ne suffit pas</h2></div>
+  
+  <div class="two">
+   <div>
+    <p>Une cote tolérancée, comme Ø20 h7, ne limite que la taille&nbsp;: chaque mesure entre deux points opposés doit rester entre 19,979 et 20,000 mm. Elle ne dit rien de la forme, de l'orientation ni de la position. Un arbre peut respecter sa cote et être courbé, ovale ou mal placé.</p>
+    <p>Les tolérances géométriques limitent ces autres défauts. Par défaut, chaque exigence s'applique seule&nbsp;: c'est le principe d'indépendance (ISO 8015). La pièce doit donc respecter sa tolérance de taille et, en plus, chacune de ses tolérances géométriques.</p>
+    <p>Pour lier la taille et la forme, on écrit <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg> après la cote&nbsp;: c'est l'exigence de l'enveloppe. Ce qui n'est pas tolérancé suit la tolérance générale indiquée dans le cartouche, souvent ISO 2768 pour les cotes.</p>
+   </div>
+   <figure class="stage">
+    <svg class="sc" viewBox="0 0 360 142" role="img" aria-label="Arbre courbé. Chaque mesure entre deux points vaut 19,99 mm, mais le milieu sort de l'enveloppe de forme parfaite de diamètre 20.">
+     <defs><clipPath id="cp-env"><rect width="360" height="62"/></clipPath></defs>
+     <path d="M30 62.5Q180 18.5 330 62.5L330 101.5Q180 57.5 30 101.5Z" fill="url(#stl)" stroke="var(--edge)"/>
+     <path d="M30 62.5Q180 18.5 330 62.5L330 101.5Q180 57.5 30 101.5Z" style="fill:var(--badf)" stroke="var(--bad)" stroke-width="2" clip-path="url(#cp-env)"/>
+     <rect x="30" y="62" width="300" height="40" fill="none" stroke="var(--zone)" stroke-width="1.5" stroke-dasharray="6 4"/>
+     <path class="tn" d="M80 50.6V89" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <path class="tn" d="M180 40.8V79.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <path class="tn" d="M280 50.6V89" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <text class="lab" x="86" y="80">19,99</text>
+     <text class="lab" x="186" y="76">19,99</text>
+     <text class="lab" x="286" y="80">19,99</text>
+     <text class="lab" x="180" y="30" text-anchor="middle" style="fill:var(--bad)">dépasse</text>
+     <path d="M30 124H54" stroke="var(--zone)" stroke-width="1.5" stroke-dasharray="6 4"/>
+     <text class="lab lab2" x="62" y="129">enveloppe de forme parfaite Ø20</text>
+    </svg>
+    <p class="read">Chaque mesure entre deux points donne 19,99&nbsp;: la taille est bonne partout, pourtant l'arbre est courbé. Sans autre exigence, il respecte sa cote. Avec <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg>, il sortirait de l'enveloppe et serait refusé.</p>
+   </figure>
+  </div>
+ 
+</section>
+
+<section class="view wrap" id="cours-vocabulaire" data-g="cours" hidden>
+ <div class="sh"><h2>Le vocabulaire à connaître</h2></div>
+  
+  <dl class="gl">
+   <div><dt>Élément</dt><dd>Une surface ou une ligne de la pièce (face plane, cylindre, cône…), ou un élément qu'on en déduit.</dd></div>
+   <div><dt>Élément intégral</dt><dd>Une surface réelle de la pièce, qu'on peut toucher&nbsp;: une face, un cylindre.</dd></div>
+   <div><dt>Élément dérivé</dt><dd>Un élément construit à partir d'éléments intégraux&nbsp;: un axe, un plan médian, un centre. On ne peut pas le toucher.</dd></div>
+   <div><dt>Élément tolérancé</dt><dd>L'élément auquel s'applique la tolérance. La flèche du cadre le désigne.</dd></div>
+   <div><dt>Zone de tolérance</dt><dd>L'espace (entre deux plans, dans un cylindre, une couronne…) où tout l'élément tolérancé réel doit se trouver.</dd></div>
+   <div><dt>Valeur de tolérance t</dt><dd>La largeur de la zone en mm, ou son diamètre quand la valeur est précédée de Ø.</dd></div>
+   <div><dt>Élément de référence</dt><dd>La surface réelle qui sert de base, repérée sur le dessin par un triangle et une lettre.</dd></div>
+   <div><dt>Référence spécifiée</dt><dd>L'élément idéal (plan, axe, point) construit à partir de l'élément de référence. On s'en sert pour orienter ou placer la zone. À l'atelier, on la simule avec un marbre, un vé, un mandrin.</dd></div>
+   <div><dt>Référence commune</dt><dd>Une seule référence établie par deux éléments pris ensemble, notée A-B. Exemple&nbsp;: l'axe qui passe par deux portées.</dd></div>
+   <div><dt>Système de références</dt><dd>Plusieurs références prises dans un ordre de priorité&nbsp;: primaire, secondaire, tertiaire. Elles se lisent de gauche à droite dans le cadre.</dd></div>
+   <div><dt>Cote théoriquement exacte</dt><dd>Une cote encadrée, sans tolérance, qui donne la position ou l'angle exact de la zone. Exemple&nbsp;: 30 ou 30° dans un rectangle.</dd></div>
+   <div><dt>Maximum et minimum de matière</dt><dd>L'état où la pièce a le plus de matière&nbsp;: arbre à sa cote maxi, alésage à sa cote mini. Le minimum de matière, c'est l'inverse.</dd></div>
+  </dl>
+ 
+</section>
+
+<section class="view wrap" id="cours-cadre" data-g="cours" hidden>
+ <div class="sh"><h2>Lire un dessin tolérancé</h2></div>
+ <div class="cb">
+  <h3>Le cadre se lit de gauche à droite</h3>
+  <div class="two">
+   <figure class="stage">
+    <svg class="sc" viewBox="0 0 360 116" role="img" aria-label="Cadre de localisation, diamètre 0,1, références A, B et C. Le symbole répond à la question quoi, la valeur à la question combien, les lettres à la question par rapport à quoi.">
+     <g class="fr"><rect class="tn" x="54" y="20" width="252" height="32" style="stroke-width:1.2"/><path class="tn" d="M98 20V52M198 20V52M234 20V52M270 20V52" style="stroke-width:1.2"/><use href="#s-pos" x="64" y="24" width="24" height="24"/></g>
+     <text class="ft2" x="148" y="42" text-anchor="middle">Ø0,1</text>
+     <text class="ft2" x="216" y="42" text-anchor="middle">A</text>
+     <text class="ft2" x="252" y="42" text-anchor="middle">B</text>
+     <text class="ft2" x="288" y="42" text-anchor="middle">C</text>
+     <path class="tn" d="M56 60V66H96V60M100 60V66H196V60M200 60V66H304V60"/>
+     <text class="lab" x="76" y="86" text-anchor="middle">Quoi ?</text>
+     <text class="lab lab2" x="76" y="104" text-anchor="middle">symbole</text>
+     <text class="lab" x="148" y="86" text-anchor="middle">Combien ?</text>
+     <text class="lab lab2" x="148" y="104" text-anchor="middle">valeur t</text>
+     <text class="lab" x="202" y="86">Par rapport à quoi ?</text>
+     <text class="lab lab2" x="202" y="104">références</text>
+    </svg>
+   </figure>
+   <dl>
+    <dt>Le symbole</dt><dd>La caractéristique contrôlée, qui donne la famille&nbsp;: forme, orientation, position ou battement.</dd>
+    <dt>La valeur t</dt><dd>La largeur de la zone, en mm. Précédée de Ø, la zone est un cylindre de diamètre t&nbsp;; précédée de SØ, une sphère. Elle peut être suivie d'un modificateur, par exemple <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="M entouré"><use href="#m-M" width="24" height="24"/></svg>.</dd>
+    <dt>Les références</dt><dd>Une lettre par case, dans l'ordre primaire, secondaire, tertiaire. « A-B » dans une seule case désigne une référence commune. Pas de lettre&nbsp;: pas de référence.</dd>
+    <dt>Au-dessus du cadre</dt><dd>« 4× » veut dire que la même spécification s'applique à 4 éléments identiques, par exemple 4 trous.</dd>
+   </dl>
+  </div>
+ </div>
+
+ <div class="cb">
+  <h3>La flèche dit si on vise la surface ou l'axe</h3>
+  <p class="cp">C'est la règle qui piège le plus souvent. Regarde où la flèche du cadre arrive par rapport à la ligne de cote.</p>
+  <div class="fig2">
+   <figure>
+    <svg viewBox="0 0 200 112" role="img" aria-label="Arbre avec un cadre de rectitude 0,05 dont la flèche touche le contour, loin de la cote Ø20.">
+     <rect class="dw" x="30" y="56" width="140" height="40"/>
+     <path class="cl" d="M22 76H178"/>
+     <path class="tn" d="M62 56V96" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <text class="ft" x="68" y="71">Ø20</text>
+     <g class="fr" transform="translate(98 12)"><rect class="tn" width="56" height="18"/><path class="tn" d="M20 0V18"/><use href="#s-str" x="3" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">0,05</text></g>
+     <path class="tn" d="M140 30V56" marker-end="url(#ah)"/>
+    </svg>
+    <figcaption>Flèche sur le contour, loin de la cote&nbsp;: la tolérance porte sur la surface. Chaque génératrice (ligne droite tracée sur le cylindre) doit être droite à 0,05 près.</figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 112" role="img" aria-label="Arbre avec un cadre de rectitude Ø0,05 dont la flèche est dans le prolongement de la cote Ø20.">
+     <rect class="dw" x="30" y="56" width="140" height="40"/>
+     <path class="cl" d="M22 76H178"/>
+     <path class="tn" d="M120 56V96" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <text class="ft" x="126" y="92">Ø20</text>
+     <g class="fr" transform="translate(86 12)"><rect class="tn" width="68" height="18"/><path class="tn" d="M20 0V18"/><use href="#s-str" x="3" y="2" width="14" height="14"/><text class="ft" x="44" y="13.5" text-anchor="middle">Ø0,05</text></g>
+     <path class="tn" d="M120 30V56" marker-end="url(#ah)"/>
+    </svg>
+    <figcaption>Flèche dans le prolongement de la cote Ø20&nbsp;: la tolérance porte sur l'axe. Il doit tenir dans un cylindre de Ø0,05, d'où le Ø devant la valeur.</figcaption>
+   </figure>
+  </div>
+  <p class="cp">Même règle pour le triangle des références&nbsp;: posé sur le contour, la référence est la surface&nbsp;; aligné avec une cote, c'est l'axe ou le plan médian. Tu le vois sur les dessins de la <a href="#coaxialite">coaxialité</a> et de la <a href="#symetrie">symétrie</a>.</p>
+ </div>
+
+</section>
+
+<section class="view wrap" id="cours-symboles" data-g="cours" hidden>
+ <div class="sh"><h2>Les 14 symboles et la forme de leur zone</h2></div>
+  
+  <div class="scroll">
+   <table class="tbl stack">
+    <thead><tr><th>Symbole</th><th>Caractéristique</th><th>Famille</th><th>Référence</th><th>Zone de tolérance</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-str" width="24" height="24"/></svg></span></td><td data-l="Nom">Rectitude</td><td data-l="Famille">Forme</td><td data-l="Référence">Non</td><td data-l="Zone">2 droites parallèles écartées de t. Pour un axe, avec Ø&nbsp;: un cylindre de diamètre t.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flat" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#planeite">Planéité</a></td><td data-l="Famille">Forme</td><td data-l="Référence">Non</td><td data-l="Zone">2 plans parallèles écartés de t.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-circ" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#circularite">Circularité</a></td><td data-l="Famille">Forme</td><td data-l="Référence">Non</td><td data-l="Zone">Dans chaque section, 2 cercles de même centre dont les rayons diffèrent de t.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-cyl" width="24" height="24"/></svg></span></td><td data-l="Nom">Cylindricité</td><td data-l="Famille">Forme</td><td data-l="Référence">Non</td><td data-l="Zone">2 cylindres de même axe dont les rayons diffèrent de t.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pl" width="24" height="24"/></svg></span></td><td data-l="Nom">Forme d'une ligne quelconque</td><td data-l="Famille">Forme</td><td data-l="Référence">Non*</td><td data-l="Zone">2 lignes qui enveloppent des cercles de diamètre t centrés sur le profil théorique.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ps" width="24" height="24"/></svg></span></td><td data-l="Nom">Forme d'une surface quelconque</td><td data-l="Famille">Forme</td><td data-l="Référence">Non*</td><td data-l="Zone">2 surfaces qui enveloppent des sphères de diamètre t centrées sur la surface théorique.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-par" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#parallelisme">Parallélisme</a></td><td data-l="Famille">Orientation</td><td data-l="Référence">Oui</td><td data-l="Zone">2 plans parallèles à la référence, écartés de t. Pour un axe, avec Ø&nbsp;: un cylindre parallèle à la référence.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-perp" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#perpendicularite">Perpendicularité</a></td><td data-l="Famille">Orientation</td><td data-l="Référence">Oui</td><td data-l="Zone">2 plans perpendiculaires à la référence, écartés de t. Pour un axe, avec Ø&nbsp;: un cylindre perpendiculaire.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ang" width="24" height="24"/></svg></span></td><td data-l="Nom">Inclinaison</td><td data-l="Famille">Orientation</td><td data-l="Référence">Oui</td><td data-l="Zone">2 plans écartés de t, inclinés de l'angle exact encadré par rapport à la référence.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pos" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#localisation">Localisation</a></td><td data-l="Famille">Position</td><td data-l="Référence">Oui, en général</td><td data-l="Zone">Centrée sur la position exacte&nbsp;: un cylindre de Ø t pour un axe, 2 plans pour une face, une sphère de SØ t pour un point.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-coax" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#coaxialite">Coaxialité</a>, concentricité</td><td data-l="Famille">Position</td><td data-l="Référence">Oui</td><td data-l="Zone">Un cylindre de Ø t centré sur l'axe de référence. Pour un centre, dans une section&nbsp;: un cercle de Ø t.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-sym" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#symetrie">Symétrie</a></td><td data-l="Famille">Position</td><td data-l="Référence">Oui</td><td data-l="Zone">2 plans écartés de t, placés symétriquement de part et d'autre du plan médian de référence.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-run" width="24" height="24"/></svg></span></td><td data-l="Nom"><a href="#battement-simple">Battement simple</a></td><td data-l="Famille">Battement</td><td data-l="Référence">Oui, un axe</td><td data-l="Zone">Radial&nbsp;: dans chaque section, 2 cercles centrés sur l'axe de référence, dont les rayons diffèrent de t. En pratique, la lecture sur un tour.</td></tr>
+     <tr><td data-l="Symbole"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-runt" width="24" height="24"/></svg></span></td><td data-l="Nom">Battement total</td><td data-l="Famille">Battement</td><td data-l="Référence">Oui, un axe</td><td data-l="Zone">Radial&nbsp;: 2 cylindres centrés sur l'axe de référence, dont les rayons diffèrent de t, sur toute la surface.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note">* Les deux profils peuvent aussi être donnés par rapport à une référence&nbsp;: ils comptent alors en orientation ou en position.</p>
+ 
+</section>
+
+<section class="view wrap" id="cours-familles" data-g="cours" hidden>
+ <div class="sh"><h2>Chaque famille fixe plus ou moins la zone</h2></div>
+  
+  <div class="two">
+   <figure class="stage">
+    <svg id="sc-frd" class="sc" viewBox="0 0 360 272" role="img" aria-label="Trois zones de tolérance. La zone de forme se déplace et tourne. La zone d'orientation se déplace en restant parallèle à la référence A. La zone de position reste fixe, à la cote encadrée 20 de A.">
+     <text class="lab" x="12" y="38">Forme</text>
+     <text class="lab lab2" x="12" y="58">bouge et tourne</text>
+     <g data-r="z0"><rect x="165" y="32" width="120" height="16" class="dz"/><path d="M165 32H285M165 48H285" class="ze"/></g>
+     <text class="lab lab2" x="225" y="82" text-anchor="middle">aucune référence</text>
+     <g style="color:var(--zone)"><path d="M318 30V50" stroke="currentColor" stroke-width="2"/><path d="M318 23L313 31H323ZM318 57L313 49H323Z" fill="currentColor"/><path d="M335 40A9 9 0 1 1 344 49" fill="none" stroke="currentColor" stroke-width="2"/><path d="M338 49L345 44.5V53.5Z" fill="currentColor"/></g>
+
+     <text class="lab" x="12" y="128">Orientation</text>
+     <text class="lab lab2" x="12" y="148">bouge sans tourner</text>
+     <g data-r="z1"><rect x="165" y="122" width="120" height="16" class="dz"/><path d="M165 122H285M165 138H285" class="ze"/></g>
+     <path d="M160 168H290" stroke="var(--ink)" stroke-width="1.6"/>
+     <rect class="box" x="296" y="160" width="16" height="16"/><text class="ft" x="304" y="172.5" text-anchor="middle">A</text>
+     <g style="color:var(--zone)"><path d="M318 120V140" stroke="currentColor" stroke-width="2"/><path d="M318 113L313 121H323ZM318 147L313 139H323Z" fill="currentColor"/></g>
+     <g style="color:var(--mute)"><path d="M335 130A9 9 0 1 1 344 139" fill="none" stroke="currentColor" stroke-width="2"/><path d="M338 139L345 134.5V143.5Z" fill="currentColor"/></g>
+     <path d="M333 144L355 116" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round"/>
+
+     <text class="lab" x="12" y="218">Position</text>
+     <text class="lab lab2" x="12" y="238">ne bouge pas</text>
+     <rect x="165" y="212" width="120" height="16" class="dz"/><path d="M165 212H285M165 228H285" class="ze"/>
+     <path d="M160 220H290" class="cl"/>
+     <path d="M160 258H290" stroke="var(--ink)" stroke-width="1.6"/>
+     <rect class="box" x="296" y="250" width="16" height="16"/><text class="ft" x="304" y="262.5" text-anchor="middle">A</text>
+     <path class="tn" d="M176 257V221" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <rect class="box" x="166" y="234" width="20" height="14"/><text class="ft" x="176" y="245" text-anchor="middle">20</text>
+     <g style="color:var(--mute)"><path d="M318 210V230" stroke="currentColor" stroke-width="2"/><path d="M318 203L313 211H323ZM318 237L313 229H323Z" fill="currentColor"/><path d="M335 220A9 9 0 1 1 344 229" fill="none" stroke="currentColor" stroke-width="2"/><path d="M338 229L345 224.5V233.5Z" fill="currentColor"/></g>
+     <path d="M309 234L327 206M333 234L355 206" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+   </figure>
+   <div>
+    <dl>
+     <dt>Forme</dt><dd>Pas de référence&nbsp;: la zone peut se déplacer et tourner pour se caler au mieux sur la surface.</dd>
+     <dt>Orientation</dt><dd>La référence impose la direction de la zone. Elle peut encore se déplacer, mais plus tourner.</dd>
+     <dt>Position</dt><dd>Les références et les cotes encadrées fixent complètement la zone&nbsp;: elle ne bouge plus.</dd>
+     <dt>Battement</dt><dd>La zone est liée à l'axe de rotation de référence&nbsp;: on la vérifie en faisant tourner la pièce.</dd>
+    </dl>
+    <p class="cp" style="margin-top:14px">Conséquence&nbsp;: une zone de position limite aussi l'orientation et la forme, et une zone d'orientation limite aussi la forme. Sur une même face, les valeurs vont donc en croissant, par exemple planéité 0,02, parallélisme 0,05 et localisation 0,1.</p>
+   </div>
+  </div>
+ 
+</section>
+
+<section class="view wrap" id="cours-modificateurs" data-g="cours" hidden>
+ <div class="sh"><h2>Les symboles qu'on ajoute au cadre ou à la cote</h2></div>
+  
+  <div class="scroll">
+   <table class="tbl stack">
+    <thead><tr><th>Symbole</th><th>Nom</th><th>Ce que ça change</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Symbole"><svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg> après une cote</td><td data-l="Nom"><a href="#mod-e">Exigence de l'enveloppe</a></td><td data-l="Effet">L'élément doit tenir dans une enveloppe de forme parfaite à sa cote au maximum de matière. Ses défauts de forme sont donc limités par la tolérance de taille.</td></tr>
+     <tr><td data-l="Symbole"><svg class="mi" viewBox="0 0 24 24" role="img" aria-label="M entouré"><use href="#m-M" width="24" height="24"/></svg> après t ou une lettre</td><td data-l="Nom"><a href="#mod-m">Exigence du maximum de matière</a></td><td data-l="Effet">La tolérance vaut t quand l'élément est au maximum de matière, et elle grandit quand il s'en éloigne. Elle sert à garantir le montage, par exemple de vis dans des trous de passage.</td></tr>
+     <tr><td data-l="Symbole"><svg class="mi" viewBox="0 0 24 24" role="img" aria-label="L entouré"><use href="#m-L" width="24" height="24"/></svg> après t ou une lettre</td><td data-l="Nom"><a href="#mod-l">Exigence du minimum de matière</a></td><td data-l="Effet">Même idée au minimum de matière, par exemple pour garantir une épaisseur de paroi minimale.</td></tr>
+     <tr><td data-l="Symbole"><svg class="mi" viewBox="0 0 24 24" role="img" aria-label="P entouré"><use href="#m-P" width="24" height="24"/></svg> après t</td><td data-l="Nom"><a href="#mod-p">Zone de tolérance projetée</a></td><td data-l="Effet">La zone est prolongée hors de la pièce, sur la longueur indiquée. Exemple&nbsp;: au-dessus d'un trou taraudé qui recevra un goujon.</td></tr>
+     <tr><td data-l="Symbole">CZ après t</td><td data-l="Nom"><a href="#mod-cz">Zone commune</a></td><td data-l="Effet">Une seule zone pour plusieurs éléments séparés. Exemple&nbsp;: deux faces qui doivent être dans le même plan.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ 
+ <p class="cp" style="margin-top:16px"><a href="#ex-modificateurs">Voir les exemples animés de ces symboles</a></p>
+</section>
+
+<section class="view wrap" id="cours-methode" data-g="cours" hidden>
+ <div class="sh"><h2>La méthode pour analyser une spécification</h2></div>
+  
+  <div class="two">
+   <ol class="meth">
+    <li><b>L'élément tolérancé.</b> Où arrive la flèche&nbsp;? Sur le contour, c'est la surface&nbsp;; dans le prolongement d'une cote, c'est l'axe ou le plan médian.</li>
+    <li><b>La caractéristique.</b> Lis le symbole et déduis-en la famille.</li>
+    <li><b>Les références.</b> Repère les triangles, puis construis les références spécifiées dans l'ordre du cadre.</li>
+    <li><b>La zone.</b> Sa forme (2 plans, cylindre…), sa largeur t, et comment elle est orientée et placée&nbsp;: références, cotes encadrées.</li>
+    <li><b>La condition.</b> La pièce est bonne si tout l'élément tolérancé réel est dans la zone.</li>
+   </ol>
+   <p class="cp">En cours, on présente souvent l'analyse dans un tableau. Voici trois spécifications des exemples de cette page, analysées de cette façon.</p>
+  </div>
+  <div class="scroll" style="margin-top:18px">
+   <table class="tbl stack">
+    <thead><tr><th>Spécification</th><th>Élément tolérancé</th><th>Élément de référence</th><th>Référence spécifiée</th><th>Zone de tolérance</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-par" width="24" height="24"/></svg></span><span>0,05</span><span>A</span></span></td><td data-l="Tolérancé">La face du dessus, une surface réelle.</td><td data-l="Réf. réelle">La face du dessous.</td><td data-l="Réf. idéale">Le plan A, tangent à la face du dessous côté extérieur matière. À l'atelier&nbsp;: le marbre.</td><td data-l="Zone">2 plans parallèles à A, écartés de 0,05 mm.</td></tr>
+     <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pos" width="24" height="24"/></svg></span><span>Ø0,1</span><span>A</span><span>B</span><span>C</span></span></td><td data-l="Tolérancé">L'axe réel du trou Ø14, un élément dérivé.</td><td data-l="Réf. réelle">La face d'appui (A), le chant gauche (B), le chant du bas (C).</td><td data-l="Réf. idéale">Le système A, B, C&nbsp;: le plan A, puis le plan B perpendiculaire à A, puis le plan C perpendiculaire à A et B.</td><td data-l="Zone">Un cylindre de Ø0,1 mm, perpendiculaire à A, dont l'axe est à 30 de B et à 20 de C.</td></tr>
+     <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-run" width="24" height="24"/></svg></span><span>0,04</span><span>A-B</span></span></td><td data-l="Tolérancé">La surface du grand diamètre, section par section.</td><td data-l="Réf. réelle">Les deux portées.</td><td data-l="Réf. idéale">L'axe commun A-B, qui passe par les deux portées. À l'atelier&nbsp;: les deux vés.</td><td data-l="Zone">Dans chaque section, 2 cercles centrés sur l'axe A-B, dont les rayons diffèrent de 0,04 mm.</td></tr>
+    </tbody>
+   </table>
+  </div>
+ 
+ <div class="memo">
+  <h3>À retenir</h3>
+  <ul>
+   <li>Une tolérance géométrique définit une zone, et tout l'élément réel doit tenir dedans.</li>
+   <li>La forme se juge sans référence. L'orientation, la position et le battement se jugent par rapport à une référence.</li>
+   <li>Un Ø devant la valeur donne une zone cylindrique. Une cote encadrée donne une position exacte, sans tolérance.</li>
+   <li>Flèche sur le contour&nbsp;: la surface. Flèche alignée avec une cote&nbsp;: l'axe ou le plan médian.</li>
+   <li>L'ordre des lettres compte&nbsp;: primaire en 3 points, secondaire en 2, tertiaire en 1.</li>
+   <li>Taille et géométrie sont indépendantes, sauf indication comme <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg>.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="view wrap" id="ex-references" data-g="ex" hidden>
+ <div class="sh">
+  <h2>Les références, la base de toute mesure</h2>
+  <p>Sur le dessin, une référence est une lettre dans un carré, reliée à un triangle posé sur la surface. Sur la pièce, cette surface n'est jamais parfaite&nbsp;: on la remplace par une forme idéale qui la touche, et c'est à partir d'elle qu'on mesure.</p>
+ </div>
+ <div class="duo">
+  <figure class="stage">
+   <svg id="sc-ref" class="sc" viewBox="0 0 360 204" role="img" aria-label="Une pièce dont la face du dessous est légèrement creuse descend sur le marbre. Elle touche sur ses points hauts, et le plan du marbre devient la référence A.">
+    <rect y="150" width="360" height="54" fill="url(#gran)"/>
+    <text class="lab onstone" x="14" y="184">Marbre</text>
+    <g data-r="pg">
+     <path data-r="gap" class="dz" opacity="0"/>
+     <path data-r="part" fill="url(#stl)" stroke="var(--edge)"/>
+     <text class="lab" x="180" y="114" text-anchor="middle">Pièce</text>
+    </g>
+    <path data-r="ln" d="M40 150H320" stroke="var(--zone)" stroke-width="2.6" stroke-dasharray="280" stroke-dashoffset="280"/>
+    <g data-r="lb" opacity="0"><rect class="box" x="326" y="131" width="18" height="18"/><text class="ft" x="335" y="144.5" text-anchor="middle">A</text></g>
+    <circle data-r="d1" cx="124" cy="150" r="4.6" fill="var(--zone)" stroke="var(--bg)" stroke-width="2" opacity="0"/>
+    <circle data-r="d2" cx="236" cy="150" r="4.6" fill="var(--zone)" stroke="var(--bg)" stroke-width="2" opacity="0"/>
+   </svg>
+   <ul class="steps" id="st-ref">
+    <li><b>La face réelle</b> n'est jamais parfaitement plane (ici, elle est creuse).</li>
+    <li><b>Posée sur le marbre</b>, elle ne touche que sur ses points hauts.</li>
+    <li><b>Le plan du marbre</b> devient la référence A&nbsp;: c'est à partir de lui qu'on mesure.</li>
+   </ul>
+  </figure>
+  <figure class="stage">
+   <svg id="sc-sys" class="sc" viewBox="0 0 360 312" role="img" aria-label="Une pièce en forme de pavé se pose sur le plan A où elle touche en 3 points, glisse contre le plan B où elle touche en 2 points, puis contre le plan C en 1 point.">
+    <polygon data-r="fb" class="pb"/>
+    <polygon data-r="fc" class="pb"/>
+    <polygon data-r="fa" class="pa"/>
+    <g data-r="bx">
+     <polygon data-r="sh" fill="#000"/>
+     <path data-r="hid" fill="none" stroke="var(--edge)" stroke-width=".8" stroke-dasharray="4 3"/>
+     <polygon data-r="fy" style="fill:var(--steel2)" stroke="var(--edge)" stroke-width=".9" fill-opacity=".42"/>
+     <polygon data-r="fx" style="fill:var(--steel)" stroke="var(--edge)" stroke-width=".9" fill-opacity=".42"/>
+     <polygon data-r="ft" style="fill:var(--steelhi)" stroke="var(--edge)" stroke-width=".9" fill-opacity=".5"/>
+    </g>
+    <g data-r="dots"></g>
+    <g><rect class="box" x="203" y="276" width="18" height="18"/><text class="ft" x="212" y="289.5" text-anchor="middle">A</text></g>
+    <g><rect class="box" x="311" y="133" width="18" height="18"/><text class="ft" x="320" y="146.5" text-anchor="middle">B</text></g>
+    <g><rect class="box" x="43" y="89" width="18" height="18"/><text class="ft" x="52" y="102.5" text-anchor="middle">C</text></g>
+    <text data-r="ca" class="lab" x="227" y="290" opacity="0">3 points</text>
+    <text data-r="cb" class="lab" x="320" y="126" text-anchor="middle" opacity="0">2 points</text>
+    <text data-r="cc" class="lab" x="66" y="103" opacity="0">1 point</text>
+   </svg>
+   <ul class="steps" id="st-sys">
+    <li><b>A, référence primaire</b>&nbsp;: la pièce s'y pose et touche en 3 points.</li>
+    <li><b>B, secondaire</b>&nbsp;: on la pousse contre, elle touche en 2 points.</li>
+    <li><b>C, tertiaire</b>&nbsp;: elle vient toucher en 1 point.</li>
+    <li><b>6 points en tout</b>&nbsp;: la pièce ne peut plus bouger. C'est le principe 3-2-1, et l'ordre des lettres dans le cadre donne l'ordre de mise en place.</li>
+   </ul>
+  </figure>
+ </div>
+</section>
+
+<section class="view wrap" id="ex-forme" data-g="ex" hidden>
+ <div class="sh">
+  <h2>Forme, la surface toute seule</h2>
+  <p>Pas de lettre dans le cadre&nbsp;: on juge la surface sans la comparer à rien d'autre. La rectitude et la cylindricité marchent sur le même principe.</p>
+ </div>
+
+ <article class="fiche" id="planeite">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-flat" width="24" height="24"/></svg></span><div><h3>Planéité</h3><p class="fam">Forme, sans référence</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-flat" class="sc" viewBox="0 14 360 190" role="img" aria-label="Plaque dont la face du dessus est ondulée et penchée. La zone de planéité, deux droites parallèles écartées de 0,05, s'incline pour suivre la surface.">
+     <path data-r="part" fill="url(#stl)" stroke="var(--edge)"/>
+     <polygon data-r="band" class="dz"/>
+     <path data-r="edges" class="ze"/>
+     <path data-r="surf" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+     <path data-r="exc" fill="none" stroke="var(--bad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+     <text class="lab" x="28" y="40">zone 0,05, libre de s'incliner</text>
+     <text data-r="st" class="lab lab2" x="180" y="196" text-anchor="middle"></text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="flat" role="group" aria-label="Choisir la pièce"><button type="button" data-g="1" aria-pressed="true">Pièce bonne</button><button type="button" data-g="0" aria-pressed="false">Pièce mauvaise</button></div>
+     <output id="v-flat" class="verdict" aria-live="polite"></output>
+    </div>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 210 100" role="img" aria-label="Dessin : cadre de planéité 0,05 sur la face du dessus, sans lettre de référence.">
+      <rect class="dw" x="36" y="46" width="134" height="44"/>
+      <g class="fr" transform="translate(64 8)"><rect class="tn" width="56" height="18"/><path class="tn" d="M20 0V18"/><use href="#s-flat" x="3" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">0,05</text></g>
+      <path class="tn" d="M64 17H48V46" marker-end="url(#ah)"/>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: pas de lettre dans le cadre, donc pas de référence.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>La face du dessus doit être plane à 0,05 mm près.</dd>
+     <dt>La zone</dt><dd>Deux plans parallèles écartés de 0,05 mm, orientés comme on veut&nbsp;: on cherche la position qui serre le mieux la surface. C'est la différence avec le parallélisme, où la zone doit rester parallèle à A.</dd>
+     <dt>Au contrôle</dt><dd>On pose la pièce sur 3 vérins réglables, on les règle pour mettre la surface à peu près parallèle au marbre, puis on la balaie au comparateur. Sur une machine à mesurer tridimensionnelle, le logiciel calcule directement la meilleure zone.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+
+ <article class="fiche" id="circularite">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-circ" width="24" height="24"/></svg></span><div><h3>Circularité</h3><p class="fam">Forme, sans référence</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-circ" class="sc" viewBox="0 0 360 228" role="img" aria-label="Section hachurée d'un arbre avec trois bosses, qui tourne contre un palpeur. La zone de circularité est une couronne entre deux cercles de même centre.">
+     <g data-r="rp"><path data-r="prof" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.6"/></g>
+     <path data-r="ring" class="dz" fill-rule="evenodd"/>
+     <circle data-r="c1" class="ze" cx="122" cy="112" r="72"/>
+     <circle data-r="c2" class="ze" cx="122" cy="112" r="88"/>
+     <g data-r="re"><path data-r="exc" fill="none" stroke="var(--bad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+     <path d="M114 112H130M122 104V120" stroke="var(--ink)" stroke-width="1"/>
+     <path data-r="sty" stroke="var(--edge)" stroke-width="2.2"/>
+     <circle data-r="tip" cx="210" cy="112" r="3.2" fill="var(--ink)"/>
+     <rect x="296" y="102" width="44" height="20" rx="3" style="fill:var(--steel2)" stroke="var(--edge)"/>
+     <text class="lab" x="318" y="92" text-anchor="middle">Palpeur</text>
+     <text class="lab" x="232" y="30">zone : 2 cercles</text>
+     <text class="lab lab2" x="232" y="48">écart 0,02</text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="circ" role="group" aria-label="Choisir la pièce"><button type="button" data-g="1" aria-pressed="true">Pièce bonne</button><button type="button" data-g="0" aria-pressed="false">Pièce mauvaise</button></div>
+     <output id="v-circ" class="verdict" aria-live="polite"></output>
+    </div>
+    <p class="read">Écart radial lu sur un tour&nbsp;: <b id="r-circ">0,000 mm</b></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 210 100" role="img" aria-label="Dessin : arbre vu de côté avec un cadre de circularité 0,02 dont la flèche arrive perpendiculaire à l'axe.">
+      <rect class="dw" x="26" y="44" width="158" height="44"/>
+      <path class="cl" d="M16 66H194"/>
+      <g class="fr" transform="translate(100 6)"><rect class="tn" width="56" height="18"/><path class="tn" d="M20 0V18"/><use href="#s-circ" x="3" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">0,02</text></g>
+      <path class="tn" d="M100 15H84V44" marker-end="url(#ah)"/>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: la flèche arrive perpendiculaire à l'axe de l'arbre.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>Dans chaque section de l'arbre, le contour doit être rond à 0,02 mm près.</dd>
+     <dt>La zone</dt><dd>Dans chaque section, une couronne entre deux cercles de même centre, dont les rayons diffèrent de 0,02 mm.</dd>
+     <dt>Au contrôle</dt><dd>Sur un appareil de mesure de circularité, la pièce tourne contre un palpeur qui suit le contour. Piège classique&nbsp;: ce profil à 3 bosses, typique de la rectification sans centres, a le même diamètre dans toutes les directions. Un pied à coulisse ou un micromètre ne voit donc aucun défaut.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+</section>
+
+<section class="view wrap" id="ex-orientation" data-g="ex" hidden>
+ <div class="sh">
+  <h2>Orientation, la direction compte mais pas la distance</h2>
+  <p>La référence impose la direction de la zone, pas sa distance. Voici le parallélisme et la perpendicularité. L'inclinaison marche pareil, avec un angle exact écrit dans un rectangle, par exemple 30°.</p>
+ </div>
+
+ <article class="fiche" id="parallelisme">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-par" width="24" height="24"/></svg></span><div><h3>Parallélisme</h3><p class="fam">Orientation, par rapport à la référence&nbsp;A</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-par" class="sc" viewBox="0 0 360 226" role="img" aria-label="Pièce posée sur le marbre. Un comparateur balaie la face du dessus. La zone de parallélisme est faite de deux droites parallèles au marbre, écartées de 0,05.">
+     <rect y="184" width="360" height="42" fill="url(#gran)"/>
+     <path d="M0 184.5H360" stroke="#fff" stroke-opacity=".28"/>
+     <text class="lab onstone" x="12" y="210">Marbre = référence A</text>
+     <g data-r="sb"><rect x="38" y="174" width="46" height="10" rx="2" style="fill:var(--steel2)"/><rect x="57" y="24" width="7" height="152" style="fill:var(--steel2)"/></g>
+     <path data-r="part" fill="url(#stl)" stroke="var(--edge)"/>
+     <rect x="80" y="108" width="194" height="20" class="dz"/>
+     <path d="M80 108H274M80 128H274" class="ze"/>
+     <text class="lab" x="10" y="122">zone 0,05</text>
+     <path data-r="surf" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+     <path data-r="exc" fill="none" stroke="var(--bad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+     <g data-r="sf">
+      <rect x="17" y="41" width="44" height="7" rx="2" style="fill:var(--steel)" stroke="var(--edge)" stroke-width=".6"/>
+      <text class="lab" x="0" y="15" text-anchor="middle">Comparateur</text>
+      <circle cx="0" cy="44" r="19" class="dial"/>
+      <g data-r="tk" transform="translate(0 44)"></g>
+      <g transform="translate(0 44)"><path data-r="nd" d="M0 4V-15" stroke="#d1291a" stroke-width="2" stroke-linecap="round"/></g>
+      <circle cx="0" cy="44" r="2.4" fill="#222"/>
+      <rect x="-3.5" y="63" width="7" height="8" style="fill:var(--steel2)"/>
+      <path data-r="rod" d="M0 71V100" stroke="var(--edge)" stroke-width="2.4"/>
+      <circle data-r="tip" cx="0" cy="104" r="3.4" fill="var(--ink)"/>
+     </g>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="par" role="group" aria-label="Choisir la pièce"><button type="button" data-g="1" aria-pressed="true">Pièce bonne</button><button type="button" data-g="0" aria-pressed="false">Pièce mauvaise</button></div>
+     <output id="v-par" class="verdict" aria-live="polite"></output>
+    </div>
+    <p class="read">Écart lu au comparateur, max − min&nbsp;: <b id="r-par">0,00 mm</b></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 210 124" role="img" aria-label="Dessin : cadre de parallélisme 0,05 par rapport à A sur la face du dessus, triangle de la référence A sur la face du dessous.">
+      <rect class="dw" x="36" y="44" width="134" height="48"/>
+      <g class="fr" transform="translate(64 8)"><rect class="tn" width="74" height="18"/><path class="tn" d="M20 0V18M56 0V18"/><use href="#s-par" x="3" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">0,05</text><text class="ft" x="65" y="13.5" text-anchor="middle">A</text></g>
+      <path class="tn" d="M64 17H48V44" marker-end="url(#ah)"/>
+      <path d="M144 92H156L150 99Z" fill="var(--draw)"/><path class="tn" d="M150 99V104"/><rect class="tn" x="142" y="104" width="16" height="16"/><text class="ft" x="150" y="116.5" text-anchor="middle">A</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: le cadre pointe la face du dessus, le triangle de la référence A est posé sur la face du dessous.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>La face du dessus doit être parallèle à la face A, à 0,05 mm près.</dd>
+     <dt>La zone</dt><dd>Deux plans parallèles à A, écartés de 0,05 mm. Ils peuvent monter ou descendre&nbsp;: seule la direction est imposée, pas la hauteur.</dd>
+     <dt>Au contrôle</dt><dd>On pose la face A sur le marbre, qui la matérialise. On promène le comparateur sur toute la face du dessus&nbsp;: l'écart entre la plus grande et la plus petite lecture doit rester inférieur ou égal à 0,05 mm.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+ <article class="fiche" id="perpendicularite">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-perp" width="24" height="24"/></svg></span><div><h3>Perpendicularité</h3><p class="fam">Orientation, par rapport à la référence&nbsp;A</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-perp" class="sc" viewBox="0 0 360 226" role="img" aria-label="Pièce posée sur le marbre. Un comparateur monté sur une colonne monte et descend le long de la face de droite. La zone est faite de deux droites verticales, écartées de 0,05.">
+     <rect y="184" width="360" height="42" fill="url(#gran)"/>
+     <path d="M0 184.5H360" stroke="#fff" stroke-opacity=".28"/>
+     <text class="lab onstone" x="12" y="210">Marbre = référence A</text>
+     <rect x="314" y="176" width="38" height="8" rx="2" style="fill:var(--steel2)"/>
+     <rect x="330" y="22" width="7" height="154" style="fill:var(--steel2)"/>
+     <path data-r="part" fill="url(#stl)" stroke="var(--edge)"/>
+     <rect x="186" y="52" width="20" height="132" class="dz"/>
+     <path d="M186 52V184M206 52V184" class="ze"/>
+     <text class="lab" x="12" y="38">zone 0,05 d'équerre avec A</text>
+     <path data-r="surf" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+     <path data-r="exc" fill="none" stroke="var(--bad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+     <g data-r="car">
+      <rect x="322" y="-10" width="23" height="20" rx="2" style="fill:var(--steel)" stroke="var(--edge)" stroke-width=".6"/>
+      <rect x="315" y="-3" width="8" height="6" style="fill:var(--steel)"/>
+      <circle cx="300" cy="0" r="17" class="dial"/>
+      <g data-r="tk" transform="translate(300 0)"></g>
+      <g transform="translate(300 0)"><path data-r="nd" d="M0 3.5V-13" stroke="#d1291a" stroke-width="2" stroke-linecap="round"/></g>
+      <circle cx="300" cy="0" r="2.2" fill="#222"/>
+      <path data-r="rod" stroke="var(--edge)" stroke-width="2.4"/>
+      <circle data-r="tip" cx="200" cy="0" r="3.2" fill="var(--ink)"/>
+     </g>
+     <text class="lab" x="340" y="14" text-anchor="end">Comparateur</text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="perp" role="group" aria-label="Choisir la pièce"><button type="button" data-g="1" aria-pressed="true">Pièce bonne</button><button type="button" data-g="0" aria-pressed="false">Pièce mauvaise</button></div>
+     <output id="v-perp" class="verdict" aria-live="polite"></output>
+    </div>
+    <p class="read">Écart lu au comparateur, max − min&nbsp;: <b id="r-perp">0,00 mm</b></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 240 132" role="img" aria-label="Dessin : cadre de perpendicularité 0,05 par rapport à A sur la face de droite, triangle de la référence A sous la pièce.">
+      <rect class="dw" x="50" y="22" width="90" height="78"/>
+      <g class="fr" transform="translate(156 40)"><rect class="tn" width="74" height="18"/><path class="tn" d="M20 0V18M56 0V18"/><use href="#s-perp" x="3" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">0,05</text><text class="ft" x="65" y="13.5" text-anchor="middle">A</text></g>
+      <path class="tn" d="M156 49H140" marker-end="url(#ah)"/>
+      <path d="M60 100H72L66 107Z" fill="var(--draw)"/><path class="tn" d="M66 107V112"/><rect class="tn" x="58" y="112" width="16" height="16"/><text class="ft" x="66" y="124.5" text-anchor="middle">A</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: le cadre pointe la face de droite, la référence A est la face d'appui.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>La face de droite doit être d'équerre avec la face A, à 0,05 mm près.</dd>
+     <dt>La zone</dt><dd>Deux plans perpendiculaires à A, écartés de 0,05 mm. Leur position gauche-droite est libre.</dd>
+     <dt>Au contrôle</dt><dd>La pièce est posée sur le marbre, qui matérialise A. Un comparateur monté sur une colonne, elle-même d'équerre avec le marbre, monte le long de la face. L'écart lu doit rester inférieur ou égal à 0,05 mm.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+</section>
+
+<section class="view wrap" id="ex-position" data-g="ex" hidden>
+ <div class="sh">
+  <h2>Position, la direction et l'emplacement</h2>
+  <p>Ici la zone est fixée à un endroit précis&nbsp;: par des cotes exactes encadrées, ou sur l'axe ou le plan médian d'une référence.</p>
+ </div>
+
+ <article class="fiche" id="localisation">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pos" width="24" height="24"/></svg></span><div><h3>Localisation</h3><p class="fam">Position, par rapport à A, B et&nbsp;C</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-pos" class="sc" viewBox="0 0 360 214" role="img" aria-label="Plaque vue de dessus, calée contre deux butées B et une butée C. Le trou est percé à 30 de B et 20 de C. Une loupe montre la zone de Ø0,1 et le centre réel du trou.">
+     <rect x="40" y="40" width="160" height="128" fill="url(#stl)" stroke="var(--edge)"/>
+     <circle cx="34" cy="64" r="6" style="fill:var(--steel2)" stroke="var(--edge)"/>
+     <circle cx="34" cy="144" r="6" style="fill:var(--steel2)" stroke="var(--edge)"/>
+     <circle cx="176" cy="174" r="6" style="fill:var(--steel2)" stroke="var(--edge)"/>
+     <g><rect class="box" x="8" y="95" width="18" height="18"/><text class="ft" x="17" y="108.5" text-anchor="middle">B</text></g>
+     <g><rect class="box" x="186" y="176" width="18" height="18"/><text class="ft" x="195" y="189.5" text-anchor="middle">C</text></g>
+     <circle data-r="hole" cx="100" cy="128" r="14" style="fill:var(--hole)" stroke="var(--edge)" stroke-width="1.4"/>
+     <g data-r="drill" transform="translate(100 128)" opacity="0"><circle r="14" style="fill:var(--steel2)" stroke="var(--edge)"/><path data-r="fl" d="M-13 0A13 13 0 0 1 0 -13M13 0A13 13 0 0 1 0 13" fill="none" style="stroke:var(--steelhi)" stroke-width="3" stroke-linecap="round"/></g>
+     <path d="M82 128H118M100 110V146" class="cl"/>
+     <path d="M40 172V198M100 146V198" class="tn"/>
+     <path d="M40 192H100" class="tn" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <rect class="box" x="58" y="185" width="24" height="14"/><text class="ft" x="70" y="196" text-anchor="middle">30</text>
+     <path d="M204 168H228M118 128H228" class="tn"/>
+     <path d="M220 168V128" class="tn" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <rect class="box" x="208" y="141" width="24" height="14"/><text class="ft" x="220" y="152" text-anchor="middle">20</text>
+     <path d="M113 121L243 99" class="tn"/>
+     <circle cx="300" cy="104" r="58" style="fill:var(--bg)" stroke="var(--draw)" stroke-width="1.4"/>
+     <circle cx="300" cy="104" r="44" class="dz"/>
+     <circle cx="300" cy="104" r="44" class="ze"/>
+     <path d="M284 104H316M300 88V120" stroke="var(--ink)" stroke-width=".9"/>
+     <path data-r="off" stroke="var(--mute)" stroke-width="1.2"/>
+     <circle data-r="rip" cx="300" cy="104" r="0" fill="none" stroke-width="1.6"/>
+     <circle data-r="dot" cx="300" cy="104" r="4.6" stroke="var(--bg)" stroke-width="1.5"/>
+     <text class="lab lab2" x="300" y="184" text-anchor="middle">loupe : zone Ø0,1</text>
+    </svg>
+    <div class="ctl">
+     <button type="button" class="btn" id="b-pos">Percer une autre pièce</button>
+     <output id="v-pos" class="verdict"></output>
+    </div>
+    <p class="read" id="r-pos">1 pièce percée : 1 bonne, 0 mauvaise</p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 240 148" role="img" aria-label="Dessin : plaque avec un trou de diamètre 14, cadre de localisation Ø0,1 A B C, cotes encadrées 30 depuis B et 20 depuis C.">
+      <g class="fr" transform="translate(10 6)"><rect class="tn" width="108" height="18"/><path class="tn" d="M18 0V18M54 0V18M72 0V18M90 0V18"/><use href="#s-pos" x="2" y="2" width="14" height="14"/><text class="ft" x="36" y="13.5" text-anchor="middle">Ø0,1</text><text class="ft" x="63" y="13.5" text-anchor="middle">A</text><text class="ft" x="81" y="13.5" text-anchor="middle">B</text><text class="ft" x="99" y="13.5" text-anchor="middle">C</text></g>
+      <text class="ft" x="12" y="39">Ø14</text>
+      <path class="tn" d="M10 43H40L66.9 82.9" marker-end="url(#ah)"/>
+      <rect class="dw" x="34" y="56" width="110" height="60"/>
+      <circle class="dw" cx="74" cy="90" r="10"/>
+      <path class="cl" d="M58 90H90M74 74V106"/>
+      <path class="tn" d="M74 106V136M34 118V136"/>
+      <path class="tn" d="M34 132H74" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <rect class="box" x="44" y="125" width="20" height="14"/><text class="ft" x="54" y="136" text-anchor="middle">30</text>
+      <path class="tn" d="M146 116H164M90 90H164"/>
+      <path class="tn" d="M158 116V90" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <rect class="box" x="148" y="96" width="20" height="14"/><text class="ft" x="158" y="107" text-anchor="middle">20</text>
+      <path d="M34 65V77L27 71Z" fill="var(--draw)"/><path class="tn" d="M27 71H22"/><rect class="tn" x="6" y="63" width="16" height="16"/><text class="ft" x="14" y="75.5" text-anchor="middle">B</text>
+      <path d="M117 116H129L123 123Z" fill="var(--draw)"/><path class="tn" d="M123 123V126"/><rect class="tn" x="115" y="126" width="16" height="16"/><text class="ft" x="123" y="138.5" text-anchor="middle">C</text>
+      <circle cx="124" cy="68" r="2" fill="var(--draw)"/><path class="tn" d="M124 68L152 46"/><path d="M146 46H158L152 39Z" fill="var(--draw)"/><path class="tn" d="M152 39V34"/><rect class="tn" x="144" y="18" width="16" height="16"/><text class="ft" x="152" y="30.5" text-anchor="middle">A</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: 30 et 20 sont encadrées, ce sont des cotes exactes. Le cadre est accroché à la cote du trou Ø14.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>L'axe du trou doit se trouver dans un cylindre de Ø0,1 mm, placé exactement à 30 mm de B et à 20 mm de C.</dd>
+     <dt>La zone</dt><dd>Un cylindre de Ø0,1 mm, perpendiculaire à A. Les cotes encadrées n'ont pas de tolérance à elles&nbsp;: toute la tolérance est dans le cadre. Le trou peut partir dans n'importe quelle direction, donc la zone est ronde&nbsp;: le même écart est permis tout autour.</dd>
+     <dt>Au contrôle</dt><dd>La pièce est calée sur A, B et C, exactement comme le 3-2-1 de l'onglet Références. On mesure la position du centre du trou, souvent sur machine tridimensionnelle&nbsp;: son décalage doit rester inférieur ou égal à 0,05 mm, la moitié du Ø.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+
+ <article class="fiche" id="coaxialite">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-coax" width="24" height="24"/></svg></span><div><h3>Coaxialité</h3><p class="fam">Position, par rapport à l'axe&nbsp;A</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-coax" class="sc" viewBox="0 0 360 180" role="img" aria-label="Arbre à deux diamètres vu de côté et vu de bout. En tournant, l'axe du petit diamètre décrit un petit cercle autour de l'axe A. Il doit rester dans la zone de Ø0,03.">
+     <rect x="16" y="50" width="96" height="92" fill="url(#cyl)" stroke="var(--edge)"/>
+     <rect data-r="sm" x="112" y="70" width="120" height="52" fill="url(#cyl)" stroke="var(--edge)"/>
+     <rect x="112" y="87" width="120" height="18" class="dz"/>
+     <path d="M112 87H232M112 105H232" class="ze"/>
+     <path d="M6 96H246" class="cl2"/>
+     <path data-r="ax" fill="none" stroke-width="1.8" stroke-dasharray="12 3 2 3"/>
+     <text class="lab" x="24" y="84">axe A</text>
+     <text class="lab" x="172" y="164" text-anchor="middle">zone Ø0,03 centrée sur A</text>
+     <circle cx="300" cy="96" r="46" fill="url(#cyl)" stroke="var(--edge)"/>
+     <circle data-r="es" cx="300" cy="96" r="26" style="fill:var(--steelhi)" stroke="var(--edge)"/>
+     <circle cx="300" cy="96" r="9" class="dz"/>
+     <circle cx="300" cy="96" r="9" class="ze"/>
+     <circle data-r="orb" cx="300" cy="96" r="6" fill="none" stroke="var(--mute)" stroke-dasharray="2 3"/>
+     <path d="M289 96H311M300 85V107" stroke="var(--ink)" stroke-width=".9"/>
+     <circle data-r="pt" cx="300" cy="96" r="3.6" stroke="var(--bg)" stroke-width="1.2"/>
+     <text class="lab lab2" x="300" y="34" text-anchor="middle">vue de bout</text>
+     <text class="lab lab2" x="124" y="34" text-anchor="middle">vue de côté</text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="coax" role="group" aria-label="Choisir la pièce"><button type="button" data-g="1" aria-pressed="true">Pièce bonne</button><button type="button" data-g="0" aria-pressed="false">Pièce mauvaise</button></div>
+     <output id="v-coax" class="verdict" aria-live="polite"></output>
+    </div>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 220 138" role="img" aria-label="Dessin : arbre à deux diamètres. Le triangle A est dans le prolongement de la cote Ø40. Le cadre de coaxialité Ø0,03 A est aligné avec la cote Ø20.">
+      <g class="fr" transform="translate(122 6)"><rect class="tn" width="76" height="18"/><path class="tn" d="M18 0V18M58 0V18"/><use href="#s-coax" x="2" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">Ø0,03</text><text class="ft" x="67" y="13.5" text-anchor="middle">A</text></g>
+      <rect class="dw" x="18" y="34" width="92" height="72"/>
+      <rect class="dw" x="110" y="52" width="90" height="36"/>
+      <path class="cl" d="M10 70H208"/>
+      <path class="tn" d="M62 106V34" marker-end="url(#ah)"/>
+      <text class="ft" x="67" y="58">Ø40</text>
+      <path d="M56 106H68L62 113Z" fill="var(--draw)"/><path class="tn" d="M62 113V117"/><rect class="tn" x="54" y="117" width="16" height="16"/><text class="ft" x="62" y="129.5" text-anchor="middle">A</text>
+      <path class="tn" d="M160 52V88" marker-end="url(#ah)"/>
+      <path class="tn" d="M160 24V52" marker-end="url(#ah)"/>
+      <text class="ft" x="166" y="45">Ø20</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: le triangle A est dans le prolongement de la cote Ø40, donc la référence est l'axe du grand diamètre.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>L'axe du petit diamètre doit être dans un cylindre de Ø0,03 mm, centré sur l'axe A du grand diamètre.</dd>
+     <dt>La zone</dt><dd>Un cylindre de Ø0,03 mm aligné sur l'axe A&nbsp;: l'axe réel peut s'en écarter de 0,015 mm au plus, dans n'importe quelle direction.</dd>
+     <dt>Au contrôle</dt><dd>On fait tourner la pièce sur son grand diamètre, posé sur des vés, avec un comparateur sur le petit diamètre. Il lit le double du décalage&nbsp;: 0,03 lu correspond à 0,015 de décalage, si la section est bien ronde.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+
+ <article class="fiche" id="symetrie">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-sym" width="24" height="24"/></svg></span><div><h3>Symétrie</h3><p class="fam">Position, par rapport au plan médian&nbsp;A</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-sym" class="sc" viewBox="0 0 360 218" role="img" aria-label="Pièce vue de face avec une rainure sur le dessus. On mesure a et b, de chaque flanc de la rainure à la face extérieure voisine. Le plan médian de la rainure doit rester dans la zone centrée sur le plan médian A.">
+     <path data-r="blk" fill="url(#stl)" stroke="var(--edge)"/>
+     <rect x="170" y="44" width="20" height="148" class="dz"/>
+     <path d="M170 44V192M190 44V192" class="ze"/>
+     <path d="M180 34V200" class="cl2"/>
+     <g data-r="ga" opacity="0"><path data-r="ea" class="tn"/><path data-r="la" class="tn" marker-start="url(#ah)" marker-end="url(#ah)"/><text data-r="ta" class="lab" x="118" y="38" text-anchor="middle"></text></g>
+     <g data-r="gb" opacity="0"><path data-r="eb" class="tn"/><path data-r="lb" class="tn" marker-start="url(#ah)" marker-end="url(#ah)"/><text data-r="tb" class="lab" x="248" y="38" text-anchor="middle"></text></g>
+     <path data-r="med" fill="none" stroke-width="2" stroke-dasharray="12 3 2 3" opacity="0"/>
+     <text class="lab lab2" x="180" y="212" text-anchor="middle">A : plan médian de la pièce</text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="sym" role="group" aria-label="Choisir la pièce"><button type="button" data-g="1" aria-pressed="true">Pièce bonne</button><button type="button" data-g="0" aria-pressed="false">Pièce mauvaise</button></div>
+     <output id="v-sym" class="verdict" aria-live="polite"></output>
+    </div>
+    <ul class="steps" id="st-sym">
+     <li><b>On mesure a</b>, du flanc gauche de la rainure à la face gauche.</li>
+     <li><b>On mesure b</b>, du flanc droit à la face droite.</li>
+     <li><b>Le décalage</b> du plan médian de la rainure vaut (a − b) / 2.</li>
+    </ul>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 222 146" role="img" aria-label="Dessin : pièce avec rainure de 15. Le triangle A est dans le prolongement de la cote 50. Le cadre de symétrie 0,1 A est aligné avec la cote 15.">
+      <path class="dw" d="M40 110V40H92V70H128V40H180V110Z"/>
+      <path class="tn" d="M40 112V136M180 112V136"/>
+      <path class="tn" d="M40 130H180" marker-start="url(#ah)"/>
+      <text class="ft" x="110" y="125" text-anchor="middle">50</text>
+      <path d="M180 124V136L187 130Z" fill="var(--draw)"/><path class="tn" d="M187 130H192"/><rect class="tn" x="192" y="122" width="16" height="16"/><text class="ft" x="200" y="134.5" text-anchor="middle">A</text>
+      <path class="tn" d="M92 38V18M128 38V18"/>
+      <path class="tn" d="M92 26H128" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <text class="ft" x="110" y="21" text-anchor="middle">15</text>
+      <g class="fr" transform="translate(146 17)"><rect class="tn" width="66" height="18"/><path class="tn" d="M18 0V18M48 0V18"/><use href="#s-sym" x="2" y="2" width="14" height="14"/><text class="ft" x="33" y="13.5" text-anchor="middle">0,1</text><text class="ft" x="57" y="13.5" text-anchor="middle">A</text></g>
+      <path class="tn" d="M146 26H128" marker-end="url(#ah)"/>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: le triangle A est dans le prolongement de la cote 50. La référence est donc le plan médian entre les deux faces, pas une face.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>Le plan médian de la rainure doit être centré sur le plan médian A de la pièce, à 0,1 mm près.</dd>
+     <dt>La zone</dt><dd>Deux plans écartés de 0,1 mm, placés de part et d'autre de A&nbsp;: 0,05 mm de chaque côté.</dd>
+     <dt>Au contrôle</dt><dd>On mesure a et b, puis on calcule (a − b) / 2. Le résultat doit rester inférieur ou égal à 0,05 mm.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+</section>
+
+<section class="view wrap" id="ex-battement" data-g="ex" hidden>
+ <div class="sh">
+  <h2>Battement, on fait tourner la pièce</h2>
+  <p>C'est la tolérance de l'atelier&nbsp;: un tour de pièce, un comparateur, une lecture. On l'emploie pour les pièces qui tournent en service.</p>
+ </div>
+ <article class="fiche" id="battement-simple">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-run" width="24" height="24"/></svg></span><div><h3>Battement simple radial</h3><p class="fam">Battement, par rapport à l'axe commun&nbsp;A-B</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-run" class="sc" viewBox="0 0 360 232" role="img" aria-label="Arbre posé par ses portées A et B sur deux vés. Il tourne sous un comparateur placé sur le grand diamètre, qui est légèrement excentré.">
+     <rect y="190" width="360" height="42" fill="url(#gran)"/>
+     <path d="M0 190.5H360" stroke="#fff" stroke-opacity=".28"/>
+     <text class="lab onstone" x="12" y="216">Vés posés sur le marbre</text>
+     <polygon points="32,190 32,134 41.4,134 58,150.6 74.6,134 84,134 84,190" style="fill:var(--steel2)" stroke="var(--edge)"/>
+     <polygon points="246,190 246,134 255.4,134 272,150.6 288.6,134 298,134 298,190" style="fill:var(--steel2)" stroke="var(--edge)"/>
+     <rect x="30" y="112" width="56" height="32" fill="url(#cyl)" stroke="var(--edge)"/>
+     <rect x="244" y="112" width="56" height="32" fill="url(#cyl)" stroke="var(--edge)"/>
+     <rect x="86" y="108" width="18" height="40" fill="url(#cyl)" stroke="var(--edge)"/>
+     <rect x="226" y="108" width="18" height="40" fill="url(#cyl)" stroke="var(--edge)"/>
+     <rect data-r="mid" x="104" y="88" width="122" height="80" fill="url(#cyl)" stroke="var(--edge)"/>
+     <path data-r="mk" stroke="var(--mute)" stroke-width="2.6" stroke-linecap="round"/>
+     <path d="M18 128H316" class="cl2"/>
+     <g><rect class="box" x="49" y="88" width="18" height="18"/><text class="ft" x="58" y="101.5" text-anchor="middle">A</text></g>
+     <g><rect class="box" x="263" y="88" width="18" height="18"/><text class="ft" x="272" y="101.5" text-anchor="middle">B</text></g>
+     <path d="M318 113A8 15 0 1 1 318 143" fill="none" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ah)"/>
+     <rect x="314" y="182" width="38" height="8" rx="2" style="fill:var(--steel2)"/>
+     <rect x="331" y="22" width="7" height="160" style="fill:var(--steel2)"/>
+     <rect x="196" y="32" width="138" height="7" rx="2" style="fill:var(--steel)" stroke="var(--edge)" stroke-width=".6"/>
+     <circle cx="180" cy="36" r="17" class="dial"/>
+     <g data-r="tk" transform="translate(180 36)"></g>
+     <g transform="translate(180 36)"><path data-r="nd" d="M0 3.5V-13" stroke="#d1291a" stroke-width="2" stroke-linecap="round"/></g>
+     <circle cx="180" cy="36" r="2.2" fill="#222"/>
+     <rect x="176.5" y="53" width="7" height="7" style="fill:var(--steel2)"/>
+     <path data-r="rod" stroke="var(--edge)" stroke-width="2.4"/>
+     <circle data-r="tip" cx="180" cy="88" r="3.2" fill="var(--ink)"/>
+     <text class="lab" x="180" y="12" text-anchor="middle">Comparateur</text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="run" role="group" aria-label="Choisir la pièce"><button type="button" data-g="1" aria-pressed="true">Pièce bonne</button><button type="button" data-g="0" aria-pressed="false">Pièce mauvaise</button></div>
+     <output id="v-run" class="verdict" aria-live="polite"></output>
+    </div>
+    <p class="read">Battement lu sur le dernier tour&nbsp;: <b id="r-run">0,00 mm</b></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 222 120" role="img" aria-label="Dessin : arbre avec deux portées A et B et un grand diamètre au milieu. Cadre de battement 0,04 par rapport à A-B, flèche sur le grand diamètre.">
+      <path class="dw" d="M14 60H54V56H72V48H150V56H168V60H208V88H168V92H150V100H72V92H54V88H14Z"/>
+      <path class="cl" d="M6 74H216"/>
+      <g class="fr" transform="translate(64 6)"><rect class="tn" width="78" height="18"/><path class="tn" d="M18 0V18M48 0V18"/><use href="#s-run" x="2" y="2" width="14" height="14"/><text class="ft" x="33" y="13.5" text-anchor="middle">0,04</text><text class="ft" x="63" y="13.5" text-anchor="middle">A-B</text></g>
+      <path class="tn" d="M100 24V48" marker-end="url(#ah)"/>
+      <path class="tn" d="M34 88V60" marker-end="url(#ah)"/>
+      <path d="M28 88H40L34 95Z" fill="var(--draw)"/><path class="tn" d="M34 95V99"/><rect class="tn" x="26" y="99" width="16" height="16"/><text class="ft" x="34" y="111.5" text-anchor="middle">A</text>
+      <path class="tn" d="M188 88V60" marker-end="url(#ah)"/>
+      <path d="M182 88H194L188 95Z" fill="var(--draw)"/><path class="tn" d="M188 95V99"/><rect class="tn" x="180" y="99" width="16" height="16"/><text class="ft" x="188" y="111.5" text-anchor="middle">B</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: A-B est une référence commune, l'axe qui passe par les deux portées.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>En faisant tourner la pièce autour de l'axe A-B, le comparateur posé sur le grand diamètre ne doit pas varier de plus de 0,04 mm.</dd>
+     <dt>La zone</dt><dd>Dans chaque section, deux cercles centrés sur l'axe A-B, dont les rayons diffèrent de 0,04 mm.</dd>
+     <dt>Au contrôle</dt><dd>Les portées A et B reposent sur deux vés. On fait un tour complet et on note la plus grande et la plus petite lecture. Cette lecture mélange le décalage d'axe, compté deux fois, et le défaut de forme.</dd>
+     <dt>Et le battement total&nbsp;?</dt><dd>Même chose, mais on déplace aussi le comparateur le long du diamètre pendant que la pièce tourne&nbsp;: toute la surface doit tenir dans les 0,04 mm.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+</section>
+
+<section class="view wrap" id="ex-modificateurs" data-g="ex" hidden>
+ <div class="sh">
+  <h2>Modificateurs, ce que change un petit symbole</h2>
+  <p>Ces symboles s'ajoutent à une cote ou à un cadre et en changent le sens. Chaque exemple compare la pièce avec et sans le symbole.</p>
+ </div>
+
+ <article class="fiche" id="mod-e">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-E" width="24" height="24"/></svg></span><div><h3>Exigence de l'enveloppe</h3><p class="fam">Écrite après une cote de taille, ici Ø20&nbsp;h7</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-env" class="sc" viewBox="0 0 360 208" role="img" aria-label="Une bague de diamètre 20,000 glisse sur l'arbre. Sur l'arbre droit, elle passe. Sur l'arbre courbé, elle bloque, alors que chaque mesure entre deux points vaut 19,99.">
+     <text class="lab" x="12" y="26">Bague « entre » Ø20,000 = enveloppe parfaite</text>
+     <path data-r="shaft" fill="url(#stl)" stroke="var(--edge)"/>
+     <g data-r="ms"></g>
+     <g data-r="sl"><rect x="-280" y="-47" width="280" height="12" style="fill:var(--steel2)" stroke="var(--edge)"/><rect x="-280" y="35" width="280" height="12" style="fill:var(--steel2)" stroke="var(--edge)"/></g>
+     <circle data-r="k1" r="6" fill="none" stroke="var(--bad)" stroke-width="2.4" opacity="0"/>
+     <circle data-r="k2" r="6" fill="none" stroke="var(--bad)" stroke-width="2.4" opacity="0"/>
+     <text data-r="msg" class="lab" x="180" y="192" text-anchor="middle"></text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="env" role="group" aria-label="Choisir l'arbre"><button type="button" data-g="1" aria-pressed="true">Arbre droit</button><button type="button" data-g="0" aria-pressed="false">Arbre courbé</button></div>
+     <output id="v-env" class="verdict" aria-live="polite"></output>
+    </div>
+    <p class="read">Mesures entre deux points&nbsp;: 19,99 partout. Sans <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg>, les deux arbres seraient acceptés.</p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 210 96" role="img" aria-label="Dessin : arbre coté Ø20 h7 suivi du E entouré.">
+      <rect class="dw" x="30" y="36" width="150" height="40"/>
+      <path class="cl" d="M22 56H188"/>
+      <path class="tn" d="M62 36V76" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <text class="ft" x="68" y="51">Ø20 h7</text>
+      <use href="#m-E" x="113" y="41" width="12" height="12" style="color:var(--draw)"/>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: le symbole se place juste après la cote de taille, pas dans un cadre.</figcaption>
+    </figure>
+    <dl>
+     <dt>La cote dit</dt><dd>La taille doit rester entre 19,979 et 20,000, et tout l'arbre doit tenir dans un cylindre parfait de Ø20,000, son maximum de matière.</dd>
+     <dt>Ce que ça change</dt><dd>Sans le symbole, seule la taille entre deux points compte&nbsp;: l'arbre courbé, à 19,99 partout, est accepté. Avec, la courbure consomme la tolérance de taille et il est refusé.</dd>
+     <dt>Au contrôle</dt><dd>Une bague «&nbsp;entre&nbsp;» de Ø20,000 doit passer sur toute la longueur (principe de Taylor), et la taille entre deux points doit rester au moins à 19,979 partout.</dd>
+     <dt>On l'utilise</dt><dd>Pour les ajustements&nbsp;: un arbre qui doit entrer dans un alésage sur toute sa longueur.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+
+ <article class="fiche" id="mod-m">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-M" width="24" height="24"/></svg></span><div><h3>Exigence du maximum de matière</h3><p class="fam">Écrite après la valeur t, ici pour un trou de passage</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-mmr" class="sc" viewBox="0 0 360 236" role="img" aria-label="Vue de dessus d'un trou. La goupille fixe du calibre, de diamètre 9,9, est à la position exacte. Le trou réalisé doit l'entourer complètement : plus il est grand, plus son centre peut être décalé.">
+     <rect x="8" y="8" width="344" height="220" rx="6" fill="url(#stl)" stroke="var(--edge)"/>
+     <circle data-r="hole" cx="125" cy="118" r="65" style="fill:var(--hole)" stroke="var(--edge)" stroke-width="1.4"/>
+     <circle data-r="pin" cx="125" cy="118" r="45" style="fill:var(--zf);stroke:var(--zone)" stroke-width="1.6"/>
+     <circle data-r="zone" cx="125" cy="118" r="20" class="ze"/>
+     <path d="M113 118H137M125 106V130" stroke="var(--ink)" stroke-width="1"/>
+     <path data-r="off" stroke="var(--ink)" stroke-width="1.2"/>
+     <circle data-r="dot" cx="125" cy="118" r="4.2" stroke="var(--bg)" stroke-width="1.4"/>
+     <path class="tn" d="M242 44L162 92"/>
+     <text class="lab" x="246" y="40">goupille Ø9,9</text>
+     <text class="lab lab2" x="246" y="58">du calibre</text>
+     <path data-r="ld" class="tn"/>
+     <text class="lab" x="246" y="200">trou réalisé</text>
+    </svg>
+    <div class="sl">
+     <label for="m-d">Ø du trou réalisé <output id="m-dv">10,00</output></label>
+     <input type="range" id="m-d" min="10" max="10.2" step="0.01" value="10">
+     <label for="m-e">Décalage du centre <output id="m-ev">0,08</output></label>
+     <input type="range" id="m-e" min="0" max="0.15" step="0.01" value="0.08">
+    </div>
+    <div class="ctl"><output id="v-mmr" class="verdict"></output></div>
+    <p class="read" id="r-mmr"></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 240 148" role="img" aria-label="Dessin : trou Ø10 plus 0,2 moins 0, cadre de localisation Ø0,1 suivi du M entouré, par rapport à A, B et C.">
+      <g class="fr" transform="translate(10 6)"><rect class="tn" width="124" height="18"/><path class="tn" d="M18 0V18M70 0V18M88 0V18M106 0V18"/><use href="#s-pos" x="2" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">Ø0,1</text><use href="#m-M" x="53" y="3" width="12" height="12"/><text class="ft" x="79" y="13.5" text-anchor="middle">A</text><text class="ft" x="97" y="13.5" text-anchor="middle">B</text><text class="ft" x="115" y="13.5" text-anchor="middle">C</text></g>
+      <text class="ft" x="12" y="39">Ø10 +0,2/0</text>
+      <path class="tn" d="M10 43H74V80" marker-end="url(#ah)"/>
+      <rect class="dw" x="34" y="56" width="110" height="60"/>
+      <circle class="dw" cx="74" cy="90" r="10"/>
+      <path class="cl" d="M58 90H90M74 74V106"/>
+      <path class="tn" d="M74 106V136M34 118V136"/>
+      <path class="tn" d="M34 132H74" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <rect class="box" x="44" y="125" width="20" height="14"/><text class="ft" x="54" y="136" text-anchor="middle">30</text>
+      <path class="tn" d="M146 116H164M90 90H164"/>
+      <path class="tn" d="M158 116V90" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <rect class="box" x="148" y="96" width="20" height="14"/><text class="ft" x="158" y="107" text-anchor="middle">20</text>
+      <path d="M34 65V77L27 71Z" fill="var(--draw)"/><path class="tn" d="M27 71H22"/><rect class="tn" x="6" y="63" width="16" height="16"/><text class="ft" x="14" y="75.5" text-anchor="middle">B</text>
+      <path d="M117 116H129L123 123Z" fill="var(--draw)"/><path class="tn" d="M123 123V126"/><rect class="tn" x="115" y="126" width="16" height="16"/><text class="ft" x="123" y="138.5" text-anchor="middle">C</text>
+      <circle cx="124" cy="68" r="2" fill="var(--draw)"/><path class="tn" d="M124 68L152 46"/><path d="M146 46H158L152 39Z" fill="var(--draw)"/><path class="tn" d="M152 39V34"/><rect class="tn" x="144" y="18" width="16" height="16"/><text class="ft" x="152" y="30.5" text-anchor="middle">A</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: le symbole se place juste après la valeur de tolérance, dans le cadre.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>L'axe du trou Ø10 (+0,2/0) doit être dans une zone de Ø0,1 quand le trou est au maximum de matière, à Ø10,0. Plus le trou est grand, plus la zone grandit&nbsp;: jusqu'à Ø0,3 pour un trou à Ø10,2.</dd>
+     <dt>Pourquoi</dt><dd>Un trou plus grand laisse plus de jeu à la vis&nbsp;: il peut être moins bien placé sans gêner le montage. On gagne de la tolérance sans risque pour l'assemblage.</dd>
+     <dt>Au contrôle</dt><dd>Un calibre fixe suffit&nbsp;: une goupille de Ø9,9 (10,0 − 0,1) placée à la position exacte. Si elle entre dans le trou, la position est bonne. La taille du trou se vérifie à part.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+
+ <article class="fiche" id="mod-l">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-L" width="24" height="24"/></svg></span><div><h3>Exigence du minimum de matière</h3><p class="fam">Écrite après la valeur t, ici pour garder une paroi</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-lmr" class="sc" viewBox="0 0 360 236" role="img" aria-label="Vue de dessus d'un trou près du bord de la pièce. Le trou doit rester dans un cercle limite de diamètre 10,3 placé à la position exacte, ce qui garantit une paroi minimale. Plus le trou est petit, plus son centre peut être décalé.">
+     <rect x="8" y="8" width="254" height="220" fill="url(#stl)" stroke="var(--edge)"/>
+     <circle data-r="hole" cx="125" cy="118" r="70" style="fill:var(--hole)" stroke="var(--edge)" stroke-width="1.4"/>
+     <circle data-r="bnd" cx="125" cy="118" r="95" fill="none" stroke="var(--zone)" stroke-width="1.6" stroke-dasharray="6 4"/>
+     <circle data-r="zone" cx="125" cy="118" r="20" class="ze"/>
+     <path d="M113 118H137M125 106V130" stroke="var(--ink)" stroke-width="1"/>
+     <path data-r="off" stroke="var(--ink)" stroke-width="1.2"/>
+     <circle data-r="dot" cx="125" cy="118" r="4.2" stroke="var(--bg)" stroke-width="1.4"/>
+     <path class="tn" d="M220 118H262" marker-start="url(#ah)" marker-end="url(#ah)"/>
+     <text class="lab" x="272" y="114">paroi</text>
+     <text class="lab" x="272" y="132">mini</text>
+     <text class="lab lab2" x="272" y="40">bord de</text>
+     <text class="lab lab2" x="272" y="58">la pièce</text>
+     <path class="tn" d="M270 196L198 179"/>
+     <text class="lab" x="272" y="200">limite</text>
+     <text class="lab lab2" x="272" y="218">Ø10,3</text>
+    </svg>
+    <div class="sl">
+     <label for="l-d">Ø du trou réalisé <output id="l-dv">10,20</output></label>
+     <input type="range" id="l-d" min="10" max="10.2" step="0.01" value="10.2">
+     <label for="l-e">Décalage vers le bord <output id="l-ev">0,08</output></label>
+     <input type="range" id="l-e" min="0" max="0.15" step="0.01" value="0.08">
+    </div>
+    <div class="ctl"><output id="v-lmr" class="verdict"></output></div>
+    <p class="read" id="r-lmr"></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 240 148" role="img" aria-label="Dessin : trou Ø10 plus 0,2 moins 0, cadre de localisation Ø0,1 suivi du L entouré, par rapport à A, B et C.">
+      <g class="fr" transform="translate(10 6)"><rect class="tn" width="124" height="18"/><path class="tn" d="M18 0V18M70 0V18M88 0V18M106 0V18"/><use href="#s-pos" x="2" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">Ø0,1</text><use href="#m-L" x="53" y="3" width="12" height="12"/><text class="ft" x="79" y="13.5" text-anchor="middle">A</text><text class="ft" x="97" y="13.5" text-anchor="middle">B</text><text class="ft" x="115" y="13.5" text-anchor="middle">C</text></g>
+      <text class="ft" x="12" y="39">Ø10 +0,2/0</text>
+      <path class="tn" d="M10 43H74V80" marker-end="url(#ah)"/>
+      <rect class="dw" x="34" y="56" width="110" height="60"/>
+      <circle class="dw" cx="74" cy="90" r="10"/>
+      <path class="cl" d="M58 90H90M74 74V106"/>
+      <path class="tn" d="M74 106V136M34 118V136"/>
+      <path class="tn" d="M34 132H74" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <rect class="box" x="44" y="125" width="20" height="14"/><text class="ft" x="54" y="136" text-anchor="middle">30</text>
+      <path class="tn" d="M146 116H164M90 90H164"/>
+      <path class="tn" d="M158 116V90" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <rect class="box" x="148" y="96" width="20" height="14"/><text class="ft" x="158" y="107" text-anchor="middle">20</text>
+      <path d="M34 65V77L27 71Z" fill="var(--draw)"/><path class="tn" d="M27 71H22"/><rect class="tn" x="6" y="63" width="16" height="16"/><text class="ft" x="14" y="75.5" text-anchor="middle">B</text>
+      <path d="M117 116H129L123 123Z" fill="var(--draw)"/><path class="tn" d="M123 123V126"/><rect class="tn" x="115" y="126" width="16" height="16"/><text class="ft" x="123" y="138.5" text-anchor="middle">C</text>
+      <circle cx="124" cy="68" r="2" fill="var(--draw)"/><path class="tn" d="M124 68L152 46"/><path d="M146 46H158L152 39Z" fill="var(--draw)"/><path class="tn" d="M152 39V34"/><rect class="tn" x="144" y="18" width="16" height="16"/><text class="ft" x="152" y="30.5" text-anchor="middle">A</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: même écriture qu'avec le maximum de matière, avec un L entouré.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>L'axe du trou doit être dans une zone de Ø0,1 quand le trou est au minimum de matière, à Ø10,2. Plus le trou est petit, plus la zone grandit&nbsp;: jusqu'à Ø0,3 pour un trou à Ø10,0.</dd>
+     <dt>Pourquoi</dt><dd>On veut garantir une paroi minimale entre le trou et le bord. Un trou plus petit laisse plus de matière&nbsp;: il peut être un peu plus décalé sans trop amincir la paroi.</dd>
+     <dt>Au contrôle</dt><dd>Le trou doit rester à l'intérieur d'un cercle limite de Ø10,3 (10,2 + 0,1) placé à la position exacte. Pas de calibre simple ici&nbsp;: on mesure, souvent sur machine tridimensionnelle.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+
+ <article class="fiche" id="mod-p">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-P" width="24" height="24"/></svg></span><div><h3>Zone de tolérance projetée</h3><p class="fam">Écrite après la valeur t, ici pour un trou taraudé avec goujon</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-proj" class="sc" viewBox="0 0 360 240" role="img" aria-label="Coupe d'une pièce avec un goujon vissé un peu de travers. La pièce à monter, tenue en place par ses autres fixations, descend et bute sur le goujon. La zone projetée au-dessus de la pièce détecte ce défaut.">
+     <rect x="70" y="110" width="220" height="50" fill="none" stroke="var(--mute)" stroke-dasharray="5 4"/>
+     <text class="lab lab2" x="206" y="102">position de montage</text>
+     <rect x="30" y="160" width="300" height="56" fill="url(#hatch)" stroke="var(--edge)"/>
+     <text class="lab" x="36" y="234">pièce taraudée</text>
+     <g transform="rotate(4.5 180 188)"><rect x="170" y="53" width="20" height="160" fill="url(#cyl)" stroke="var(--edge)"/><path d="M180 46V220" class="cl2"/></g>
+     <rect data-r="zb" class="dz"/>
+     <path data-r="ze" class="ze"/>
+     <path data-r="ax" fill="none" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"/>
+     <text class="lab" x="208" y="78">goujon</text>
+     <g data-r="mp" transform="translate(0 -52)"><rect x="70" y="0" width="96" height="50" fill="url(#hatch)" stroke="var(--edge)"/><rect x="194" y="0" width="96" height="50" fill="url(#hatch)" stroke="var(--edge)"/><text class="lab" x="118" y="30" text-anchor="middle">pièce à monter</text></g>
+     <circle data-r="kk" cx="196" cy="54" r="6" fill="none" stroke="var(--bad)" stroke-width="2.4" opacity="0"/>
+     <text data-r="zl" class="lab" x="204" y="200"></text>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="proj" role="group" aria-label="Choisir la zone"><button type="button" data-g="1" aria-pressed="true">Sans <svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-P" width="24" height="24"/></svg></button><button type="button" data-g="0" aria-pressed="false">Avec <svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-P" width="24" height="24"/></svg></button></div>
+     <output id="v-proj" class="verdict" aria-live="polite"></output>
+    </div>
+    <p class="read" id="r-proj"></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 220 152" role="img" aria-label="Dessin : trou taraudé M10 avec un cadre de localisation Ø0,2 suivi du P entouré, par rapport à A. La zone est prolongée au-dessus du trou sur 20, en trait mixte à deux tirets.">
+      <text class="ft" x="12" y="34">M10</text>
+      <g class="fr" transform="translate(10 40)"><rect class="tn" width="92" height="18"/><path class="tn" d="M18 0V18M74 0V18"/><use href="#s-pos" x="2" y="2" width="14" height="14"/><text class="ft" x="38" y="13.5" text-anchor="middle">Ø0,2</text><use href="#m-P" x="57" y="3" width="12" height="12"/><text class="ft" x="83" y="13.5" text-anchor="middle">A</text></g>
+      <path class="tn" d="M102 49L140 80" marker-end="url(#ah)"/>
+      <rect class="dw" x="20" y="80" width="180" height="40"/>
+      <path class="dw" d="M143 80V120M157 80V120"/>
+      <path class="tn" d="M140 80V120M160 80V120"/>
+      <path class="cl" d="M150 74V126"/>
+      <path d="M140 80V44M160 80V44M140 44H160" fill="none" stroke="var(--draw)" stroke-width=".8" stroke-dasharray="10 2 2 2 2 2"/>
+      <path class="tn" d="M162 44H184M162 80H184"/>
+      <path class="tn" d="M178 44V80" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <use href="#m-P" x="183" y="55" width="12" height="12" style="color:var(--draw)"/>
+      <text class="ft" x="197" y="65">20</text>
+      <path d="M40 120H52L46 127Z" fill="var(--draw)"/><path class="tn" d="M46 127V131"/><rect class="tn" x="38" y="131" width="16" height="16"/><text class="ft" x="46" y="143.5" text-anchor="middle">A</text>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: le P entouré est dans le cadre et devant la longueur projetée, tracée en trait mixte fin à deux tirets.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>L'axe du taraudage doit tenir dans un cylindre de Ø0,2, mais ce cylindre est placé au-dessus de la pièce, sur la hauteur indiquée après le P entouré.</dd>
+     <dt>Pourquoi</dt><dd>Le goujon prolonge l'axe du taraudage. Un petit défaut d'inclinaison dans la pièce devient un gros décalage en haut du goujon, là où il traverse la pièce à monter.</dd>
+     <dt>Au contrôle</dt><dd>On visse une broche de contrôle dans le taraudage, puis on mesure la position de son axe sur la hauteur projetée.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+
+ <article class="fiche" id="mod-cz">
+  <header class="fh"><span class="symb"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="600" font-family="Barlow, system-ui, sans-serif" fill="currentColor">CZ</text></svg></span><div><h3>Zone commune</h3><p class="fam">Écrite après la valeur t, pour plusieurs faces à la fois</p></div></header>
+  <div class="fg">
+   <figure class="stage">
+    <svg id="sc-cz" class="sc" viewBox="0 0 360 214" role="img" aria-label="Support à deux pattes posé sur un bâti. Les deux faces d'appui sont planes mais pas dans le même plan : le support bascule. Avec CZ, une seule zone doit contenir les deux faces.">
+     <rect y="176" width="360" height="38" fill="url(#gran)"/>
+     <path d="M0 176.5H360" stroke="#fff" stroke-opacity=".28"/>
+     <text class="lab onstone" x="12" y="202">Bâti</text>
+     <text class="lab lab2" x="12" y="34">le support bascule</text>
+     <g data-r="pt">
+      <path data-r="body" fill="url(#stl)" stroke="var(--edge)"/>
+      <g data-r="zz"></g>
+      <path data-r="exc" fill="none" stroke="var(--bad)" stroke-width="3" stroke-linecap="round"/>
+     </g>
+    </svg>
+    <div class="ctl">
+     <div class="seg" data-s="cz" role="group" aria-label="Choisir la spécification"><button type="button" data-g="1" aria-pressed="true">Sans CZ</button><button type="button" data-g="0" aria-pressed="false">Avec CZ</button></div>
+     <output id="v-cz" class="verdict" aria-live="polite"></output>
+    </div>
+    <p class="read" id="r-cz"></p>
+   </figure>
+   <div>
+    <figure class="dessin">
+     <svg viewBox="0 0 220 128" role="img" aria-label="Dessin : support à deux pattes. Un seul cadre de planéité 0,05 CZ est relié aux deux faces d'appui.">
+      <path class="dw" d="M20 30H200V60H190V84H140V60H80V84H30V60H20Z"/>
+      <g class="fr" transform="translate(74 104)"><rect class="tn" width="72" height="18"/><path class="tn" d="M18 0V18"/><use href="#s-flat" x="2" y="2" width="14" height="14"/><text class="ft" x="45" y="13.5" text-anchor="middle">0,05 CZ</text></g>
+      <path class="tn" d="M84 104L58 84" marker-end="url(#ah)"/>
+      <path class="tn" d="M136 104L162 84" marker-end="url(#ah)"/>
+     </svg>
+     <figcaption>Sur le dessin&nbsp;: un seul cadre relié aux deux faces, avec CZ après la valeur.</figcaption>
+    </figure>
+    <dl>
+     <dt>Le cadre dit</dt><dd>Les deux faces d'appui doivent tenir ensemble dans une seule zone&nbsp;: deux plans parallèles écartés de 0,05.</dd>
+     <dt>Ce que ça change</dt><dd>Sans CZ, chaque face a sa propre zone&nbsp;: elles peuvent être planes chacune, mais pas au même niveau. Avec CZ, elles doivent être dans le même plan, à 0,05 près.</dd>
+     <dt>Au contrôle</dt><dd>On mesure les deux faces ensemble, souvent sur machine tridimensionnelle. À l'atelier, on pose la pièce sur ses deux faces sur un marbre et on vérifie au jeu de cales qu'elle ne bascule pas.</dd>
+    </dl>
+   </div>
+  </div>
+ </article>
+</section>
+
+<section class="view wrap" id="quiz" data-g="quiz" hidden>
+ <div class="sh">
+  <h2>Teste-toi</h2>
+  <p>Onze questions sur le cours et les exemples.</p>
+ </div>
+ <div id="qz"></div>
+ <div class="qend"><p id="score" aria-live="polite"></p><button type="button" class="btn" id="again">Recommencer</button></div>
+</section>
+</main>
+
+<footer class="stone"><div class="wrap foot"><p>Pièces, cotes et défauts inventés pour l'exemple. Les écarts sont très exagérés pour être visibles&nbsp;: en vrai, on parle de centièmes de millimètre.</p></div></footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => v.toFixed(d).replace('.', ',');
+const refs = el => { const o = {}; el.querySelectorAll('[data-r]').forEach(n => { o[n.dataset.r] = n; }); return o; };
+const P = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wave = (x, s) => .55 * Math.sin(x * .045 + s) + .3 * Math.sin(x * .11 + 2.1 * s) + .15 * Math.sin(x * .23 + 3.7 * s);
+const runs = (pts, bad) => { let d = '', on = false; pts.forEach((p, i) => { if (bad(i)) { d += (on ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); on = true; } else on = false; }); return d; };
+const norm = (v, lo, hi, want, mid) => { const sub = v.slice(lo, hi + 1), mn = Math.min(...sub), mx = Math.max(...sub), k = want / (mx - mn), c = (mn + mx) / 2; return v.map((x, i) => mid + (v[clamp(i, lo, hi)] - c) * k); };
+const verdict = (el, ok, msg) => { el.className = 'verdict ' + (ok ? 'ok' : 'ko'); el.textContent = (ok ? 'Conforme : ' : 'Hors tolérance : ') + msg; };
+const ticks = (g, R) => { let s = ''; for (let i = 0; i < 40; i++) { const a = i * Math.PI / 20, o = R - 3, n = i % 4 ? R - 5.5 : R - 8; s += `<line x1="${(Math.sin(a) * o).toFixed(2)}" y1="${(-Math.cos(a) * o).toFixed(2)}" x2="${(Math.sin(a) * n).toFixed(2)}" y2="${(-Math.cos(a) * n).toFixed(2)}" stroke="#2a2a2a" stroke-width="${i % 4 ? .6 : 1.1}"/>`; } g.innerHTML = s; };
+const needle = (el, mm) => el.setAttribute('transform', `rotate(${(mm / .2 * 360).toFixed(1)})`);
+const sweep = (sc, t, dev, per) => { const ph = Math.floor(t / per); if (ph !== sc.ph) { sc.ph = ph; sc.mn = Infinity; sc.mx = -Infinity; } sc.mn = Math.min(sc.mn, dev); sc.mx = Math.max(sc.mx, dev); return RM ? sc.full : sc.mx - sc.mn; };
+const steps = id => [...document.querySelectorAll('#' + id + ' li')];
+const mark = (list, k) => list.forEach((li, i) => li.classList.toggle('on', i === k));
+const scenes = [];
+
+{
+ const el = $('sc-par'), r = refs(el), K = 400, X0 = 92, X1 = 262, MID = 118;
+ ticks(r.tk, 19);
+ const xs = []; for (let x = X0; x <= X1; x += 2) xs.push(x);
+ const sc = { key: 'par', el, still: 2.4 };
+ sc.set = g => {
+  sc.full = g ? .03 : .08;
+  const raw = xs.map(x => (g ? .02 : .14) * (x - 177) + 6 * wave(x, g ? .5 : 2.2));
+  const ys = norm(raw, 1, xs.length - 2, sc.full * K, MID);
+  sc.pts = xs.map((x, i) => [x, ys[i]]);
+  r.part.setAttribute('d', P([[X0, 184], ...sc.pts, [X1, 184]]) + 'Z');
+  r.surf.setAttribute('d', P(sc.pts));
+  r.exc.setAttribute('d', runs(sc.pts, i => Math.abs(ys[i] - MID) > 10.05));
+  verdict($('v-par'), g, g ? 'écart 0,03 ≤ 0,05' : 'écart 0,08 > 0,05');
+  sc.ph = -1;
+ };
+ sc.draw = t => {
+  const u = .5 - .5 * Math.cos(2 * Math.PI * t / 7), cx = X0 + 2 + (X1 - X0 - 4) * u;
+  const f = (cx - X0) / 2, i0 = Math.min(Math.floor(f), sc.pts.length - 2), w = f - i0;
+  const ty = sc.pts[i0][1] * (1 - w) + sc.pts[i0 + 1][1] * w, tr = `translate(${cx.toFixed(1)} 0)`;
+  r.sb.setAttribute('transform', tr); r.sf.setAttribute('transform', tr);
+  r.rod.setAttribute('d', `M0 71V${(ty - 3).toFixed(1)}`);
+  r.tip.setAttribute('cy', ty.toFixed(1));
+  const dev = (MID - ty) / K;
+  needle(r.nd, dev);
+  $('r-par').textContent = fmt(sweep(sc, t, dev, 3.5)) + ' mm';
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-ref'), r = refs(el), list = steps('st-ref');
+ const xs = []; for (let x = 110; x <= 250; x += 2) xs.push(x);
+ const d = x => { if (x < 124) return (124 - x) * .35; if (x > 236) return (x - 236) * .35; const u = (x - 124) / 112; return 6 * Math.sin(Math.PI * u) ** 2 + 1.5 * Math.sin(3 * Math.PI * u) ** 2; };
+ const bot = xs.map(x => [x, 150 - d(x)]);
+ r.part.setAttribute('d', 'M110 70H250' + P(bot.slice().reverse()).replace('M', 'L') + 'Z');
+ r.gap.setAttribute('d', P(bot) + 'L250 150L110 150Z');
+ const sc = { key: 'ref', el, still: 5, set() {} };
+ sc.draw = t => {
+  t %= 8;
+  const oy = t < 1.6 ? -46 * (1 - ease(t / 1.6)) : t < 6.6 ? 0 : -46 * ease(t - 6.6);
+  r.pg.setAttribute('transform', `translate(0 ${oy.toFixed(1)})`);
+  const dots = t >= 1.6 && t < 6.6 ? ease((t - 1.6) / .4) : 0;
+  r.d1.setAttribute('opacity', dots.toFixed(2)); r.d2.setAttribute('opacity', dots.toFixed(2));
+  const ln = t >= 2.2 && t < 6.6 ? ease((t - 2.2) / 1.2) : 0;
+  r.ln.setAttribute('stroke-dashoffset', (280 * (1 - ln)).toFixed(1));
+  r.lb.setAttribute('opacity', ln.toFixed(2));
+  r.gap.setAttribute('opacity', (t >= 3.4 && t < 6.6 ? ease((t - 3.4) / .6) : 0).toFixed(2));
+  mark(list, t < 1.6 ? 0 : t < 3.4 ? 1 : t < 7.6 ? 2 : 0);
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-sys'), r = refs(el), list = steps('st-sys');
+ const pr = (x, y, z) => [160 + (x - y) * .866, 130 + (x + y) * .5 - z];
+ const pts = a => a.map(p => pr(p[0], p[1], p[2]).map(v => v.toFixed(1)).join(',')).join(' ');
+ r.fa.setAttribute('points', pts([[0, 0, 0], [200, 0, 0], [200, 140, 0], [0, 140, 0]]));
+ r.fb.setAttribute('points', pts([[0, 0, 0], [200, 0, 0], [200, 0, 110], [0, 0, 110]]));
+ r.fc.setAttribute('points', pts([[0, 0, 0], [0, 140, 0], [0, 140, 110], [0, 0, 110]]));
+ r.dots.innerHTML = Array.from({ length: 6 }, () => '<circle r="5" fill="var(--zone)" stroke="var(--bg)" stroke-width="2" opacity="0"/>').join('');
+ const dc = [...r.dots.children], A = [[20, 15], [130, 15], [75, 75]], B = [25, 125], a = 150, b = 90, c = 50;
+ const sc = { key: 'sys', el, still: 7.2, set() {} };
+ sc.draw = t => {
+  t %= 9;
+  const dz = 50 * (1 - ease((t - 1.2) / 1.4)), dy = 45 * (1 - ease((t - 3) / 1.3)), dx = 40 * (1 - ease((t - 4.7) / 1.3));
+  const end = t > 8.4 ? 1 - ease((t - 8.4) / .5) : 1;
+  r.bx.setAttribute('opacity', Math.min(ease(t / .4), end).toFixed(2));
+  r.sh.setAttribute('points', pts([[dx, dy, 0], [dx + a, dy, 0], [dx + a, dy + b, 0], [dx, dy + b, 0]]));
+  r.sh.setAttribute('opacity', (.2 - dz * .002).toFixed(3));
+  r.ft.setAttribute('points', pts([[dx, dy, dz + c], [dx + a, dy, dz + c], [dx + a, dy + b, dz + c], [dx, dy + b, dz + c]]));
+  r.fx.setAttribute('points', pts([[dx + a, dy, dz], [dx + a, dy + b, dz], [dx + a, dy + b, dz + c], [dx + a, dy, dz + c]]));
+  r.fy.setAttribute('points', pts([[dx, dy + b, dz], [dx + a, dy + b, dz], [dx + a, dy + b, dz + c], [dx, dy + b, dz + c]]));
+  const H = pr(dx, dy, dz).map(v => v.toFixed(1)).join(' '), hp = q => 'M' + H + 'L' + pr(q[0], q[1], q[2]).map(v => v.toFixed(1)).join(' ');
+  r.hid.setAttribute('d', hp([dx + a, dy, dz]) + hp([dx, dy + b, dz]) + hp([dx, dy, dz + c]));
+  const oA = ease((t - 2.6) / .3) * end, oB = ease((t - 4.3) / .3) * end, oC = ease((t - 6) / .3) * end;
+  const all = [...A.map(p => [p[0] + dx, p[1] + dy, 0, oA]), ...B.map(x => [x + dx, 0, 25, oB]), [0, 45 + dy, 25, oC]];
+  all.forEach((p, i) => { const q = pr(p[0], p[1], p[2]); dc[i].setAttribute('cx', q[0].toFixed(1)); dc[i].setAttribute('cy', q[1].toFixed(1)); dc[i].setAttribute('opacity', p[3].toFixed(2)); });
+  r.ca.setAttribute('opacity', oA.toFixed(2)); r.cb.setAttribute('opacity', oB.toFixed(2)); r.cc.setAttribute('opacity', oC.toFixed(2));
+  mark(list, t < 3 ? 0 : t < 4.7 ? 1 : t < 6.2 ? 2 : 3);
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-flat'), r = refs(el), K = 400, X0 = 40, X1 = 320, XC = 180;
+ const xs = []; for (let x = X0; x <= X1; x += 2) xs.push(x);
+ const mz = (ys, s) => { let mn = Infinity, mx = -Infinity; xs.forEach((x, i) => { const v = ys[i] - s * (x - XC); if (v < mn) mn = v; if (v > mx) mx = v; }); return [mx - mn, (mx + mn) / 2]; };
+ const best = ys => { let bs = 0, bw = Infinity; for (let s = -.25; s <= .25; s += .0005) { const w = mz(ys, s)[0]; if (w < bw) { bw = w; bs = s; } } return [bs, bw]; };
+ const sc = { key: 'flat', el, still: 4.5 };
+ sc.set = g => {
+  sc.g = g;
+  const W = xs.map(x => wave(x, g ? 1.1 : 2.8)), k = (g ? .03 : .08) * K / best(W)[1];
+  sc.ys = xs.map((x, i) => 100 + .12 * (x - XC) + k * W[i]);
+  sc.bs = best(sc.ys)[0];
+  sc.pts = xs.map((x, i) => [x, sc.ys[i]]);
+  r.part.setAttribute('d', P([[X0, 176], ...sc.pts, [X1, 176]]) + 'Z');
+  r.surf.setAttribute('d', P(sc.pts));
+  verdict($('v-flat'), g, g ? 'défaut 0,03 ≤ 0,05' : 'défaut 0,08 > 0,05');
+ };
+ sc.draw = t => {
+  t %= 8;
+  const s = sc.bs * (t < 1 ? 0 : t < 3 ? ease((t - 1) / 2) : t < 6.5 ? 1 : 1 - ease(t - 6.5));
+  const c = mz(sc.ys, s)[1], L = x => c + s * (x - XC), a = L(28), b = L(332);
+  r.band.setAttribute('points', `28,${(a - 10).toFixed(1)} 332,${(b - 10).toFixed(1)} 332,${(b + 10).toFixed(1)} 28,${(a + 10).toFixed(1)}`);
+  r.edges.setAttribute('d', `M28 ${(a - 10).toFixed(1)}L332 ${(b - 10).toFixed(1)}M28 ${(a + 10).toFixed(1)}L332 ${(b + 10).toFixed(1)}`);
+  r.exc.setAttribute('d', runs(sc.pts, i => Math.abs(sc.ys[i] - L(xs[i])) > 10.05));
+  const msg = t < 1 || t >= 7.5 ? 'Zone posée à plat : la surface dépasse.' : t < 3 ? 'On incline la zone pour suivre la surface…' : t < 6.5 ? (sc.g ? 'Zone calée : la surface tient dedans.' : 'Zone calée : la surface dépasse encore.') : 'La zone revient à plat.';
+  if (r.st.textContent !== msg) r.st.textContent = msg;
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-circ'), r = refs(el), K = 800, CX = 122, CY = 112, R = 80, N = 180;
+ const f = th => Math.cos(3 * th) + .25 * Math.cos(5 * th + 1);
+ let mnf = Infinity, mxf = -Infinity;
+ for (let i = 0; i < 720; i++) { const v = f(i / 720 * 2 * Math.PI); if (v < mnf) mnf = v; if (v > mxf) mxf = v; }
+ const ring = q => `M${(CX + q).toFixed(1)} ${CY}A${q.toFixed(1)} ${q.toFixed(1)} 0 1 0 ${(CX - q).toFixed(1)} ${CY}A${q.toFixed(1)} ${q.toFixed(1)} 0 1 0 ${(CX + q).toFixed(1)} ${CY}Z`;
+ const sc = { key: 'circ', el, still: 1.2 };
+ sc.set = g => {
+  sc.full = g ? .012 : .03;
+  const k = sc.full * K / (mxf - mnf);
+  sc.mid = R + k * (mxf + mnf) / 2;
+  sc.rad = th => R + k * f(th);
+  const pts = [], bad = [];
+  for (let i = 0; i <= N; i++) { const th = i / N * 2 * Math.PI, rr = sc.rad(th); bad.push(Math.abs(rr - sc.mid) > 8.05); pts.push([CX + rr * Math.cos(th), CY + rr * Math.sin(th)]); }
+  r.prof.setAttribute('d', P(pts) + 'Z');
+  r.exc.setAttribute('d', runs(pts, i => bad[i]));
+  r.ring.setAttribute('d', ring(sc.mid + 8) + ring(sc.mid - 8));
+  r.c1.setAttribute('r', (sc.mid - 8).toFixed(1)); r.c2.setAttribute('r', (sc.mid + 8).toFixed(1));
+  verdict($('v-circ'), g, g ? 'écart 0,012 ≤ 0,02' : 'écart 0,030 > 0,02');
+  sc.ph = -1;
+ };
+ sc.draw = t => {
+  const rot = t * 60 % 360, tr = `rotate(${rot.toFixed(1)} ${CX} ${CY})`;
+  r.rp.setAttribute('transform', tr); r.re.setAttribute('transform', tr);
+  const rr = sc.rad(-rot * Math.PI / 180), tx = CX + rr;
+  r.tip.setAttribute('cx', tx.toFixed(1));
+  r.sty.setAttribute('d', `M${(tx + 3).toFixed(1)} ${CY}H296`);
+  $('r-circ').textContent = fmt(sweep(sc, t, (rr - sc.mid) / K, 6), 3) + ' mm';
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-perp'), r = refs(el), K = 400, XM = 196, Y0 = 62, Y1 = 184;
+ ticks(r.tk, 17);
+ const ys = []; for (let y = Y0; y <= Y1; y += 2) ys.push(y);
+ const sc = { key: 'perp', el, still: 2.4 };
+ sc.set = g => {
+  sc.full = g ? .03 : .08;
+  const raw = ys.map(y => (g ? .02 : .16) * (Y1 - y) + 5 * wave(y * 1.3, g ? .9 : 2.6));
+  const xs = norm(raw, 1, 52, sc.full * K, XM);
+  sc.pts = ys.map((y, i) => [xs[i], y]);
+  r.part.setAttribute('d', `M70 ${Y1}V${Y0}` + P(sc.pts).replace('M', 'L') + 'Z');
+  r.surf.setAttribute('d', P(sc.pts));
+  r.exc.setAttribute('d', runs(sc.pts, i => Math.abs(xs[i] - XM) > 10.05));
+  verdict($('v-perp'), g, g ? 'écart 0,03 ≤ 0,05' : 'écart 0,08 > 0,05');
+  sc.ph = -1;
+ };
+ sc.draw = t => {
+  const u = .5 - .5 * Math.cos(2 * Math.PI * t / 7), py = 64 + 102 * u;
+  const f = (py - Y0) / 2, i0 = Math.min(Math.floor(f), sc.pts.length - 2), w = f - i0;
+  const tx = sc.pts[i0][0] * (1 - w) + sc.pts[i0 + 1][0] * w;
+  r.car.setAttribute('transform', `translate(0 ${py.toFixed(1)})`);
+  r.rod.setAttribute('d', `M283 0H${(tx + 3).toFixed(1)}`);
+  r.tip.setAttribute('cx', tx.toFixed(1));
+  const dev = (tx - XM) / K;
+  needle(r.nd, dev);
+  $('r-perp').textContent = fmt(sweep(sc, t, dev, 3.5)) + ' mm';
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-pos'), r = refs(el), Z = 880;
+ const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+ const pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+ const sc = { key: 'pos', el, still: 2, n: 1, ok: 1, t0: -2 };
+ sc.place = (ex, ey) => {
+  const e = Math.hypot(ex, ey), ok = e <= .05;
+  let dx = ex * Z, dy = -ey * Z; const L = Math.hypot(dx, dy);
+  if (L > 52) { dx *= 52 / L; dy *= 52 / L; }
+  const X = (300 + dx).toFixed(1), Y = (104 + dy).toFixed(1), col = ok ? 'var(--zone)' : 'var(--bad)';
+  r.dot.setAttribute('cx', X); r.dot.setAttribute('cy', Y); r.dot.setAttribute('fill', col);
+  r.rip.setAttribute('cx', X); r.rip.setAttribute('cy', Y); r.rip.setAttribute('stroke', col);
+  r.off.setAttribute('d', `M300 104L${X} ${Y}`);
+  verdict($('v-pos'), ok, `décalage ${fmt(e, 3)} ${ok ? '≤' : '>'} 0,05`);
+  return ok;
+ };
+ sc.drill = () => {
+  const ok = sc.place(clamp(.025 * gauss(), -.09, .09), clamp(.025 * gauss(), -.09, .09));
+  sc.n++; if (ok) sc.ok++;
+  sc.t0 = sc.t;
+  $('r-pos').textContent = `${pl(sc.n, 'pièce')} ${sc.n > 1 ? 'percées' : 'percée'} : ${pl(sc.ok, 'bonne')}, ${pl(sc.n - sc.ok, 'mauvaise')}`;
+  if (RM) sc.draw(sc.t0 + 2);
+ };
+ sc.set = () => { sc.place(.022, -.018); };
+ sc.draw = t => {
+  const d = t - sc.t0;
+  if (!RM && d > 3.8) { sc.drill(); return; }
+  r.drill.setAttribute('opacity', (d < .7 ? 1 : d < 1 ? 1 - (d - .7) / .3 : 0).toFixed(2));
+  r.fl.setAttribute('transform', `rotate(${(d * 1440 % 360).toFixed(1)})`);
+  r.hole.setAttribute('opacity', (d < .7 ? 0 : d < 1 ? (d - .7) / .3 : 1).toFixed(2));
+  const q = d - .9, on = q >= 0;
+  r.dot.setAttribute('opacity', on ? '1' : '0'); r.off.setAttribute('opacity', on ? '1' : '0');
+  r.rip.setAttribute('r', on ? (4 + q * 30).toFixed(1) : '0');
+  r.rip.setAttribute('opacity', on ? Math.max(0, 1 - q / .6).toFixed(2) : '0');
+ };
+ $('b-pos').addEventListener('click', () => sc.drill());
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-coax'), r = refs(el), K = 600;
+ const sc = { key: 'coax', el, still: .6 };
+ sc.set = g => {
+  sc.e = (g ? .01 : .025) * K;
+  r.orb.setAttribute('r', sc.e.toFixed(1));
+  r.pt.setAttribute('fill', g ? 'var(--zone)' : 'var(--bad)');
+  verdict($('v-coax'), g, g ? 'décalage 0,010 ≤ 0,015' : 'décalage 0,025 > 0,015');
+ };
+ sc.draw = t => {
+  const a = t * 2 * Math.PI / 5, v = sc.e * Math.cos(a), h = sc.e * Math.sin(a);
+  r.sm.setAttribute('y', (70 + v).toFixed(1));
+  r.ax.setAttribute('d', `M112 ${(96 + v).toFixed(1)}H232`);
+  r.ax.setAttribute('stroke', Math.abs(v) > 9.05 ? 'var(--bad)' : 'var(--zone)');
+  r.es.setAttribute('cx', (300 + h).toFixed(1)); r.es.setAttribute('cy', (96 + v).toFixed(1));
+  r.pt.setAttribute('cx', (300 + h).toFixed(1)); r.pt.setAttribute('cy', (96 + v).toFixed(1));
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-sym'), r = refs(el), K = 200, list = steps('st-sym');
+ const sc = { key: 'sym', el, still: 5 };
+ sc.set = g => {
+  const s = g ? .03 : .08, sp = s * K;
+  r.blk.setAttribute('d', `M80 180V70H${150 + sp}V114H${210 + sp}V70H280V180Z`);
+  r.ea.setAttribute('d', `M80 66V44M${150 + sp} 66V44`);
+  r.la.setAttribute('d', `M80 52H${150 + sp}`);
+  r.ta.setAttribute('x', (115 + sp / 2).toFixed(1)); r.ta.textContent = 'a = ' + fmt(17.5 + s);
+  r.eb.setAttribute('d', `M${210 + sp} 66V44M280 66V44`);
+  r.lb.setAttribute('d', `M${210 + sp} 52H280`);
+  r.tb.setAttribute('x', (245 + sp / 2).toFixed(1)); r.tb.textContent = 'b = ' + fmt(17.5 - s);
+  r.med.setAttribute('d', `M${180 + sp} 58V132`);
+  r.med.setAttribute('stroke', g ? 'var(--zone)' : 'var(--bad)');
+  verdict($('v-sym'), g, `(a − b) / 2 = ${fmt(s)} ${g ? '≤' : '>'} 0,05`);
+ };
+ sc.draw = t => {
+  t %= 8;
+  const end = t > 7 ? 1 - ease((t - 7) / .8) : 1;
+  r.ga.setAttribute('opacity', (ease(t / .6) * end).toFixed(2));
+  r.gb.setAttribute('opacity', (ease((t - 1.4) / .6) * end).toFixed(2));
+  r.med.setAttribute('opacity', (ease((t - 2.8) / .6) * end).toFixed(2));
+  mark(list, t < 1.4 ? 0 : t < 2.8 ? 1 : 2);
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-run'), r = refs(el), K = 400;
+ ticks(r.tk, 17);
+ const sc = { key: 'run', el, still: 1 };
+ sc.set = g => { sc.full = g ? .03 : .06; sc.e = sc.full / 2 * K; verdict($('v-run'), g, g ? 'lecture 0,03 ≤ 0,04' : 'lecture 0,06 > 0,04'); sc.ph = -1; };
+ sc.draw = t => {
+  const a = t * 2 * Math.PI / 4, v = -sc.e * Math.cos(a), cy = 128 + v, top = 88 + v;
+  r.mid.setAttribute('y', top.toFixed(1));
+  const al = a + 1;
+  r.mk.setAttribute('d', `M108 ${(cy - 40 * Math.cos(al)).toFixed(1)}H222`);
+  r.mk.setAttribute('opacity', clamp(Math.sin(al) * 3, 0, 1).toFixed(2));
+  r.rod.setAttribute('d', `M180 60V${(top - 3).toFixed(1)}`);
+  r.tip.setAttribute('cy', top.toFixed(1));
+  const dev = (88 - top) / K;
+  needle(r.nd, dev);
+  $('r-run').textContent = fmt(sweep(sc, t, dev, 4)) + ' mm';
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-frd'), r = refs(el);
+ const sc = { key: 'frd', el, still: 1.1, set() {} };
+ sc.draw = t => {
+  const w = 2 * Math.PI * t / 5;
+  r.z0.setAttribute('transform', `translate(0 ${(7 * Math.sin(.6 * w + 1)).toFixed(1)}) rotate(${(8 * Math.sin(w)).toFixed(1)} 225 40)`);
+  r.z1.setAttribute('transform', `translate(0 ${(8 * Math.sin(w)).toFixed(1)})`);
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-env'), r = refs(el);
+ const sc = { key: 'env', el, still: 3.6 };
+ sc.set = g => {
+  const b = g ? 0 : 14;
+  sc.b = b;
+  const yc = x => 110 - b * (1 - ((x - 180) / 140) ** 2);
+  r.shaft.setAttribute('d', `M40 80Q180 ${2 * (80 - b) - 80} 320 80L320 140Q180 ${2 * (140 - b) - 140} 40 140Z`);
+  r.ms.innerHTML = [110, 180, 250].map(x => { const c = yc(x); return `<path class="tn" d="M${x} ${(c - 29.5).toFixed(1)}V${(c + 29.5).toFixed(1)}" marker-start="url(#ah)" marker-end="url(#ah)"/><text class="lab" x="${x + 6}" y="${(c + 5).toFixed(1)}">19,99</text>`; }).join('');
+  sc.fj = b ? 180 - 140 * Math.sqrt(1 - 10 / b) : Infinity;
+  verdict($('v-env'), g, g ? 'la bague passe sur toute la longueur' : 'la bague bloque, l’arbre est refusé');
+ };
+ sc.draw = t => {
+  t %= 6;
+  const want = t < 3 ? 20 + 310 * ease(t / 3) : t < 4.5 ? 330 : 330 * (1 - ease((t - 4.5) / 1.5));
+  const f = Math.min(want, sc.fj), u = (Math.min(f, 180) - 180) / 140;
+  const rise = Math.max(0, sc.b * (1 - u * u)), ys = 110 - rise / 2, jam = want >= sc.fj;
+  r.sl.setAttribute('transform', `translate(${f.toFixed(1)} ${ys.toFixed(1)})`);
+  r.k1.setAttribute('cx', f.toFixed(1)); r.k1.setAttribute('cy', (110 - rise - 30).toFixed(1));
+  r.k2.setAttribute('cx', '40'); r.k2.setAttribute('cy', '140');
+  r.k1.setAttribute('opacity', jam ? '1' : '0'); r.k2.setAttribute('opacity', jam ? '1' : '0');
+  const msg = jam ? 'Bloqué : l’arbre sort de l’enveloppe' : want >= 330 ? 'La bague est passée : l’arbre tient dans l’enveloppe' : '';
+  if (r.msg.textContent !== msg) { r.msg.textContent = msg; r.msg.style.fill = jam ? 'var(--bad)' : ''; }
+ };
+ scenes.push(sc);
+}
+
+const mat = (key, m) => {
+ const el = $('sc-' + key), r = refs(el), K = 250, CX = 125, CY = 118, isM = m === 'm';
+ const dI = $(m + '-d'), eI = $(m + '-e'), ang = isM ? 220 * Math.PI / 180 : 0;
+ const R = D => 45 + (D - 9.9) / 2 * K;
+ const sc = { key, el, still: 1.75, manual: false, set() {} };
+ sc.upd = (D, e) => {
+  const hx = CX + Math.cos(ang) * e * K, hy = CY + Math.sin(ang) * e * K;
+  const bonus = isM ? D - 10 : 10.2 - D, tol = .1 + bonus, ok = 2 * e <= tol + 1e-9;
+  r.hole.setAttribute('cx', hx.toFixed(1)); r.hole.setAttribute('cy', hy.toFixed(1)); r.hole.setAttribute('r', R(D).toFixed(1));
+  r.zone.setAttribute('r', (tol / 2 * K).toFixed(1));
+  r.dot.setAttribute('cx', hx.toFixed(1)); r.dot.setAttribute('cy', hy.toFixed(1)); r.dot.setAttribute('fill', ok ? 'var(--zone)' : 'var(--bad)');
+  r.off.setAttribute('d', `M${CX} ${CY}L${hx.toFixed(1)} ${hy.toFixed(1)}`);
+  if (isM) {
+   r.pin.setAttribute('style', ok ? 'fill:var(--zf);stroke:var(--zone)' : 'fill:var(--badf);stroke:var(--bad)');
+   const a = 20 * Math.PI / 180, rh = R(D);
+   r.ld.setAttribute('d', `M242 194L${(hx + rh * Math.cos(a)).toFixed(1)} ${(hy + rh * Math.sin(a)).toFixed(1)}`);
+  } else {
+   r.bnd.setAttribute('stroke', ok ? 'var(--zone)' : 'var(--bad)');
+   r.hole.setAttribute('stroke', ok ? 'var(--edge)' : 'var(--bad)');
+  }
+  $(m + '-dv').textContent = fmt(D);
+  $(m + '-ev').textContent = fmt(e);
+  $('r-' + key).textContent = `Tolérance permise : Ø0,1 + bonus ${fmt(bonus)} = Ø${fmt(tol)}. Zone utilisée : 2 × ${fmt(e)} = Ø${fmt(2 * e)}.`;
+  verdict($('v-' + key), ok, `Ø${fmt(2 * e)} ${ok ? '≤' : '>'} Ø${fmt(tol)}`);
+ };
+ sc.draw = t => {
+  if (sc.manual) return;
+  const D = Math.round((isM ? 10.1 - .1 * Math.cos(2 * Math.PI * t / 7) : 10.1 + .1 * Math.cos(2 * Math.PI * t / 7)) * 100) / 100;
+  if (D !== sc.lastD) { sc.lastD = D; dI.value = D; eI.value = .08; sc.upd(D, .08); }
+ };
+ [dI, eI].forEach(i => i.addEventListener('input', () => { sc.manual = true; sc.upd(+dI.value, +eI.value); }));
+ scenes.push(sc);
+};
+mat('mmr', 'm');
+mat('lmr', 'l');
+
+{
+ const el = $('sc-proj'), r = refs(el), tn = Math.tan(4.5 * Math.PI / 180);
+ const sc = { key: 'proj', el, still: 3 };
+ sc.set = g => {
+  const y0 = g ? 160 : 110, y1 = g ? 216 : 160, yb = 188 - 4 / tn;
+  r.zb.setAttribute('x', '176'); r.zb.setAttribute('y', String(y0)); r.zb.setAttribute('width', '8'); r.zb.setAttribute('height', String(y1 - y0));
+  r.ze.setAttribute('d', `M176 ${y0}V${y1}M184 ${y0}V${y1}`);
+  const yz = Math.min(y1, yb);
+  r.ax.setAttribute('d', y0 < yb ? `M${(180 + (188 - y0) * tn).toFixed(1)} ${y0}L${(180 + (188 - yz) * tn).toFixed(1)} ${yz.toFixed(1)}` : '');
+  r.zl.textContent = g ? 'zone dans la pièce' : 'zone projetée';
+  r.zl.setAttribute('y', g ? '200' : '140');
+  verdict($('v-proj'), g, g ? 'l’axe tient dans la zone, dans la pièce' : 'l’axe sort de la zone projetée');
+  $('r-proj').textContent = g ? 'Pourtant la pièce du dessus bute sur le goujon : sans zone projetée, le défaut passe inaperçu.' : 'Le défaut est vu au contrôle, avant d’essayer de monter la pièce.';
+ };
+ sc.draw = t => {
+  t %= 6;
+  const yt = t < 1.5 ? -52 + 56.2 * ease(t / 1.5) : t < 4.5 ? 4.2 : 4.2 - 56.2 * ease((t - 4.5) / 1.5);
+  r.mp.setAttribute('transform', `translate(0 ${yt.toFixed(1)})`);
+  r.kk.setAttribute('opacity', t >= 1.5 && t < 4.5 ? (.6 + .4 * Math.sin(t * 8)).toFixed(2) : '0');
+ };
+ scenes.push(sc);
+}
+
+{
+ const el = $('sc-cz'), r = refs(el), K = 160, L = [], R = [];
+ for (let x = 40; x <= 120; x += 4) L.push([x, 152 - 1.5 * (.5 + .5 * Math.sin(x * .21 + 1))]);
+ for (let x = 240; x <= 320; x += 4) R.push([x, 176 - 1.5 * (.5 + .5 * Math.sin(x * .19 + 2))]);
+ const seg = a => a.map(p => 'L' + p[0] + ' ' + p[1].toFixed(1)).join('');
+ r.body.setAttribute('d', 'M40 80H320' + seg(R.slice().reverse()) + 'L240 122H120' + seg(L.slice().reverse()) + 'Z');
+ const all = L.concat(R);
+ const rng = (pts, s) => { let mn = Infinity, mx = -Infinity; pts.forEach(p => { const v = p[1] - s * (p[0] - 180); if (v < mn) mn = v; if (v > mx) mx = v; }); return [mx - mn, (mx + mn) / 2]; };
+ let bs = 0, bw = Infinity;
+ for (let s = -.3; s <= .3; s += .0005) { const w = rng(all, s)[0]; if (w < bw) { bw = w; bs = s; } }
+ const cz = rng(all, bs)[1];
+ const band = (x0, x1, s, c) => { const a = c + s * (x0 - 180), b = c + s * (x1 - 180); return `<polygon class="dz" points="${x0},${(a - 4).toFixed(1)} ${x1},${(b - 4).toFixed(1)} ${x1},${(b + 4).toFixed(1)} ${x0},${(a + 4).toFixed(1)}"/><path class="ze" d="M${x0} ${(a - 4).toFixed(1)}L${x1} ${(b - 4).toFixed(1)}M${x0} ${(a + 4).toFixed(1)}L${x1} ${(b + 4).toFixed(1)}"/>`; };
+ const out = pts => runs(pts, i => Math.abs(pts[i][1] - (cz + bs * (pts[i][0] - 180))) > 4.05);
+ const sc = { key: 'cz', el, still: 1.3 };
+ sc.set = g => {
+  if (g) {
+   const cl = rng(L, 0), cr = rng(R, 0);
+   r.zz.innerHTML = band(34, 126, 0, cl[1]) + band(234, 326, 0, cr[1]);
+   r.exc.setAttribute('d', '');
+   verdict($('v-cz'), true, 'chaque face est plane à ' + fmt(Math.max(cl[0], cr[0]) / K) + ' ≤ 0,05');
+   $('r-cz').textContent = 'Mais les deux faces ne sont pas dans le même plan : le support bascule.';
+  } else {
+   r.zz.innerHTML = band(30, 330, bs, cz);
+   r.exc.setAttribute('d', out(L) + out(R));
+   verdict($('v-cz'), false, 'zone commune nécessaire ' + fmt(bw / K) + ' > 0,05');
+   $('r-cz').textContent = 'Avec CZ, une seule zone doit contenir les deux faces : le défaut est refusé.';
+  }
+ };
+ const A = Math.atan(24 / 200) * 180 / Math.PI;
+ sc.draw = t => { r.pt.setAttribute('transform', `rotate(${(-A * (.5 - .5 * Math.cos(2 * Math.PI * t / 2.6))).toFixed(2)} 240 176)`); };
+ scenes.push(sc);
+}
+
+document.querySelectorAll('.seg').forEach(gEl => {
+ const sc = scenes.find(s => s.key === gEl.dataset.s);
+ gEl.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || !sc) return;
+  gEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  sc.set(b.dataset.g === '1');
+  sc.draw(sc.t);
+ });
+});
+scenes.forEach(sc => { sc.t = RM ? sc.still : 0; sc.set(true); sc.draw(sc.t); });
+
+const io = new IntersectionObserver(es => { es.forEach(en => { const sc = scenes.find(s => s.el === en.target); if (sc) sc.vis = en.isIntersecting; }); }, { rootMargin: '60px' });
+scenes.forEach(sc => io.observe(sc.el));
+let last = 0;
+const loop = now => {
+ const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
+ last = now;
+ scenes.forEach(sc => { if (sc.vis) { sc.t += dt; sc.draw(sc.t); } });
+ requestAnimationFrame(loop);
+};
+if (!RM) requestAnimationFrame(loop);
+
+const Q = [
+ { q: 'Dans le cadre // 0,05 A, la zone de tolérance est…', o: ['deux plans parallèles à A, écartés de 0,05', 'un cylindre de Ø0,05', 'deux plans perpendiculaires à A'], a: 0, e: 'Le symbole // impose la direction : parallèle à A. Sans Ø devant la valeur, la zone est comprise entre deux plans.' },
+ { q: 'Laquelle de ces tolérances n’a jamais de référence ?', o: ['Le parallélisme', 'La planéité', 'Le battement'], a: 1, e: 'Les tolérances de forme jugent la surface toute seule : il n’y a pas de lettre dans le cadre.' },
+ { q: 'Que veut dire le Ø devant la valeur, comme dans Ø0,1 ?', o: ['La zone est un cylindre', 'On mesure un diamètre', 'La tolérance est doublée'], a: 0, e: 'Le Ø change la forme de la zone : un cylindre, ou un cercle vu de dessus, au lieu de deux plans.' },
+ { q: 'Dans le cadre de localisation Ø0,1 A B C, sur quelle référence la pièce s’appuie-t-elle en 3 points ?', o: ['A', 'B', 'C'], a: 0, e: 'La première lettre est la référence primaire : 3 points. Puis 2 points sur B et 1 point sur C.' },
+ { q: 'Un arbre décalé de 0,02 mm tourne sous un comparateur. Combien lit-il ?', o: ['0,01 mm', '0,02 mm', '0,04 mm'], a: 2, e: 'Pendant un tour, la surface passe de +0,02 à −0,02 : le comparateur lit le double du décalage.' },
+ { q: 'Une cote encadrée, comme le 30 dans un rectangle, c’est…', o: ['une cote exacte, sans tolérance à elle', 'une cote à contrôler en premier', 'une cote en pouces'], a: 0, e: 'Elle donne la position théorique exacte. La tolérance se trouve dans le cadre de localisation.' },
+ { q: 'La flèche du cadre est dans le prolongement de la ligne de cote Ø20. La tolérance porte sur…', o: ['la surface du cylindre', 'l’axe du cylindre', 'la cote Ø20 elle-même'], a: 1, e: 'Flèche alignée avec une ligne de cote : on vise l’élément dérivé, ici l’axe. Sur le contour, ce serait la surface.' },
+ { q: 'Quelle zone a le droit de tourner pour se caler sur la surface ?', o: ['Une zone de forme', 'Une zone d’orientation', 'Une zone de position'], a: 0, e: 'Sans référence, rien n’impose la direction d’une zone de forme. En orientation, la direction est fixée ; en position, tout est fixé.' },
+ { q: 'Que veut dire le E entouré écrit après Ø20 h7 ?', o: ['La cote est théoriquement exacte', 'La forme doit tenir dans la tolérance de taille', 'La tolérance est doublée'], a: 1, e: 'C’est l’exigence de l’enveloppe : l’arbre doit tenir dans un cylindre parfait de Ø20,000, son maximum de matière.' },
+ { q: 'Un trou Ø10 (+0,2/0) a une localisation Ø0,1 suivie du M entouré. Il est réalisé à Ø10,15. Quelle zone de position a-t-il ?', o: ['Ø0,1', 'Ø0,25', 'Ø0,05'], a: 1, e: 'Au maximum de matière (Ø10,0), la zone fait Ø0,1. Le trou est 0,15 plus grand : ce bonus s’ajoute, soit Ø0,25.' },
+ { q: 'Pourquoi projeter la zone (P entouré) au-dessus d’un trou taraudé ?', o: ['Pour contrôler l’axe là où le goujon traverse la pièce à monter', 'Pour agrandir la tolérance', 'Pour mesurer le filetage'], a: 0, e: 'Un petit défaut d’inclinaison dans la pièce devient un gros décalage en haut du goujon. La zone projetée le détecte avant le montage.' }
+];
+const qz = $('qz');
+let got = {};
+const score = () => { const n = Object.keys(got).length, s = Object.values(got).filter(Boolean).length; $('score').textContent = n < Q.length ? `${n} sur ${Q.length} répondues` : `Score : ${s} / ${Q.length}${s === Q.length ? ', parfait' : ''}`; };
+const render = () => { qz.innerHTML = Q.map((x, i) => `<div class="q" data-i="${i}"><p>${x.q}</p><div class="opts">${x.o.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join('')}</div><p class="expl" hidden></p></div>`).join(''); score(); };
+qz.addEventListener('click', e => {
+ const b = e.target.closest('button');
+ if (!b) return;
+ const box = b.closest('.q'), i = +box.dataset.i, j = +b.dataset.j;
+ if (i in got) return;
+ got[i] = j === Q[i].a;
+ box.querySelectorAll('button').forEach((x, k) => { x.disabled = true; if (k === Q[i].a) x.classList.add('good'); else if (x === b) x.classList.add('bad'); });
+ const ex = box.querySelector('.expl');
+ ex.textContent = (got[i] ? 'Exact. ' : 'Pas tout à fait. ') + Q[i].e;
+ ex.hidden = false;
+ score();
+});
+$('again').addEventListener('click', () => { got = {}; render(); });
+render();
+{
+ const views = [...document.querySelectorAll('.view')], tabsEl = $('tabs');
+ const last = { cours: 'cours-bases', ex: 'ex-references', quiz: 'quiz' };
+ const labels = { quiz: 'Quiz' }, gname = { cours: 'Cours', ex: 'Exemples', quiz: '' };
+ document.querySelectorAll('.st').forEach(b => { labels[b.dataset.v] = b.textContent; });
+ const show = (id, jump) => {
+  let el = id ? document.getElementById(id) : null;
+  let v = el ? (el.classList.contains('view') ? el : el.closest('.view')) : null;
+  if (!v) { v = $('cours-bases'); el = null; }
+  const g = v.dataset.g;
+  last[g] = v.id;
+  views.forEach(x => { x.hidden = x !== v; });
+  document.querySelectorAll('.mt').forEach(b => { const on = b.dataset.g === g; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('.str').forEach(rw => { rw.hidden = rw.dataset.g !== g; });
+  document.querySelectorAll('.st').forEach(b => {
+   const on = b.dataset.v === v.id;
+   b.setAttribute('aria-selected', String(on));
+   b.tabIndex = on ? 0 : -1;
+   if (on) { const rw = b.parentElement; rw.scrollLeft = b.offsetLeft - rw.offsetLeft - (rw.clientWidth - b.offsetWidth) / 2; }
+  });
+  if (el && el !== v) el.scrollIntoView({ block: 'start' });
+  else if (jump) { const top = tabsEl.getBoundingClientRect().top + scrollY; if (scrollY > top) scrollTo(0, top); }
+ };
+ const go = id => { if (location.hash === '#' + id) show(id, true); else location.hash = id; };
+ document.querySelectorAll('.mt').forEach(b => b.addEventListener('click', () => go(last[b.dataset.g])));
+ document.querySelectorAll('.st').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
+ document.querySelectorAll('[role=tablist]').forEach(tl => tl.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const bs = [...tl.querySelectorAll('[role=tab]')], i = bs.indexOf(document.activeElement);
+  if (i < 0) return;
+  const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length];
+  n.focus(); n.click(); e.preventDefault();
+ }));
+ views.forEach((v, i) => {
+  const p = views[i - 1], n = views[i + 1];
+  const lab = w => (w.dataset.g !== v.dataset.g && gname[w.dataset.g] ? gname[w.dataset.g] + ' : ' : '') + labels[w.id];
+  const nav = document.createElement('nav');
+  nav.className = 'pn';
+  nav.setAttribute('aria-label', 'Chapitres voisins');
+  nav.innerHTML = (p ? `<a href="#${p.id}">← ${lab(p)}</a>` : '') + (n ? `<a class="nx" href="#${n.id}">${lab(n)} →</a>` : '');
+  v.appendChild(nav);
+ });
+ addEventListener('hashchange', () => show(location.hash.slice(1), true));
+ show(location.hash.slice(1), false);
+}
+}
+</script>
+</body>
+</html>

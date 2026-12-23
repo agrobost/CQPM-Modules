@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courroies et chaînes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+/* VOICE    study course for a design-office trainee: precise, calm, hands-on
+   IDEA     a bureau d'études drawing set: each chapter is a planche with a live cyanotype figure
+   PICTURE  the mechanism working, white line-work on blueprint blue, coral for forces and key results
+   COLOUR   paper white + ink; cyanotype #0f4c8a bands; checker's red #d7261e on paper, coral #ff8a7a on blue
+   TYPE     Barlow Condensed for titles and readouts, Barlow for text
+   LAYOUT   sticky title and chapter strip; each planche = blueprint band (title, live figure, controls) then paper sections; phones stack title, figure, controls */
+:root{color-scheme:light dark;--paper:light-dark(#fff,#0d131d);--ink:light-dark(#111923,#e8eef5);--mute:light-dark(#4a5868,#a9b6c4);--rule:light-dark(#d6dde5,#26334a);--tint:light-dark(#eef4fb,#152238);--bp:light-dark(#0f4c8a,#0c2b4f);--bp2:light-dark(#0b3e72,#081f3b);--on:#eef5ff;--soft:rgba(238,245,255,.74);--grid:rgba(214,232,255,.12);--red:light-dark(#d7261e,#ff6a5c);--hot:#ff8a7a;--blue:light-dark(#0f4c8a,#8cbcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+.topin{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;padding:10px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.brand{font:700 21px/1.1 "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none}
+.topin span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.topin span{display:none}}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px);max-width:1240px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:46px;padding:0 12px;color:var(--mute);font:600 15.5px/1 Barlow,sans-serif;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+.tabs a:focus-visible,.btn:focus-visible,.seg button:focus-visible,.opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bp{background-color:var(--bp);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--on)}
+.bp .btn:focus-visible,.bp .seg button:focus-visible{outline-color:var(--on)}
+.hero h1,.hero h2{font-size:clamp(34px,5.2vw,52px);max-width:24ch;margin-bottom:12px}
+.lead{font-size:18px;line-height:1.5;max-width:66ch;margin-bottom:18px}
+.bp .lead{color:var(--soft)}
+.fig{position:relative;height:var(--h,360px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;margin-top:14px;padding:1px}
+.ro>div{background:var(--bp2);padding:9px 14px;outline:1px solid rgba(238,245,255,.22)}
+.ro b{display:block;font:700 26px/1.15 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro span{font-size:14px;color:var(--soft)}
+.ro .hot b{color:var(--hot)}
+.ro.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.ro.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 15.5px Barlow,sans-serif;cursor:pointer}
+.btn:hover{background:rgba(127,160,200,.16)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid currentColor;border-radius:7px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;color:inherit;font:600 15px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--bp)}
+.paper .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sls{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:4px 24px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 12px}
+.sl label{font-size:15px}
+.sl output{font:700 19px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0;cursor:pointer;color:inherit}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--trk,rgba(238,245,255,.42))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--hot)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--trk,rgba(238,245,255,.42))}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--hot)}
+input[type=range]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.paper input[type=range]{--trk:var(--rule)}
+.paper input[type=range]::-webkit-slider-thumb{border-color:var(--red)}
+.paper input[type=range]::-moz-range-thumb{border-color:var(--red)}
+select,input[type=number]{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;max-width:100%}
+input[type=number]{width:6.5em}
+option{color:#111923;background:#fff}
+.paper h2{font-size:clamp(30px,3.6vw,40px);margin:0 0 16px}
+.paper h3{font-size:clamp(23px,2.5vw,29px);margin:30px 0 10px}
+.paper h3:first-child{margin-top:0}
+.sec{border-top:1px solid var(--rule)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,48px);align-items:start}
+.g2.mid{align-items:center}
+@media(max-width:780px){.g2{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:16px 18px}
+.card h4{font-size:22px;margin:4px 0 6px}
+.card p:last-child,.key p:last-child{margin-bottom:0}
+.key{background:var(--tint);border-radius:8px;padding:16px 20px;margin:12px 0}
+.key h4{font-size:21px;margin-bottom:6px}
+.eq{background:var(--tint);border-radius:8px;padding:12px 16px;margin:10px 0 14px;font-size:19px;line-height:1.7;overflow-x:auto;white-space:nowrap}
+.eq small{display:block;white-space:normal;font-size:14.5px;line-height:1.45;color:var(--mute);margin-top:4px}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.2}
+.fr>span{padding:0 .2em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font:600 14px Barlow,sans-serif;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.smp{font-size:13.5px;color:var(--mute)}
+.bp .smp{color:var(--soft)}
+.li{padding-left:1.15em;margin:0 0 1em}
+.li li{margin:.3em 0}
+.nb{white-space:nowrap}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+.pager a{display:block;padding:12px 16px;border:1.5px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);min-height:56px}
+.pager a:hover{border-color:var(--ink)}
+.pager small{display:block;color:var(--mute);font-size:13.5px}
+.pager b{font:700 20px "Barlow Condensed",sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+.panel[hidden]{display:none}
+.s-ln{fill:none;stroke:var(--on);stroke-width:1.6}
+.s-fl{fill:rgba(238,245,255,.1);stroke:var(--on);stroke-width:1.6}
+.s-fa{fill:rgba(238,245,255,.07);stroke:rgba(238,245,255,.6);stroke-width:1.2}
+.s-hub{fill:var(--bp);stroke:var(--on);stroke-width:1.6}
+.s-tx{fill:var(--on);font:500 13.5px Barlow,sans-serif;paint-order:stroke;stroke:var(--bp);stroke-width:4px;stroke-linejoin:round}
+.s-tx.h{fill:var(--hot)}
+.s-hot{fill:none;stroke:var(--hot);stroke-width:2.2}
+.s-dim{fill:none;stroke:var(--soft);stroke-width:1}
+.p-ln{fill:none;stroke:var(--ink);stroke-width:1.6}
+.p-fa{fill:var(--tint);stroke:var(--ink);stroke-width:1.4}
+.p-red{fill:none;stroke:var(--red);stroke-width:2}
+.p-tx{fill:var(--ink);font:500 13.5px Barlow,sans-serif}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:14px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);text-align:left;flex:none;max-width:46%}.stack td:first-child{font-weight:700;text-align:left;font-size:16px}.stack td:first-child::before{display:none}}
+</style>
+<header class="top">
+ <div class="topin"><a class="brand" href="#essentiel">Courroies et chaînes</a><span>Transmissions par lien flexible, CQPM concepteur bureau d'études</span></div>
+ <nav class="tabs" aria-label="Chapitres du cours">
+  <a href="#essentiel">L'essentiel</a>
+  <a href="#courroies">Courroies</a>
+  <a href="#chaines">Chaînes</a>
+  <a href="#cinematique">Cinématique</a>
+  <a href="#efforts">Efforts</a>
+  <a href="#dimensionner">Dimensionner</a>
+  <a href="#montage">Montage</a>
+  <a href="#representer">Représenter</a>
+  <a href="#memo">Mémo et quiz</a>
+ </nav>
+</header>
+<main>
+
+<!-- ============ 1. L'ESSENTIEL ============ -->
+<section class="panel" id="essentiel" aria-label="L'essentiel">
+<style>
+#fHero{--h:390px}
+@media(max-width:700px){#fHero{--h:min(400px,104vw)}}
+.duo svg{display:block;width:100%;height:auto;max-height:130px;margin-bottom:6px}
+.voc{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:0 30px;margin:0}
+.voc div{padding:12px 0;border-top:1px solid var(--rule)}
+.voc dt{font-weight:700}
+.voc dd{margin:2px 0 0}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:0 30px}
+.uses div{padding:12px 0;border-top:1px solid var(--rule)}
+.uses b{display:block;font:700 19px "Barlow Condensed",sans-serif}
+.pick td:first-child{width:52%}
+.pick td:last-child{font-weight:600}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h1>Transmettre une rotation à distance</h1>
+  <p class="lead">Courroies et chaînes relient deux arbres éloignés par un lien sans fin enroulé sur des roues. Ici, un moteur entraîne un arbre intermédiaire par courroie trapézoïdale, et cet arbre entraîne la sortie par chaîne à rouleaux.</p>
+  <div class="fig" id="fHero"><svg role="img" aria-label="Transmission animée à deux étages : courroie trapézoïdale puis chaîne à rouleaux"></svg></div>
+  <div class="ro q4">
+   <div><span>① Moteur</span><b>1 450 tr/min</b></div>
+   <div><span>② Arbre intermédiaire (i₁ = d₂/d₁ = 2)</span><b>725 tr/min</b></div>
+   <div><span>③ Sortie (i₂ = Z₂/Z₁ = 38/15)</span><b>286 tr/min</b></div>
+   <div class="hot"><span>Rapport global i = i₁ × i₂</span><b>5,07</b></div>
+  </div>
+  <div class="ctl"><button class="btn" id="heroBtn" aria-pressed="true">Pause</button><span class="smp">Animation ralentie ; les rapports de vitesse sont exacts.</span></div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <h2>Deux principes d'entraînement</h2>
+  <div class="g2 duo">
+   <div class="card">
+    <svg viewBox="0 0 260 120" role="img" aria-label="Courroie plaquée sur une poulie : le frottement transmet l'effort">
+     <path class="p-fa" d="M18 120 A150 150 0 0 1 242 120 Z"/>
+     <path d="M14 112 A156 156 0 0 1 246 112" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+     <g class="p-red"><path d="M60 52 l22 -12 m-6 -1 6 1 -3 6"/><path d="M118 33 l26 0 m-5 -4 5 4 -5 4"/><path d="M178 40 l22 12 m-3 -6 3 6 -6 1"/></g>
+     <text class="p-tx" x="130" y="88" text-anchor="middle">frottement courroie / poulie</text>
+    </svg>
+    <h4>Par adhérence</h4>
+    <p>Courroies plates, trapézoïdales, striées, rondes. Le couple passe par frottement : il faut une <b>tension de pose</b>. Un léger glissement (≈ 1 à 2 %) rend le rapport un peu variable avec la charge.</p>
+    <p class="smp">Atout : la courroie patine en cas de blocage et amortit les à-coups.</p>
+   </div>
+   <div class="card">
+    <svg viewBox="0 0 260 120" role="img" aria-label="Dents de courroie logées dans les creux de la poulie : l'effort passe par contact">
+     <path class="p-fa" d="M10 120 V70 h22 l8 26 h26 l8 -26 h30 l8 26 h26 l8 -26 h30 l8 26 h26 l8 -26 h22 V120 Z"/>
+     <path class="p-ln" d="M10 40 h240 v18 h-10 l-6 24 h-22 l-6 -24 h-38 l-6 24 h-22 l-6 -24 h-38 l-6 24 h-22 l-6 -24 h-38 l-6 24 h-22 l-6 -24 H10 Z" fill="var(--paper)"/>
+     <path class="p-red" d="M130 56 l-16 10 m4 -7 -4 7 8 0" transform="translate(-2 4)"/>
+     <text class="p-tx" x="130" y="28" text-anchor="middle">contact dent sur dent</text>
+    </svg>
+    <h4>Par obstacle</h4>
+    <p>Courroies synchrones (crantées) et chaînes. Dents et rouleaux engrènent : <b>aucun glissement</b>, rapport exact, synchronisme possible entre arbres (distribution, axes de machine).</p>
+    <p class="smp">Contrepartie : pas de sécurité par patinage, les chocs sont transmis.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Courroie, chaîne ou engrenages ?</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Critère</th><th>Courroie (adhérence)</th><th>Courroie synchrone</th><th>Chaîne à rouleaux</th><th>Engrenages</th></tr></thead>
+   <tbody>
+    <tr><td>Rapport exact</td><td data-l="Courroie">Non, glissement 1 à 2 %</td><td data-l="Synchrone">Oui</td><td data-l="Chaîne">Oui en moyenne (effet polygonal)</td><td data-l="Engrenages">Oui</td></tr>
+    <tr><td>Entraxe</td><td data-l="Courroie">Grand, libre</td><td data-l="Synchrone">Moyen à grand</td><td data-l="Chaîne">30 à 60 pas</td><td data-l="Engrenages">Imposé par les diamètres</td></tr>
+    <tr><td>Bruit, chocs</td><td data-l="Courroie">Silencieuse, amortit</td><td data-l="Synchrone">Silencieuse</td><td data-l="Chaîne">Bruyante, vibrations</td><td data-l="Engrenages">Selon la précision</td></tr>
+    <tr><td>Lubrification</td><td data-l="Courroie">Aucune</td><td data-l="Synchrone">Aucune</td><td data-l="Chaîne">Indispensable</td><td data-l="Engrenages">Indispensable</td></tr>
+    <tr><td>Effort sur les paliers</td><td data-l="Courroie">Élevé (tension de pose)</td><td data-l="Synchrone">Modéré</td><td data-l="Chaîne">Faible</td><td data-l="Engrenages">Efforts d'engrènement</td></tr>
+    <tr><td>Rendement (ordre de grandeur)</td><td data-l="Courroie">93 à 97 %</td><td data-l="Synchrone">97 à 99 %</td><td data-l="Chaîne">97 à 99 %</td><td data-l="Engrenages">97 à 99 % par étage</td></tr>
+    <tr><td>Environnement</td><td data-l="Courroie">Craint huile et chaleur</td><td data-l="Synchrone">Craint huile et chaleur</td><td data-l="Chaîne">Supporte chaleur, humidité, poussière</td><td data-l="Engrenages">Sous carter étanche</td></tr>
+    <tr><td>Entretien</td><td data-l="Courroie">Retension, jeu complet à changer</td><td data-l="Synchrone">Faible</td><td data-l="Chaîne">Graissage, retension, allongement</td><td data-l="Engrenages">Vidanges</td></tr>
+    <tr><td>Coût</td><td data-l="Courroie">Faible</td><td data-l="Synchrone">Moyen</td><td data-l="Chaîne">Moyen</td><td data-l="Engrenages">Élevé</td></tr>
+   </tbody>
+  </table></div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Le vocabulaire à maîtriser</h2>
+  <dl class="voc">
+   <div><dt>Poulie, pignon, roue</dt><dd>Poulie pour une courroie. Pour une chaîne : le pignon est la petite roue dentée, la roue la grande.</dd></div>
+   <div><dt>Menant(e), mené(e)</dt><dd>La roue menante (motrice) entraîne le lien ; la roue menée (réceptrice) est entraînée.</dd></div>
+   <div><dt>Brin tendu, brin mou</dt><dd>Le brin tendu est tiré par la roue menante (tension T) ; le brin mou revient vers elle (tension t &lt; T).</dd></div>
+   <div><dt>Entraxe E</dt><dd>Distance entre les axes des deux arbres. On le prévoit réglable pour poser et tendre le lien.</dd></div>
+   <div><dt>Angle d'enroulement θ</dt><dd>Arc de contact du lien sur une roue. Le plus petit est sur la petite roue : c'est lui qui limite l'adhérence.</dd></div>
+   <div><dt>Diamètre primitif</dt><dd>Diamètre de calcul : ligne des câblés pour une courroie, cercle des centres des rouleaux pour une chaîne.</dd></div>
+   <div><dt>Pas p</dt><dd>Distance entre deux dents (courroie synchrone) ou entre deux axes consécutifs (chaîne).</dd></div>
+   <div><dt>Galet tendeur, galet enrouleur</dt><dd>Roue folle qui règle la tension (tendeur) ou guide le lien et augmente l'enroulement (enrouleur).</dd></div>
+   <div><dt>Tension de pose T₀</dt><dd>Tension donnée au lien à l'arrêt pour qu'il puisse transmettre le couple sans patiner.</dd></div>
+   <div><dt>Glissement g</dt><dd>Perte relative de vitesse d'une courroie à adhérence, de l'ordre de 1 à 2 % en service normal.</dd></div>
+   <div><dt>Coefficient de service</dt><dd>Majoration de la puissance selon les chocs, le type de moteur et la durée de marche journalière.</dd></div>
+   <div><dt>Rapport de transmission</dt><dd>Rapport des vitesses entre sortie et entrée. Attention aux conventions : voir l'onglet Cinématique.</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Quel lien choisir ?</h2>
+    <table class="pick">
+     <tbody>
+      <tr><td>Synchronisme, positionnement, rapport exact sans graissage</td><td>Courroie synchrone</td></tr>
+      <tr><td>Gros couple à basse vitesse, ambiance chaude, humide ou sale</td><td>Chaîne à rouleaux</td></tr>
+      <tr><td>Silence, amortissement des chocs, entretien réduit, faible coût</td><td>Courroie trapézoïdale ou striée</td></tr>
+      <tr><td>Très grande vitesse, grand entraxe</td><td>Courroie plate</td></tr>
+      <tr><td>Petite puissance, arbres non parallèles</td><td>Courroie ronde</td></tr>
+      <tr><td>Arbres proches, forte puissance, compacité</td><td>Engrenages</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div>
+    <h2>Où les rencontre-t-on ?</h2>
+    <div class="uses">
+     <div><b>Courroies trapézoïdales</b>Ventilateurs, pompes, compresseurs, broyeurs, machines-outils.</div>
+     <div><b>Courroies striées</b>Électroménager, accessoires moteur, machines compactes.</div>
+     <div><b>Courroies synchrones</b>Distribution moteur, axes linéaires, robots, imprimantes 3D, emballage.</div>
+     <div><b>Courroies plates</b>Machines textiles, convoyeurs, transmissions rapides à grand entraxe.</div>
+     <div><b>Chaînes à rouleaux</b>Convoyeurs, machines agricoles, vélos, motos, manutention.</div>
+     <div><b>Chaînes à mailles jointives</b>Mâts de chariots élévateurs, levage.</div>
+    </div>
+   </div>
+  </div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a class="nx" href="#courroies"><small>Suivant</small><b>Les courroies</b></a></nav>
+</section>
+
+<!-- ============ 2. COURROIES ============ -->
+<section class="panel" id="courroies" aria-label="Les courroies">
+<style>
+.xgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 36px;align-items:start;margin-top:8px}
+@media(max-width:820px){.xgrid{grid-template-columns:minmax(0,1fr)}}
+.xfig svg{display:block;width:100%;height:auto;max-height:420px}
+.xs{transition:opacity .35s ease,transform .45s ease}
+.xs.off{opacity:0;transform:translateY(14px);pointer-events:none}
+.xs [data-l]{transition:fill .2s,stroke .2s}
+.xs [data-l].on{stroke:var(--hot)!important;fill:rgba(255,138,122,.38)!important}
+.bd path{fill:none;stroke:var(--soft);stroke-width:1.2}
+.bd circle{fill:var(--on);transition:fill .2s}
+.bd text{fill:var(--bp);font:700 19px Barlow,sans-serif;text-anchor:middle;dominant-baseline:central}
+.bd.on circle{fill:var(--hot)}
+.lg{list-style:none;margin:14px 0 0;padding:0}
+.lg button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(238,245,255,.2);color:var(--on);font:400 15.5px/1.45 Barlow,sans-serif;padding:9px 0;cursor:pointer;min-height:44px}
+.lg button:hover i,.lg button:focus-visible i,.lg button.on i{background:var(--hot)}
+.lg i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--on);color:var(--bp);font-weight:700;font-size:14px}
+.fi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:18px 0 0;font-size:15.5px}
+.fi dt{color:var(--soft)}
+.fi dd{margin:0;font-weight:600}
+.box{border-radius:10px;padding:16px 18px}
+#fWedge{--h:290px}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+@media(max-width:700px){.pc{grid-template-columns:minmax(0,1fr)}}
+.pc h4{font-size:21px;margin-bottom:6px}
+.plus li::marker{content:"+  ";color:var(--blue);font-weight:700}
+.minus li::marker{content:"−  ";color:var(--red);font-weight:700}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Les courroies</h2>
+  <p class="lead">Un ruban d'élastomère armé de câblés. La forme de sa section décide de son adhérence, de sa vitesse et de sa compacité. Choisissez un type, puis touchez un numéro pour situer la couche.</p>
+  <div class="seg" id="xsSel" role="group" aria-label="Type de courroie">
+   <button aria-pressed="false" data-k="plate">Plate</button><button aria-pressed="true" data-k="trap">Trapézoïdale</button><button aria-pressed="false" data-k="poly">Striée</button><button aria-pressed="false" data-k="sync">Synchrone</button><button aria-pressed="false" data-k="ronde">Ronde</button>
+  </div>
+  <div class="xgrid">
+   <div class="xfig">
+    <svg viewBox="0 0 480 300" role="img" aria-label="Coupe de la courroie choisie et de sa poulie, couches numérotées">
+     <defs>
+      <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(238,245,255,.07)"/><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(238,245,255,.5)" stroke-width="1.5"/></pattern>
+      <pattern id="hx2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="rgba(238,245,255,.12)"/><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(238,245,255,.55)" stroke-width="1.2"/></pattern>
+     </defs>
+     <g class="xs off" data-k="plate">
+      <path class="s-fa" d="M30 250 Q220 214 410 250 V292 H30 Z" data-l="4"/>
+      <rect x="50" y="166" width="340" height="14" rx="3" fill="rgba(238,245,255,.24)" stroke="var(--on)" stroke-width="1.4" data-l="1"/>
+      <rect x="50" y="180" width="340" height="18" fill="url(#hx2)" stroke="var(--on)" stroke-width="1.4" data-l="2"/>
+      <rect x="50" y="198" width="340" height="34" rx="3" fill="url(#hx)" stroke="var(--on)" stroke-width="1.4" data-l="3"/>
+      <g class="bd" data-b="1"><path d="M392 172 L433 152"/><circle cx="448" cy="148" r="15"/><text x="448" y="148">1</text></g>
+      <g class="bd" data-b="2"><path d="M392 189 L433 189"/><circle cx="448" cy="189" r="15"/><text x="448" y="189">2</text></g>
+      <g class="bd" data-b="3"><path d="M392 215 L433 228"/><circle cx="448" cy="230" r="15"/><text x="448" y="230">3</text></g>
+      <g class="bd" data-b="4"><path d="M404 262 L433 270"/><circle cx="448" cy="272" r="15"/><text x="448" y="272">4</text></g>
+     </g>
+     <g class="xs" data-k="trap">
+      <path class="s-fa" d="M20 66 H119.2 L181.2 246 H258.8 L320.8 66 H420 V292 H20 Z"/>
+      <path d="M173.6 224 H266.4 L258.8 246 H181.2 Z" fill="rgba(238,245,255,.04)" stroke="var(--soft)" stroke-dasharray="4 3" data-l="5"/>
+      <path d="M125 74 H315 L300.5 116 H139.5 Z" fill="rgba(238,245,255,.18)" stroke="none" data-l="3"/>
+      <path d="M139.5 116 H300.5 L263.4 224 H176.6 Z" fill="url(#hx)" stroke="none" data-l="4"/>
+      <line x1="96" y1="100" x2="344" y2="100" class="s-dim" stroke-dasharray="8 4"/>
+      <g fill="var(--on)" stroke="var(--bp)" stroke-width="1.5" data-l="2"><circle cx="145" cy="100" r="6.5"/><circle cx="161.7" cy="100" r="6.5"/><circle cx="178.3" cy="100" r="6.5"/><circle cx="195" cy="100" r="6.5"/><circle cx="211.7" cy="100" r="6.5"/><circle cx="228.3" cy="100" r="6.5"/><circle cx="245" cy="100" r="6.5"/><circle cx="261.7" cy="100" r="6.5"/><circle cx="278.3" cy="100" r="6.5"/><circle cx="295" cy="100" r="6.5"/></g>
+      <path d="M125 74 H315 L263.4 224 H176.6 Z" fill="none" stroke="var(--on)" stroke-width="4.5" stroke-dasharray="7 3" stroke-linejoin="round" data-l="1"/>
+      <g class="bd" data-b="1"><path d="M318 78 L434 62"/><circle cx="448" cy="60" r="15"/><text x="448" y="60">1</text></g>
+      <g class="bd" data-b="2"><path d="M302 100 L433 100"/><circle cx="448" cy="100" r="15"/><text x="448" y="100">2</text></g>
+      <g class="bd" data-b="3"><path d="M150 84 L84 40"/><circle cx="72" cy="32" r="15"/><text x="72" y="32">3</text></g>
+      <g class="bd" data-b="4"><path d="M252 170 L433 176"/><circle cx="448" cy="176" r="15"/><text x="448" y="176">4</text></g>
+      <g class="bd" data-b="5"><path d="M246 236 L433 240"/><circle cx="448" cy="240" r="15"/><text x="448" y="240">5</text></g>
+     </g>
+     <g class="xs off" data-k="poly">
+      <path class="s-fa" d="M20 292 V140 H60 L73.8 178 H99.5 L113.3 140 L127.1 178 H152.9 L166.7 140 L180.5 178 H206.2 L220 140 L233.8 178 H259.5 L273.3 140 L287.1 178 H312.9 L326.7 140 L340.5 178 H366.2 L380 140 H420 V292 Z" data-l="4"/>
+      <rect x="60" y="96" width="320" height="20" fill="rgba(238,245,255,.24)" stroke="var(--on)" stroke-width="1.4" data-l="1"/>
+      <path d="M60 116 V134 L73.1 170 H100.2 L113.3 134 L126.4 170 H153.6 L166.7 134 L179.8 170 H206.9 L220 134 L233.1 170 H260.2 L273.3 134 L286.4 170 H313.6 L326.7 134 L339.8 170 H366.9 L380 134 V116 Z" fill="url(#hx)" stroke="var(--on)" stroke-width="1.4" data-l="3"/>
+      <g fill="var(--on)" stroke="var(--bp)" stroke-width="1.2" data-l="2"><circle cx="72" cy="124" r="5"/><circle cx="88" cy="124" r="5"/><circle cx="104" cy="124" r="5"/><circle cx="120" cy="124" r="5"/><circle cx="136" cy="124" r="5"/><circle cx="152" cy="124" r="5"/><circle cx="168" cy="124" r="5"/><circle cx="184" cy="124" r="5"/><circle cx="200" cy="124" r="5"/><circle cx="216" cy="124" r="5"/><circle cx="232" cy="124" r="5"/><circle cx="248" cy="124" r="5"/><circle cx="264" cy="124" r="5"/><circle cx="280" cy="124" r="5"/><circle cx="296" cy="124" r="5"/><circle cx="312" cy="124" r="5"/><circle cx="328" cy="124" r="5"/><circle cx="344" cy="124" r="5"/><circle cx="360" cy="124" r="5"/></g>
+      <g class="bd" data-b="1"><path d="M382 104 L433 92"/><circle cx="448" cy="90" r="15"/><text x="448" y="90">1</text></g>
+      <g class="bd" data-b="2"><path d="M366 124 L433 128"/><circle cx="448" cy="128" r="15"/><text x="448" y="128">2</text></g>
+      <g class="bd" data-b="3"><path d="M372 158 L433 166"/><circle cx="448" cy="166" r="15"/><text x="448" y="166">3</text></g>
+      <g class="bd" data-b="4"><path d="M410 228 L433 234"/><circle cx="448" cy="236" r="15"/><text x="448" y="236">4</text></g>
+     </g>
+     <g class="xs off" data-k="sync">
+      <path class="s-fa" d="M20 292 V142 H51 L57 174 H83 L89 142 H111 L117 174 H143 L149 142 H171 L177 174 H203 L209 142 H231 L237 174 H263 L269 142 H291 L297 174 H323 L329 142 H351 L357 174 H383 L389 142 H420 V292 Z"/>
+      <rect x="40" y="104" width="360" height="36" fill="rgba(238,245,255,.2)" stroke="var(--on)" stroke-width="1.4" data-l="1"/>
+      <path d="M53 140 L59 170 H81 L87 140 Z M113 140 L119 170 H141 L147 140 Z M173 140 L179 170 H201 L207 140 Z M233 140 L239 170 H261 L267 140 Z M293 140 L299 170 H321 L327 140 Z M353 140 L359 170 H381 L387 140 Z" fill="url(#hx)" stroke="none" data-l="3"/>
+      <path d="M40 140 H53 L59 170 H81 L87 140 H113 L119 170 H141 L147 140 H173 L179 170 H201 L207 140 H233 L239 170 H261 L267 140 H293 L299 170 H321 L327 140 H353 L359 170 H381 L387 140 H400" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-dasharray="5 3" data-l="4"/>
+      <line x1="40" y1="133" x2="400" y2="133" stroke="var(--on)" stroke-width="3.5" data-l="2"/>
+      <g data-l="5" fill="none" stroke="var(--on)" stroke-width="1.4"><path d="M130 100 V80 M190 100 V80 M136 86 H184"/><path d="M130 86 l9 -4 v8 Z M190 86 l-9 -4 v8 Z" fill="var(--on)"/></g>
+      <text x="160" y="76" fill="var(--on)" font-family="Barlow" font-style="italic" font-size="22" text-anchor="middle">p</text>
+      <g class="bd" data-b="1"><path d="M400 112 L433 106"/><circle cx="448" cy="104" r="15"/><text x="448" y="104">1</text></g>
+      <g class="bd" data-b="2"><path d="M400 133 L433 142"/><circle cx="448" cy="144" r="15"/><text x="448" y="144">2</text></g>
+      <g class="bd" data-b="3"><path d="M386 156 L433 182"/><circle cx="448" cy="184" r="15"/><text x="448" y="184">3</text></g>
+      <g class="bd" data-b="4"><path d="M372 171 L433 222"/><circle cx="448" cy="224" r="15"/><text x="448" y="224">4</text></g>
+      <g class="bd" data-b="5"><path d="M196 86 L214 86"/><circle cx="230" cy="86" r="15"/><text x="230" y="86">5</text></g>
+     </g>
+     <g class="xs off" data-k="ronde">
+      <path class="s-fa" d="M20 100 H148 A72 72 0 0 0 292 100 H420 V292 H20 Z"/>
+      <path d="M148 100 A72 72 0 0 0 292 100" fill="none" stroke="var(--on)" stroke-width="2.5" data-l="2"/>
+      <circle cx="220" cy="112" r="60" fill="url(#hx)" stroke="var(--on)" stroke-width="1.6" data-l="1"/>
+      <g class="bd" data-b="1"><path d="M272 82 L433 62"/><circle cx="448" cy="60" r="15"/><text x="448" y="60">1</text></g>
+      <g class="bd" data-b="2"><path d="M284 146 L433 196"/><circle cx="448" cy="200" r="15"/><text x="448" y="200">2</text></g>
+     </g>
+    </svg>
+   </div>
+   <div>
+    <ol class="lg" data-k="plate" hidden>
+     <li><button data-l="1"><i>1</i>Couche de dos, en tissu ou en élastomère.</button></li>
+     <li><button data-l="2"><i>2</i>Âme de traction (polyamide, polyester ou aramide) : elle reprend l'effort.</button></li>
+     <li><button data-l="3"><i>3</i>Couche de friction en élastomère, côté poulie.</button></li>
+     <li><button data-l="4"><i>4</i>Poulie bombée : le bombé centre la courroie.</button></li>
+    </ol>
+    <ol class="lg" data-k="trap">
+     <li><button data-l="1"><i>1</i>Enveloppe textile : protège la courroie et frotte sur les flancs.</button></li>
+     <li><button data-l="2"><i>2</i>Câblés de traction (polyester, aramide) : leur ligne fixe le diamètre primitif.</button></li>
+     <li><button data-l="3"><i>3</i>Gomme d'adhérence : enrobe et lie les câblés.</button></li>
+     <li><button data-l="4"><i>4</i>Gomme de compression : transmet l'effet de coin aux flancs.</button></li>
+     <li><button data-l="5"><i>5</i>Jeu en fond de gorge : la courroie ne doit jamais porter au fond.</button></li>
+    </ol>
+    <ol class="lg" data-k="poly" hidden>
+     <li><button data-l="1"><i>1</i>Dos : peut entraîner une poulie lisse (montage en serpentin).</button></li>
+     <li><button data-l="2"><i>2</i>Câblés de traction sur toute la largeur.</button></li>
+     <li><button data-l="3"><i>3</i>Nervures (stries) en V à 40° : plusieurs petits coins côte à côte.</button></li>
+     <li><button data-l="4"><i>4</i>Poulie à gorges multiples, au même profil.</button></li>
+    </ol>
+    <ol class="lg" data-k="sync" hidden>
+     <li><button data-l="1"><i>1</i>Dos en chloroprène (néoprène) ou en polyuréthane.</button></li>
+     <li><button data-l="2"><i>2</i>Câblés (fibre de verre, acier, aramide) placés sur la ligne primitive.</button></li>
+     <li><button data-l="3"><i>3</i>Dents trapézoïdales (T, AT, XL…) ou curvilignes (HTD, GT).</button></li>
+     <li><button data-l="4"><i>4</i>Tissu polyamide : protège les dents de l'usure.</button></li>
+     <li><button data-l="5"><i>5</i>Pas p : identique sur la courroie et la poulie.</button></li>
+    </ol>
+    <ol class="lg" data-k="ronde" hidden>
+     <li><button data-l="1"><i>1</i>Section pleine en polyuréthane ou en élastomère, soudable bout à bout.</button></li>
+     <li><button data-l="2"><i>2</i>Gorge semi-circulaire ou en V.</button></li>
+    </ol>
+    <dl class="fi" data-k="plate" hidden><dt>Entraînement</dt><dd>Adhérence</dd><dt>Vitesse</dt><dd>Très élevée, jusqu'à ≈ 50 m/s et plus</dd><dt>Rapport conseillé</dt><dd>≤ 5</dd><dt>Rendement</dt><dd>≈ 96 à 98 %</dd><dt>Atouts</dt><dd>Grandes vitesses, grands entraxes, arbres non parallèles possibles</dd><dt>Limites</dt><dd>Forte tension de pose, guidage par poulie bombée</dd></dl>
+    <dl class="fi" data-k="trap"><dt>Entraînement</dt><dd>Adhérence renforcée par l'effet de coin</dd><dt>Vitesse</dt><dd>≈ 30 m/s (jusqu'à ≈ 40 m/s pour des étroites)</dd><dt>Rapport conseillé</dt><dd>≤ 7 (jusqu'à 10)</dd><dt>Rendement</dt><dd>≈ 93 à 97 %</dd><dt>Atouts</dt><dd>Compacte, tension modérée, montage en jeu de plusieurs courroies</dd><dt>Limites</dt><dd>Glissement, échauffement, diamètre mini de poulie</dd></dl>
+    <dl class="fi" data-k="poly" hidden><dt>Entraînement</dt><dd>Adhérence (nervures en V)</dd><dt>Vitesse</dt><dd>Élevée</dd><dt>Rapport conseillé</dt><dd>Élevé : petites poulies admises</dd><dt>Rendement</dt><dd>≈ 97 %</dd><dt>Atouts</dt><dd>Très souple, compacte, peut travailler sur le dos</dd><dt>Limites</dt><dd>Sensible au désalignement</dd></dl>
+    <dl class="fi" data-k="sync" hidden><dt>Entraînement</dt><dd>Obstacle (engrènement)</dd><dt>Vitesse</dt><dd>Jusqu'à ≈ 40 m/s selon profil</dd><dt>Rapport conseillé</dt><dd>≤ 8 environ</dd><dt>Rendement</dt><dd>≈ 97 à 99 %</dd><dt>Atouts</dt><dd>Rapport exact, pas de graissage, faible tension</dd><dt>Limites</dt><dd>Saut de dent sur choc, flasques nécessaires, bruit à haute vitesse</dd></dl>
+    <dl class="fi" data-k="ronde" hidden><dt>Entraînement</dt><dd>Adhérence</dd><dt>Vitesse</dt><dd>Faible</dd><dt>Puissance</dt><dd>Faible</dd><dt>Atouts</dt><dd>Soudable sur place, accepte les arbres non parallèles</dd><dt>Limites</dt><dd>Petites puissances seulement</dd></dl>
+    <p class="smp" style="margin-top:12px">Valeurs en ordres de grandeur : chaque fabricant donne ses limites.</p>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <div class="g2 mid">
+   <div>
+    <h2>L'effet de coin</h2>
+    <p>Dans une gorge d'angle α, la charge radiale Q due à la tension plaque la courroie contre les deux flancs. Chaque flanc reçoit un effort normal N, et c'est lui qui produit le frottement.</p>
+    <div class="eq"><i>N</i> = <span class="fr"><span><i>Q</i></span><span>2 sin(α/2)</span></span> &nbsp;&nbsp;⇒&nbsp;&nbsp; <i>f</i>′ = <span class="fr"><span><i>f</i></span><span>sin(α/2)</span></span><small>La courroie trapézoïdale se calcule comme une courroie plate avec un coefficient apparent f′. Pour α = 38° et f = 0,3 : f′ ≈ 0,92, soit environ 3 fois plus d'adhérence.</small></div>
+    <p>La courroie a un angle de 40°, mais les gorges font 34° à 38° : en s'enroulant, la section se déforme et son angle se ferme. Plus la poulie est petite, plus la gorge est fermée.</p>
+   </div>
+   <div class="bp box">
+    <div class="fig" id="fWedge"><svg role="img" aria-label="Courroie coincée dans une gorge en V, efforts normaux sur les flancs"></svg></div>
+    <div class="sls">
+     <div class="sl"><label for="wA">Angle de gorge α</label><output id="wAo" for="wA">38°</output><input type="range" id="wA" min="20" max="60" step="1" value="38"></div>
+     <div class="sl"><label for="wF">Frottement f</label><output id="wFo" for="wF">0,30</output><input type="range" id="wF" min="0.1" max="0.5" step="0.01" value="0.3"></div>
+    </div>
+    <div class="ro">
+     <div><span>Effort par flanc N/Q</span><b id="wN">1,54</b></div>
+     <div class="hot"><span>Coefficient apparent f′</span><b id="wFp">0,92</b></div>
+     <div><span>Gain d'adhérence</span><b id="wG">× 3,07</b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Profils normalisés</h2>
+  <div class="g2">
+   <div>
+    <h3>Trapézoïdales (ISO 4184)</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Famille</th><th>Profil</th><th class="n">Largeur × hauteur (mm)</th><th class="n">Ø primitif mini (mm)</th></tr></thead>
+     <tbody>
+      <tr><td rowspan="4">Classiques</td><td>Z</td><td class="n">10 × 6</td><td class="n">50</td></tr>
+      <tr><td>A</td><td class="n">13 × 8</td><td class="n">71</td></tr>
+      <tr><td>B</td><td class="n">17 × 11</td><td class="n">125</td></tr>
+      <tr><td>C</td><td class="n">22 × 14</td><td class="n">200</td></tr>
+      <tr><td rowspan="4">Étroites</td><td>SPZ</td><td class="n">9,7 × 8</td><td class="n">63</td></tr>
+      <tr><td>SPA</td><td class="n">12,7 × 10</td><td class="n">90</td></tr>
+      <tr><td>SPB</td><td class="n">16,3 × 13</td><td class="n">140</td></tr>
+      <tr><td>SPC</td><td class="n">22 × 18</td><td class="n">224</td></tr>
+     </tbody>
+    </table></div>
+    <p class="smp">Diamètres mini usuels des catalogues. Les versions crantées XPZ, XPA, XPB, XPC (dents moulées) sont plus souples : poulies plus petites, meilleure ventilation.</p>
+    <p>À puissance égale, une étroite (SP) est plus compacte qu'une classique : c'est le choix courant en conception neuve.</p>
+   </div>
+   <div>
+    <h3>Striées (ISO 9982)</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Profil</th><th class="n">Pas des nervures (mm)</th><th>Exemples d'emploi</th></tr></thead>
+     <tbody>
+      <tr><td>PH</td><td class="n">1,60</td><td>Petits appareils</td></tr>
+      <tr><td>PJ</td><td class="n">2,34</td><td>Électroménager, outillage</td></tr>
+      <tr><td>PK</td><td class="n">3,56</td><td>Accessoires moteur</td></tr>
+      <tr><td>PL</td><td class="n">4,70</td><td>Machines industrielles</td></tr>
+      <tr><td>PM</td><td class="n">9,40</td><td>Fortes puissances</td></tr>
+     </tbody>
+    </table></div>
+    <h3>Synchrones</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Famille</th><th>Profils</th><th class="n">Pas (mm)</th></tr></thead>
+     <tbody>
+      <tr><td>Trapézoïdales en pouces (ISO 5296)</td><td>MXL, XL, L, H</td><td class="n">2,032 / 5,08 / 9,525 / 12,7</td></tr>
+      <tr><td>Trapézoïdales métriques</td><td>T2,5, T5, T10, T20</td><td class="n">2,5 / 5 / 10 / 20</td></tr>
+      <tr><td>Métriques renforcées</td><td>AT5, AT10, AT20</td><td class="n">5 / 10 / 20</td></tr>
+      <tr><td>Curvilignes (puissance)</td><td>HTD 3M, 5M, 8M, 14M</td><td class="n">3 / 5 / 8 / 14</td></tr>
+      <tr><td>Positionnement</td><td>GT2, GT3</td><td class="n">2 / 3</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Lire une désignation</h2>
+    <div class="cards" style="grid-template-columns:minmax(0,1fr)">
+     <div class="card"><h4>SPA 1250</h4><p>Profil SPA, longueur de référence (primitive) L<sub>w</sub> = 1 250 mm. Les catalogues donnent aussi la longueur extérieure : pour SPA, L<sub>ext</sub> ≈ L<sub>w</sub> + 18 mm.</p></div>
+     <div class="card"><h4>6PK1200</h4><p>Courroie striée de 6 nervures au profil PK, longueur 1 200 mm.</p></div>
+     <div class="card"><h4>HTD 8M-1600-30</h4><p>Synchrone HTD au pas de 8 mm, longueur primitive 1 600 mm (soit 200 dents), largeur 30 mm.</p></div>
+    </div>
+    <p class="smp" style="margin-top:10px">Plusieurs courroies trapézoïdales en parallèle : commander un jeu apparié (même tolérance de longueur) et toujours remplacer le jeu complet.</p>
+   </div>
+   <div>
+    <h2>Matériaux et environnement</h2>
+    <ul class="li">
+     <li><b>Élastomères</b> : chloroprène (néoprène), EPDM (meilleure tenue en température), polyuréthane (abrasion, huiles, courroies synchrones).</li>
+     <li><b>Câblés</b> : polyester (courant), aramide (très résistant, peu d'allongement), fibre de verre ou acier (synchrones).</li>
+     <li><b>Température</b> : de l'ordre de −30 °C à +80 °C selon le mélange ; vérifier au catalogue.</li>
+     <li><b>Zones ATEX</b> : courroies antistatiques (conductivité selon ISO 1813).</li>
+     <li><b>Ennemis</b> : huile, graisse, ozone, UV, chaleur, poussière abrasive.</li>
+    </ul>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Avantages et limites des courroies</h2>
+  <div class="pc">
+   <div><h4>Avantages</h4><ul class="li plus"><li>Silencieuses, elles amortissent chocs et vibrations.</li><li>Aucune lubrification, montage simple, faible coût.</li><li>Grands entraxes ; patinage de sécurité en cas de blocage (adhérence).</li><li>Arbres non parallèles possibles (plates, rondes).</li></ul></div>
+   <div><h4>Limites</h4><ul class="li minus"><li>Glissement des courroies à adhérence : rapport non rigoureux.</li><li>La tension de pose charge les roulements.</li><li>Durée de vie limitée, sensibles à la chaleur et à l'huile.</li><li>Allongement au rodage : il faut retendre.</li></ul></div>
+  </div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#essentiel"><small>Précédent</small><b>L'essentiel</b></a><a class="nx" href="#chaines"><small>Suivant</small><b>Les chaînes</b></a></nav>
+</section>
+
+<!-- ============ 3. CHAINES ============ -->
+<section class="panel" id="chaines" aria-label="Les chaînes">
+<style>
+#fChain{--h:360px}
+@media(max-width:700px){#fChain{--h:300px}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 36px;align-items:center}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid rgba(238,245,255,.2);font-size:15.5px;line-height:1.45}
+.cl i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--on);color:var(--bp);font-weight:700;font-size:14px}
+.ico{display:block;width:100%;height:56px;margin-bottom:4px}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 36px;align-items:start}
+@media(max-width:780px){.dec{grid-template-columns:minmax(0,1fr)}}
+.dname{font:700 clamp(54px,8vw,84px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.dname span{color:var(--red)}
+.dl2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}
+.dl2 dt{font-weight:700}
+.dl2 dd{margin:0}
+.ctlp{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+.ctlp label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+#fPoly{--h:300px}
+#fPoly>svg{overflow:hidden}
+#fPolyC{--h:150px;margin-top:6px}
+@media(max-width:700px){#fPoly{--h:250px}}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Les chaînes</h2>
+  <p class="lead">Une chaîne à rouleaux est une suite de maillons articulés qui engrènent sur des roues dentées : rapport exact et gros couples, au prix d'une lubrification et d'un léger effet polygonal.</p>
+  <div class="cgrid">
+   <div class="fig" id="fChain"><svg role="img" aria-label="Vue éclatée d'une chaîne à rouleaux : axes, plaques extérieures, plaques intérieures, douilles et rouleaux"></svg></div>
+   <div>
+    <ol class="cl">
+     <li><i>1</i><span><b>Axe</b> : serti dans les plaques extérieures, il pivote dans la douille.</span></li>
+     <li><i>2</i><span><b>Plaque extérieure</b> : 2 plaques et 2 axes forment le maillon extérieur.</span></li>
+     <li><i>3</i><span><b>Plaque intérieure</b> : 2 plaques et 2 douilles serties forment le maillon intérieur.</span></li>
+     <li><i>4</i><span><b>Douille</b> : l'articulation axe/douille s'use et allonge la chaîne.</span></li>
+     <li><i>5</i><span><b>Rouleau</b> : libre sur la douille, il roule sur la dent et limite l'usure.</span></li>
+    </ol>
+    <div class="ctl"><button class="btn" id="chBtn">Assembler</button><span class="smp">Maillons intérieur et extérieur alternent : le nombre de maillons doit être pair.</span></div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <h2>Les familles de chaînes</h2>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(18em,1fr))">
+   <div class="card">
+    <svg class="ico" viewBox="0 0 170 56" aria-hidden="true"><g class="p-fa"><rect x="38" y="15" width="60" height="26" rx="13"/><rect x="102" y="15" width="60" height="26" rx="13"/></g><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"><rect x="6" y="12" width="60" height="32" rx="16"/><rect x="70" y="12" width="60" height="32" rx="16"/></g><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"><circle cx="20" cy="28" r="9"/><circle cx="52" cy="28" r="9"/><circle cx="84" cy="28" r="9"/><circle cx="116" cy="28" r="9"/><circle cx="148" cy="28" r="9"/></g><g fill="var(--ink)"><circle cx="20" cy="28" r="3.5"/><circle cx="52" cy="28" r="3.5"/><circle cx="84" cy="28" r="3.5"/><circle cx="116" cy="28" r="3.5"/><circle cx="148" cy="28" r="3.5"/></g></svg>
+    <h4>À rouleaux</h4><p>La chaîne de transmission par excellence (ISO 606). Simple, double ou triple (simplex, duplex, triplex) pour augmenter la puissance.</p>
+   </div>
+   <div class="card">
+    <svg class="ico" viewBox="0 0 170 56" aria-hidden="true"><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"><path d="M8 14 H52 L60 44 H46 L36 26 L26 44 H12 Z"/><path d="M40 10 H84 L92 40 H78 L68 22 L58 40 H44 Z" opacity=".9"/><path d="M72 14 H116 L124 44 H110 L100 26 L90 44 H76 Z"/><path d="M104 10 H148 L156 40 H142 L132 22 L122 40 H108 Z" opacity=".9"/></g><g fill="var(--ink)"><circle cx="24" cy="20" r="3"/><circle cx="56" cy="17" r="3"/><circle cx="88" cy="20" r="3"/><circle cx="120" cy="17" r="3"/><circle cx="152" cy="17" r="3"/></g></svg>
+    <h4>Silencieuse (dentée)</h4><p>Plaques à profil denté qui s'emboîtent sur la roue. Plus douce et plus rapide qu'une chaîne à rouleaux : distribution, boîtes de transfert.</p>
+   </div>
+   <div class="card">
+    <svg class="ico" viewBox="0 0 170 56" aria-hidden="true"><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"><rect x="6" y="10" width="62" height="36" rx="18"/><rect x="38" y="14" width="62" height="28" rx="14" class="p-fa"/><rect x="70" y="10" width="62" height="36" rx="18"/><rect x="102" y="14" width="62" height="28" rx="14" class="p-fa"/></g><g fill="var(--ink)"><circle cx="22" cy="28" r="6"/><circle cx="54" cy="28" r="6"/><circle cx="86" cy="28" r="6"/><circle cx="118" cy="28" r="6"/><circle cx="150" cy="28" r="6"/></g></svg>
+    <h4>Galle</h4><p>Plaques et axes, sans rouleaux : la dent agit directement sur l'axe. Gros efforts à très basse vitesse : levage, vannes, portes.</p>
+   </div>
+   <div class="card">
+    <svg class="ico" viewBox="0 0 170 56" aria-hidden="true"><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"><rect x="4" y="8" width="56" height="20" rx="10"/><rect x="36" y="28" width="56" height="20" rx="10"/><rect x="68" y="8" width="56" height="20" rx="10"/><rect x="100" y="28" width="56" height="20" rx="10"/></g><g fill="var(--ink)"><circle cx="18" cy="18" r="3.5"/><circle cx="50" cy="18" r="3.5"/><circle cx="82" cy="18" r="3.5"/><circle cx="114" cy="18" r="3.5"/><circle cx="50" cy="38" r="3.5"/><circle cx="82" cy="38" r="3.5"/><circle cx="114" cy="38" r="3.5"/><circle cx="146" cy="38" r="3.5"/></g></svg>
+    <h4>À mailles jointives (Fleyer)</h4><p>Paquets de plaques entrelacées, passant sur des poulies à gorge et non sur des dents : levage, mâts de chariots élévateurs (ISO 4347).</p>
+   </div>
+   <div class="card">
+    <svg class="ico" viewBox="0 0 170 56" aria-hidden="true"><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"><rect x="10" y="22" width="76" height="24" rx="12"/><rect x="86" y="22" width="76" height="24" rx="12"/><path d="M30 22 V10 H62 V22" /><path d="M106 22 V10 H138 V22"/></g><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"><circle cx="22" cy="34" r="11"/><circle cx="86" cy="34" r="11"/><circle cx="150" cy="34" r="11"/></g></svg>
+    <h4>De manutention</h4><p>Grand pas, gros rouleaux, plaques à attaches (pattes) pour fixer godets, barreaux ou palettes : convoyeurs (ISO 1275, double pas).</p>
+   </div>
+   <div class="card">
+    <svg class="ico" viewBox="0 0 170 56" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="5"><ellipse cx="26" cy="28" rx="20" ry="11"/><ellipse cx="86" cy="28" rx="20" ry="11"/><ellipse cx="146" cy="28" rx="20" ry="11"/></g><g fill="var(--ink)"><rect x="38" y="25" width="36" height="6" rx="3"/><rect x="98" y="25" width="36" height="6" rx="3"/></g></svg>
+    <h4>À maillons ronds</h4><p>Maillons soudés : palans, élingues, convoyeurs à raclettes. Chaîne de levage, pas de transmission de puissance rotative.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Lire une désignation ISO 606</h2>
+  <div class="dec">
+   <div>
+    <div class="ctlp">
+     <div><label for="dP">Pas (code)</label><select id="dP"><option value="06">06</option><option value="08" selected>08</option><option value="10">10</option><option value="12">12</option><option value="16">16</option><option value="20">20</option><option value="24">24</option></select></div>
+     <div><label>Nombre de rangs</label><div class="seg" id="dR" role="group" aria-label="Nombre de rangs"><button aria-pressed="true" data-r="1">Simplex</button><button aria-pressed="false" data-r="2">Duplex</button><button aria-pressed="false" data-r="3">Triplex</button></div></div>
+    </div>
+    <p class="dname" id="dName" aria-live="polite">08B<span>-1</span></p>
+    <dl class="dl2" id="dExp">
+     <dt>08</dt><dd>Pas en seizièmes de pouce : 8/16″ = 12,7 mm</dd>
+     <dt>B</dt><dd>Série B, d'origine européenne. La série A, d'origine américaine (ANSI), n'est pas interchangeable.</dd>
+     <dt>-1</dt><dd>1 rang (simplex)</dd>
+    </dl>
+   </div>
+   <div>
+    <div class="scroll"><table id="isoT">
+     <thead><tr><th>Chaîne</th><th class="n">Pas p</th><th class="n">Ø rouleau</th><th class="n">Largeur int.</th><th class="n">Ø axe</th><th class="n">Rupture mini</th></tr></thead>
+     <tbody>
+      <tr data-c="06"><td>06B-1</td><td class="n">9,525</td><td class="n">6,35</td><td class="n">5,72</td><td class="n">3,28</td><td class="n">8,9 kN</td></tr>
+      <tr data-c="08"><td>08B-1</td><td class="n">12,70</td><td class="n">8,51</td><td class="n">7,75</td><td class="n">4,45</td><td class="n">17,8 kN</td></tr>
+      <tr data-c="10"><td>10B-1</td><td class="n">15,875</td><td class="n">10,16</td><td class="n">9,65</td><td class="n">5,08</td><td class="n">22,2 kN</td></tr>
+      <tr data-c="12"><td>12B-1</td><td class="n">19,05</td><td class="n">12,07</td><td class="n">11,68</td><td class="n">5,72</td><td class="n">28,9 kN</td></tr>
+      <tr data-c="16"><td>16B-1</td><td class="n">25,40</td><td class="n">15,88</td><td class="n">17,02</td><td class="n">8,28</td><td class="n">60 kN</td></tr>
+      <tr data-c="20"><td>20B-1</td><td class="n">31,75</td><td class="n">19,05</td><td class="n">19,56</td><td class="n">10,19</td><td class="n">95 kN</td></tr>
+      <tr data-c="24"><td>24B-1</td><td class="n">38,10</td><td class="n">25,40</td><td class="n">25,40</td><td class="n">14,63</td><td class="n">160 kN</td></tr>
+     </tbody>
+    </table></div>
+    <p class="smp">Cotes en mm, chaînes simplex série B (ISO 606, valeurs catalogue iwis). Duplex : rupture ≈ × 1,75 ; triplex ≈ × 2,5. Équivalence série A : 08A ≈ ANSI 40 (premier chiffre ANSI = pas en huitièmes de pouce).</p>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2 mid">
+   <div>
+    <h2>L'effet polygonal</h2>
+    <p>Sur la roue, la chaîne ne s'enroule pas en cercle mais en <b>polygone de Z côtés</b>. À vitesse de rotation constante, le brin monte et descend et sa vitesse oscille à chaque dent :</p>
+    <div class="eq"><i>V</i><sub>max</sub> = ω·<i>R</i> &nbsp;&nbsp; <i>V</i><sub>min</sub> = ω·<i>R</i>·cos(180°/<i>Z</i>) &nbsp;&nbsp; <span class="fr"><span>Δ<i>V</i></span><span><i>V</i></span></span> = 1 − cos(180°/<i>Z</i>)<small>R : rayon primitif de la roue. Conséquences : vibrations, chocs à l'engrènement, bruit, usure.</small></div>
+    <div class="scroll"><table style="max-width:420px">
+     <thead><tr><th>Dents Z</th><th class="n">9</th><th class="n">13</th><th class="n">17</th><th class="n">21</th><th class="n">25</th></tr></thead>
+     <tbody><tr><td>ΔV/V</td><td class="n">6,0 %</td><td class="n">2,9 %</td><td class="n">1,7 %</td><td class="n">1,1 %</td><td class="n">0,8 %</td></tr></tbody>
+    </table></div>
+    <p style="margin-top:12px">Pour le réduire : plus de dents au pignon, un pas plus petit (quitte à passer en duplex), une vitesse modérée.</p>
+   </div>
+   <div class="bp box">
+    <div class="fig" id="fPoly"><svg role="img" aria-label="Pignon en rotation : le brin de chaîne monte et descend à chaque dent"></svg></div>
+    <div class="fig" id="fPolyC"><svg role="img" aria-label="Vitesse du brin rapportée à la vitesse maximale, sur trois pas"></svg></div>
+    <div class="sl"><label for="pZ">Nombre de dents du pignon Z</label><output id="pZo" for="pZ">11</output><input type="range" id="pZ" min="6" max="40" step="1" value="11"></div>
+    <div class="ro"><div class="hot"><span>Variation de vitesse ΔV/V</span><b id="pDv">4,1 %</b></div><div><span>Battement du brin (pas 12,7 mm)</span><b id="pRise">0,91 mm</b></div></div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Règles de conception</h2>
+    <ul class="li">
+     <li><b>Pignon</b> : Z₁ ≥ 17 dents en général, 19 à 21 et plus dès que la vitesse augmente ; 9 à 13 dents seulement à très basse vitesse.</li>
+     <li><b>Roue</b> : Z₂ ≤ 120 environ. Sur une grande roue, une chaîne allongée monte sur les dents.</li>
+     <li><b>Impair et pair</b> : nombre de dents impair et nombre de maillons pair, pour répartir l'usure et éviter le maillon coudé.</li>
+     <li><b>Entraxe</b> : 30 à 60 pas ; rapport ≤ 6 à 7 par étage.</li>
+     <li><b>Enroulement</b> sur le pignon : au moins 120° si Z₁ ≤ 21, au moins 90° au-delà.</li>
+     <li><b>Disposition</b> : arbres horizontaux, brin tendu en haut, brin mou en bas, tendeur sur le brin mou.</li>
+     <li><b>Alignement</b> : arbres parallèles et roues dans le même plan.</li>
+    </ul>
+   </div>
+   <div>
+    <h2>Lubrification</h2>
+    <div class="scroll"><table>
+     <thead><tr><th>Mode</th><th>Principe</th><th>Domaine</th></tr></thead>
+     <tbody>
+      <tr><td>Manuelle</td><td>Burette ou pinceau, périodiquement</td><td>Très faibles vitesses</td></tr>
+      <tr><td>Goutte-à-goutte</td><td>Huileur au-dessus des articulations</td><td>Faibles vitesses</td></tr>
+      <tr><td>Bain ou disque</td><td>La chaîne, ou un disque projecteur, trempe dans l'huile du carter</td><td>Vitesses moyennes</td></tr>
+      <tr><td>Sous pression</td><td>Circulation, filtrage et refroidissement de l'huile</td><td>Grandes vitesses, fortes puissances</td></tr>
+     </tbody>
+    </table></div>
+    <p class="smp">Le mode se lit sur le diagramme du fabricant selon le pas et la vitesse. L'huile doit pénétrer entre plaques, dans les articulations.</p>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h3>Fermer une chaîne</h3>
+    <ul class="li">
+     <li><b>Maillon de raccord</b> (attache rapide) : à agrafe pour les petits pas, à goupilles ou rivé pour les gros pas.</li>
+     <li><b>Maillon coudé</b> (demi-maillon) : permet un nombre impair de maillons mais réduit la résistance d'environ 20 %. Préférer un entraxe réglable.</li>
+    </ul>
+    <h3>Usure et allongement</h3>
+    <p>L'usure des articulations axe/douille allonge la chaîne. On mesure sur n maillons, sous légère tension :</p>
+    <div class="eq">allongement (%) = <span class="fr"><span><i>L</i><sub>mesurée</sub> − <i>n</i>·<i>p</i></span><span><i>n</i>·<i>p</i></span></span> × 100<small>Limites usuelles (iwis) : 3 % pour une installation simple, ≈ 2 % en hautes performances, ≈ 1 % pour des applications spéciales.</small></div>
+    <p>Remplacer aussi les roues si les dents sont en crochet : une chaîne neuve sur des roues usées s'use très vite.</p>
+   </div>
+   <div>
+    <h3>Avantages et limites des chaînes</h3>
+    <ul class="li plus"><li>Rapport exact, aucun glissement.</li><li>Gros couples à basse vitesse, encombrement réduit.</li><li>Faible effort sur les arbres : pas de tension de pose.</li><li>Supporte chaleur, humidité, poussière ; une chaîne peut entraîner plusieurs arbres.</li></ul>
+    <ul class="li minus"><li>Lubrification et entretien obligatoires.</li><li>Bruit et vibrations (effet polygonal), vitesse limitée.</li><li>Allongement par usure : retension puis remplacement.</li><li>Arbres parallèles et alignement soigné indispensables.</li></ul>
+   </div>
+  </div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#courroies"><small>Précédent</small><b>Les courroies</b></a><a class="nx" href="#cinematique"><small>Suivant</small><b>Cinématique et géométrie</b></a></nav>
+</section>
+
+<!-- ============ 4. CINEMATIQUE ============ -->
+<section class="panel" id="cinematique" aria-label="Cinématique et géométrie">
+<style>
+#fGeo{--h:330px}
+@media(max-width:700px){#fGeo{--h:250px}}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 32px;margin-top:14px;align-items:start}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.calc .res{order:-1}}
+.calc .ro{margin-top:0}
+.lines{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(238,245,255,.22);border-radius:8px;font-size:15.5px;line-height:1.55;overflow-x:auto}
+.lines div{white-space:nowrap}
+.lines b{color:var(--hot);font-weight:600}
+.warn{color:var(--hot);font-weight:600;min-height:1.4em;margin:8px 0 0;font-size:15px}
+.chk{list-style:none;padding:0;margin:10px 0 0;font-size:15px}
+.chk li{padding:3px 0}
+.chk .ok::before{content:"✓ ";color:#8fe3a8;font-weight:700}
+.chk .ko::before{content:"✗ ";color:var(--hot);font-weight:700}
+.gfig svg{display:block;width:100%;height:auto;max-width:560px}
+details{border:1px solid var(--rule);border-radius:8px;padding:0 16px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details[open]{padding-bottom:12px}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Cinématique et géométrie</h2>
+  <p class="lead">Rapport, vitesses, longueur du lien, angle d'enroulement : réglez la transmission et suivez le calcul pas à pas.</p>
+  <div class="seg" id="gMode" role="group" aria-label="Type de lien"><button aria-pressed="true" data-m="belt">Courroie</button><button aria-pressed="false" data-m="chain">Chaîne</button></div>
+  <div class="fig" id="fGeo" style="margin-top:12px"><svg role="img" aria-label="Transmission à l'échelle avec entraxe, diamètres et angle d'enroulement"></svg></div>
+  <p class="warn" id="gWarn" aria-live="polite"></p>
+  <div class="calc">
+   <div>
+    <div class="sls" data-m="belt">
+     <div class="sl"><label for="gD1">Ø primitif menant d₁ (mm)</label><output id="gD1o" for="gD1">125</output><input type="range" id="gD1" min="40" max="400" step="1" value="125"></div>
+     <div class="sl"><label for="gD2">Ø primitif mené d₂ (mm)</label><output id="gD2o" for="gD2">190</output><input type="range" id="gD2" min="40" max="800" step="1" value="190"></div>
+     <div class="sl"><label for="gE">Entraxe E (mm)</label><output id="gEo" for="gE">450</output><input type="range" id="gE" min="100" max="2000" step="5" value="450"></div>
+     <div class="sl"><label for="gN">Vitesse n₁ (tr/min)</label><output id="gNo" for="gN">1 450</output><input type="range" id="gN" min="100" max="3600" step="10" value="1450"></div>
+    </div>
+    <div class="sls" data-m="chain" hidden>
+     <div class="sl"><label for="cP">Chaîne (pas)</label><output id="cPo" for="cP">25,4 mm</output><select id="cP"><option value="9.525">06B</option><option value="12.7">08B</option><option value="15.875">10B</option><option value="19.05">12B</option><option value="25.4" selected>16B</option><option value="31.75">20B</option><option value="38.1">24B</option></select></div>
+     <div class="sl"><label for="cZ1">Dents du pignon Z₁</label><output id="cZ1o" for="cZ1">19</output><input type="range" id="cZ1" min="9" max="40" step="1" value="19"></div>
+     <div class="sl"><label for="cZ2">Dents de la roue Z₂</label><output id="cZ2o" for="cZ2">47</output><input type="range" id="cZ2" min="9" max="120" step="1" value="47"></div>
+     <div class="sl"><label for="cE">Entraxe visé E (mm)</label><output id="cEo" for="cE">1 000</output><input type="range" id="cE" min="100" max="3000" step="5" value="1000"></div>
+     <div class="sl"><label for="cN">Vitesse n₁ (tr/min)</label><output id="cNo" for="cN">200</output><input type="range" id="cN" min="10" max="2000" step="5" value="200"></div>
+    </div>
+   </div>
+   <div class="res">
+    <div class="ro" id="gRo">
+     <div class="hot"><span>Rapport r = n₂/n₁</span><b id="gR">0,658</b></div>
+     <div><span>Vitesse de sortie n₂</span><b id="gN2">954 tr/min</b></div>
+     <div><span>Vitesse du lien V</span><b id="gV">9,49 m/s</b></div>
+     <div><span id="gLl">Longueur L</span><b id="gL">1 397 mm</b></div>
+     <div><span>Enroulement petite roue θ₁</span><b id="gT">171,7°</b></div>
+     <div><span id="gXl">Enroulement grande roue θ₂</span><b id="gX">188,3°</b></div>
+    </div>
+    <div class="lines" id="gLines" aria-live="polite"></div>
+    <ul class="chk" id="gChk"></ul>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Le rapport de transmission</h2>
+    <p>Sans glissement, le lien a la même vitesse linéaire sur les deux roues : <i>V</i> = ω₁·<i>R</i>₁ = ω₂·<i>R</i>₂. D'où :</p>
+    <div class="eq"><i>r</i> = <span class="fr"><span>ω₂</span><span>ω₁</span></span> = <span class="fr"><span><i>n</i>₂</span><span><i>n</i>₁</span></span> = <span class="fr"><span><i>d</i>₁</span><span><i>d</i>₂</span></span> = <span class="fr"><span><i>Z</i>₁</span><span><i>Z</i>₂</span></span><small>d : diamètres primitifs (courroies) ; Z : nombres de dents (chaînes, courroies synchrones).</small></div>
+    <div class="key"><h4>Attention aux conventions</h4><p>En mécanique, on note souvent r (ou k) = ω<sub>sortie</sub>/ω<sub>entrée</sub> : r &lt; 1 pour un réducteur. Les catalogues utilisent plutôt i = n₁/n₂ = d₂/d₁, supérieur à 1 pour un réducteur. Écrivez toujours la définition utilisée.</p></div>
+    <ul class="li">
+     <li><b>Glissement</b> (courroies à adhérence) : <i>n</i>₂ = <i>n</i>₁·(<i>d</i>₁/<i>d</i>₂)·(1 − <i>g</i>), avec g ≈ 1 à 2 %.</li>
+     <li><b>Sens</b> : courroie ouverte et chaîne, même sens de rotation ; courroie croisée (plate, ronde), sens inverse.</li>
+     <li><b>Plusieurs étages</b> : les rapports se multiplient, r = r₁·r₂·… (voir l'animation de L'essentiel).</li>
+    </ul>
+   </div>
+   <div>
+    <h2>La vitesse linéaire</h2>
+    <div class="eq"><i>V</i> = ω·<i>R</i> = <span class="fr"><span>π·<i>d</i>·<i>n</i></span><span>60</span></span> &nbsp;⇒&nbsp; <i>V</i> (m/s) = <span class="fr"><span><i>d</i> (mm) × <i>n</i> (tr/min)</span><span>19 100</span></span><small>Formule pratique des catalogues : 60 000/π ≈ 19 100.</small></div>
+    <div class="eq">Chaîne : <i>V</i> (m/s) = <span class="fr"><span><i>Z</i>·<i>p</i> (mm)·<i>n</i> (tr/min)</span><span>60 000</span></span><small>Vitesse moyenne : la chaîne avance de Z pas par tour.</small></div>
+    <h3>Rapports maxi par étage</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Lien</th><th class="n">Rapport conseillé</th></tr></thead>
+     <tbody><tr><td>Courroie plate</td><td class="n">≤ 5</td></tr><tr><td>Courroie trapézoïdale</td><td class="n">≤ 7 (jusqu'à 10)</td></tr><tr><td>Courroie synchrone</td><td class="n">≤ 8 environ</td></tr><tr><td>Chaîne à rouleaux</td><td class="n">≤ 6 à 7</td></tr></tbody>
+    </table></div>
+    <p class="smp">Ordres de grandeur. Au-delà, l'enroulement sur la petite roue devient trop faible : prévoir deux étages.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Géométrie d'une transmission ouverte</h2>
+  <div class="g2">
+   <div class="gfig">
+    <svg viewBox="0 0 520 262" role="img" aria-label="Deux poulies de diamètres d1 et d2 à l'entraxe E, angles d'enroulement thêta 1 et thêta 2">
+     <g class="p-fa"><circle cx="120" cy="120" r="48"/><circle cx="380" cy="120" r="88"/></g>
+     <g class="p-ln" stroke-width="3.5"><line x1="112.6" y1="72.6" x2="366.5" y2="33"/><line x1="112.6" y1="167.4" x2="366.5" y2="207"/></g>
+     <g stroke="var(--mute)" stroke-width="1" stroke-dasharray="10 3 2 3"><line x1="40" y1="120" x2="490" y2="120"/><line x1="120" y1="56" x2="120" y2="252"/><line x1="380" y1="20" x2="380" y2="252"/></g>
+     <path class="p-red" d="M110.8 179.3 A60 60 0 0 1 110.8 60.7"/>
+     <path class="p-red" d="M364.6 21.2 A100 100 0 1 1 364.6 218.8"/>
+     <g class="p-ln" stroke-width="1.2"><line x1="120" y1="244" x2="380" y2="244"/><path d="M120 244 l10 -4 v8 Z M380 244 l-10 -4 v8 Z" fill="var(--ink)"/></g>
+     <g class="p-tx" font-size="19"><text x="250" y="238" text-anchor="middle" font-style="italic">E</text><text x="54" y="126" fill="var(--red)">θ₁</text><text x="488" y="126" fill="var(--red)">θ₂</text><text x="128" y="112" font-style="italic">d₁</text><text x="388" y="112" font-style="italic">d₂</text></g>
+    </svg>
+   </div>
+   <div>
+    <div class="eq">sin γ = <span class="fr"><span><i>d</i>₂ − <i>d</i>₁</span><span>2<i>E</i></span></span> &nbsp;&nbsp; θ₁ = 180° − 2γ &nbsp;&nbsp; θ₂ = 180° + 2γ<small>γ : inclinaison des brins sur la ligne des centres. En pratique θ₁ ≈ 180° − 57,3°·(d₂ − d₁)/E.</small></div>
+    <div class="eq"><i>L</i> = 2<i>E</i>·cos γ + <span class="fr"><span>π(<i>d</i>₁ + <i>d</i>₂)</span><span>2</span></span> + γ·(<i>d</i>₂ − <i>d</i>₁)<small>Longueur primitive exacte, γ en radians.</small></div>
+    <div class="eq"><i>L</i> ≈ 2<i>E</i> + <span class="fr"><span>π(<i>d</i>₁ + <i>d</i>₂)</span><span>2</span></span> + <span class="fr"><span>(<i>d</i>₂ − <i>d</i>₁)²</span><span>4<i>E</i></span></span><small>Formule approchée des catalogues. Courroie croisée : remplacer (d₂ − d₁)² par (d₁ + d₂)².</small></div>
+    <div class="eq"><i>E</i> = <span class="fr"><span><i>b</i> + √(<i>b</i>² − 8(<i>d</i>₂ − <i>d</i>₁)²)</span><span>8</span></span> &nbsp; avec <i>b</i> = 2<i>L</i> − π(<i>d</i>₁ + <i>d</i>₂)<small>Entraxe réel une fois la longueur normalisée choisie. Plage usuelle (trapézoïdales) : 0,7(d₁ + d₂) ≤ E ≤ 2(d₁ + d₂).</small></div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Longueur d'une chaîne</h2>
+    <p>Une chaîne se compte en <b>maillons</b> (en pas), pas en millimètres :</p>
+    <div class="eq"><i>X</i> = <span class="fr"><span>2<i>E</i></span><span><i>p</i></span></span> + <span class="fr"><span><i>Z</i>₁ + <i>Z</i>₂</span><span>2</span></span> + <span class="fr"><span><i>p</i></span><span><i>E</i></span></span>·<span style="font-size:1.25em">(</span><span class="fr"><span><i>Z</i>₂ − <i>Z</i>₁</span><span>2π</span></span><span style="font-size:1.25em">)</span>²<small>On arrondit X au nombre pair le plus proche, puis on recalcule l'entraxe.</small></div>
+    <div class="eq"><i>E</i> = <span class="fr"><span><i>p</i></span><span>4</span></span>·[<i>A</i> + √(<i>A</i>² − 8·((<i>Z</i>₂ − <i>Z</i>₁)/2π)²)] &nbsp; avec <i>A</i> = <i>X</i> − <span class="fr"><span><i>Z</i>₁ + <i>Z</i>₂</span><span>2</span></span></div>
+    <div class="eq">Ø primitif d'une roue : <i>d</i> = <span class="fr"><span><i>p</i></span><span>sin(180°/<i>Z</i>)</span></span></div>
+   </div>
+   <div>
+    <h2>Exercice</h2>
+    <p>Un moteur tourne à 2 900 tr/min et doit entraîner une pompe à 1 450 tr/min par courroie SPZ. On choisit d₁ = 100 mm et un entraxe d'environ 400 mm. Calculer d₂, V, L et θ₁ (sans glissement).</p>
+    <details><summary>Voir la solution</summary>
+     <ul class="li">
+      <li>i = 2 900/1 450 = 2, donc d₂ = 2 × 100 = <b>200 mm</b>.</li>
+      <li>V = 100 × 2 900/19 100 = <b>15,2 m/s</b> (inférieure à 30 m/s).</li>
+      <li>L ≈ 2 × 400 + π × 300/2 + 100²/(4 × 400) = 800 + 471,2 + 6,3 = <b>1 277 mm</b>, puis longueur normalisée la plus proche au catalogue et entraxe recalculé.</li>
+      <li>θ₁ = 180° − 2 arcsin(100/800) = <b>165,6°</b>.</li>
+     </ul>
+    </details>
+   </div>
+  </div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#chaines"><small>Précédent</small><b>Les chaînes</b></a><a class="nx" href="#efforts"><small>Suivant</small><b>Efforts et puissance</b></a></nav>
+</section>
+
+<!-- ============ 5. EFFORTS ============ -->
+<section class="panel" id="efforts" aria-label="Efforts et puissance">
+<style>
+#fEuler{--h:360px}
+@media(max-width:700px){#fEuler{--h:300px}}
+.eg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 32px;align-items:start}
+@media(max-width:860px){.eg{grid-template-columns:minmax(0,1fr)}}
+.eg .ro{margin-top:12px}
+.inl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:10px}
+.inl label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+#fCent{--h:240px}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Efforts et puissance</h2>
+  <p class="lead">À la limite du glissement, la tension croît le long de l'arc de contact : c'est la relation d'Euler. Faites varier l'enroulement et le frottement.</p>
+  <div class="eg">
+   <div class="fig" id="fEuler"><svg role="img" aria-label="Poulie avec brin tendu T et brin mou t, la tension croît le long de l'arc d'enroulement"></svg></div>
+   <div>
+    <div class="ctl" style="margin-top:0">
+     <div class="seg" id="eType" role="group" aria-label="Type de courroie"><button aria-pressed="true" data-t="plate">Plate</button><button aria-pressed="false" data-t="trap">Trapézoïdale 38°</button></div>
+     <div class="seg" id="eRole" role="group" aria-label="Rôle de la poulie"><button aria-pressed="true" data-r="1">Menée</button><button aria-pressed="false" data-r="-1">Menante</button></div>
+    </div>
+    <div class="sls" style="margin-top:6px">
+     <div class="sl"><label for="eT">Enroulement θ</label><output id="eTo" for="eT">170°</output><input type="range" id="eT" min="30" max="210" step="1" value="170"></div>
+     <div class="sl"><label for="eF">Frottement f</label><output id="eFo" for="eF">0,30</output><input type="range" id="eF" min="0.1" max="0.6" step="0.01" value="0.3"></div>
+    </div>
+    <div class="inl"><div><label for="eP">Puissance P (kW)</label><input type="number" id="eP" min="0.1" max="500" step="0.1" value="7.5"></div><div><label for="eV">Vitesse V (m/s)</label><input type="number" id="eV" min="0.5" max="60" step="0.1" value="9.5"></div></div>
+    <div class="ro">
+     <div class="hot"><span>Rapport T/t = e<sup>f′θ</sup></span><b id="eR">2,44</b></div>
+     <div><span>Effort utile Fu = P/V</span><b id="eFu">789 N</b></div>
+     <div><span>Brin tendu T</span><b id="eTT">1 339 N</b></div>
+     <div><span>Brin mou t</span><b id="ett">550 N</b></div>
+     <div><span>Tension de pose T₀</span><b id="eT0">944 N</b></div>
+     <div><span>Effort sur l'arbre F</span><b id="eFa">1 883 N</b></div>
+    </div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Couple, puissance, vitesse</h2>
+    <div class="eq"><i>P</i> = <i>C</i>·ω &nbsp;&nbsp; ω = <span class="fr"><span>2π<i>n</i></span><span>60</span></span> &nbsp;&nbsp; <i>C</i> = (<i>T</i> − <i>t</i>)·<span class="fr"><span><i>d</i></span><span>2</span></span> &nbsp;&nbsp; <i>P</i> = (<i>T</i> − <i>t</i>)·<i>V</i><small>P en W, C en N·m, ω en rad/s, n en tr/min, T et t en N, V en m/s, d en m.</small></div>
+    <p>Seule la <b>différence de tension</b> entre les brins transmet le couple : c'est l'effort utile <i>F</i><sub>u</sub> = <i>T</i> − <i>t</i> = <i>P</i>/<i>V</i>. Exemple : 7,5 kW à 9,5 m/s donnent F<sub>u</sub> ≈ 790 N.</p>
+    <h3>Relation d'Euler-Eytelwein</h3>
+    <p>Sur un petit élément d'arc dθ, l'équilibre donne d<i>T</i> = <i>f</i>·d<i>N</i> et d<i>N</i> = <i>T</i>·dθ. En intégrant sur l'arc d'enroulement :</p>
+    <div class="eq"><span class="fr"><span><i>T</i></span><span><i>t</i></span></span> ≤ e<sup><i>f</i>·θ</sup> &nbsp;&nbsp; (trapézoïdale : <i>f</i>′ = <i>f</i>/sin(α/2) à la place de <i>f</i>)<small>θ en radians, pris sur la poulie au plus petit enroulement (en général la petite). L'égalité correspond à la limite du glissement.</small></div>
+    <p>En service normal, seule une partie de l'arc « travaille » (arc de glissement élastique) : c'est l'origine du glissement de 1 à 2 %. Les fabricants retiennent un rapport T/t prudent, de l'ordre de 5 pour une trapézoïdale enroulée à 180°.</p>
+   </div>
+   <div>
+    <h2>Tension de pose et effort sur les arbres</h2>
+    <p>À l'arrêt, les deux brins portent la tension de pose T₀. En charge, l'un se tend et l'autre se détend : <i>T</i> + <i>t</i> ≈ 2<i>T</i>₀. À la limite du glissement :</p>
+    <div class="eq"><i>T</i> = <i>F</i><sub>u</sub>·<span class="fr"><span>e<sup><i>f</i>θ</sup></span><span>e<sup><i>f</i>θ</sup> − 1</span></span> &nbsp;&nbsp; <i>t</i> = <span class="fr"><span><i>F</i><sub>u</sub></span><span>e<sup><i>f</i>θ</sup> − 1</span></span></div>
+    <div class="eq"><i>F</i><sub>arbre</sub> = √(<i>T</i>² + <i>t</i>² − 2·<i>T</i>·<i>t</i>·cos θ) ≈ <i>T</i> + <i>t</i><small>L'approximation vaut pour θ proche de 180°. Au repos : F₀ = 2·T₀·sin(θ/2).</small></div>
+    <div class="key"><h4>Conséquence en conception</h4><p>L'effort sur l'arbre vaut souvent 2 à 3 fois l'effort utile : il dimensionne les roulements. Montez la poulie au plus près du palier pour limiter le porte-à-faux, et ne tendez pas plus que nécessaire.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2 mid">
+   <div>
+    <h2>L'effet centrifuge</h2>
+    <p>En s'enroulant, chaque élément de courroie est centrifugé : il apparaît une tension supplémentaire <i>T</i><sub>c</sub> = <i>m</i>′·<i>V</i>² dans les deux brins, qui ne sert à rien et réduit l'adhérence.</p>
+    <div class="eq"><span class="fr"><span><i>T</i> − <i>m</i>′<i>V</i>²</span><span><i>t</i> − <i>m</i>′<i>V</i>²</span></span> = e<sup><i>f</i>θ</sup> &nbsp;&nbsp; <i>P</i> = (<i>T</i><sub>max</sub> − <i>m</i>′<i>V</i>²)(1 − e<sup>−<i>f</i>θ</sup>)·<i>V</i><small>m′ : masse linéique (kg/m). La puissance est maximale pour V<sub>opt</sub> = √(T<sub>max</sub>/3m′).</small></div>
+    <p>Au-delà de V<sub>opt</sub>, aller plus vite fait perdre de la puissance. En pratique, la vitesse admissible du fabricant intervient souvent avant.</p>
+   </div>
+   <div class="bp box">
+    <div class="fig" id="fCent"><svg role="img" aria-label="Puissance transmissible en fonction de la vitesse, avec maximum"></svg></div>
+    <div class="inl">
+     <div><label for="cm">Profil (masse linéique)</label><select id="cm"><option value="0.074">SPZ (0,074 kg/m)</option><option value="0.123" selected>SPA (0,123 kg/m)</option><option value="0.195">SPB (0,195 kg/m)</option><option value="0.377">SPC (0,377 kg/m)</option></select></div>
+    </div>
+    <div class="sl" style="margin-top:4px"><label for="cT">Tension maxi admise T<sub>max</sub></label><output id="cTo" for="cT">500 N</output><input type="range" id="cT" min="150" max="1500" step="10" value="500"></div>
+    <p class="smp" style="margin:4px 0 0">Masses linéiques : catalogue Michaud-Chailly. Courbe tracée pour e<sup>f′θ</sup> = 5.</p>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Et pour une chaîne ?</h2>
+    <ul class="li">
+     <li>Pas de tension de pose : le brin tendu porte <i>F</i> ≈ <i>P</i>/<i>V</i> (+ <i>m</i>′<i>V</i>², faible), le brin mou presque rien.</li>
+     <li>L'effort sur l'arbre est donc proche de F : bien plus faible qu'avec une courroie.</li>
+     <li>Coefficient de sécurité statique s = F<sub>rupture</sub>/F, souvent très élevé : le choix se fait sur les <b>diagrammes de puissance</b> (fatigue des plaques à basse vitesse, chocs des rouleaux et grippage à haute vitesse).</li>
+     <li>L'effet polygonal ajoute des efforts dynamiques : on les couvre par les coefficients de service.</li>
+    </ul>
+   </div>
+   <div>
+    <h2>Rendement</h2>
+    <div class="eq">η = <span class="fr"><span><i>P</i><sub>sortie</sub></span><span><i>P</i><sub>entrée</sub></span></span> &nbsp;&nbsp; η<sub>total</sub> = η₁ × η₂ × …</div>
+    <p>Exemple de L'essentiel : courroie (η ≈ 0,95) puis chaîne (η ≈ 0,98), soit η ≈ 0,93. Un moteur de 7,5 kW ne délivre que ≈ 7 kW en sortie.</p>
+    <details><summary>Exercice : couple moteur et efforts</summary>
+     <p>Moteur 7,5 kW à 1 450 tr/min, poulie d₁ = 125 mm, enroulement 171,7°, f′ = 0,51 (valeur prudente de catalogue).</p>
+     <ul class="li">
+      <li>ω = 2π × 1 450/60 = 151,8 rad/s, donc C = 7 500/151,8 = <b>49,4 N·m</b>.</li>
+      <li>V = 125 × 1 450/19 100 = 9,49 m/s, donc F<sub>u</sub> = 7 500/9,49 = <b>790 N</b>.</li>
+      <li>e<sup>0,51 × 3,00</sup> = 4,61, donc T = 790 × 4,61/3,61 = <b>1 009 N</b> et t = <b>219 N</b>.</li>
+      <li>F<sub>arbre</sub> = √(T² + t² − 2Tt cos 171,7°) ≈ <b>1 226 N</b>.</li>
+     </ul>
+    </details>
+   </div>
+  </div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#cinematique"><small>Précédent</small><b>Cinématique</b></a><a class="nx" href="#dimensionner"><small>Suivant</small><b>Dimensionner</b></a></nav>
+</section>
+
+<!-- ============ 6. DIMENSIONNER ============ -->
+<section class="panel" id="dimensionner" aria-label="Dimensionner une transmission">
+<style>
+.st{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 34px;align-items:start;margin-top:14px}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li{padding:14px 0;border-top:1px solid rgba(238,245,255,.22)}
+.steps h3{font-size:clamp(24px,2.6vw,30px);margin:0 0 8px}
+.steps h3 small{display:block;font:600 14px Barlow,sans-serif;color:var(--soft);margin-bottom:4px;letter-spacing:0}
+.steps p,.steps li li{font-size:16px}
+.steps .eq{background:rgba(238,245,255,.08);color:var(--on);white-space:normal}
+.steps .eq small{color:var(--soft)}
+.steps b.v{color:var(--hot)}
+.js .steps>li{display:none;border-top:0;padding-top:4px}
+.js .steps h3 small{display:none}
+.js .steps>li.cur{display:block;animation:stin .4s ease}
+@keyframes stin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.stbar{height:6px;border-radius:3px;background:rgba(238,245,255,.2);overflow:hidden;margin:4px 0 14px}
+.stbar i{display:block;height:100%;width:12.5%;background:var(--hot);transition:width .4s ease}
+.stnav{display:none;gap:10px;margin-top:12px}
+.js .stnav{display:flex}
+.dots{display:none;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.js .dots{display:flex}
+.dots button{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(238,245,255,.55);background:transparent;color:var(--on);font:700 14px Barlow,sans-serif;cursor:pointer}
+.dots button.done{background:rgba(238,245,255,.25)}
+.dots button.cur{background:var(--on);color:var(--bp);border-color:var(--on)}
+.sum{background:var(--bp2);border:1px solid rgba(238,245,255,.22);border-radius:10px;padding:16px 18px}
+.sum h3{font-size:24px;margin-bottom:8px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+.sum dt{color:var(--soft);font-size:15px}
+.sum dd{margin:0;font:700 19px/1.3 "Barlow Condensed",sans-serif;text-align:right}
+.js .sum .wait{opacity:.28;filter:blur(1.5px)}
+.sum dt,.sum dd{transition:opacity .4s,filter .4s}
+.coef td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Dimensionner sur catalogue</h2>
+  <p class="lead">La méthode des fabricants, étape par étape, sur deux cas concrets. Le résultat se construit au fil des étapes.</p>
+  <div class="seg" id="stSel" role="group" aria-label="Cas étudié"><button aria-pressed="true" data-t="belt">Courroie trapézoïdale</button><button aria-pressed="false" data-t="chain">Chaîne à rouleaux</button></div>
+  <div class="st">
+   <div>
+    <div class="dots" id="stDots" aria-label="Étapes"></div>
+    <div class="stbar" aria-hidden="true"><i id="stBar"></i></div>
+    <ol class="steps" data-t="belt">
+     <li><h3><small>Étape 1</small>Recenser les données</h3><p>Moteur asynchrone 4 pôles : <b>P = 7,5 kW</b> à <b>n₁ = 1 450 tr/min</b>. Il entraîne un ventilateur centrifuge à n₂ ≈ 950 tr/min, 24 h sur 24. Entraxe disponible : environ 450 mm.</p><div class="eq">i = n₁/n₂ = 1 450/950 = <b class="v">1,53</b></div></li>
+     <li><h3><small>Étape 2</small>Puissance de calcul</h3><p>Le coefficient de service K<sub>s</sub> majore la puissance selon la machine entraînée, le moteur et la durée de marche. Ventilateur (marche régulière), plus de 16 h par jour : K<sub>s</sub> = 1,2.</p><div class="eq">P<sub>c</sub> = K<sub>s</sub> × P = 1,2 × 7,5 = <b class="v">9,0 kW</b></div></li>
+     <li><h3><small>Étape 3</small>Choisir le profil</h3><p>Sur l'abaque du fabricant (P<sub>c</sub> en abscisse, n₁ en ordonnée), le point 9 kW ; 1 450 tr/min tombe dans la zone des courroies étroites <b class="v">SPA</b>.</p></li>
+     <li><h3><small>Étape 4</small>Choisir les diamètres</h3><p>d₁ ≥ Ø mini du profil SPA (90 mm). On prend <b class="v">d₁ = 125 mm</b> : une poulie plus grande allonge la vie de la courroie et réduit leur nombre.</p><div class="eq">d₂ = i × d₁ = 1,53 × 125 = 191 → Ø normalisé <b class="v">190 mm</b><small>n₂ = 1 450 × 125/190 = 954 tr/min (≈ 945 avec 1 % de glissement). V = 125 × 1 450/19 100 = 9,5 m/s, bien en dessous de 30 m/s.</small></div></li>
+     <li><h3><small>Étape 5</small>Longueur et entraxe</h3><div class="eq">L = 2 × 450 + π(125 + 190)/2 + 65²/(4 × 450) = <b class="v">1 397 mm</b><small>Longueur normalisée la plus proche : L<sub>w</sub> = 1 400 mm. Entraxe réel recalculé : E = 451 mm.</small></div></li>
+     <li><h3><small>Étape 6</small>Angle d'enroulement</h3><div class="eq">θ₁ = 180° − 2 arcsin(65/(2 × 451)) = <b class="v">171,7°</b><small>Le tableau du fabricant donne le coefficient d'enroulement c₁ ≈ 0,98.</small></div></li>
+     <li><h3><small>Étape 7</small>Puissance par courroie</h3><p>Le tableau du fabricant donne la puissance nominale d'une courroie SPA pour d₁ = 125 mm à 1 450 tr/min, supplément de rapport compris : <b>P<sub>N</sub> ≈ 3,6 kW</b>. Coefficient de longueur pour L<sub>w</sub> = 1 400 mm : c₃ ≈ 0,90.</p><div class="eq">P<sub>N</sub> × c₁ × c₃ = 3,6 × 0,98 × 0,90 = <b class="v">3,18 kW</b> par courroie<small>Valeurs indicatives d'un catalogue type : chaque fabricant publie ses propres tables.</small></div></li>
+     <li><h3><small>Étape 8</small>Nombre de courroies et montage</h3><div class="eq">z = P<sub>c</sub>/(P<sub>N</sub>·c₁·c₃) = 9,0/3,18 = 2,83 → <b class="v">3 courroies SPA 1400</b></div><ul class="li"><li>Jeu apparié, poulies 3 gorges Ø 125 et Ø 190.</li><li>Course de réglage : x ≥ 0,03·L<sub>w</sub> ≈ 42 mm pour tendre, y ≥ 0,015·L<sub>w</sub> ≈ 21 mm pour poser.</li><li>Tension contrôlée à la flèche ou à la fréquence (onglet Montage).</li></ul></li>
+    </ol>
+    <ol class="steps" data-t="chain" hidden>
+     <li><h3><small>Étape 1</small>Recenser les données</h3><p>Sortie de motoréducteur : <b>P = 3 kW</b> à <b>n₁ = 200 tr/min</b>. Convoyeur à chocs modérés à n₂ ≈ 80 tr/min, 16 h par jour. Entraxe disponible : environ 1 000 mm.</p><div class="eq">i = 200/80 = <b class="v">2,5</b></div></li>
+     <li><h3><small>Étape 2</small>Nombres de dents</h3><p>Pignon impair d'au moins 17 dents : <b class="v">Z₁ = 19</b>.</p><div class="eq">Z₂ = i × Z₁ = 47,5 → <b class="v">Z₂ = 47</b><small>n₂ = 200 × 19/47 = 80,9 tr/min. Z₂ reste bien sous 120.</small></div></li>
+     <li><h3><small>Étape 3</small>Puissance de calcul</h3><p>Coefficient d'application f₁ = 1,4 (machine à chocs modérés, moteur électrique). Coefficient de denture f₂ = 1 pour Z₁ = 19, référence des diagrammes.</p><div class="eq">P<sub>c</sub> = P × f₁ × f₂ = 3 × 1,4 × 1 = <b class="v">4,2 kW</b></div></li>
+     <li><h3><small>Étape 4</small>Choisir la chaîne</h3><p>Sur le diagramme de sélection (ISO 10823 ou fabricant), le point n₁ = 200 tr/min ; 4,2 kW donne une <b class="v">16B-1</b> (pas 25,4 mm). Variante plus compacte : 12B-2 en duplex (coefficient multi-rangs 1,7).</p></li>
+     <li><h3><small>Étape 5</small>Vitesse et lubrification</h3><div class="eq">V = Z₁·p·n₁/60 000 = 19 × 25,4 × 200/60 000 = <b class="v">1,61 m/s</b><small>On lit le mode de lubrification sur le diagramme du fabricant ; à cette vitesse, en général le goutte-à-goutte.</small></div></li>
+     <li><h3><small>Étape 6</small>Longueur en maillons</h3><p>E = 1 000 mm, soit 39 pas : dans la plage 30 à 60 p.</p><div class="eq">X = 2000/25,4 + 66/2 + (25,4/1000)·(28/2π)² = 112,2 → <b class="v">112 maillons</b><small>Nombre pair. Entraxe réel recalculé : E = 997 mm.</small></div></li>
+     <li><h3><small>Étape 7</small>Vérifications</h3><ul class="li"><li>Enroulement sur le pignon θ₁ = <b class="v">167°</b> (≥ 120°).</li><li>Effet polygonal : 1 − cos(180°/19) = 1,4 %.</li><li>Brin tendu : F = P/V = 3 000/1,61 = 1 865 N. Rupture 16B-1 : 60 kN, soit un coefficient de 32. Ce sont l'usure et la fatigue qui dimensionnent, pas la rupture.</li></ul></li>
+     <li><h3><small>Étape 8</small>Désigner et monter</h3><div class="eq"><b class="v">Chaîne à rouleaux 16B-1 ISO 606, 112 maillons</b><small>Avec maillon de raccord ; pignon Z19 et roue Z47 au pas 16B.</small></div><ul class="li"><li>Brin tendu en haut, tendeur sur le brin mou.</li><li>Flèche ≈ 1 à 2 % de l'entraxe, soit 10 à 20 mm.</li><li>Carter de protection et graissage prévus dès la conception.</li></ul></li>
+    </ol>
+    <div class="stnav"><button class="btn" id="stPrev">Précédent</button><button class="btn" id="stNext">Suivant</button></div>
+   </div>
+   <aside class="sum" aria-live="polite">
+    <h3>Résultat</h3>
+    <dl data-t="belt">
+     <dt data-s="2">Puissance de calcul</dt><dd data-s="2">9,0 kW</dd>
+     <dt data-s="3">Profil</dt><dd data-s="3">SPA</dd>
+     <dt data-s="4">Poulies</dt><dd data-s="4">Ø 125 / Ø 190</dd>
+     <dt data-s="5">Longueur</dt><dd data-s="5">Lw 1 400 mm</dd>
+     <dt data-s="5">Entraxe</dt><dd data-s="5">451 mm</dd>
+     <dt data-s="6">Enroulement</dt><dd data-s="6">171,7°</dd>
+     <dt data-s="8">Nombre</dt><dd data-s="8">3 courroies</dd>
+    </dl>
+    <dl data-t="chain" hidden>
+     <dt data-s="2">Dentures</dt><dd data-s="2">Z19 / Z47</dd>
+     <dt data-s="3">Puissance de calcul</dt><dd data-s="3">4,2 kW</dd>
+     <dt data-s="4">Chaîne</dt><dd data-s="4">16B-1</dd>
+     <dt data-s="5">Vitesse</dt><dd data-s="5">1,61 m/s</dd>
+     <dt data-s="6">Longueur</dt><dd data-s="6">112 maillons</dd>
+     <dt data-s="6">Entraxe</dt><dd data-s="6">997 mm</dd>
+     <dt data-s="7">Enroulement</dt><dd data-s="7">167°</dd>
+    </dl>
+    <p class="smp" style="margin:12px 0 0">Cas d'école : coefficients et puissances nominales indicatifs.</p>
+   </aside>
+  </div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <h2>Les coefficients de service</h2>
+  <div class="g2">
+   <div>
+    <h3>Courroies trapézoïdales : K<sub>s</sub></h3>
+    <div class="scroll"><table class="coef">
+     <thead><tr><th>Machine entraînée</th><th class="n">≤ 10 h/j</th><th class="n">10 à 16 h/j</th><th class="n">&gt; 16 h/j</th></tr></thead>
+     <tbody>
+      <tr><td>Marche régulière : pompes et ventilateurs centrifuges, convoyeurs légers</td><td>1,0</td><td>1,1</td><td>1,2</td></tr>
+      <tr><td>Chocs modérés : machines-outils, compresseurs rotatifs, convoyeurs chargés</td><td>1,1</td><td>1,2</td><td>1,3</td></tr>
+      <tr><td>Chocs importants : compresseurs à piston, machines textiles, broyeurs légers</td><td>1,2</td><td>1,3</td><td>1,4</td></tr>
+      <tr><td>Chocs très importants : concasseurs, broyeurs lourds</td><td>1,3</td><td>1,4</td><td>1,5</td></tr>
+     </tbody>
+    </table></div>
+    <p class="smp">Valeurs indicatives pour un moteur électrique à démarrage normal. Démarrages lourds ou fréquents : majorer selon le fabricant.</p>
+   </div>
+   <div>
+    <h3>Chaînes : coefficient d'application f₁</h3>
+    <div class="scroll"><table class="coef">
+     <thead><tr><th>Machine entraînée</th><th class="n">Moteur électrique</th><th class="n">Moteur thermique</th></tr></thead>
+     <tbody>
+      <tr><td>Marche régulière</td><td>1,0</td><td>1,1 à 1,3</td></tr>
+      <tr><td>Chocs modérés</td><td>1,4</td><td>1,5 à 1,7</td></tr>
+      <tr><td>Chocs importants</td><td>1,8</td><td>1,9 à 2,1</td></tr>
+     </tbody>
+    </table></div>
+    <ul class="li" style="margin-top:12px">
+     <li>Coefficient de denture f₂ ≈ 19/Z₁ : un petit pignon pénalise.</li>
+     <li>Plusieurs rangs : puissance × 1,7 (duplex) ou × 2,5 (triplex).</li>
+    </ul>
+    <p class="smp">Ordres de grandeur inspirés de l'ISO 10823 ; utiliser le tableau du fabricant retenu.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Vérifications avant de valider</h2>
+    <ul class="li">
+     <li>Vitesse du lien sous la limite du fabricant.</li>
+     <li>Diamètre de la petite poulie ≥ Ø mini du profil ; Z₁ ≥ 17 pour une chaîne.</li>
+     <li>Enroulement sur la petite roue ≥ 120° (sinon galet ou entraxe plus grand) ; au moins 6 dents en prise pour une courroie synchrone.</li>
+     <li>Entraxe réglable : course de pose et de tension, ou tendeur prévu.</li>
+     <li>Efforts sur les arbres reportés sur le calcul des roulements et des arbres.</li>
+     <li>Encombrement du carter, accès pour la maintenance et le graissage.</li>
+    </ul>
+   </div>
+   <div>
+    <h2>Dans la maquette numérique</h2>
+    <ul class="li">
+     <li>Télécharger les modèles 3D des fabricants (poulies, moyeux amovibles, roues, chaînes) plutôt que les redessiner.</li>
+     <li>Piloter l'entraxe par un paramètre et vérifier la course de réglage aux deux extrémités.</li>
+     <li>Utiliser la fonction courroie ou chaîne de l'assemblage pour obtenir la longueur et animer le mécanisme.</li>
+     <li>Représenter le volume du carter et l'espace de démontage du lien.</li>
+    </ul>
+   </div>
+  </div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#efforts"><small>Précédent</small><b>Efforts et puissance</b></a><a class="nx" href="#montage"><small>Suivant</small><b>Montage et maintenance</b></a></nav>
+</section>
+
+<!-- ============ 7. MONTAGE ============ -->
+<section class="panel" id="montage" aria-label="Montage et maintenance">
+<style>
+#fTens{--h:330px}
+@media(max-width:700px){#fTens{--h:250px}}
+.cap{min-height:4.8em;margin:12px 0 0;max-width:80ch}
+.cap[hidden]{display:none}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.mini{grid-template-columns:minmax(0,1fr)}}
+.mini figure{margin:0}
+.mini svg{display:block;width:100%;height:auto}
+.mini figcaption{font-size:14.5px;color:var(--mute);margin-top:4px}
+.fq{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:8px 0}
+.fq label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.fq output{font:700 28px "Barlow Condensed",sans-serif;color:var(--red)}
+.diag td:first-child{font-weight:600}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Tendre, aligner, entretenir</h2>
+  <p class="lead">Un lien bien choisi mais mal monté s'use en quelques semaines. Comparez les façons de tendre une transmission.</p>
+  <div class="seg" id="tMode" role="group" aria-label="Solution de tension"><button aria-pressed="true" data-m="rails">Entraxe réglable</button><button aria-pressed="false" data-m="gi">Galet intérieur</button><button aria-pressed="false" data-m="ge">Galet extérieur</button><button aria-pressed="false" data-m="ch">Tendeur de chaîne</button></div>
+  <div class="fig" id="fTens" style="margin-top:12px"><svg role="img" aria-label="Transmission montrant la solution de tension choisie"></svg></div>
+  <p class="cap" data-m="rails">Le moteur coulisse sur des glissières : la vis de réglage augmente l'entraxe et supprime le mou. C'est la solution la plus simple, à prévoir dès la conception avec ses courses de pose et de tension.</p>
+  <p class="cap" data-m="gi" hidden>Courroie trapézoïdale ou synchrone : galet à l'intérieur, sur le brin mou, près de la grande poulie. Il réduit à peine l'enroulement sur la petite poulie et ne fait pas fléchir la courroie à l'envers. Galet à gorge (trapézoïdale) ou denté (synchrone).</p>
+  <p class="cap" data-m="ge" hidden>Courroie plate : galet à l'extérieur, sur le brin mou, près de la petite poulie. Il augmente l'enroulement θ₁ mais impose une contre-flexion qui fatigue la courroie : déconseillé pour les trapézoïdales.</p>
+  <p class="cap" data-m="ch" hidden>Chaîne : tendeur (pignon, patin ou rail) toujours sur le brin mou. Brin tendu en haut, brin mou en bas ; flèche d'environ 1 à 2 % de l'entraxe. Sur un petit pignon (Z ≤ 21), garder au moins 120° d'enroulement.</p>
+  <div class="ctl"><button class="btn" id="tBtn">Détendre</button><span class="smp">Brin tendu en haut, brin mou en bas : le tendeur agit toujours sur le brin mou.</span></div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Poser une transmission</h2>
+    <ol class="li">
+     <li>Consigner la machine (arrêt, sectionneur ouvert et cadenassé), puis déposer le carter.</li>
+     <li>Réduire l'entraxe pour poser le lien sans forcer : jamais de levier ni de tournevis sur les flancs.</li>
+     <li>Contrôler les poulies et les roues : gorges usées, dents en crochet, propreté.</li>
+     <li>Aligner les arbres (parallèles) et les roues (dans le même plan) à la règle ou au laser.</li>
+     <li>Tendre à la valeur du fabricant et contrôler.</li>
+     <li>Tourner à la main, remonter le carter, faire un essai ; retendre une courroie neuve après quelques heures de rodage.</li>
+    </ol>
+   </div>
+   <div>
+    <h2>Aligner</h2>
+    <div class="mini">
+     <figure>
+      <svg viewBox="0 0 240 130" role="img" aria-label="Vue de dessus : deux poulies décalées latéralement">
+       <g class="p-fa"><rect x="34" y="20" width="22" height="90" rx="3"/><rect x="180" y="34" width="22" height="90" rx="3"/></g>
+       <g class="p-ln" stroke-width="1.2" stroke-dasharray="6 4"><line x1="20" y1="65" x2="220" y2="65"/></g>
+       <line x1="10" y1="20" x2="230" y2="20" class="p-red"/>
+       <text class="p-tx" x="120" y="14" text-anchor="middle">règle</text>
+       <path class="p-red" d="M214 20 v14 m-4 -10 4 -4 4 4 m-8 6 4 4 4 -4"/>
+      </svg>
+      <figcaption>Décalage : les poulies ne sont pas dans le même plan.</figcaption>
+     </figure>
+     <figure>
+      <svg viewBox="0 0 240 130" role="img" aria-label="Vue de dessus : une poulie inclinée par rapport à l'autre">
+       <g class="p-fa"><rect x="34" y="20" width="22" height="90" rx="3"/><rect x="180" y="20" width="22" height="90" rx="3" transform="rotate(8 191 65)"/></g>
+       <line x1="10" y1="20" x2="230" y2="20" class="p-red"/>
+       <path class="p-red" d="M200 20 A40 40 0 0 1 206 26" stroke-width="1.6"/>
+       <text class="p-tx" x="120" y="14" text-anchor="middle">règle</text>
+      </svg>
+      <figcaption>Défaut angulaire : les arbres ne sont pas parallèles.</figcaption>
+     </figure>
+    </div>
+    <p style="margin-top:12px">Tolérances indicatives : environ 0,5° pour les trapézoïdales, plus serré (≈ 0,25°) pour les synchrones et les striées. Une chaîne désalignée use les flancs des plaques et des dents.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Contrôler la tension</h2>
+    <h3>Méthode de la flèche</h3>
+    <p>On applique au milieu du brin la force d'essai donnée par le catalogue : la flèche doit valoir environ <b>16 mm par mètre de brin</b> (1,6 mm pour 100 mm).</p>
+    <h3>Méthode de la fréquence</h3>
+    <p>Un tensiomètre acoustique mesure la fréquence de vibration du brin, liée à la tension :</p>
+    <div class="eq"><i>f</i> = <span class="fr"><span>1</span><span>2<i>l</i></span></span>·√(<i>T</i>/<i>m</i>′) &nbsp;⇔&nbsp; <i>T</i> = 4·<i>m</i>′·<i>l</i>²·<i>f</i>²<small>l : longueur libre du brin (m), m′ : masse linéique (kg/m), f en Hz, T en N.</small></div>
+    <div class="fq">
+     <div><label for="fl">Brin libre l (mm)</label><input type="number" id="fl" min="50" max="5000" step="10" value="450"></div>
+     <div><label for="fm">Profil</label><select id="fm"><option value="0.074">SPZ</option><option value="0.123" selected>SPA</option><option value="0.195">SPB</option><option value="0.377">SPC</option></select></div>
+     <div><label for="ff">Fréquence mesurée (Hz)</label><input type="number" id="ff" min="5" max="500" step="1" value="70"></div>
+     <div><label for="fT">Tension du brin</label><output id="fT" for="fl fm ff">488 N</output></div>
+    </div>
+    <h3>Chaînes</h3>
+    <p>Flèche du brin mou d'environ 1 à 2 % de l'entraxe pour une transmission horizontale. Des traces de frottement sur les rouleaux signalent une tension excessive (iwis).</p>
+   </div>
+   <div>
+    <h2>Sécurité</h2>
+    <ul class="li">
+     <li><b>Carter obligatoire</b> : les éléments mobiles de transmission doivent être protégés par un protecteur fixe ou mobile verrouillé (directive Machines 2006/42/CE, annexe I, § 1.3.8.1 ; règlement (UE) 2023/1230 applicable à partir du 20 janvier 2027).</li>
+     <li><b>Consignation</b> avant toute intervention, même pour un simple contrôle de tension.</li>
+     <li><b>Carter ventilé</b> pour les courroies, avec trappe de visite si possible.</li>
+     <li><b>Atmosphères explosives</b> : courroies antistatiques et dissipation des charges.</li>
+    </ul>
+    <div class="key"><h4>Remplacement</h4><p>Courroies trapézoïdales en parallèle : toujours changer le jeu complet. Chaîne allongée : changer aussi le pignon, souvent la roue.</p></div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Diagnostiquer une défaillance</h2>
+  <h3>Courroies</h3>
+  <div class="scroll"><table class="stack diag">
+   <thead><tr><th>Symptôme</th><th>Causes probables</th><th>Remède</th></tr></thead>
+   <tbody>
+    <tr><td>Patinage, sifflement au démarrage</td><td data-l="Causes">Tension insuffisante, surcharge, courroies ou gorges usées, huile</td><td data-l="Remède">Retendre, vérifier la puissance, changer le jeu, nettoyer</td></tr>
+    <tr><td>Usure rapide des flancs</td><td data-l="Causes">Désalignement, gorges usées, poulie trop petite</td><td data-l="Remède">Aligner, changer les poulies, respecter le Ø mini</td></tr>
+    <tr><td>Courroie retournée dans la gorge</td><td data-l="Causes">Désalignement, vibrations, gorge usée, corps étranger</td><td data-l="Remède">Aligner, contrôler les gorges, courroie jumelée</td></tr>
+    <tr><td>Craquelures à la base</td><td data-l="Causes">Poulie trop petite, chaleur, vieillissement, contre-flexion</td><td data-l="Remède">Augmenter les diamètres, ventiler, supprimer le galet extérieur</td></tr>
+    <tr><td>Courroies d'un jeu inégalement tendues</td><td data-l="Causes">Courroies de lots différents, gorges inégalement usées</td><td data-l="Remède">Remplacer tout le jeu apparié</td></tr>
+    <tr><td>Synchrone : dents cisaillées, saut de dent</td><td data-l="Causes">Surcharge, choc, tension faible, moins de 6 dents en prise</td><td data-l="Remède">Revoir le dimensionnement, retendre, augmenter l'enroulement</td></tr>
+    <tr><td>Synchrone : usure d'un bord</td><td data-l="Causes">Désalignement, flasque déformé</td><td data-l="Remède">Aligner, contrôler les flasques</td></tr>
+   </tbody>
+  </table></div>
+  <h3>Chaînes</h3>
+  <div class="scroll"><table class="stack diag">
+   <thead><tr><th>Symptôme</th><th>Causes probables</th><th>Remède</th></tr></thead>
+   <tbody>
+    <tr><td>Allongement rapide</td><td data-l="Causes">Lubrification insuffisante, surcharge, abrasifs</td><td data-l="Remède">Améliorer la lubrification, protéger, revoir le choix</td></tr>
+    <tr><td>Bruit, claquements</td><td data-l="Causes">Flèche trop forte ou trop faible, roues usées, désalignement</td><td data-l="Remède">Régler la flèche, changer les roues, aligner</td></tr>
+    <tr><td>Dents en crochet</td><td data-l="Causes">Chaîne trop allongée, roues usées</td><td data-l="Remède">Remplacer chaîne et roues ensemble</td></tr>
+    <tr><td>Traces de frottement sur les rouleaux</td><td data-l="Causes">Tension excessive</td><td data-l="Remède">Détendre à la flèche conseillée</td></tr>
+    <tr><td>Articulations raides, rouille</td><td data-l="Causes">Humidité, absence de lubrifiant</td><td data-l="Remède">Lubrifier, chaîne inox ou traitée</td></tr>
+    <tr><td>Usure latérale des plaques et des dents</td><td data-l="Causes">Désalignement des roues</td><td data-l="Remède">Aligner arbres et roues</td></tr>
+   </tbody>
+  </table></div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#dimensionner"><small>Précédent</small><b>Dimensionner</b></a><a class="nx" href="#representer"><small>Suivant</small><b>Représenter et désigner</b></a></nav>
+</section>
+
+<!-- ============ 8. REPRESENTER ============ -->
+<section class="panel" id="representer" aria-label="Représenter et désigner">
+<style>
+.plw{overflow-x:auto;margin-top:12px;border:1px solid rgba(238,245,255,.28);border-radius:6px}
+.plw svg{display:block;width:100%;max-width:880px;min-width:600px;height:auto;margin:0 auto}
+.pl{display:none}
+.pl.cur{display:inline}
+.dr{fill:none;stroke:var(--on);stroke-width:1.8}
+.dr.th{stroke-width:2.8}
+.dr.fn{stroke-width:1}
+.dr.ax{stroke-width:1;stroke-dasharray:14 3 2 3}
+.ptx{fill:var(--on);font:500 16px Barlow,sans-serif}
+.ptx.h{fill:var(--hot)}
+.ptx.it{font-style:italic}
+.hl2{stroke:var(--hot)}
+.cart rect{fill:none;stroke:var(--on);stroke-width:1.4}
+.plt .ptx,.plt .cart{transition:opacity .6s ease .9s}
+.plt.pre .ptx,.plt.pre .cart{opacity:0}
+.gr td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Représenter et désigner</h2>
+  <p class="lead">Du croquis d'implantation au dessin de définition : ce que le bureau d'études trace et cote pour une transmission par lien flexible.</p>
+  <div class="seg" id="plSel" role="group" aria-label="Planche affichée"><button aria-pressed="true" data-p="0">Épure d'implantation</button><button aria-pressed="false" data-p="1">Roue pour chaîne</button><button aria-pressed="false" data-p="2">Gorges de poulie</button></div>
+  <div class="plw">
+   <svg viewBox="0 0 640 360" role="img" aria-label="Planche de dessin technique : épure, roue pour chaîne ou gorges de poulie">
+    <defs><pattern id="hc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(238,245,255,.6)" stroke-width="1.1"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="var(--on)"/></marker></defs>
+    <rect x="8" y="8" width="624" height="344" class="dr fn"/>
+    <g class="pl plt cur" data-p="0">
+     <line class="dr ax" x1="30" y1="190" x2="610" y2="190"/>
+     <line class="dr ax" x1="100" y1="130" x2="100" y2="250"/><line class="dr ax" x1="290" y1="90" x2="290" y2="290"/><line class="dr ax" x1="520" y1="90" x2="520" y2="290"/>
+     <circle class="dr" cx="100" cy="190" r="38"/>
+     <circle class="dr" cx="290" cy="190" r="76"/>
+     <circle class="dr fn" cx="290" cy="190" r="34" stroke-dasharray="14 3 2 3"/>
+     <circle class="dr fn" cx="520" cy="190" r="86" stroke-dasharray="14 3 2 3"/>
+     <path class="dr th" d="M92.4 152.8 L274.8 115.5 M92.4 227.2 L274.8 264.5"/>
+     <path class="dr th hl2" d="M282.3 156.9 L500.6 106.2 M282.3 223.1 L500.6 273.8"/>
+     <path class="dr fn" d="M100 312 H290 M290 312 H520" marker-start="url(#ar)" marker-end="url(#ar)"/>
+     <path class="dr fn" d="M100 255 V318 M290 270 V318 M520 280 V318"/>
+     <text class="ptx" x="92" y="270" text-anchor="end">Moteur</text>
+     <text class="ptx it" x="186" y="306">E₁</text><text class="ptx it" x="396" y="306">E₂</text>
+     <text class="ptx" x="106" y="180">d₁</text><text class="ptx" x="300" y="104">d₂</text>
+     <text class="ptx h" x="332" y="182">Z₁</text><text class="ptx h" x="560" y="130">Z₂</text>
+     <text class="ptx" x="150" y="122">courroie</text><text class="ptx h" x="384" y="114">chaîne</text>
+     <g class="cart"><rect x="470" y="22" width="150" height="46"/><text class="ptx" x="480" y="42">Épure, vue suivant</text><text class="ptx" x="480" y="60">les axes</text></g>
+    </g>
+    <g class="pl plt pre" data-p="1">
+     <line class="dr ax" x1="40" y1="180" x2="330" y2="180"/><line class="dr ax" x1="185" y1="40" x2="185" y2="320"/>
+     <circle class="dr th" cx="185" cy="180" r="122"/>
+     <circle class="dr ax" cx="185" cy="180" r="112"/>
+     <circle class="dr th" cx="185" cy="180" r="40"/>
+     <circle class="dr" cx="185" cy="180" r="56"/>
+     <path class="dr th" d="M178 140.6 V129 H192 V140.6"/>
+     <line class="dr ax" x1="340" y1="180" x2="480" y2="180"/>
+     <path class="dr th" d="M380 58 H396 L400 62 V298 L396 302 H380 L376 298 V62 Z"/>
+     <path class="dr th" d="M360 124 H376 M400 124 H416 V236 H400 M376 236 H360 V124"/>
+     <path class="dr fn" d="M360 140 H416 M360 220 H416 M360 129 H416" stroke-dasharray="6 3"/>
+     <path class="dr ax" d="M370 68 H406 M370 292 H406"/>
+     <path class="dr fn" d="M406 58 H470 M406 302 H470"/>
+     <path class="dr fn" d="M462 58 V302" marker-start="url(#ar)" marker-end="url(#ar)"/>
+     <text class="ptx" x="468" y="186">Ø a</text>
+     <path class="dr fn" d="M70 40 L110 97"/><text class="ptx" x="22" y="34">Ø primitif, trait mixte fin</text>
+     <path class="dr fn" d="M282 306 L271 266"/><text class="ptx" x="232" y="322">Ø tête, trait fort</text>
+     <text class="ptx" x="352" y="342">Pas de dents dessinées</text>
+     <g class="cart"><rect x="490" y="22" width="140" height="74"/><text class="ptx" x="500" y="42">Z = 19</text><text class="ptx" x="500" y="62">Chaîne 08B-1</text><text class="ptx" x="500" y="82">Ø primitif 77,16</text></g>
+    </g>
+    <g class="pl plt pre" data-p="2">
+     <path d="M92 131 H106.2 L125.2 186 H138.8 L157.8 131 H166.2 L185.2 186 H198.8 L217.8 131 H232 V230 H178 V300 H146 V230 H92 Z" fill="url(#hc)" stroke="none"/>
+     <path class="dr th" d="M92 131 H106.2 L125.2 186 H138.8 L157.8 131 H166.2 L185.2 186 H198.8 L217.8 131 H232 V230 H178 V300 H146 V230 H92 Z"/>
+     <line class="dr ax" x1="132" y1="74" x2="132" y2="250"/><line class="dr ax" x1="192" y1="74" x2="192" y2="250"/>
+     <line class="dr fn" x1="70" y1="142" x2="240" y2="142" stroke-dasharray="6 4"/>
+     <path class="dr th hl2" d="M110 142 H154"/>
+     <path class="dr fn" d="M132 84 H192" marker-start="url(#ar)" marker-end="url(#ar)"/>
+     <path class="dr fn" d="M92 126 V96"/><path class="dr fn" d="M92 104 H132" marker-start="url(#ar)" marker-end="url(#ar)"/>
+     <path class="dr fn hl2" d="M119 168.2 A40 40 0 0 1 145 168.2"/>
+     <text class="ptx it" x="158" y="78">e</text><text class="ptx it" x="106" y="98">f</text>
+     <text class="ptx h" x="127" y="160">α</text>
+     <text class="ptx it" x="244" y="146">ligne primitive (Ø d<tspan font-size="11" dy="3">d</tspan><tspan dy="-3">)</tspan></text>
+     <path class="dr fn" d="M154 142 L300 186"/><text class="ptx it" x="304" y="192">b<tspan font-size="11" dy="3">w</tspan><tspan dy="-3"> : largeur primitive</tspan></text>
+     <text class="ptx" x="304" y="236">Fond de gorge : jeu sous la courroie</text><path class="dr fn" d="M199 186 L300 232"/>
+     <g class="cart"><rect x="400" y="22" width="220" height="74"/><text class="ptx" x="410" y="42">SPA : bw 11, e 15, f 10</text><text class="ptx" x="410" y="62">α = 34° si Ø ≤ 118</text><text class="ptx" x="410" y="82">α = 38° au-delà</text></g>
+    </g>
+   </svg>
+  </div>
+  <p class="smp" style="margin-top:8px">Sur téléphone, faites glisser la planche horizontalement.</p>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Schéma et épure</h2>
+    <p>Dans un schéma, une transmission par lien flexible se réduit aux <b>cercles primitifs</b> des roues et aux <b>brins</b> tangents. La norme NF EN ISO 3952-4 (symboles des mécanismes divers) précise les symboles qui distinguent les types de courroies et de chaînes : reportez-vous à la planche de votre guide du dessinateur.</p>
+    <p>Avant la CAO, l'<b>épure d'implantation</b> place les axes, les cercles primitifs, vérifie entraxes, enroulements et passages entre pièces, et réserve la place du carter et des réglages.</p>
+    <h3>Dessin de définition d'une roue pour chaîne</h3>
+    <ul class="li">
+     <li>ISO 2203 : la roue est dessinée comme une pièce pleine, <b>sans dents</b>, avec la surface primitive en <b>trait mixte fin</b>.</li>
+     <li>Un tableau donne les caractéristiques de denture : Z, pas, chaîne associée (ISO 606), Ø primitif.</li>
+     <li>Coter l'alésage et sa tolérance (H7), la rainure de clavette, la largeur de denture, les chanfreins ; préciser matériau et traitement (dents trempées).</li>
+    </ul>
+   </div>
+   <div>
+    <h2>Gorges des poulies trapézoïdales</h2>
+    <div class="scroll"><table class="gr">
+     <thead><tr><th>Profil</th><th class="n">b<sub>w</sub></th><th class="n">e</th><th class="n">f</th><th class="n">α = 34° si Ø<sub>d</sub> ≤</th><th class="n">α = 38° si Ø<sub>d</sub> &gt;</th></tr></thead>
+     <tbody>
+      <tr><td>SPZ</td><td>8,5</td><td>12</td><td>8</td><td>80</td><td>80</td></tr>
+      <tr><td>SPA</td><td>11</td><td>15</td><td>10</td><td>118</td><td>118</td></tr>
+      <tr><td>SPB</td><td>14</td><td>19</td><td>12,5</td><td>190</td><td>190</td></tr>
+      <tr><td>SPC</td><td>19</td><td>25,5</td><td>17</td><td>315</td><td>315</td></tr>
+     </tbody>
+    </table></div>
+    <p class="smp">Cotes en mm (ISO 4183) : b<sub>w</sub> largeur primitive, e pas entre gorges, f distance de l'axe de la première gorge à la face. Vérifier les tolérances au catalogue.</p>
+    <ul class="li">
+     <li>Préciser la qualité d'équilibrage (G 6,3 courant, ISO 21940-11) et l'état de surface des flancs.</li>
+     <li>Poulie synchrone : nombre de dents, profil, pas, flasques.</li>
+     <li>Fixation : clavette et vis de pression, ou moyeu amovible à douille conique (type Taper-Lock), plus simple à monter et à démonter.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <h2>Désigner dans la nomenclature</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Élément</th><th>Désignation type</th><th>Référence</th></tr></thead>
+   <tbody>
+    <tr><td>Courroies trapézoïdales</td><td data-l="Désignation">3 courroies SPA 1400, jeu apparié</td><td data-l="Référence">ISO 4184</td></tr>
+    <tr><td>Poulie</td><td data-l="Désignation">Poulie SPA 3 gorges, Ø primitif 125, moyeu amovible conique</td><td data-l="Référence">ISO 4183</td></tr>
+    <tr><td>Courroie striée</td><td data-l="Désignation">Courroie 6PK1200</td><td data-l="Référence">ISO 9982</td></tr>
+    <tr><td>Courroie synchrone</td><td data-l="Désignation">Courroie HTD 8M-1600-30</td><td data-l="Référence">Catalogue fabricant</td></tr>
+    <tr><td>Chaîne</td><td data-l="Désignation">Chaîne à rouleaux 16B-1, 112 maillons, maillon de raccord</td><td data-l="Référence">ISO 606</td></tr>
+    <tr><td>Roue pour chaîne</td><td data-l="Désignation">Pignon 16B-1 Z19, alésage Ø 40 H7, rainure de clavette</td><td data-l="Référence">ISO 606</td></tr>
+   </tbody>
+  </table></div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#montage"><small>Précédent</small><b>Montage et maintenance</b></a><a class="nx" href="#memo"><small>Suivant</small><b>Mémo et quiz</b></a></nav>
+</section>
+
+<!-- ============ 9. MEMO ET QUIZ ============ -->
+<section class="panel" id="memo" aria-label="Mémo et quiz">
+<style>
+.qz{max-width:760px}
+.qbar{height:6px;border-radius:3px;background:rgba(238,245,255,.2);overflow:hidden;margin:6px 0 16px}
+.qbar i{display:block;height:100%;width:0;background:var(--hot);transition:width .35s ease}
+.qn{font-size:15px;color:var(--soft);margin:0 0 6px}
+.qq{font:700 clamp(24px,3vw,32px)/1.15 "Barlow Condensed",sans-serif;margin:0 0 16px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;min-height:52px;padding:12px 16px;border-radius:8px;border:1.5px solid rgba(238,245,255,.5);background:rgba(238,245,255,.05);color:var(--on);font:500 16.5px/1.35 Barlow,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.opt:hover:not([disabled]){background:rgba(238,245,255,.14)}
+.opt.ok{background:rgba(120,220,160,.22);border-color:#8fe3a8}
+.opt.ko{background:rgba(255,138,122,.22);border-color:var(--hot);animation:shake .35s}
+.opt[disabled]{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qfb{min-height:3.2em;margin:14px 0 0;font-size:16px}
+.qfb b{color:var(--hot)}
+.qend{font:700 clamp(56px,9vw,88px)/1 "Barlow Condensed",sans-serif;margin:4px 0 8px;color:var(--hot)}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:16px}
+.fx .card{padding:14px 16px}
+.fx .card h4{margin-bottom:8px}
+.fx .eq{font-size:17px;margin:6px 0;padding:8px 12px}
+.src{font-size:14.5px;color:var(--mute)}
+.src li{margin:.2em 0}
+</style>
+ <div class="bp"><div class="wrap band hero">
+  <h2>Mémo et quiz</h2>
+  <p class="lead">Douze questions pour vérifier l'essentiel, puis le formulaire complet à garder sous la main.</p>
+  <div class="qz" id="quiz">
+   <div class="qbar" aria-hidden="true"><i id="qBar"></i></div>
+   <p class="qn" id="qN">Question 1 sur 12</p>
+   <p class="qq" id="qQ">Chargement du quiz…</p>
+   <div class="opts" id="qO"></div>
+   <p class="qfb" id="qF" aria-live="polite"></p>
+   <div class="ctl"><button class="btn" id="qNext" hidden>Question suivante</button></div>
+  </div>
+ </div></div>
+
+ <div class="paper">
+ <div class="wrap band">
+  <h2>Formulaire</h2>
+  <div class="fx">
+   <div class="card"><h4>Cinématique</h4>
+    <div class="eq">r = n₂/n₁ = d₁/d₂ = Z₁/Z₂</div>
+    <div class="eq">V = π·d·n/60 ; V (m/s) = d (mm)·n/19 100</div>
+    <div class="eq">Chaîne : V = Z·p·n/60 000</div>
+    <div class="eq">n₂ = n₁·(d₁/d₂)·(1 − g)</div>
+   </div>
+   <div class="card"><h4>Géométrie</h4>
+    <div class="eq">sin γ = (d₂ − d₁)/2E ; θ₁ = 180° − 2γ</div>
+    <div class="eq">L ≈ 2E + π(d₁ + d₂)/2 + (d₂ − d₁)²/4E</div>
+    <div class="eq">X = 2E/p + (Z₁ + Z₂)/2 + (p/E)·((Z₂ − Z₁)/2π)²</div>
+    <div class="eq">d = p / sin(180°/Z)</div>
+   </div>
+   <div class="card"><h4>Efforts</h4>
+    <div class="eq">P = C·ω = (T − t)·V</div>
+    <div class="eq">T/t = e<sup>fθ</sup> ; f′ = f/sin(α/2)</div>
+    <div class="eq">T + t ≈ 2T₀ ; F<sub>arbre</sub> ≈ T + t</div>
+    <div class="eq">T<sub>c</sub> = m′·V² ; V<sub>opt</sub> = √(T<sub>max</sub>/3m′)</div>
+   </div>
+   <div class="card"><h4>Chaîne</h4>
+    <div class="eq">ΔV/V = 1 − cos(180°/Z)</div>
+    <div class="eq">F ≈ P/V ; s = F<sub>r</sub>/F</div>
+    <div class="eq">Allongement = (L − n·p)/(n·p) ; limite ≈ 3 %</div>
+    <div class="eq">Flèche ≈ 1 à 2 % de E</div>
+   </div>
+   <div class="card"><h4>Choix sur catalogue</h4>
+    <div class="eq">Courroie : P<sub>c</sub> = K<sub>s</sub>·P ; z = P<sub>c</sub>/(P<sub>N</sub>·c₁·c₃)</div>
+    <div class="eq">Chaîne : P<sub>c</sub> = P·f₁·f₂ ; f₂ ≈ 19/Z₁</div>
+    <div class="eq">Course : x ≥ 0,03·L ; y ≥ 0,015·L</div>
+   </div>
+   <div class="card"><h4>Contrôle de tension</h4>
+    <div class="eq">Flèche ≈ 16 mm par mètre de brin</div>
+    <div class="eq">T = 4·m′·l²·f²</div>
+    <div class="eq">Synchrone : ≥ 6 dents en prise</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sec"><div class="wrap band">
+  <div class="g2">
+   <div>
+    <h2>Les pièges classiques</h2>
+    <ul class="li">
+     <li>θ en <b>radians</b> dans e<sup>fθ</sup>, et pris sur la <b>petite poulie</b>.</li>
+     <li>d en mètres dans V = π·d·n/60, ou la formule pratique en mm avec 19 100.</li>
+     <li>On <b>multiplie</b> la puissance par le coefficient de service.</li>
+     <li>Nombre de courroies arrondi à l'entier <b>supérieur</b> ; nombre de maillons <b>pair</b>, puis entraxe recalculé.</li>
+     <li>Ne pas confondre r = n₂/n₁ et i = n₁/n₂.</li>
+     <li>Longueur primitive (L<sub>w</sub>), intérieure et extérieure sont différentes : vérifier celle du catalogue.</li>
+     <li>Brin tendu d'une chaîne horizontale en haut, tendeur sur le brin mou.</li>
+    </ul>
+   </div>
+   <div>
+    <h2>Sources et références</h2>
+    <ul class="li src">
+     <li>Normes : ISO 606 (chaînes à rouleaux), ISO 10823 (choix des transmissions par chaîne), ISO 4184 et ISO 4183 (courroies et poulies trapézoïdales), ISO 9982 (striées), ISO 5296 (synchrones), ISO 1813 (antistatisme), NF EN ISO 3952-4 (schémas cinématiques), ISO 2203 (représentation des roues dentées et roues pour chaînes).</li>
+     <li>iwis, <a href="https://www.iwis.com/as-manuals/iwis-instructions-d-entretien-tension-correcte-des-chaines-a-rouleaux.pdf">instructions d'entretien : tension correcte des chaînes à rouleaux</a> (flèche, tendeur, allongement admissible).</li>
+     <li>Catalogues iwis (cotes ISO 606), Michaud-Chailly (courroies étroites, masses linéiques), Misumi (galet tendeur, entraxe et enroulement des chaînes).</li>
+     <li>Directive Machines 2006/42/CE, annexe I, § 1.3.8.1 ; règlement (UE) 2023/1230.</li>
+    </ul>
+    <p class="smp">Les valeurs de catalogue (coefficients, puissances nominales) varient selon les fabricants : pour un projet réel, utilisez toujours la documentation du composant retenu.</p>
+   </div>
+  </div>
+ </div></div>
+ </div>
+ <nav class="pager" aria-label="Navigation entre chapitres"><a href="#representer"><small>Précédent</small><b>Représenter et désigner</b></a><a class="nx" href="#essentiel"><small>Retour au début</small><b>L'essentiel</b></a></nav>
+</section>
+</main>
+
+<style>
+.lk-o{stroke:#eef5ff}
+.lk-i{stroke:#93b9e3}
+.ch-o{fill:color-mix(in srgb,var(--bp) 66%,#fff);stroke:var(--on);stroke-width:1.3}
+.ch-ob{fill:color-mix(in srgb,var(--bp) 80%,#000);stroke:var(--on);stroke-width:1}
+.ch-i{fill:color-mix(in srgb,var(--bp) 45%,#fff);stroke:var(--on);stroke-width:1.3}
+.ch-ib{fill:color-mix(in srgb,var(--bp) 62%,#000);stroke:var(--on);stroke-width:1}
+.ch-h{fill:rgba(4,16,34,.6)}
+.sbg circle{fill:var(--on)}
+.sbg text{fill:var(--bp);font:700 13px Barlow,sans-serif;text-anchor:middle;dominant-baseline:central}
+#isoT tr.sel td{background:var(--tint);font-weight:600}
+.ax-t{fill:var(--soft);font:500 12.5px Barlow,sans-serif}
+</style>
+<script>
+{
+document.documentElement.classList.add('js');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TAU=Math.PI*2,D2R=Math.PI/180;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf=(x,d=0)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const safe=(n,f)=>{try{f()}catch(e){console.error('['+n+']',e)}};
+const f1=x=>(+x).toFixed(1);
+const P=(x,y)=>f1(x)+' '+f1(y);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ---------- animation loop ---------- */
+const anims=[];let tPrev=0;
+const visObs=new IntersectionObserver(es=>{for(const e of es){const a=e.target._a;if(!a)continue;a.vis=e.isIntersecting;if(a.vis&&a.onShow)a.onShow()}},{rootMargin:'60px'});
+function reg(el,a){a.vis=false;a.run=!RM;el._a=a;visObs.observe(el);anims.push(a);return a}
+function frame(t){const dt=tPrev?Math.min(.05,(t-tPrev)/1000):0;tPrev=t;for(const a of anims)if(a.vis&&a.run)safe('tick',()=>a.tick(dt));requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const sizeObservers=[];
+function onSize(el,fn){const o=new ResizeObserver(()=>safe('resize',fn));o.observe(el);sizeObservers.push(o)}
+
+/* ---------- geometry ---------- */
+function belt(cs){
+ const n=cs.length,T=[];
+ for(let i=0;i<n;i++){const a=cs[i],b=cs[(i+1)%n],ra=a.r*(a.dir||1),rb=b.r*(b.dir||1),dx=b.x-a.x,dy=b.y-a.y,D=Math.hypot(dx,dy)||1;
+  const th=Math.atan2(dy,dx)-Math.acos(clamp((ra-rb)/D,-1,1)),ux=Math.cos(th),uy=Math.sin(th);
+  T.push({p:[a.x+ra*ux,a.y+ra*uy],q:[b.x+rb*ux,b.y+rb*uy],u:[ux,uy]})}
+ const seg=[];let d='M'+P(T[0].p[0],T[0].p[1]),L=0;
+ for(let i=0;i<n;i++){const t=T[i],ci=(i+1)%n,c=cs[ci],nx=T[ci],dir=c.dir||1;
+  const len=Math.hypot(t.q[0]-t.p[0],t.q[1]-t.p[1]);seg.push({k:'l',a:t.p,b:t.q,len,s0:L,i});L+=len;d+='L'+P(t.q[0],t.q[1]);
+  const a0=Math.atan2(t.q[1]-c.y,t.q[0]-c.x),a1=Math.atan2(nx.p[1]-c.y,nx.p[0]-c.x);
+  let sw=dir>0?a1-a0:a0-a1;sw=((sw%TAU)+TAU)%TAU;const al=c.r*sw;
+  seg.push({k:'a',c,ci,a0,sw,dir,len:al,s0:L});L+=al;
+  d+=`A${f1(c.r)} ${f1(c.r)} 0 ${sw>Math.PI?1:0} ${dir>0?1:0} ${P(nx.p[0],nx.p[1])}`}
+ const at=s=>{s=((s%L)+L)%L;for(const g of seg){if(s<=g.s0+g.len){const u=s-g.s0;if(g.k==='l'){const f=g.len?u/g.len:0;return[g.a[0]+(g.b[0]-g.a[0])*f,g.a[1]+(g.b[1]-g.a[1])*f,g]}const an=g.a0+g.dir*u/g.c.r;return[g.c.x+g.c.r*Math.cos(an),g.c.y+g.c.r*Math.sin(an),g]}}const g=seg[0];return[g.a[0],g.a[1],g]};
+ return{d:d+'Z',L,seg,T,at}}
+function loopD(b,si,sag){const T=b.T,n=T.length;let d='M'+P(T[0].p[0],T[0].p[1]);
+ for(let i=0;i<n;i++){const t=T[i];if(i===si&&sag>.3){d+='Q'+P((t.p[0]+t.q[0])/2,(t.p[1]+t.q[1])/2+2*sag)+' '+P(t.q[0],t.q[1])}else d+='L'+P(t.q[0],t.q[1]);
+  const g=b.seg[2*i+1],nx=T[(i+1)%n];d+=`A${f1(g.c.r)} ${f1(g.c.r)} 0 ${g.sw>Math.PI?1:0} ${g.dir>0?1:0} ${P(nx.p[0],nx.p[1])}`}
+ return d+'Z'}
+function spk(R,Z,p){const h=Math.PI/Z,Rr=R-.3*p,Ra=R+.3*p,pt=(r,a)=>P(r*Math.cos(a),r*Math.sin(a));let d='';
+ for(let k=0;k<Z;k++){const g=k*2*h;d+=(k?'L':'M')+pt(Rr,g-.55*h)+'Q'+pt(Rr-.12*p,g)+' '+pt(Rr,g+.55*h)+'L'+pt(Ra,g+.62*h)+`A${f1(Ra)} ${f1(Ra)} 0 0 1 `+pt(Ra,g+1.38*h)}
+ return d+'Z'}
+function pulley(r,sp){let s=`<circle class="s-fl" r="${f1(r)}"/><circle class="s-fa" r="${f1(r*.82)}"/>`;
+ if(sp){for(let i=0;i<sp;i++){const a=i*TAU/sp;s+=`<line class="s-ln" x1="${f1(r*.28*Math.cos(a))}" y1="${f1(r*.28*Math.sin(a))}" x2="${f1(r*.82*Math.cos(a))}" y2="${f1(r*.82*Math.sin(a))}" stroke-width="${f1(clamp(r*.08,2,7))}"/>`}}
+ else{for(let i=0;i<3;i++){const a=i*TAU/3+.4;s+=`<circle class="s-hub" cx="${f1(r*.55*Math.cos(a))}" cy="${f1(r*.55*Math.sin(a))}" r="${f1(r*.14)}"/>`}}
+ return s+`<circle class="s-hub" r="${f1(r*.28)}"/><circle fill="var(--on)" r="${f1(clamp(r*.07,2,5))}"/>`}
+function wheel(R,Z,p){let s=`<path class="s-fl" d="${spk(R,Z,p)}"/><circle class="s-fa" r="${f1(R*.68)}"/>`;
+ if(Z>24){for(let i=0;i<5;i++){const a=i*TAU/5;s+=`<circle class="s-hub" cx="${f1(R*.46*Math.cos(a))}" cy="${f1(R*.46*Math.sin(a))}" r="${f1(R*.12)}"/>`}}
+ return s+`<circle class="s-hub" r="${f1(R*.24)}"/><circle fill="var(--on)" r="${f1(clamp(R*.06,2,5))}"/>`}
+const badge=(x,y,n)=>`<g class="sbg"><circle cx="${f1(x)}" cy="${f1(y)}" r="11"/><text x="${f1(x)}" y="${f1(y)}">${n}</text></g>`;
+const arrowHead=(x,y,dx,dy,sz,cls)=>{const l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;return`<path class="${cls||''}" d="M${P(x,y)}L${P(x-ux*sz-uy*sz*.5,y-uy*sz+ux*sz*.5)}L${P(x-ux*sz+uy*sz*.5,y-uy*sz-ux*sz*.5)}Z"/>`};
+function setPressed(group,btn){group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))}
+
+/* ---------- onglets ---------- */
+safe('tabs',()=>{
+ const order=['essentiel','courroies','chaines','cinematique','efforts','dimensionner','montage','representer','memo'];
+ const panels=$$('.panel'),tabs=$$('.tabs a'),nav=$('.tabs');
+ function show(id,scroll){
+  if(!order.includes(id))id='essentiel';
+  panels.forEach(p=>{p.hidden=p.id!==id});
+  tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+id;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+   if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:scroll?'smooth':'auto'})});
+  if(scroll)window.scrollTo(0,0);
+ }
+ addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+ show(location.hash.slice(1),false);
+});
+
+/* ---------- 1. transmission à deux étages ---------- */
+safe('hero',()=>{
+ const fig=$('#fHero'),svg=$('svg',fig),btn=$('#heroBtn'),Z1=15,Z2=38;
+ let G=null;const S={sb:0,sc:0,a1:0,a2:0};
+ function build(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<60||H<60)return;
+  const wide=W/H>1.3;let u,c1,c2,c3;
+  if(wide){u=Math.min((W-40)/7.85,(H*.5-10)/1.47);const x0=(W-7.85*u)/2+.5*u;c1={x:x0,y:H*.58};c2={x:x0+2.5*u,y:H*.42};c3={x:c2.x+3.4*u,y:H*.5}}
+  else{u=Math.min((W-44)/3.15,(H-30)/4.95,(W-14)/3.12);c2={x:W-12-1.05*u,y:12+1.05*u};c1={x:12+.6*u,y:c2.y+.2*u};c3={x:W-12-1.65*u,y:H-14-1.42*u}}
+  const r1=.5*u,r2=u;
+  let dl=.55*u*TAU/Z1,N=0,ch=null;
+  for(let k=0;k<6;k++){ch=belt([{x:c2.x,y:c2.y,r:Z1*dl/TAU},{x:c3.x,y:c3.y,r:Z2*dl/TAU}]);if(!k)N=2*Math.round(ch.L/(2*dl));dl=ch.L/N}
+  const R1=Z1*dl/TAU,R3=Z2*dl/TAU;
+  ch=belt([{x:c2.x,y:c2.y,r:R1},{x:c3.x,y:c3.y,r:R3}]);
+  const bl=belt([{x:c1.x,y:c1.y,r:r1},{x:c2.x,y:c2.y,r:r2}]);
+  const bw=clamp(u*.13,5,15),pw=clamp(dl*.6,4,18),pr=clamp(dl*.15,1.6,4.5);
+  let h=`<g transform="translate(${P(c2.x,c2.y)})"><g class="r2">${pulley(r2,5)}</g></g>`
+   +`<g transform="translate(${P(c1.x,c1.y)})"><g class="r1">${pulley(r1,0)}</g></g>`
+   +`<path d="${bl.d}" fill="none" stroke="#e7f0fb" stroke-width="${f1(bw)}" stroke-linejoin="round"/>`
+   +`<path class="flow" d="${bl.d}" fill="none" stroke="var(--bp2)" stroke-width="${f1(bw*.5)}" stroke-dasharray="${f1(bw*.35)} ${f1(bw*1.4)}"/>`
+   +`<g transform="translate(${P(c2.x,c2.y)})"><g class="s1">${wheel(R1,Z1,dl)}</g></g>`
+   +`<g transform="translate(${P(c3.x,c3.y)})"><g class="s3">${wheel(R3,Z2,dl)}</g></g>`;
+  let li='',lo='',pins='';
+  for(let k=0;k<N;k++){const l=`<line stroke-width="${f1(pw)}" stroke-linecap="round" data-k="${k}"/>`;if(k%2)li+=l;else lo+=l;pins+=`<circle r="${f1(pr)}" fill="var(--bp)" data-k="${k}"/>`}
+  h+=`<g class="lk-i">${li}</g><g class="lk-o">${lo}</g><g>${pins}</g>`;
+  h+=badge(c1.x,c1.y,'1')+badge(c2.x,c2.y,'2')+badge(c3.x,c3.y,'3');
+  const lab=(t,txt,off,cls)=>{let a=Math.atan2(t.q[1]-t.p[1],t.q[0]-t.p[0])/D2R;if(a>90)a-=180;if(a<-90)a+=180;const steep=Math.abs(a)>50,o=steep?off+16:off,mx=clamp((t.p[0]+t.q[0])/2+t.u[0]*o,46,W-46),my=(t.p[1]+t.q[1])/2+t.u[1]*o;return`<text class="s-tx${cls?' h':''}" x="${f1(mx)}" y="${f1(my+4)}" text-anchor="middle"${steep?'':` transform="rotate(${f1(a)} ${P(mx,my)})"`}>${txt}</text>`};
+  if(wide){h+=lab(bl.T[0],'courroie : brin tendu',bw/2+10,1)+lab(bl.T[1],'brin mou',bw/2+14)+lab(ch.T[0],'chaîne : brin tendu',pw/2+10,1)+lab(ch.T[1],'brin mou',pw/2+14)}
+  else{h+=lab(bl.T[0],'courroie',bw/2+10,1)+lab(ch.T[0],'chaîne',pw/2+14,1)}
+  svg.innerHTML=h;
+  const lines=[],pinEls=[];$$('line[data-k]',svg).forEach(e=>lines[+e.dataset.k]=e);$$('circle[data-k]',svg).forEach(e=>pinEls[+e.dataset.k]=e);
+  G={c2,c3,r1,r2,R1,ch,N,dl,V:.9*u,lines,pinEls,flow:$('.flow',svg),g1:$('.r1',svg),g2:$('.r2',svg),s1:$('.s1',svg),s3:$('.s3',svg)};
+  tick(0);
+ }
+ function tick(dt){if(!G)return;
+  S.sb-=G.V*dt;S.a1-=G.V/G.r1*dt;S.a2-=G.V/G.r2*dt;S.sc-=G.V/G.r2*G.R1*dt;
+  G.flow.setAttribute('stroke-dashoffset',f1(-S.sb));
+  G.g1.setAttribute('transform',`rotate(${f1(S.a1/D2R)})`);G.g2.setAttribute('transform',`rotate(${f1(S.a2/D2R)})`);
+  const pts=[];let pa=null,pb=null;
+  for(let k=0;k<G.N;k++){const q=G.ch.at(S.sc+k*G.dl);pts.push(q);const g=q[2];if(g.k==='a'){if(g.ci===0&&!pa)pa=q;if(g.ci===1&&!pb)pb=q}}
+  for(let k=0;k<G.N;k++){const a=pts[k],b=pts[(k+1)%G.N],ln=G.lines[k],pn=G.pinEls[k];
+   ln.setAttribute('x1',f1(a[0]));ln.setAttribute('y1',f1(a[1]));ln.setAttribute('x2',f1(b[0]));ln.setAttribute('y2',f1(b[1]));pn.setAttribute('cx',f1(a[0]));pn.setAttribute('cy',f1(a[1]))}
+  if(pa)G.s1.setAttribute('transform',`rotate(${f1(Math.atan2(pa[1]-G.c2.y,pa[0]-G.c2.x)/D2R)})`);
+  if(pb)G.s3.setAttribute('transform',`rotate(${f1(Math.atan2(pb[1]-G.c3.y,pb[0]-G.c3.x)/D2R)})`);
+ }
+ const A=reg(fig,{tick});
+ const lab=()=>{btn.textContent=A.run?'Pause':'Lecture';btn.setAttribute('aria-pressed',A.run?'true':'false')};
+ btn.addEventListener('click',()=>{A.run=!A.run;lab()});lab();
+ onSize(fig,build);
+});
+
+/* ---------- 2. coupes de courroies ---------- */
+safe('sections',()=>{
+ const sel=$('#xsSel'),svg=$('#courroies .xfig svg'),groups=$$('.xs',svg),lgs=$$('#courroies .lg'),fis=$$('#courroies .fi');
+ let cur='trap';
+ const clear=()=>{$$('[data-l].on,.bd.on',svg).forEach(e=>e.classList.remove('on'));$$('#courroies .lg button.on').forEach(b=>b.classList.remove('on'))};
+ function hl(l){clear();const g=groups.find(x=>x.dataset.k===cur);if(!g)return;$$(`[data-l="${l}"]`,g).forEach(e=>e.classList.add('on'));$$(`.bd[data-b="${l}"]`,g).forEach(e=>e.classList.add('on'));const b=$(`#courroies .lg[data-k="${cur}"] button[data-l="${l}"]`);if(b)b.classList.add('on')}
+ function set(k,btn){cur=k;setPressed(sel,btn);groups.forEach(g=>g.classList.toggle('off',g.dataset.k!==k));lgs.forEach(l=>{l.hidden=l.dataset.k!==k});fis.forEach(f=>{f.hidden=f.dataset.k!==k});clear()}
+ sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.k,b)});
+ lgs.forEach(l=>{
+  l.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)hl(b.dataset.l)});
+  l.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)hl(b.dataset.l)});
+  l.addEventListener('click',e=>{const b=e.target.closest('button');if(b)hl(b.dataset.l)});
+  l.addEventListener('mouseleave',clear)});
+ groups.forEach(g=>{g.addEventListener('click',e=>{const b=e.target.closest('.bd');if(b)hl(b.dataset.b)});$$('.bd',g).forEach(b=>{b.style.cursor='pointer'})});
+});
+
+/* ---------- 2. effet de coin ---------- */
+safe('wedge',()=>{
+ const fig=$('#fWedge'),svg=$('svg',fig),A=$('#wA'),F=$('#wF');
+ function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<60)return;
+  const al=+A.value,a=al*D2R/2,f=+F.value,tn=Math.tan(a),sa=Math.sin(a);
+  $('#wAo').textContent=al+'°';$('#wFo').textContent=nf(f,2);
+  $('#wN').textContent=nf(1/(2*sa),2);$('#wFp').textContent=nf(f/sa,2);$('#wG').textContent='× '+nf(1/sa,2);
+  const cx=W/2,top=Math.max(64,H*.26),hB0=Math.min(H*.44,W*.3),half=hB0*.62,hB=Math.min(hB0,(half-6)/tn),yT=top+6,yB=yT+hB;
+  const gh=y=>half+3-(y-yT)*tn;let gB=yB+hB0*.16;if(gh(gB)<6)gB=yT+(half-3)/tn;
+  const side=Math.min(W*.46,half*2.4);
+  let h=`<path class="s-fa" d="M${P(cx-side,top)}L${P(cx-gh(top),top)}L${P(cx-gh(gB),gB)}L${P(cx+gh(gB),gB)}L${P(cx+gh(top),top)}L${P(cx+side,top)}L${P(cx+side,H-8)}L${P(cx-side,H-8)}Z"/>`;
+  h+=`<path d="M${P(cx-half,yT)}L${P(cx+half,yT)}L${P(cx+half-hB*tn,yB)}L${P(cx-half+hB*tn,yB)}Z" fill="rgba(238,245,255,.2)" stroke="var(--on)" stroke-width="2"/>`;
+  const cy=yT+hB*.22;for(let i=-3;i<=3;i++){const x=cx+i*half/4.2;if(Math.abs(x-cx)<half-(cy-yT)*tn-6)h+=`<circle cx="${f1(x)}" cy="${f1(cy)}" r="${f1(clamp(half*.07,2.5,6))}" fill="var(--on)"/>`}
+  const Lq=Math.min(48,top-14);h+=`<line x1="${f1(cx)}" y1="${f1(yT-4-Lq)}" x2="${f1(cx)}" y2="${f1(yT-4)}" class="s-hot" stroke-width="3"/>`+arrowHead(cx,yT-2,0,1,11,'s-hotf')+`<text class="s-tx h" x="${f1(cx+10)}" y="${f1(yT-Lq/2)}">Q</text>`;
+  const LN=clamp(Lq/(2*sa),18,hB*.95),ym=yT+hB*.55;
+  for(const s of[-1,1]){const px=cx+s*(half-(ym-yT)*tn),nx=-s*Math.cos(a),ny=-Math.sin(a),sx=px-nx*LN,sy=ym-ny*LN;
+   h+=`<line x1="${f1(sx)}" y1="${f1(sy)}" x2="${f1(px-nx*4)}" y2="${f1(ym-ny*4)}" stroke="var(--on)" stroke-width="3"/>`+arrowHead(px,ym,nx,ny,11,'')+`<text class="s-tx" x="${f1(sx+(s<0?-8:8))}" y="${f1(sy+4)}" text-anchor="${s<0?'end':'start'}">N</text>`}
+  h=h.replace(/<path class="" /g,'<path fill="var(--on)" ');
+  h+=`<text class="s-tx" x="${f1(cx)}" y="${f1(Math.min(H-14,gB+20))}" text-anchor="middle">α = ${al}°</text>`;
+  svg.innerHTML=h;
+ }
+ A.addEventListener('input',draw);F.addEventListener('input',draw);onSize(fig,draw);
+});
+
+/* ---------- 3. vue éclatée de la chaîne ---------- */
+safe('explode',()=>{
+ const fig=$('#fChain'),svg=$('svg',fig),btn=$('#chBtn');
+ const PL=[{cx:40,q0:-22,q1:-150,w:[.15,.55],c:'o',hr:9.5},{cx:120,q0:-14,q1:-92,w:[.3,.68],c:'i',hr:13},{cx:120,q0:14,q1:92,w:[.45,.85],c:'i',hr:13},{cx:40,q0:22,q1:150,w:[.55,1],c:'o',hr:9.5}];
+ const pin={k:'pin',a0:-27,b0:27,a1:-262,b1:-208,y1:0,D:19,w:[0,.4],fc:'#f4f8fc',bc:'#d6e3f0',sc:'#7a93ad',hole:0};
+ const bush={k:'bush',a0:-15,b0:15,a1:20,b1:50,y1:66,D:26,w:[.4,.8],fc:'#ffc2b8',bc:'#ff8a7a',sc:'#b45a4e',hole:9.5};
+ const rol={k:'rol',a0:-11,b0:11,a1:-50,b1:-28,y1:66,D:37,w:[.35,.75],fc:'#dcebfa',bc:'#b6d0ec',sc:'#6a8db4',hole:13};
+ const CY=[{x:0,...pin},{x:80,...pin},{x:80,...bush},{x:160,...bush},{x:80,...rol},{x:160,...rol}];
+ let KX=.62,KY=.36,e=0,te=0,s=1,ox=0,oy=0,shown=false;
+ const ew=(v,w)=>ease(clamp((v-w[0])/(w[1]-w[0]),0,1));
+ const pr=(x,y,q)=>[ox+s*(x+q*KX),oy+s*(-y-q*KY)];
+ function state(v){
+  const pq=PL.map(p=>({p,q:lerp(p.q0,p.q1,ew(v,p.w))}));
+  const cy=CY.map(c=>{const k=ew(v,c.w);return{c,qa:lerp(c.a0,c.a1,k),qb:lerp(c.b0,c.b1,k),y:lerp(0,c.y1,k)}});
+  return{pq,cy}}
+ function fit(W,H){
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const add=(x,y,r)=>{x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)};
+  for(const v of[0,1]){const st=state(v);
+   st.pq.forEach(o=>{add(o.p.cx-66+o.q*KX,-o.q*KY,26);add(o.p.cx+66+(o.q+5)*KX,-(o.q+5)*KY,26)});
+   st.cy.forEach(o=>{add(o.c.x+o.qa*KX,-o.y-o.qa*KY,o.c.D/2);add(o.c.x+o.qb*KX,-o.y-o.qb*KY,o.c.D/2)})}
+  x0-=34;x1+=24;y0-=12;y1+=12;
+  s=Math.min((W-12)/(x1-x0),(H-12)/(y1-y0));ox=W/2-s*(x0+x1)/2;oy=H/2-s*(y0+y1)/2}
+ function plate(o,q,cls){const [X,Y]=pr(o.cx,0,q),R=26*s,a=40*s;
+  return`<path class="${cls}" d="M${P(X-a,Y-R)}Q${P(X,Y-17*s)} ${P(X+a,Y-R)}A${f1(R)} ${f1(R)} 0 0 1 ${P(X+a,Y+R)}Q${P(X,Y+17*s)} ${P(X-a,Y+R)}A${f1(R)} ${f1(R)} 0 0 1 ${P(X-a,Y-R)}Z"/>`
+   +`<circle class="ch-h" cx="${f1(X-a)}" cy="${f1(Y)}" r="${f1(o.hr*s)}"/><circle class="ch-h" cx="${f1(X+a)}" cy="${f1(Y)}" r="${f1(o.hr*s)}"/>`}
+ function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<60)return;
+  if(W<560){KX=.42;KY=.52}else{KX=.62;KY=.36}
+  fit(W,H);
+  const st=state(e),it=[];
+  st.pq.forEach(o=>it.push({t:'p',q:o.q,o}));
+  for(const o of st.cy){const c=o.c,aligned=Math.abs(o.y)<2;
+   const cuts=aligned?st.pq.filter(z=>Math.abs(c.x-z.p.cx)===40&&z.q>o.qa&&z.q<o.qb).map(z=>z.q).sort((x,y)=>x-y):[],pts=[o.qa,...cuts,o.qb];
+   for(let i=0;i<pts.length-1;i++)it.push({t:'c',q:(pts[i]+pts[i+1])/2,c,y:o.y,q1:pts[i],q2:pts[i+1]});
+   it.push({t:'f',q:o.qa-.01,c,y:o.y,qa:o.qa})}
+  it.sort((x,y)=>(y.q-x.q)||((x.c?x.c.D:99)-(y.c?y.c.D:99)));
+  let h='';
+  for(const o of it){
+   if(o.t==='p'){const back=o.o.p.c==='o'?'ch-ob':'ch-ib',front=o.o.p.c==='o'?'ch-o':'ch-i';h+=plate(o.o.p,o.q+5,back)+plate(o.o.p,o.q,front)}
+   else if(o.t==='c'){const A=pr(o.c.x,o.y,o.q1),B=pr(o.c.x,o.y,o.q2),w=o.c.D*s;
+    h+=`<line x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" stroke="${o.c.sc}" stroke-width="${f1(w+2)}" stroke-linecap="round"/><line x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" stroke="${o.c.bc}" stroke-width="${f1(w)}" stroke-linecap="round"/><line x1="${f1(A[0])}" y1="${f1(A[1]-w*.22)}" x2="${f1(B[0])}" y2="${f1(B[1]-w*.22)}" stroke="#fff" stroke-opacity=".45" stroke-width="${f1(w*.16)}" stroke-linecap="round"/>`}
+   else{const A=pr(o.c.x,o.y,o.qa),r=o.c.D*s/2;h+=`<circle cx="${f1(A[0])}" cy="${f1(A[1])}" r="${f1(r)}" fill="${o.c.fc}" stroke="${o.c.sc}" stroke-width="1.2"/>`;if(o.c.hole)h+=`<circle class="ch-h" cx="${f1(A[0])}" cy="${f1(A[1])}" r="${f1(o.c.hole*s)}"/>`}
+  }
+  const op=clamp((e-.72)/.28,0,1);
+  if(op>0){const f=(x,k)=>st.cy.find(o=>o.c.x===x&&o.c.k===k),pp=f(0,'pin'),bb=f(160,'bush'),rr=f(160,'rol');
+   const p1=pr(0,0,pp.qa),p2=pr(-10,26,st.pq[0].q),p3=pr(170,26,st.pq[1].q),p4=pr(160,bb.y,bb.qa),p5=pr(160,rr.y,rr.qa);
+   h+=`<g opacity="${op.toFixed(2)}">`+badge(p1[0]-9.5*s-16,p1[1],1)+badge(p2[0]-6,p2[1]-14,2)+badge(p3[0]+8,p3[1]-12,3)+badge(p4[0],p4[1]-13*s-15,4)+badge(p5[0]-18.5*s-12,p5[1]+18.5*s+4,5)+'</g>'}
+  svg.innerHTML=h;
+ }
+ const A=reg(fig,{tick(dt){if(e===te)return;const d=dt/1.7;e=te>e?Math.min(te,e+d):Math.max(te,e-d);draw()}});
+ A.run=true;
+ const lab=()=>{btn.textContent=te>.5?'Assembler':'Éclater'};
+ A.onShow=()=>{if(shown)return;shown=true;if(RM){e=te=1;lab();draw();return}setTimeout(()=>{te=1;lab()},650)};
+ btn.addEventListener('click',()=>{te=te>.5?0:1;if(RM)e=te;lab();draw()});
+ lab();onSize(fig,draw);
+});
+
+/* ---------- 3. désignation ISO 606 ---------- */
+safe('iso',()=>{
+ const sp=$('#dP'),rg=$('#dR'),name=$('#dName'),exp=$('#dExp'),rows=$$('#isoT tbody tr');let r=1;
+ const RN={1:'1 rang (simplex)',2:'2 rangs (duplex) : puissance × 1,7, rupture ≈ × 1,75',3:'3 rangs (triplex) : puissance et rupture ≈ × 2,5'};
+ function upd(){const c=sp.value,p=(+c)/16*25.4,frac=(+c)%16===0?(+c)/16+'″':(+c)+'/16″';
+  name.innerHTML=`${c}B<span>-${r}</span>`;
+  exp.innerHTML=`<dt>${c}</dt><dd>Pas en seizièmes de pouce : ${frac} = ${nf(p,p%1?3:1).replace(/0+$/,'').replace(/,$/,'')} mm</dd><dt>B</dt><dd>Série B, d'origine européenne. La série A, d'origine américaine (ANSI), n'est pas interchangeable.</dd><dt>-${r}</dt><dd>${RN[r]}</dd>`;
+  rows.forEach(t=>t.classList.toggle('sel',t.dataset.c===c))}
+ sp.addEventListener('change',upd);rg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;r=+b.dataset.r;setPressed(rg,b);upd()});upd();
+});
+
+/* ---------- 3. effet polygonal ---------- */
+safe('poly',()=>{
+ const fig=$('#fPoly'),svg=$('svg',fig),cf=$('#fPolyC'),cs=$('svg',cf),Zi=$('#pZ');
+ let Z=+Zi.value,u=0,G=null,C=null;
+ function build(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<60)return;
+  const R=Math.min(H*.33,W*.22),cx=Math.max(R+26,W*.28),cy=H*.5,g=TAU/Z,p=2*R*Math.sin(g/2);
+  G={W,H,R,cx,cy,g,p};
+  svg.innerHTML=`<line x1="6" y1="${f1(cy-R)}" x2="${f1(W-6)}" y2="${f1(cy-R)}" class="s-dim" stroke-dasharray="5 4"/><text class="s-tx" x="6" y="${f1(cy-R-p*.3-12)}">niveau haut du brin</text><g transform="translate(${P(cx,cy)})"><g class="sp">${wheel(R,Z,p)}</g></g><g class="chn"></g>`;
+  G.sp=$('.sp',svg);G.ch=$('.chn',svg);
+  $('#pZo').textContent=Z;const dv=1-Math.cos(Math.PI/Z),Rm=12.7/(2*Math.sin(Math.PI/Z));
+  $('#pDv').textContent=nf(dv*100,dv<.01?2:1)+' %';$('#pRise').textContent=nf(Rm*dv,2)+' mm';
+  buildChart();tick(0);
+ }
+ function buildChart(){
+  const W=cf.clientWidth,H=cf.clientHeight;if(W<60)return;
+  const l=40,r=10,t=22,b=24,ym=.84,X=v=>l+(W-l-r)*v/3,Y=v=>t+(H-t-b)*(1-(v-ym)/(1-ym)),g=TAU/Z;
+  let d='';for(let i=0;i<=360;i++){const uu=i/120,dl=(Math.round(uu)-uu)*g;d+=(i?'L':'M')+P(X(uu),Y(Math.cos(dl)))}
+  const vm=Math.cos(Math.PI/Z);
+  cs.innerHTML=`<line x1="${l}" y1="${f1(Y(1))}" x2="${W-r}" y2="${f1(Y(1))}" class="s-dim"/><line x1="${l}" y1="${f1(Y(vm))}" x2="${W-r}" y2="${f1(Y(vm))}" class="s-dim" stroke-dasharray="4 4"/>`
+   +`<line x1="${l}" y1="${f1(Y(.9))}" x2="${W-r}" y2="${f1(Y(.9))}" stroke="rgba(238,245,255,.14)"/><text class="ax-t" x="${l-6}" y="${f1(Y(.9)+4)}" text-anchor="end">0,90</text>`+`<text class="ax-t" x="${l-6}" y="${f1(Y(1)+4)}" text-anchor="end">1</text><text class="ax-t" x="${l-6}" y="${f1(Y(vm)+4)}" text-anchor="end">${nf(vm,3)}</text>`
+   +`<text class="ax-t" x="${W-r}" y="${H-6}" text-anchor="end">rotation du pignon (en pas)</text><text class="ax-t" x="${l}" y="12">V/V max</text>`
+   +`<path d="${d}" fill="none" stroke="var(--hot)" stroke-width="2.4"/><circle class="mk" r="6" fill="var(--on)" stroke="var(--hot)" stroke-width="2"/>`;
+  C={X,Y,mk:$('.mk',cs)};
+ }
+ function tick(dt){if(!G)return;const{R,cx,cy,g,p,W}=G;u+=dt*.55/g;
+  const nt=Math.round(u),dl=(nt-u)*g,xt=cx+R*Math.sin(dl),yt=cy-R*Math.cos(dl);
+  G.sp.setAttribute('transform',`rotate(${f1((-Math.PI/2+dl)/D2R)})`);
+  const pts=[];const m=Math.ceil((W-xt)/p)+1;
+  for(let j=m;j>=1;j--)pts.push([xt+j*p,yt,nt+j]);
+  pts.push([xt,yt,nt]);
+  let j=1,last=null;for(;;j++){const an=-Math.PI/2+dl-j*g;if(an<-1.5*Math.PI-g/2||j>Z)break;last=[cx+R*Math.cos(an),cy+R*Math.sin(an),nt-j];pts.push(last)}
+  if(last)for(let i=1;i<=m;i++)pts.push([last[0]+i*p,last[1],last[2]-i]);
+  const w=clamp(p*.62,3,22),rr=clamp(p*.3,2,10);let hi='',ho='',hr='';
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],ln=`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke-width="${f1(w)}" stroke-linecap="round"/>`;if(Math.min(a[2],b[2])%2)hi+=ln;else ho+=ln}
+  for(const a of pts)hr+=`<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(rr)}" fill="var(--bp)" stroke="var(--on)" stroke-width="1.2"/>`;
+  G.ch.innerHTML=`<g class="lk-i">${hi}</g><g class="lk-o">${ho}</g>${hr}`;
+  if(C){const ph=((u%3)+3)%3;C.mk.setAttribute('cx',f1(C.X(ph)));C.mk.setAttribute('cy',f1(C.Y(Math.cos(dl))))}
+ }
+ reg(fig,{tick});
+ Zi.addEventListener('input',()=>{Z=+Zi.value;build()});
+ onSize(fig,build);onSize(cf,()=>{buildChart();tick(0)});
+});
+
+/* ---------- 4. calculateur de géométrie ---------- */
+safe('geo',()=>{
+ const fig=$('#fGeo'),svg=$('svg',fig),mSel=$('#gMode');
+ const I={d1:$('#gD1'),d2:$('#gD2'),E:$('#gE'),n:$('#gN'),p:$('#cP'),z1:$('#cZ1'),z2:$('#cZ2'),cE:$('#cE'),cn:$('#cN')};
+ let mode='belt',G=null;const S={s:0,a1:0,a2:0};
+ function calc(){
+  if(mode==='belt'){const d1=+I.d1.value,d2=+I.d2.value,E=+I.E.value,n1=+I.n.value,ok=E>Math.abs(d2-d1)/2+1,g=ok?Math.asin((d2-d1)/(2*E)):0;
+   return{d1,d2,E,n1,ok,g,touch:E<(d1+d2)/2+4,L:2*E*Math.cos(g)+Math.PI*(d1+d2)/2+g*(d2-d1),La:2*E+Math.PI*(d1+d2)/2+(d2-d1)**2/(4*E),ts:180-2*Math.abs(g)/D2R,tb:180+2*Math.abs(g)/D2R,r:d1/d2,n2:n1*d1/d2,V:Math.PI*d1*n1/60000,ra:d1/2,rb:d2/2,Ed:E}}
+  const p=+I.p.value,Z1=+I.z1.value,Z2=+I.z2.value,E0=+I.cE.value,n1=+I.cn.value,D1=p/Math.sin(Math.PI/Z1),D2=p/Math.sin(Math.PI/Z2),B=(Z2-Z1)/TAU;
+  const X=2*E0/p+(Z1+Z2)/2+(p/E0)*B*B,Xe=Math.max(2,2*Math.round(X/2)),A=Xe-(Z1+Z2)/2,disc=A*A-8*B*B,Ec=disc>0?p/4*(A+Math.sqrt(disc)):NaN;
+  const ok=isFinite(Ec)&&Ec>Math.abs(D2-D1)/2+1,g=ok?Math.asin((D2-D1)/(2*Ec)):0;
+  return{p,Z1,Z2,E0,n1,D1,D2,X,Xe,Ec,ok,g,touch:!ok||Ec<(D1+D2)/2+p,ts:180-2*Math.abs(g)/D2R,r:Z1/Z2,n2:n1*Z1/Z2,V:Z1*p*n1/60000,dv:1-Math.cos(Math.PI/Math.min(Z1,Z2)),ra:D1/2,rb:D2/2,Ed:ok?Ec:E0}}
+ function out(R){
+  const set=(id,v)=>{$('#'+id).textContent=v};
+  set('gR',nf(R.r,3));set('gN2',nf(R.n2,mode==='belt'?0:1)+' tr/min');set('gV',nf(R.V,2)+' m/s');set('gT',nf(R.ts,1)+'°');
+  const chk=[];let L=[];
+  if(mode==='belt'){
+   set('gD1o',I.d1.value);set('gD2o',I.d2.value);set('gEo',nf(+I.E.value));set('gNo',nf(+I.n.value));
+   set('gLl','Longueur primitive L');set('gL',R.ok?nf(R.L,0)+' mm':'—');set('gXl','Enroulement grande roue θ₂');set('gX',nf(R.tb,1)+'°');
+   L=[`r = d₁/d₂ = ${R.d1}/${R.d2} = <b>${nf(R.r,3)}</b> (i = d₂/d₁ = ${nf(1/R.r,2)})`,`n₂ = n₁·r = ${nf(R.n1)} × ${nf(R.r,3)} = <b>${nf(R.n2)} tr/min</b>`,`V = d₁·n₁/19 100 = ${R.d1} × ${nf(R.n1)}/19 100 = <b>${nf(R.V,2)} m/s</b>`,`sin γ = (d₂ − d₁)/2E = ${R.d2-R.d1}/${nf(2*R.E)} ⇒ γ = ${nf(R.g/D2R,2)}°`,`θ petite poulie = 180° − 2|γ| = <b>${nf(R.ts,1)}°</b>`,`L = 2E·cos γ + π(d₁ + d₂)/2 + γ(d₂ − d₁) = <b>${nf(R.L,0)} mm</b> (approchée : ${nf(R.La,0)} mm)`];
+   const s=R.d1+R.d2,i=Math.max(R.d1,R.d2)/Math.min(R.d1,R.d2);
+   chk.push([R.ts>=120,`Enroulement ${nf(R.ts,0)}° ${R.ts>=120?'≥':'<'} 120°`],[R.E>=.7*s&&R.E<=2*s,`Entraxe ${R.E>=.7*s&&R.E<=2*s?'dans':'hors de'} la plage 0,7 à 2 × (d₁ + d₂)`],[R.V<=30,`Vitesse ${nf(R.V,1)} m/s ${R.V<=30?'≤':'>'} 30 m/s`],[i<=7,`Rapport ${nf(i,2)} ${i<=7?'≤':'>'} 7`]);
+  }else{
+   set('cPo',nf(R.p,R.p%1?3:1).replace(/0+$/,'').replace(/,$/,'')+' mm');set('cZ1o',R.Z1);set('cZ2o',R.Z2);set('cEo',nf(R.E0));set('cNo',nf(R.n1));
+   set('gLl','Longueur X');set('gL',R.Xe+' maillons');set('gXl','Entraxe recalculé');set('gX',R.ok?nf(R.Ec,1)+' mm':'—');
+   L=[`d₁ = p/sin(180°/Z₁) = <b>${nf(R.D1,1)} mm</b> ; d₂ = <b>${nf(R.D2,1)} mm</b>`,`r = Z₁/Z₂ = ${R.Z1}/${R.Z2} = <b>${nf(R.r,3)}</b> ⇒ n₂ = <b>${nf(R.n2,1)} tr/min</b>`,`V = Z₁·p·n₁/60 000 = <b>${nf(R.V,2)} m/s</b>`,`X = 2E/p + (Z₁ + Z₂)/2 + (p/E)·((Z₂ − Z₁)/2π)² = ${nf(R.X,2)} ⇒ <b>${R.Xe} maillons</b>`,R.ok?`Entraxe recalculé = <b>${nf(R.Ec,1)} mm</b> (${nf(R.Ec/R.p,1)} p) ; θ₁ = ${nf(R.ts,1)}°`:'Entraxe impossible pour ces dentures',`Effet polygonal : 1 − cos(180°/Z₁) = <b>${nf(R.dv*100,2)} %</b>`];
+   const ep=R.Ec/R.p,i=Math.max(R.Z1,R.Z2)/Math.min(R.Z1,R.Z2),tmin=Math.min(R.Z1,R.Z2)>21?90:120;
+   chk.push([ep>=30&&ep<=60,`Entraxe ${nf(ep,0)} p ${ep>=30&&ep<=60?'dans':'hors de'} la plage 30 à 60 p`],[R.ts>=tmin,`Enroulement ${nf(R.ts,0)}° ${R.ts>=tmin?'≥':'<'} ${tmin}°`],[Math.min(R.Z1,R.Z2)>=17,`Pignon ${Math.min(R.Z1,R.Z2)} dents ${Math.min(R.Z1,R.Z2)>=17?'≥':'<'} 17`],[Math.max(R.Z1,R.Z2)<=120,`Roue ${Math.max(R.Z1,R.Z2)} dents ${Math.max(R.Z1,R.Z2)<=120?'≤':'>'} 120`],[i<=7,`Rapport ${nf(i,2)} ${i<=7?'≤':'>'} 7`],[R.Z1%2===1,`Pignon ${R.Z1%2?'impair':'pair : préférer un nombre impair'}`]);
+  }
+  $('#gLines').innerHTML=L.map(x=>`<div>${x}</div>`).join('');
+  $('#gChk').innerHTML=chk.map(c=>`<li class="${c[0]?'ok':'ko'}">${c[1]}</li>`).join('');
+  $('#gWarn').textContent=!R.ok?'Entraxe trop faible pour ces diamètres : augmentez E.':R.touch?'Les roues se touchent presque : augmentez l\'entraxe.':'';
+ }
+ function build(){
+  const R=calc();out(R);
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<60){G=null;return}
+  const m=18,top=30,bot=44,avW=W-2*m,avH=H-top-bot,E=R.Ed;
+  const s=Math.min(avW/(E+R.ra+R.rb),avH/(2*Math.max(R.ra,R.rb)));
+  const x1=m+(avW-(E+R.ra+R.rb)*s)/2+R.ra*s,x2=x1+E*s,cy=top+avH/2,r1=R.ra*s,r2=R.rb*s;
+  let h='',ps=0;
+  if(mode==='belt')h+=`<g transform="translate(${P(x1,cy)})"><g class="g1">${pulley(r1,r1>28?4:0)}</g></g><g transform="translate(${P(x2,cy)})"><g class="g2">${pulley(r2,r2>28?5:0)}</g></g>`;
+  else{ps=R.p*s;const wh=(r,Z)=>ps>=3?wheel(r,Z,ps):`<circle class="s-fl" r="${f1(r)}"/><circle class="s-hub" r="${f1(r*.24)}"/>`;h+=`<g transform="translate(${P(x1,cy)})"><g class="g1">${wh(r1,R.Z1)}</g></g><g transform="translate(${P(x2,cy)})"><g class="g2">${wh(r2,R.Z2)}</g></g>`}
+  let bw=0;
+  if(R.ok){const b=belt([{x:x1,y:cy,r:r1},{x:x2,y:cy,r:r2}]);
+   if(mode==='belt'){bw=clamp(Math.min(r1,r2)*.2,4,12);h+=`<path d="${b.d}" fill="none" stroke="#e7f0fb" stroke-width="${f1(bw)}" stroke-linejoin="round"/><path class="gflow" d="${b.d}" fill="none" stroke="var(--bp2)" stroke-width="${f1(bw*.5)}" stroke-dasharray="${f1(bw*.35)} ${f1(bw*1.5)}"/>`}
+   else{bw=clamp(ps*.8,2,16);h+=`<path d="${b.d}" fill="none" stroke="#93b9e3" stroke-width="${f1(bw)}" stroke-linejoin="round"/><path class="gflow" d="${b.d}" fill="none" stroke="#eef5ff" stroke-width="${f1(clamp(ps*.56,1.6,11))}" stroke-linecap="round" stroke-dasharray="0 ${f1(Math.max(ps,3))}"/>`}
+   const sm=r1<=r2?0:1,sg=b.seg.find(g=>g.k==='a'&&g.ci===sm);
+   if(sg){const rr=sg.c.r+bw/2+8,st=[sg.c.x+rr*Math.cos(sg.a0),sg.c.y+rr*Math.sin(sg.a0)],ea=sg.a0+sg.dir*sg.sw,en=[sg.c.x+rr*Math.cos(ea),sg.c.y+rr*Math.sin(ea)],am=sg.a0+sg.dir*sg.sw/2,ca=Math.cos(am);
+    const tx=`θ = ${nf(R.ts,1)}°`,tw=tx.length*7.4;let lx=sg.c.x+(rr+12)*ca,ly=clamp(sg.c.y+(rr+12)*Math.sin(am)+4,16,H-bot),an=ca<-.3?'end':ca>.3?'start':'middle';
+    if((an==='end'&&lx-tw<4)||(an==='start'&&lx+tw>W-4)||(an==='middle'&&(lx-tw/2<4||lx+tw/2>W-4))){const ins=sm===0?1:-1;lx=sg.c.x+ins*(sg.c.r+bw/2+10);ly=sg.c.y+5;an=ins>0?'start':'end'}
+    h+=`<path class="s-hot" d="M${P(st[0],st[1])}A${f1(rr)} ${f1(rr)} 0 ${sg.sw>Math.PI?1:0} ${sg.dir>0?1:0} ${P(en[0],en[1])}"/><text class="s-tx h" x="${f1(lx)}" y="${f1(ly)}" text-anchor="${an}">${tx}</text>`}}
+  const yd=H-16;
+  h+=`<g class="s-dim"><line x1="${f1(x1)}" y1="${f1(cy+r1+6)}" x2="${f1(x1)}" y2="${f1(yd+6)}"/><line x1="${f1(x2)}" y1="${f1(cy+r2+6)}" x2="${f1(x2)}" y2="${f1(yd+6)}"/><line x1="${f1(x1)}" y1="${f1(yd)}" x2="${f1(x2)}" y2="${f1(yd)}"/></g>`
+   +arrowHead(x1,yd,-1,0,8,'s-dimf')+arrowHead(x2,yd,1,0,8,'s-dimf')
+   +`<text class="s-tx" x="${f1((x1+x2)/2)}" y="${f1(yd-6)}" text-anchor="middle">E = ${nf(E,mode==='belt'?0:1)} mm</text>`
+   +`<text class="s-tx" x="${f1(x1)}" y="${f1(Math.max(16,cy-r1-bw/2-10))}" text-anchor="middle">${mode==='belt'?'d₁ = '+R.d1:'Z₁ = '+R.Z1}</text><text class="s-tx" x="${f1(x2)}" y="${f1(Math.max(16,cy-r2-bw/2-10))}" text-anchor="middle">${mode==='belt'?'d₂ = '+R.d2:'Z₂ = '+R.Z2}</text>`;
+  svg.innerHTML=h.replace(/class="s-dimf"/g,'fill="var(--soft)"');
+  G={r1,r2,V:clamp(R.V*14,12,150),flow:$('.gflow',svg),g1:$('.g1',svg),g2:$('.g2',svg)};tick(0);
+ }
+ function tick(dt){if(!G)return;S.s+=G.V*dt;S.a1+=G.V/G.r1*dt;S.a2+=G.V/G.r2*dt;if(G.flow)G.flow.setAttribute('stroke-dashoffset',f1(-S.s));G.g1.setAttribute('transform',`rotate(${f1(S.a1/D2R)})`);G.g2.setAttribute('transform',`rotate(${f1(S.a2/D2R)})`)}
+ reg(fig,{tick});
+ Object.values(I).forEach(el=>el.addEventListener('input',build));I.p.addEventListener('change',build);
+ mSel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;setPressed(mSel,b);$$('#cinematique .sls[data-m]').forEach(x=>{x.hidden=x.dataset.m!==mode});build()});
+ onSize(fig,build);
+});
+
+/* ---------- 5. relation d'Euler ---------- */
+safe('euler',()=>{
+ const fig=$('#fEuler'),svg=$('svg',fig),Ti=$('#eT'),Fi=$('#eF'),Pi=$('#eP'),Vi=$('#eV'),tSel=$('#eType'),rSel=$('#eRole');
+ let type='plate',role=1,G=null;const S={s:0,a:0};
+ const mix=(k)=>{const a=[156,202,255],b=[255,138,122];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`};
+ function calc(){const th=+Ti.value*D2R,f=+Fi.value,fp=type==='trap'?f/Math.sin(19*D2R):f,e=Math.exp(fp*th),Pw=+Pi.value*1000,V=+Vi.value,ok=Pw>0&&V>0,Fu=Pw/V,T=Fu*e/(e-1),t=Fu/(e-1);
+  return{th,f,fp,e,ok,Fu,T,t,T0:(T+t)/2,F:Math.sqrt(T*T+t*t-2*T*t*Math.cos(th))}}
+ function build(){
+  const C=calc();
+  $('#eTo').textContent=Ti.value+'°';$('#eFo').textContent=nf(+Fi.value,2);
+  const N=v=>C.ok&&isFinite(v)?nf(v)+' N':'—';
+  $('#eR').textContent=nf(C.e,C.e<100?2:0);$('#eFu').textContent=N(C.Fu);$('#eTT').textContent=N(C.T);$('#ett').textContent=N(C.t);$('#eT0').textContent=N(C.T0);$('#eFa').textContent=N(C.F);
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<60){G=null;return}
+  const R=Math.min(H*.25,W*.21),cx=W/2,cy=Math.max(R+40,H*.36);
+  const a1=-Math.PI/2-C.th/2,a2=-Math.PI/2+C.th/2,P1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)],P2=[cx+R*Math.cos(a2),cy+R*Math.sin(a2)],d1=[Math.sin(a1),-Math.cos(a1)],d2=[-Math.sin(a2),Math.cos(a2)];
+  const room=(p,d)=>Math.min(d[0]<-1e-3?(p[0]-12)/-d[0]:d[0]>1e-3?(W-12-p[0])/d[0]:1e4,d[1]<-1e-3?(p[1]-12)/-d[1]:d[1]>1e-3?(H-12-p[1])/d[1]:1e4);
+  const Lmax=Math.max(30,Math.min(2.1*R,room(P1,d1)-70,room(P2,d2)-70));
+  const E1=[P1[0]+d1[0]*Lmax,P1[1]+d1[1]*Lmax],E2=[P2[0]+d2[0]*Lmax,P2[1]+d2[1]*Lmax],ws=4+12/C.e;
+  let h=`<g transform="translate(${P(cx,cy)})"><g class="pu">${pulley(R-9,5)}</g></g>`;
+  h+=`<line x1="${f1(E1[0])}" y1="${f1(E1[1])}" x2="${f1(P1[0])}" y2="${f1(P1[1])}" stroke="${mix(0)}" stroke-width="${f1(ws)}"/><line x1="${f1(P2[0])}" y1="${f1(P2[1])}" x2="${f1(E2[0])}" y2="${f1(E2[1])}" stroke="${mix(1)}" stroke-width="16"/>`;
+  const n=40;for(let i=0;i<n;i++){const u=(i+.5)/n,k=(Math.exp(C.fp*C.th*u)-1)/(C.e-1),w=4+12*Math.exp(C.fp*C.th*u)/C.e,b0=a1+C.th*i/n,b1=a1+C.th*(i+1)/n+.004;
+   h+=`<path d="M${P(cx+R*Math.cos(b0),cy+R*Math.sin(b0))}A${f1(R)} ${f1(R)} 0 0 1 ${P(cx+R*Math.cos(b1),cy+R*Math.sin(b1))}" fill="none" stroke="${mix(k)}" stroke-width="${f1(w)}"/>`}
+  const path=`M${P(E1[0],E1[1])}L${P(P1[0],P1[1])}A${f1(R)} ${f1(R)} 0 ${C.th>Math.PI?1:0} 1 ${P(P2[0],P2[1])}L${P(E2[0],E2[1])}`;
+  h+=`<path class="eflow" d="${path}" fill="none" stroke="var(--bp2)" stroke-width="2.6" stroke-dasharray="3 13"/>`;
+  const LT=46,Lt=Math.max(16,LT/C.e),T2=[E2[0]+d2[0]*LT,E2[1]+d2[1]*LT],t1=[E1[0]+d1[0]*Lt,E1[1]+d1[1]*Lt];
+  h+=`<line x1="${f1(E2[0])}" y1="${f1(E2[1])}" x2="${f1(T2[0]-d2[0]*6)}" y2="${f1(T2[1]-d2[1]*6)}" class="s-hot" stroke-width="3"/>`+arrowHead(T2[0],T2[1],d2[0],d2[1],12,'aw-h');
+  h+=`<line x1="${f1(E1[0])}" y1="${f1(E1[1])}" x2="${f1(t1[0]-d1[0]*6)}" y2="${f1(t1[1]-d1[1]*6)}" stroke="#9ccaff" stroke-width="3"/>`+arrowHead(t1[0],t1[1],d1[0],d1[1],12,'aw-b');
+  const tl=(p,d,txt,cls)=>{const x=clamp(p[0]+d[0]*14,8,W-8),y=clamp(p[1]+d[1]*14+4,14,H-6),an=Math.abs(d[0])<.35?'middle':d[0]<0?'end':'start';return`<text class="s-tx${cls}" x="${f1(x)}" y="${f1(y)}" text-anchor="${an}">${txt}</text>`};
+  h+=tl(T2,d2,C.ok?'T = '+nf(C.T)+' N':'T',' h')+tl(t1,d1,C.ok?'t = '+nf(C.t)+' N':'t','');
+  const fx=C.T*d2[0]+C.t*d1[0],fy=C.T*d2[1]+C.t*d1[1],fl=Math.hypot(fx,fy)||1,LF=clamp(R*.9*fl/C.T,24,R*1.3),Fe=[cx+fx/fl*LF,cy+fy/fl*LF];
+  h+=`<line x1="${f1(cx)}" y1="${f1(cy)}" x2="${f1(Fe[0]-fx/fl*6)}" y2="${f1(Fe[1]-fy/fl*6)}" stroke="var(--on)" stroke-width="2.4" stroke-dasharray="6 4"/>`+arrowHead(Fe[0],Fe[1],fx/fl,fy/fl,11,'aw-w')+`<text class="s-tx" x="${f1(Fe[0]+(fx/fl)*10+8)}" y="${f1(Fe[1]+(fy/fl)*10+4)}">F</text>`;
+  const ar=R*.42,s0=-150*D2R,s1=-30*D2R,A0=[cx+ar*Math.cos(s0),cy+ar*Math.sin(s0)],A1=[cx+ar*Math.cos(s1),cy+ar*Math.sin(s1)];
+  h+=`<path d="M${P(A0[0],A0[1])}A${f1(ar)} ${f1(ar)} 0 0 1 ${P(A1[0],A1[1])}" fill="none" stroke="var(--on)" stroke-width="2"/>`+(role>0?arrowHead(A1[0],A1[1],-Math.sin(s1),Math.cos(s1),9,'aw-w'):arrowHead(A0[0],A0[1],Math.sin(s0),-Math.cos(s0),9,'aw-w'));
+  h+=`<text class="s-tx" x="${f1(cx)}" y="${f1(cy-ar-6)}" text-anchor="middle">${role>0?'poulie menée':'poulie menante'}</text>`;
+  h+=`<text class="s-tx h" x="${f1(cx)}" y="${f1(cy-R-16)}" text-anchor="middle">θ = ${Ti.value}°</text>`;
+  svg.innerHTML=h.replace(/class="aw-h"/g,'fill="var(--hot)"').replace(/class="aw-b"/g,'fill="#9ccaff"').replace(/class="aw-w"/g,'fill="var(--on)"');
+  G={R,flow:$('.eflow',svg),pu:$('.pu',svg)};tick(0);
+ }
+ function tick(dt){if(!G)return;S.s+=40*dt*role;S.a+=40/G.R*dt*role;G.flow.setAttribute('stroke-dashoffset',f1(-S.s));G.pu.setAttribute('transform',`rotate(${f1(S.a/D2R)})`)}
+ reg(fig,{tick});
+ [Ti,Fi,Pi,Vi].forEach(x=>x.addEventListener('input',build));
+ tSel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;setPressed(tSel,b);build()});
+ rSel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=+b.dataset.r;setPressed(rSel,b);build()});
+ onSize(fig,build);
+});
+
+/* ---------- 5. effet centrifuge ---------- */
+safe('cent',()=>{
+ const fig=$('#fCent'),svg=$('svg',fig),mi=$('#cm'),ti=$('#cT');
+ function draw(){
+  const m=+mi.value,Tm=+ti.value;$('#cTo').textContent=nf(Tm)+' N';
+  const W=fig.clientWidth,H=fig.clientHeight;if(W<60)return;
+  const k=.8,V0=Math.sqrt(Tm/m),Vo=Math.sqrt(Tm/(3*m)),Pf=v=>Math.max(0,(Tm-m*v*v)*k*v/1000),Pm=Pf(Vo);
+  const xm=Math.ceil(V0/10)*10,st=[.5,1,2,5,10,20,50].find(v=>Pm*1.18/v<=5)||100,ym=Math.ceil(Pm*1.18/st)*st;
+  const l=46,r=14,t=26,b=34,X=v=>l+(W-l-r)*v/xm,Y=v=>t+(H-t-b)*(1-v/ym);
+  let h='';const xs=W<520?20:10;
+  for(let v=0;v<=ym+1e-9;v+=st)h+=`<line x1="${l}" y1="${f1(Y(v))}" x2="${W-r}" y2="${f1(Y(v))}" stroke="rgba(238,245,255,.16)"/><text class="ax-t" x="${l-6}" y="${f1(Y(v)+4)}" text-anchor="end">${nf(v,st<1?1:0)}</text>`;
+  for(let v=0;v<=xm;v+=xs)h+=`<text class="ax-t" x="${f1(X(v))}" y="${H-b+16}" text-anchor="middle">${v}</text>`;
+  h+=`<text class="ax-t" x="${W-r}" y="${H-4}" text-anchor="end">vitesse V (m/s)</text><text class="ax-t" x="${l}" y="12">P (kW)</text>`;
+  if(30<xm)h+=`<line x1="${f1(X(30))}" y1="${t}" x2="${f1(X(30))}" y2="${H-b}" stroke="var(--soft)" stroke-dasharray="4 4"/><text class="ax-t" x="${f1(X(30)+5)}" y="${t+12}">30 m/s</text>`;
+  let d='';for(let i=0;i<=160;i++){const v=V0*i/160;d+=(i?'L':'M')+P(X(v),Y(Pf(v)))}
+  h+=`<path d="${d}" fill="none" stroke="var(--hot)" stroke-width="2.6"/><circle cx="${f1(X(Vo))}" cy="${f1(Y(Pm))}" r="6" fill="var(--on)" stroke="var(--hot)" stroke-width="2"/>`;
+  const right=X(Vo)>W*.6;h+=`<text class="s-tx" x="${f1(X(Vo)+(right?-10:10))}" y="${f1(Y(Pm)-10)}" text-anchor="${right?'end':'start'}">V opt = ${nf(Vo,1)} m/s ; ${nf(Pm,1)} kW</text>`;
+  svg.innerHTML=h;
+ }
+ mi.addEventListener('change',draw);ti.addEventListener('input',draw);onSize(fig,draw);
+});
+
+/* ---------- 6. dimensionnement pas à pas ---------- */
+safe('steps',()=>{
+ const sel=$('#stSel'),lists=$$('#dimensionner .steps'),sums=$$('#dimensionner .sum dl'),dots=$('#stDots'),bar=$('#stBar'),prev=$('#stPrev'),next=$('#stNext');
+ let t='belt',i=0;
+ const list=()=>lists.find(l=>l.dataset.t===t);
+ function render(){const items=[...list().children],n=items.length;
+  lists.forEach(l=>{l.hidden=l.dataset.t!==t});sums.forEach(d=>{d.hidden=d.dataset.t!==t});
+  items.forEach((li,k)=>li.classList.toggle('cur',k===i));
+  bar.style.width=((i+1)/n*100)+'%';
+  dots.innerHTML=items.map((_,k)=>`<button type="button" class="${k===i?'cur':k<i?'done':''}" aria-label="Étape ${k+1}"${k===i?' aria-current="step"':''}>${k+1}</button>`).join('');
+  prev.disabled=i===0;next.textContent=i===n-1?'Recommencer':'Suivant';
+  $$('[data-s]',sums.find(d=>d.dataset.t===t)).forEach(e=>e.classList.toggle('wait',+e.dataset.s>i+1));
+ }
+ dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;i=[...dots.children].indexOf(b);render()});
+ prev.addEventListener('click',()=>{if(i>0){i--;render()}});
+ next.addEventListener('click',()=>{const n=list().children.length;i=i<n-1?i+1:0;render()});
+ sel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=b.dataset.t;i=0;setPressed(sel,b);render()});
+ render();
+});
+
+/* ---------- 7. tension ---------- */
+safe('tension',()=>{
+ const fig=$('#fTens'),svg=$('svg',fig),sel=$('#tMode'),btn=$('#tBtn'),caps=$$('#montage .cap');
+ let mode='rails',k=0,tk=0,shown=false,G=null;const S={s:0,as:0,ab:0,ai:0};
+ function geo(){
+  const W=fig.clientWidth,H=fig.clientHeight,rb=Math.min(H*.27,W*.16),rs=rb*.5,cy=H*.42,xb=W-24-rb,xs0=24+rs*1.6+Math.min(60,W*.06),dx=Math.min(30,W*.06),sagM=Math.min(H*.16,36),push=Math.min(16,H*.06);
+  return{W,H,rb,rs,cy,xb,xs0,dx,sagM,push}}
+ function frameDraw(){
+  const g=geo(),{W,H,rb,rs,cy,xb,xs0,dx,sagM,push}=g;if(W<60)return;
+  const xs=mode==='rails'?xs0+dx*(1-k):xs0,sm={x:xs,y:cy,r:rs},bg={x:xb,y:cy,r:rb};
+  const b2=belt([sm,bg]),bt=b2.T[1],yl=x=>bt.p[1]+(bt.q[1]-bt.p[1])*(x-bt.p[0])/(bt.q[0]-bt.p[0]);
+  let d,id=null,ri=0,kk=0,sag=0;
+  if(mode==='rails'){sag=sagM*Math.pow(1-k,.7);d=loopD(b2,1,sag)}
+  else{const inside=mode==='gi';ri=mode==='ch'?rs*.7:rs*.55;const xi=inside?xb-rb*1.15:mode==='ge'?xs+rs*1.9:(xs+xb)/2-(xb-xs)*.08;
+   const tq=clamp((bt.p[0]-xi)/(bt.p[0]-bt.q[0]),0,1),touch=inside?yl(xi)-ri:yl(xi)+ri,far=inside?touch-26:Math.min(touch+4*sagM*tq*(1-tq)+10,H-ri-4);
+   if(k<.6){kk=k/.6;sag=sagM*(1-kk);id={x:xi,y:lerp(far,touch,ease(kk)),r:ri,dir:inside?1:-1};d=loopD(b2,1,sag)}
+   else{const pp=push*(k-.6)/.4;id={x:xi,y:inside?touch+pp:touch-pp,r:ri,dir:inside?1:-1};d=pp<.4?loopD(b2,1,0):belt([sm,bg,id]).d}}
+  G={...g,xs,id,d,sag};
+  const chain=mode==='ch',p=2*rs*Math.sin(Math.PI/15);
+  let h='';
+  if(mode==='rails'){const by=cy+rs+10;h+=`<line x1="${f1(xs0-rs*1.7)}" y1="${f1(by+20)}" x2="${f1(xs0+dx+rs*1.7)}" y2="${f1(by+20)}" class="s-ln" stroke-width="3"/><rect x="${f1(xs-rs*1.5)}" y="${f1(by)}" width="${f1(rs*3)}" height="14" rx="2" class="s-fl"/><rect x="${f1(xs0-rs*1.7-14)}" y="${f1(by-4)}" width="12" height="22" class="s-fl"/><line x1="${f1(xs0-rs*1.7-2)}" y1="${f1(by+7)}" x2="${f1(xs-rs*1.5)}" y2="${f1(by+7)}" stroke="var(--on)" stroke-width="2" stroke-dasharray="2 2"/><text class="s-tx" x="${f1(xs0-rs*1.7-14)}" y="${f1(Math.min(H-6,by+40))}">vis de réglage</text>`;
+   if(k<.999&&tk===1)h+=`<line x1="${f1(xs+rs*.8)}" y1="${f1(by-8)}" x2="${f1(xs-rs*.8)}" y2="${f1(by-8)}" class="s-hot" stroke-width="2.5"/>`+arrowHead(xs-rs*.8-2,by-8,-1,0,9,'aw-h')}
+  h+=`<g transform="translate(${P(xb,cy)})"><g class="gb">${chain?wheel(rb,30,p):pulley(rb,5)}</g></g><g transform="translate(${P(xs,cy)})"><g class="gs">${chain?wheel(rs,15,p):pulley(rs,0)}</g></g>`;
+  if(id)h+=`<g transform="translate(${P(id.x,id.y)})"><g class="gi">${chain?wheel(id.r,11,p):pulley(id.r,0)}</g></g>`;
+  if(chain)h+=`<path d="${d}" fill="none" stroke="#93b9e3" stroke-width="${f1(clamp(p*.8,4,14))}" stroke-linejoin="round"/><path class="tflow" d="${d}" fill="none" stroke="#eef5ff" stroke-width="${f1(clamp(p*.55,3,10))}" stroke-linecap="round" stroke-dasharray="0 ${f1(p)}"/>`;
+  else{const bw=clamp(rs*.22,5,11);h+=`<path d="${d}" fill="none" stroke="#e7f0fb" stroke-width="${f1(bw)}" stroke-linejoin="round"/><path class="tflow" d="${d}" fill="none" stroke="var(--bp2)" stroke-width="${f1(bw*.5)}" stroke-dasharray="${f1(bw*.35)} ${f1(bw*1.5)}"/>`}
+  if(mode==='ge'&&k>.6){const bb=belt([sm,bg,id]),sg=bb.seg.find(q=>q.k==='a'&&q.ci===0);if(sg){const rr=rs+14,ea=sg.a0+sg.dir*sg.sw;h+=`<path class="s-hot" d="M${P(xs+rr*Math.cos(sg.a0),cy+rr*Math.sin(sg.a0))}A${f1(rr)} ${f1(rr)} 0 ${sg.sw>Math.PI?1:0} ${sg.dir>0?1:0} ${P(xs+rr*Math.cos(ea),cy+rr*Math.sin(ea))}"/><text class="s-tx h" x="${f1(xs-rr-6)}" y="${f1(cy+4)}" text-anchor="end">θ₁ ${nf(sg.sw/D2R,0)}°</text>`}}
+  const tt=b2.T[0];h+=`<text class="s-tx h" x="${f1((tt.p[0]+tt.q[0])/2)}" y="${f1((tt.p[1]+tt.q[1])/2-14)}" text-anchor="middle">brin tendu</text>`;
+  const mx=(bt.p[0]+bt.q[0])/2,my=(bt.p[1]+bt.q[1])/2;const lx2=mode==='ge'||mode==='ch'?xs+(xb-xs)*.64:mx;h+=mode==='gi'?`<text class="s-tx" x="${f1(mx-(xb-xs)*.12)}" y="${f1(Math.min(H-8,my+sag+26))}" text-anchor="middle">brin mou</text>`:`<text class="s-tx" x="${f1(lx2)}" y="${f1(yl(lx2)-22)}" text-anchor="middle">brin mou</text>`;
+  if(id)h+=`<text class="s-tx" x="${f1(mode==='gi'?id.x-id.r-8:id.x)}" y="${f1(mode==='gi'?id.y+4:Math.min(H-6,id.y+id.r+18))}" text-anchor="${mode==='gi'?'end':'middle'}">${chain?'tendeur':'galet tendeur'}</text>`;
+  svg.innerHTML=h.replace(/class="aw-h"/g,'fill="var(--hot)"');
+  G.flow=$('.tflow',svg);G.gb=$('.gb',svg);G.gs=$('.gs',svg);G.gi=$('.gi',svg);spin();
+ }
+ function spin(){if(!G)return;G.flow.setAttribute('stroke-dashoffset',f1(-S.s));G.gs.setAttribute('transform',`rotate(${f1(S.as/D2R)})`);G.gb.setAttribute('transform',`rotate(${f1(S.ab/D2R)})`);if(G.gi)G.gi.setAttribute('transform',`rotate(${f1(S.ai/D2R)})`)}
+ const A=reg(fig,{tick(dt){const V=Math.min(70,(G?G.rs:30)*2.2);S.s-=V*dt;if(G){S.as-=V/G.rs*dt;S.ab-=V/G.rb*dt;if(G.id)S.ai-=V/G.id.r*G.id.dir*dt}
+  if(k!==tk){const st=dt/1.5;k=tk>k?Math.min(tk,k+st):Math.max(tk,k-st);frameDraw()}else spin()}});
+ const lab=()=>{btn.textContent=tk?'Détendre':'Tendre'};
+ function go(){if(RM){k=tk;frameDraw()}lab()}
+ A.onShow=()=>{if(shown)return;shown=true;k=RM?1:0;tk=1;frameDraw();go()};
+ btn.addEventListener('click',()=>{tk=tk?0:1;go();if(RM||!A.run)frameDraw()});
+ sel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;setPressed(sel,b);caps.forEach(c=>{c.hidden=c.dataset.m!==mode});k=RM?1:0;tk=1;frameDraw();go()});
+ onSize(fig,frameDraw);lab();
+});
+
+/* ---------- 7. tension par la fréquence ---------- */
+safe('freq',()=>{
+ const l=$('#fl'),m=$('#fm'),f=$('#ff'),o=$('#fT');
+ const upd=()=>{const L=+l.value/1000,M=+m.value,F=+f.value;o.textContent=L>0&&F>0?nf(4*M*L*L*F*F)+' N':'—'};
+ [l,m,f].forEach(x=>x.addEventListener('input',upd));upd();
+});
+
+/* ---------- 8. planches ---------- */
+safe('plates',()=>{
+ const sel=$('#plSel'),wrap=$('#representer .plw'),svg=$('svg',wrap),pls=$$('.pl',svg);let first=true;
+ function play(g){
+  g.classList.add('pre');
+  if(RM){g.classList.remove('pre');return}
+  const els=$$('.dr',g);
+  els.forEach(el=>{let L=0;try{L=el.getTotalLength()}catch(err){L=0}if(!(L>0))return;el.style.transition='none';el.style.strokeDasharray=L+' '+L;el.style.strokeDashoffset=String(L);el.dataset.dl='1'});
+  svg.getBoundingClientRect();
+  requestAnimationFrame(()=>{els.forEach((el,i)=>{if(!el.dataset.dl)return;el.style.transition=`stroke-dashoffset 1s ease ${(i*.05).toFixed(2)}s`;el.style.strokeDashoffset='0'});g.classList.remove('pre')});
+  setTimeout(()=>els.forEach(el=>{if(!el.dataset.dl)return;delete el.dataset.dl;el.style.transition='';el.style.strokeDasharray='';el.style.strokeDashoffset=''}),1300+els.length*50);
+ }
+ function show(i,btn){pls.forEach((g,k)=>g.classList.toggle('cur',k===i));if(btn)setPressed(sel,btn);play(pls[i])}
+ sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.p,b)});
+ const plObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&first){first=false;show(0)}},{threshold:.3});plObs.observe(wrap);
+ pls.forEach((g,k)=>{if(k)g.classList.remove('pre')});
+});
+
+/* ---------- 9. quiz ---------- */
+safe('quiz',()=>{
+ const Q=[
+  ['Une courroie trapézoïdale transmet le couple…',['par obstacle, comme une chaîne','par adhérence, renforcée par l\'effet de coin','par engrènement de ses câblés','sans aucune tension de pose'],1,'Les flancs de la gorge pincent la courroie : f′ = f/sin(α/2), soit environ 3 fois f.'],
+  ['Poulie motrice Ø 100 mm à 1 500 tr/min, poulie réceptrice Ø 300 mm. Vitesse de sortie sans glissement ?',['4 500 tr/min','1 000 tr/min','500 tr/min','300 tr/min'],2,'n₂ = n₁·d₁/d₂ = 1 500 × 100/300 = 500 tr/min : la grande poulie tourne moins vite.'],
+  ['Vitesse linéaire d\'une courroie sur une poulie Ø 200 mm tournant à 1 432 tr/min ?',['1,5 m/s','15 m/s','150 m/s','9,5 m/s'],1,'V = d·n/19 100 = 200 × 1 432/19 100 ≈ 15 m/s.'],
+  ['Dans la relation T/t = e^(fθ), l\'angle θ est…',['en degrés, sur la grande poulie','en radians, sur la petite poulie','en radians, sur la grande poulie','l\'angle de la gorge'],1,'θ en radians, pris sur le plus petit enroulement (en général la petite poulie) : c\'est lui qui limite l\'adhérence.'],
+  ['Pourquoi choisir un nombre pair de maillons ?',['Pour réduire le bruit','Pour éviter le maillon coudé, qui affaiblit la chaîne','Pour augmenter la vitesse','Par simple convention de dessin'],1,'Maillons intérieurs et extérieurs alternent : un nombre impair impose un maillon coudé, environ 20 % moins résistant.'],
+  ['Comment réduire l\'effet polygonal d\'une chaîne ?',['Augmenter le nombre de dents du pignon','Augmenter l\'entraxe','Réduire la lubrification','Choisir un plus grand pas'],0,'ΔV/V = 1 − cos(180°/Z) diminue quand Z augmente ; un pas plus petit aide aussi.'],
+  ['Où placer le galet tendeur d\'une courroie trapézoïdale ?',['Sur le brin tendu, à l\'extérieur','Sur le brin mou, à l\'intérieur, près de la grande poulie','Sur le brin mou, à l\'extérieur, près de la petite poulie','N\'importe où, pourvu qu\'il tende'],1,'À l\'intérieur : pas de contre-flexion. Près de la grande poulie : l\'enroulement sur la petite poulie est préservé.'],
+  ['La puissance de calcul d\'une transmission vaut…',['P divisée par le coefficient de service','P multipliée par le coefficient de service','P multipliée par le rendement','P multipliée par le rapport'],1,'On majore la puissance pour couvrir chocs et durée de marche : Pc = Ks × P.'],
+  ['Que signifie la désignation 12B-2 ?',['Pas de 12 mm, 2 maillons','Pas de 3/4″ (19,05 mm), série B, duplex','Pas de 1/2″, 12 rangs','Série américaine à 2 rangs'],1,'12/16 de pouce = 19,05 mm ; B = série européenne ; -2 = deux rangs (duplex).'],
+  ['Avec une courroie synchrone, le rapport de transmission…',['varie avec la charge','est exact, sans glissement','dépend de la tension de pose','dépend de la température'],1,'Les dents engrènent dans la poulie : la transmission se fait par obstacle.'],
+  ['Une courroie casse dans un jeu de 3 courroies SPA. Que faire ?',['Remplacer seulement la courroie cassée','Remplacer le jeu complet par un jeu apparié','Retendre les deux restantes','Passer en profil SPZ'],1,'Une courroie neuve est plus courte que des courroies rodées : elle porterait seule la charge. On change tout le jeu.'],
+  ['Chaîne horizontale : quel brin placer en haut ?',['Le brin mou','Le brin tendu','Peu importe','Aucun : la chaîne doit être verticale'],1,'Brin tendu en haut, brin mou en bas : la flèche ne risque pas de faire chevaucher la chaîne sur les dents.']];
+ const qN=$('#qN'),qQ=$('#qQ'),qO=$('#qO'),qF=$('#qF'),nx=$('#qNext'),bar=$('#qBar');let i=0,score=0,order=[];
+ const shuf=a=>{const b=a.slice();for(let k=b.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[b[k],b[j]]=[b[j],b[k]]}return b};
+ function render(){
+  if(i>=Q.length){bar.style.width='100%';qN.textContent='Résultat';qQ.innerHTML=`<span class="qend">${score} / ${Q.length}</span>`;
+   qO.innerHTML='';qF.textContent=score>=10?'Excellent : l\'essentiel est acquis.':score>=7?'Bien : relisez les onglets liés aux questions manquées.':'À retravailler : reprenez les onglets Cinématique, Efforts et Montage.';
+   nx.hidden=false;nx.textContent='Recommencer';return}
+  const q=Q[i];order=shuf([0,1,2,3]);bar.style.width=(i/Q.length*100)+'%';
+  qN.textContent=`Question ${i+1} sur ${Q.length} (score : ${score})`;qQ.textContent=q[0];
+  qO.innerHTML='';order.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=q[1][k];b.dataset.k=k;qO.appendChild(b)});
+  qF.textContent='';nx.hidden=true;
+ }
+ qO.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=Q[i],ok=+b.dataset.k===q[2];if(ok)score++;
+  $$('.opt',qO).forEach(o=>{o.disabled=true;if(+o.dataset.k===q[2])o.classList.add('ok')});if(!ok)b.classList.add('ko');
+  qF.innerHTML=`<b>${ok?'Exact.':'Pas tout à fait.'}</b> `;qF.append(q[3]);nx.hidden=false;nx.textContent=i===Q.length-1?'Voir le score':'Question suivante';nx.focus({preventScroll:true})});
+ nx.addEventListener('click',()=>{if(i>=Q.length){i=0;score=0}else i++;render()});
+ render();
+});
+}
+</script>
+</body>
+</html>

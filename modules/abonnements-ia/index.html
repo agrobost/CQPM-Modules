@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparatif abonnements IA</title>
+<meta name="claude:search" content="Comparatif interactif et neutre des abonnements IA payants (ChatGPT, Claude, Gemini, Mistral Vibe, Perplexity) pour étudiants en France. On y consulte une matrice colorée des fonctionnalités par offre, des fiches détaillées, les tarifs et offres étudiantes, et un outil d’aide au choix selon son budget et ses usages. Page bleu nuit aux cases colorées façon carte météo ; aussi : tableau comparatif, guide d’achat, simulateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+/* VOICE travail : comparatif neutre, ton d’un service infographie de quotidien
+   IDEA une carte météo des abonnements : chaque case colorée dit si une fonction existe, et dès quelle offre
+   PICTURE la matrice 25 critères × 5 services, recolorée en vague quand on change d’offre
+   COLOUR fond marine #0b1433 ; inclus #4fc1c6 ; limité #4a5ee2 ; indisponible en France #e8452c ; repère #f7e463
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT ordi : titre et chiffres clés, onglets collants, matrice pleine largeur ; téléphone : titre, matrice (libellé au-dessus des 5 cases), contrôles */
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#0f1a40;--pan:#14215a;--ink:#eef1fb;--mut:#a9b3d6;--line:rgba(214,224,255,.14);--ok:#4fc1c6;--part:#4a5ee2;--fr:#e8452c;--acc:#f7e463;--th:56px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--ok);text-underline-offset:3px}a:hover{color:var(--acc)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.gl{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;vertical-align:-1px;position:relative}
+.gl.s1{background:currentColor}
+.gl.s5{background:linear-gradient(90deg,currentColor 50%,transparent 50%);box-shadow:inset 0 0 0 2px currentColor}
+.gl.s0{height:2px;border-radius:1px;background:currentColor;vertical-align:3px}
+.gl.sx::before,.gl.sx::after{content:"";position:absolute;left:-1px;right:-1px;top:5px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.gl.sx::after{transform:rotate(-45deg)}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.nw{white-space:nowrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-bottom:20px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 44px;align-items:end}
+.hero h1{font-size:clamp(28px,3.3vw,44px);font-weight:800}
+.lede{font-size:17px;max-width:62ch;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.kpi{border-top:2px solid var(--line);padding-top:8px}
+.kpi b{display:block;font:800 clamp(24px,2.6vw,32px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kpi>span{display:block;font-size:14px;line-height:1.4;color:var(--mut);margin-top:4px}
+.kpi.hot{border-top-color:var(--acc)}
+.kpi .tag{display:inline-block;font:700 13px/1 "Red Hat Text",sans-serif;background:var(--acc);color:var(--bg);padding:5px 7px;border-radius:5px;vertical-align:5px;margin-left:6px;letter-spacing:0}
+.disc{font-size:14px;color:var(--mut);margin:14px 0 0;max-width:80ch}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:6px}.kpi{flex:0 0 74%;scroll-snap-align:start}.dk{display:none}.lede{font-size:16px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <h1>À 18–23&nbsp;€ par mois, les abonnements IA se départagent sur leurs fonctions</h1>
+   <p class="lede">Comparatif neutre de ChatGPT, Claude, Gemini, Mistral (Vibe) et Perplexity pour les étudiants<span class="dk">&nbsp;: prix en France, quotas, offres étudiantes, fonctions et données personnelles</span>. Vérifié le 9&nbsp;décembre&nbsp;2026.</p>
+   <p class="disc">Transparence&nbsp;: ce guide a été préparé avec Claude (Anthropic), l’un des services comparés<span class="dk">. Pour limiter les biais&nbsp;: mêmes critères pour tous, sources officielles et indépendantes, aucune note globale, ordre alphabétique</span>. <a href="#methode">Méthode et sources</a>.</p>
+  </div>
+  <div class="kpis" aria-label="Chiffres clés">
+   <div class="kpi"><b>18–23&nbsp;€</b><span>par mois pour l’offre standard de chacun des cinq services (TTC, France)</span></div>
+   <div class="kpi hot"><b>1 an<span class="tag" id="kDays">J-22</span></b><span>de Google AI Plus offert aux étudiants, à activer avant le 31&nbsp;décembre</span></div>
+   <div class="kpi"><b>≈&nbsp;7&nbsp;€</b><span>Mistral Pro au tarif étudiant&nbsp;; Perplexity Education Pro ≈&nbsp;10,75&nbsp;€</span></div>
+   <div class="kpi"><b>5 sur 5</b><span>permettent de refuser que vos conversations entraînent leurs modèles&nbsp;: réglage à vérifier</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;padding:10px 14px;min-height:44px;border-radius:8px;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer;position:relative;transition:color .2s,background-color .2s}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:2px;background:var(--acc)}
+.panel.on{animation:rise .38s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+.sh h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
+.sh p{margin:0;font-size:15px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{background:none;border:0;border-radius:7px;padding:8px 12px;min-height:40px;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer;transition:background-color .2s,color .2s}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px;min-height:40px;font-size:14px;font-weight:500;color:var(--mut);cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--ink);border-color:rgba(214,224,255,.4)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:rgba(238,241,251,.08)}
+.sw{display:inline-flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:44px}
+.sw input{appearance:none;width:44px;height:26px;border-radius:13px;background:rgba(255,255,255,.15);position:relative;cursor:pointer;transition:background-color .2s;margin:0;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{transform:translateX(18px);background:var(--bg)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,22px)}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px}
+</style>
+<nav class="tabs" aria-label="Sections du comparatif">
+ <div class="tabrow" role="tablist">
+  <button class="tab" role="tab" id="t-matrice" data-v="matrice" aria-controls="p-matrice">Matrice</button>
+  <button class="tab" role="tab" id="t-fiches" data-v="fiches" aria-controls="p-fiches">Fiches détaillées</button>
+  <button class="tab" role="tab" id="t-tarifs" data-v="tarifs" aria-controls="p-tarifs">Tarifs et offres étudiantes</button>
+  <button class="tab" role="tab" id="t-choix" data-v="choix" aria-controls="p-choix">Aide au choix</button>
+  <button class="tab" role="tab" id="t-methode" data-v="methode" aria-controls="p-methode">Méthode et sources</button>
+ </div>
+</nav>
+
+<main>
+<style>
+.mtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:14px}
+.mtop h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
+.mtop p{margin:6px 0 0;font-size:15px}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.filt summary{display:none;cursor:pointer;font-weight:700;font-size:15px;min-height:44px;align-items:center;list-style:none}
+.filt summary::-webkit-details-marker{display:none}
+.filt summary::after{content:" +";color:var(--acc)}
+.filt[open] summary::after{content:" −"}
+#profChips{margin-bottom:10px}
+#p-matrice{padding-top:28px}
+@media(max-width:700px){.filt summary{display:flex}.filt{border-bottom:1px solid var(--line);padding-bottom:6px}.ctrls,.ctrls .seg{width:100%}.ctrls .seg button{flex:1 1 auto;padding:8px 5px;font-size:14px}}
+#catChips .chip{font-size:13px;padding:6px 11px;min-height:36px}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:18px 0 4px}
+.legend i{display:block;height:10px;border-radius:3px}
+.legend>div>span{display:block;font-size:13px;color:var(--mut);margin-top:5px}
+.legend .l0 i{box-shadow:inset 0 0 0 1px rgba(214,224,255,.35)}
+.mx{--labw:minmax(190px,1.45fr);margin-top:8px}
+.mh,.mrow{display:grid;grid-template-columns:var(--labw) repeat(5,minmax(0,1fr));gap:4px}
+.mh{position:sticky;top:var(--th);z-index:6;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.ph{text-align:center;font:800 16px/1.15 "Red Hat Display",sans-serif}
+.ph small{display:block;font:500 13px/1.3 "Red Hat Text",sans-serif;color:var(--mut);margin-top:3px}
+.ph .sn{display:none;font:500 13px/1.3 "Red Hat Text",sans-serif;color:var(--mut);margin-top:2px;letter-spacing:0}
+.mcat{font:800 15px/1.2 "Red Hat Display",sans-serif;color:var(--acc);padding:18px 0 6px}
+.mrow{padding:2px 0}
+.lab{font-size:14px;line-height:1.3;align-self:center;padding-right:8px}
+.cell{position:relative;height:44px;border:0;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 6px;font-size:13px;font-weight:700;cursor:pointer;overflow:hidden;background:rgba(255,255,255,.03);color:var(--mut);transition:background-color .5s ease var(--d,0ms),color .5s ease var(--d,0ms),box-shadow .2s}
+.cell .gl{width:13px;height:13px}.cell .gl.s0{height:2px}
+.cell .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.cell.s1{background:var(--ok);color:var(--bg)}
+.cell.s5{background:var(--part);color:#fff}
+.cell.s0{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px rgba(214,224,255,.22)}
+.cell.sx{background:var(--fr);color:var(--bg)}
+.cell.num{background:rgba(255,255,255,.04);color:var(--ink)}
+.cell.num::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:rgba(238,241,251,.16);transition:width .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.cell:hover{box-shadow:inset 0 0 0 2px var(--acc)}
+@media(max-width:700px){
+  .mh,.mrow{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mh .ph0{display:none}
+ .ph{font-size:13px;overflow-wrap:anywhere;hyphens:auto}
+ .ph small{display:none}
+ .ph .sn{display:block}
+ .lab{grid-column:1/-1;padding:10px 0 4px}
+ .cell{height:40px;padding:0 2px}
+ .cell .t{display:none}
+ .cell.num .t,.cell.txt .t{display:inline}
+ .cell.txt .gl{display:none}
+ .cell .gl{width:15px;height:15px}.cell .gl.s0{height:2px}.cell .gl.sx::before,.cell .gl.sx::after{top:6px}
+}
+</style>
+<section class="panel band" id="p-matrice" role="tabpanel" aria-labelledby="t-matrice">
+ <div class="wrap">
+  <div class="mtop">
+   <div><h2>Matrice des fonctionnalités</h2><p class="mut dk">Touchez une case pour le détail et la source. Services classés par ordre alphabétique.</p></div>
+   <div class="ctrls">
+    <div class="seg" role="radiogroup" aria-label="Offre comparée" id="tierSeg"></div>
+    <label class="sw"><input type="checkbox" id="stud" checked> Tarifs étudiants</label>
+   </div>
+  </div>
+  <details class="filt" id="filt" open>
+   <summary>Filtrer par profil ou par critère</summary>
+   <div class="chips" id="profChips" role="group" aria-label="Profil d’études"></div>
+   <div class="chips" id="catChips" role="group" aria-label="Critères affichés"></div>
+  </details>
+  <div class="legend" aria-hidden="true">
+   <div class="l1"><i style="background:var(--ok)"></i><span><span class="gl s1"></span> Inclus</span></div>
+   <div class="l5"><i style="background:var(--part)"></i><span><span class="gl s5"></span> Limité<span class="dk"> ou partiel</span></span></div>
+   <div class="l0"><i></i><span><span class="gl s0"></span> Absent</span></div>
+   <div class="lx"><i style="background:var(--fr)"></i><span><span class="gl sx"></span> Pas en France</span></div>
+  </div>
+    <div class="mx" id="mx"></div>
+ </div>
+</section>
+
+<style>
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:none;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;font:800 16px "Red Hat Display",sans-serif;color:var(--mut);cursor:pointer;transition:all .2s}
+.pill[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fhead h2{font-size:clamp(28px,3.4vw,42px);font-weight:800}
+.fhead .org{font:500 16px "Red Hat Text",sans-serif;color:var(--mut);letter-spacing:0;margin-left:6px}
+.fhead p{max-width:72ch;margin:10px 0 0}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.fgrid .wide{grid-column:1/-1}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+.plist li:last-child{border-bottom:0}
+.plist li::before{position:absolute;left:2px;top:6px;font-weight:800}
+.plus li::before{content:"+";color:var(--ok)}
+.minus li::before{content:"−";color:var(--fr)}
+.card h3+.plist{margin-top:-4px}
+.card h3.sp{margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.pr{white-space:nowrap;font-weight:700}
+.thead{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,var(--sqw,56px));gap:6px;align-items:end;font-size:13px;color:var(--mut);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.thead span{text-align:center;line-height:1.15}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,var(--sqw,56px));gap:6px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+.crow p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.crow b{font-size:15px;font-weight:700}
+.sq{height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:2px}
+.sq.s1{background:var(--ok);color:var(--bg)}.sq.s5{background:var(--part);color:#fff}.sq.s0{box-shadow:inset 0 0 0 1px rgba(214,224,255,.25);color:var(--mut)}.sq.sx{background:var(--fr);color:var(--bg)}.sq.na{color:var(--mut)}
+.ccat{font:800 16px "Red Hat Display",sans-serif;color:var(--acc);margin:18px 0 2px}
+.src{margin:0;padding-left:18px;font-size:14px;columns:2;column-gap:28px}
+.src li{margin:0 0 6px;break-inside:avoid}
+.stat{display:inline-block;font-weight:700;font-size:13px;padding:3px 8px;border-radius:5px;margin-bottom:8px}
+.stat.yes{background:var(--ok);color:var(--bg)}.stat.none{box-shadow:inset 0 0 0 1px rgba(214,224,255,.35);color:var(--mut)}.stat.inst{background:var(--part);color:#fff}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}.src{columns:1}.thead,.crow{grid-template-columns:repeat(4,minmax(0,1fr))}.thead span:first-child{display:none}.crow>div:first-child{grid-column:1/-1}.crow .sq{height:28px}}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;gap:12px}table.stack td::before{content:attr(data-l);flex:0 0 6.5em;color:var(--mut);font-size:13px;font-weight:700}table.stack td.pr{white-space:normal}}
+</style>
+<section class="panel band" id="p-fiches" role="tabpanel" aria-labelledby="t-fiches" hidden>
+ <div class="wrap">
+  <div class="pills" role="tablist" aria-label="Service" id="pills"></div>
+  <article id="fiche"></article>
+ </div>
+</section>
+
+<style>
+.chart{margin-top:6px}
+.prow{display:grid;grid-template-columns:120px minmax(0,1fr) 300px;align-items:center;gap:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.prow .pn{font:800 16px "Red Hat Display",sans-serif}
+.track{position:relative;height:78px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(214,224,255,.2)}
+.mk{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ok);background:var(--ok)}
+.mk.e{background:var(--part);box-shadow:0 0 0 2px var(--part)}
+.mk.stu{background:var(--bg)}
+.mk .a,.mk .b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;line-height:1.2}
+.mk .a{bottom:15px;font-weight:700}
+.mk .b{top:15px;color:var(--mut)}
+.mk.L .a,.mk.L .b{left:-4px;transform:none}
+.mk.R .a,.mk.R .b{left:auto;right:-4px;transform:none}
+.axis{display:grid;grid-template-columns:120px minmax(0,1fr) 300px;gap:14px;font-size:13px;color:var(--mut)}
+.axis .ax{position:relative;height:20px}
+.axis .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.prem{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.prem span{font-size:13px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.07);white-space:nowrap}
+.ckey{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-top:12px}
+.ckey i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.stugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
+.stugrid h4{font-size:17px;margin-bottom:6px}
+.stugrid p{font-size:14px;margin:0 0 8px}
+.tip{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:18px 0 0;max-width:80ch}
+@media(max-width:760px){.prow{grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0}.prem{justify-content:flex-start}.axis{grid-template-columns:minmax(0,1fr)}.axis .sp{display:none}}
+</style>
+<section class="panel band" id="p-tarifs" role="tabpanel" aria-labelledby="t-tarifs" hidden>
+ <div class="wrap">
+  <div class="sh"><h2>Combien ça coûte vraiment</h2><p class="mut">Prix mensuels TTC en France au 9 décembre 2026.</p></div>
+  <div class="card">
+   <h3>Les offres jusqu’à 25&nbsp;€ par mois</h3>
+   <p class="mut" style="margin:0 0 6px;font-size:14px">Tous ont une version gratuite. Claude et Perplexity facturent en dollars hors taxes&nbsp;: montants convertis au taux BCE (1&nbsp;€ = 1,1165&nbsp;$) avec TVA 20&nbsp;%, à titre indicatif&nbsp;; Mistral affiche des prix hors taxes.</p>
+   <div class="chart" id="chart"></div>
+   <div class="ckey"><span><i style="background:var(--part)"></i>Petit budget</span><span><i style="background:var(--ok)"></i>Offre standard</span><span><i style="background:var(--bg);box-shadow:0 0 0 2px var(--ok)"></i>Réservé aux étudiants</span><span>À droite&nbsp;: offres premium</span></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+   <h3>Toutes les offres individuelles</h3>
+   <div class="scroll"><table class="stack" id="ptab"></table></div>
+  </div>
+  <h3 style="font-size:24px;margin:30px 0 0">Offres étudiantes accessibles depuis la France</h3>
+  <div class="stugrid" id="stu"></div>
+  <p class="tip">Avant de payer, vérifiez ce que votre établissement fournit déjà&nbsp;: comptes Google Workspace Éducation ou Microsoft 365, ChatGPT Edu, Claude for Education… Un accès institutionnel peut couvrir l’essentiel de vos besoins.</p>
+ </div>
+</section>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.tform fieldset{border:0;margin:0 0 18px;padding:0}
+.tform legend{font:800 17px "Red Hat Display",sans-serif;margin-bottom:8px;padding:0}
+.tform .help{font-size:14px;color:var(--mut);margin:-2px 0 8px}
+.need[data-w="1"]{color:var(--ink);border-color:var(--ok);background:rgba(79,193,198,.14)}
+.need[data-w="2"]{color:var(--bg);border-color:var(--ok);background:var(--ok);font-weight:700}
+.need[data-w="2"]::after{content:" · essentiel"}
+.btn{background:none;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:42px;font-weight:700;color:var(--mut);cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--ink)}
+.ex{font-size:13px;color:var(--mut);margin:0 0 14px}
+.res{display:grid;gap:10px}
+.rc{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.rc.top{border-color:var(--acc)}
+.rk{font:800 24px/1 "Red Hat Display",sans-serif;color:var(--mut)}
+.rc.top .rk{color:var(--acc)}
+.rt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.rt h4{font-size:20px}
+.rt h4 small{font:500 15px "Red Hat Text",sans-serif;color:var(--mut);letter-spacing:0}
+.rt .pc{font:800 22px "Red Hat Display",sans-serif;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:5px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.rc.top .bar i{background:var(--acc)}
+.nl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut);margin:0;padding:0;list-style:none}
+.nl li b{color:var(--ink);font-weight:700;margin-right:4px}
+.aa{font-size:13px;color:var(--mut);margin:6px 0 0}
+.warn{font-size:14px;margin:6px 0 0;color:#ffb3a6}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}
+.topbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;justify-content:space-between;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--pan);border-top:1px solid var(--line);font-size:14px}
+.topbar b{font-weight:800}
+body[data-view=choix] .topbar{display:flex}
+@media(min-width:900px){body[data-view=choix] .topbar{display:none}}
+@media(max-width:899px){.tool{grid-template-columns:minmax(0,1fr)}body[data-view=choix]{padding-bottom:64px}}
+</style>
+<section class="panel band" id="p-choix" role="tabpanel" aria-labelledby="t-choix" hidden>
+ <div class="wrap">
+  <div class="sh"><h2>Aide au choix</h2><p class="mut">Indiquez votre budget et vos usages&nbsp;: le classement se met à jour en direct.</p></div>
+  <div class="tool">
+   <form class="tform" id="qf" onsubmit="return false">
+    <p class="ex" id="exNote">Exemple prérempli&nbsp;: modifiez-le librement, vos choix restent enregistrés sur cet appareil.</p>
+    <fieldset><legend>1. Budget mensuel maximum</legend><div class="seg" role="radiogroup" aria-label="Budget" id="budSeg"></div></fieldset>
+    <fieldset><legend>2. Statut</legend><label class="sw"><input type="checkbox" id="stud2" checked> Je suis étudiant·e (justificatif possible)</label></fieldset>
+    <fieldset><legend>3. Vos usages</legend><p class="help">Un appui&nbsp;: utile. Deux appuis&nbsp;: essentiel (compte double). Trois&nbsp;: retirer.</p><div class="chips" id="needChips"></div></fieldset>
+    <button type="button" class="btn" id="reset">Tout effacer</button>
+   </form>
+   <div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Comment le score est calculé</summary>
+     <p style="font-size:15px">Pour chaque service, l’outil retient l’offre la mieux adaptée dans votre budget (tarifs étudiants inclus si la case est cochée). Chaque usage correspond à 1 à 3 lignes de la matrice&nbsp;: une fonction incluse vaut 1, limitée 0,5, absente ou indisponible en France 0. Le score est la moyenne pondérée de vos usages (essentiel = poids 2). À score égal, l’offre la moins chère passe devant, puis l’ordre alphabétique.</p>
+     <p style="font-size:15px;margin-bottom:0">L’outil ne mesure ni la qualité ressentie des réponses, ni la vitesse, ni les quotas exacts, qui ne sont pas tous publiés. L’indice Artificial Analysis est affiché pour information mais n’entre pas dans le score. Testez toujours la version gratuite avant de payer.</p>
+    </details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mgrid p,.mgrid li{font-size:15px}
+.mgrid ul{padding-left:18px;margin:0}
+.mgrid li{margin-bottom:6px}
+.srcblock h4{font-size:16px;margin:14px 0 6px;color:var(--acc)}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel band" id="p-methode" role="tabpanel" aria-labelledby="t-methode" hidden>
+ <div class="wrap">
+  <div class="sh"><h2>Méthode, neutralité et sources</h2><p class="mut">Dernière vérification&nbsp;: 9 décembre 2026.</p></div>
+  <div class="mgrid">
+   <div class="card"><h3>Ce qui est comparé</h3>
+    <ul>
+     <li>Les offres individuelles grand public de ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Mistral Vibe, ex-Le Chat (Mistral AI) et Perplexity. Les offres équipe et entreprise sont exclues.</li>
+     <li>Prix mensuels TTC pour la France. Claude et Perplexity facturent en dollars hors taxes&nbsp;: conversion au taux BCE du 6 novembre 2026 (1&nbsp;€ = 1,1165&nbsp;$) plus TVA 20&nbsp;%. Le montant prélevé dépend de votre banque.</li>
+     <li>Quatre paliers&nbsp;: Gratuit, Petit budget (≤ 11&nbsp;€&nbsp;: ChatGPT Go, Google AI Plus, tarifs étudiants Mistral et Perplexity), Standard (offre principale entre 18 et 23&nbsp;€), Premium (à partir d’environ 100&nbsp;€). Sans offre à un palier, la matrice affiche l’offre inférieure.</li>
+    </ul>
+   </div>
+   <div class="card"><h3>Comment lire la matrice</h3>
+    <ul>
+     <li><b>Inclus</b>&nbsp;: la fonction est disponible dans l’offre, sous réserve de quotas.</li>
+     <li><b>Limité ou partiel</b>&nbsp;: quotas réduits, version d’essai, sous-ensemble de la fonction ou information non publiée.</li>
+     <li><b>Absent</b>&nbsp;: non proposé dans l’appli grand public.</li>
+     <li><b>Indisponible en France</b>&nbsp;: la fonction existe ailleurs mais pas dans l’Espace économique européen.</li>
+     <li>Fenêtre de contexte&nbsp;: inclus à partir de 500K tokens, limité entre 100K et 499K ou si non publié.</li>
+    </ul>
+   </div>
+   <div class="card"><h3>Neutralité</h3>
+    <ul>
+     <li>Mêmes 25 critères, mêmes règles de couleur et autant de points forts que de limites (cinq) pour chaque service.</li>
+     <li>Aucune note globale&nbsp;: l’outil d’aide au choix ne classe qu’en fonction des usages que vous cochez, avec une formule affichée.</li>
+     <li>Ordre alphabétique partout&nbsp;; les ex aequo restent ex aequo.</li>
+     <li>Ce guide a été préparé avec Claude (Anthropic). Chaque affirmation renvoie à une page officielle ou à une source indépendante ci-dessous&nbsp;: signalez toute erreur à la personne qui vous a transmis la page.</li>
+    </ul>
+   </div>
+   <div class="card"><h3>Limites à garder en tête</h3>
+    <ul>
+     <li>Les offres changent chaque mois&nbsp;: prix, modèles et quotas peuvent avoir bougé. Vérifiez le prix affiché avant de valider un paiement.</li>
+     <li>OpenAI, Google, Mistral et Perplexity publient peu de quotas chiffrés&nbsp;; les comparaisons d’usage restent approximatives.</li>
+     <li>L’indice Artificial Analysis mesure le meilleur modèle accessible, pas votre expérience réelle, et peut retenir un modèle différent de celui annoncé par l’éditeur.</li>
+     <li>Non couverts&nbsp;: Microsoft Copilot, Grok (xAI), DeepSeek, Meta AI et les outils spécialisés.</li>
+    </ul>
+   </div>
+   <div class="card wide" style="grid-column:1/-1"><h3>Sources</h3><div class="srcblock" id="allSrc"></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<div class="topbar" id="topbar" aria-hidden="true"></div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(4,8,24,.62);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sbox{background:var(--pan);width:min(640px,100%);max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet.on .sbox{transform:none}
+.sbox h3{font-size:22px;font-weight:800;padding-right:90px}
+.sbox .x{float:right;margin:-4px -4px 0 0}
+.sbox .help{font-size:15px;color:var(--mut);margin:8px 0 12px}
+.stiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.stiers div{font-size:13px;text-align:center}
+.stiers .sq{height:30px;font-size:13px;margin-bottom:4px}
+.stiers small{display:block;color:var(--mut);line-height:1.25}
+.sbox .note{font-size:16px;margin:0 0 12px}
+@media(min-width:700px){.sheet{align-items:center}.sbox{border-radius:16px}}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+ <div class="sbox">
+  <button class="btn x" id="shX">Fermer</button>
+  <h3 id="shT"></h3>
+  <p class="help" id="shH"></p>
+  <div class="stiers" id="shTiers"></div>
+  <p class="note" id="shN"></p>
+  <button class="btn" id="shF">Voir la fiche complète</button>
+ </div>
+</div>
+
+<footer class="band"><div class="wrap">Comparatif vérifié le 9 décembre 2026. Les offres d’IA évoluent vite&nbsp;: vérifiez toujours le prix et les conditions affichés avant de vous abonner. Aucun lien n’est affilié.</div></footer>
+
+<script>
+{
+const KEY="cmpIA.v1";
+const DEADLINE=new Date(2026,11,31,23,59,59);
+const NOW=new Date();
+const OFFER_OK=NOW<=DEADLINE;
+const $=(s,e=document)=>e.querySelector(s);
+const $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const nb=s=>String(s).replace(/≈ /g,"≈ ").replace(/(\d) (?=(€|\$|%|K\b|M\b|Go\b|To\b|h\b|jours?\b|mois\b|ans?\b|pages\b|crédits\b))/g,"$1 ");
+const eur=(n,ap)=>n===0?"0 €":(ap?"≈ ":"")+(Number.isInteger(n)?String(n):n.toFixed(2).replace(".",","))+" €";
+
+const TIERS=[{id:"g",l:"Gratuit"},{id:"e",l:"Petit budget"},{id:"s",l:"Standard"},{id:"p",l:"Premium"}];
+
+const PV=[
+{id:"oai",n:"ChatGPT",org:"OpenAI",hq:"États-Unis",em:"own",
+ mod:"GPT-6 Luna (Gratuit, Go) · GPT-6 Sol (Plus) · GPT-6 Pro, basé sur Astra (Pro)",
+ intro:"L’assistant d’OpenAI, avec le plus grand catalogue d’applis connectables annoncé et des agents intégrés (ChatGPT Work, Dots). La gamme va de Go à 8 € jusqu’à trois paliers Pro.",
+ quota:"OpenAI ne publie pas de nombre de messages : Gratuit et Go offrent des « chats texte illimités » sous garde-fous, avec des limites séparées pour les outils. Les paliers Pro valent 5×, 10× ou 25× l’usage de Plus.",
+ forts:["Plus de 4 000 applis connectables via les plugins, plus les GPTs et les projets.","Agents intégrés dès Plus : ChatGPT Work (documents, présentations, web apps) et un « Dot » toujours actif.","Codex, l’agent de code, accessible dès le gratuit (limité) et étendu en Plus.","Images 2.5 dès le gratuit ; conversation vocale avec caméra dans les offres payantes.","La gamme de prix la plus étagée : Go à 8 €, Plus à 23 €, Pro à 103, 229 ou 510 €."],
+ lim:["Contexte plus court que Claude ou Gemini à prix équivalent : 54K en mode instantané, 256K en raisonnement sur Plus.","Publicités possibles en Gratuit et Go.","Plus de génération vidéo depuis la fermeture de Sora, et Canvas retiré en 2026.","Vos conversations servent à l’entraînement par défaut (désactivable).","Aucune offre étudiante accessible en France ; Go et Plus uniquement au mois."],
+ data:"Discussions temporaires hors historique et hors entraînement, conservées 30 jours au plus. Export de vos données possible depuis les paramètres.",
+ stud:{st:"none",s:"Aucune",h:"Pas d’offre étudiante en France",t:"Les offres 2026 (4 mois de Plus offerts, 100 $ de crédits Codex) étaient réservées aux étudiants des États-Unis, et du Canada pour Codex ; l’offre Plus se réclamait jusqu’au 31 octobre 2026. Option la moins chère : Go à 8 € par mois, avec publicités possibles."},
+ src:[["Tarifs et fonctions de ChatGPT Go (OpenAI)","https://openai.com/index/introducing-chatgpt-go"],["Paliers ChatGPT Pro (centre d’aide OpenAI)","https://help.openai.com/en/articles/9793128"],["Gestion des données et entraînement (OpenAI)","https://help.openai.com/articles/7730893-data-controls-in-chatgpt"],["Offre étudiante 2026, États-Unis uniquement (OpenAI)","https://help.openai.com/fr-fr/articles/20001493-offre-de-rentr%C3%A9e-chatgpt-pour-les-%C3%A9tudiants"],["Crédits Codex étudiants, États-Unis et Canada (OpenAI)","https://help.openai.com/en/articles/20001147-codex-credits-for-students-terms-of-service"],["ChatGPT Work (OpenAI)","https://openai.com/index/chatgpt-for-your-most-ambitious-work/"],["Dots, agents toujours actifs (OpenAI)","https://openai.com/index/introducing-dots/"],["Dots inclus dans Plus, y compris dans l’UE (Digital Trends, 2 déc. 2026)","https://www.digitaltrends.com/computing/chatgpt-plus-just-got-the-ai-agent-that-used-to-need-a-100-pro-plan/"],["ChatGPT Images 2.5 (OpenAI)","https://openai.com/index/introducing-chatgpt-images-2-5/"],["Fermeture de Sora (The Decoder)","https://the-decoder.com/openai-sets-two-stage-sora-shutdown-with-app-closing-april-2026-and-api-following-in-september/"],["ChatGPT Go à 8 € en France (Blog du Modérateur)","https://www.blogdumoderateur.com/openai-lance-chatgpt-go-prix-fonctionnalites-differences-chatgpt-plus/"],["Pro à 103 €, Plus à 23 € (iPhoneSoft)","https://iphonesoft.fr/2026/04/10/openai-baisse-prix-chatgpt-pro-103-euro-mois"],["Pro 500 à 510 €, Pro à 229 € (KultureGeek)","https://kulturegeek.fr/news-360562/chatgpt-lance-abonnement-pro-510-e-mois-bride-celui-229-e"],["Publicités en Gratuit et Go (Journal du Geek)","https://www.journaldugeek.com/2026/04/10/chatgpt-a-100e-par-mois-quest-ce-qui-change/"],["Fenêtres de contexte par offre (AI Toolbox)","https://www.ai-toolbox.co/chatgpt-models/chatgpt-context-window-token-limits-2026"],["Retrait de Canvas (ColdIQ)","https://coldiq.com/university/chatgpt/chatgpt-canvas"]]},
+{id:"ant",n:"Claude",org:"Anthropic",hq:"États-Unis",em:"free",
+ mod:"Haiku 5.5 et Sonnet 5.5 (Gratuit) · Opus 5.5 (Pro) · Fable 5.2 (Max, Ultra)",
+ intro:"L’assistant d’Anthropic, orienté écrit, code et longs documents, avec un contexte jusqu’à 1M tokens dans les offres payantes. Facturé en dollars hors taxes.",
+ quota:"Deux plafonds dans les offres payantes : une limite par session qui se réinitialise toutes les 5 heures et une limite hebdomadaire. Max = 5× Pro ; Ultra = 10× Pro par semaine, sans limite de 5 heures pour les comptes vérifiés.",
+ forts:["Contexte jusqu’à 1M tokens dans les offres payantes, utile pour des cours ou des PDF entiers.","Opus 5.5 inclus dès Pro ; Fable 5.2 inclus en Max et Ultra.","Artifacts, mémoire, connecteurs et MCP dès le gratuit.","Claude Code, Cowork (agent) et Claude in Chrome inclus dès Pro.","Intégration Microsoft 365 et Outlook (Excel, PowerPoint…) dès Pro."],
+ lim:["Pas de génération d’images ni de vidéo.","Pas de caméra ni de partage d’écran en direct.","Limite par session de 5 heures et plafond hebdomadaire, sauf limite de 5 heures levée en Ultra vérifié.","Facturé en dollars hors taxes : le prix en euros varie avec la TVA et le change ; pas de réduction étudiante individuelle.","Si le réglage d’entraînement est activé, vos données sont conservées 5 ans."],
+ data:"Chats incognito dès le gratuit. Réglage d’entraînement à choisir : activé, conservation 5 ans ; désactivé, 30 jours.",
+ stud:{st:"inst",s:"Via l’établissement",h:"Pas de réduction individuelle",t:"Accès possible si votre établissement a souscrit Claude for Education, avec un mode « Learning » qui guide le raisonnement. Le programme Claude Campus (ambassadeurs rémunérés) a clos ses candidatures 2026-2027 le 12 septembre."},
+ src:[["Tarifs et fonctions par offre (Anthropic)","https://claude.com/en/pricing"],["Fenêtre de contexte des offres payantes (Anthropic)","https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans"],["Limites d’usage et de longueur (Anthropic)","https://support.claude.com/en/articles/11647753"],["Fable 5.2 selon l’offre (Anthropic)","https://support.claude.com/en/articles/15424964-claude-fable-5-on-your-plan"],["Démarrer avec Cowork (Anthropic)","https://support.claude.com/en/articles/13345190-get-started-with-cowork"],["Conditions grand public et entraînement (Anthropic)","https://anthropic.com/news/updates-to-our-consumer-terms"],["Politique de confidentialité, conservation 5 ans (Anthropic)","https://privacy.claude.com/en/articles/10301952"],["Max 20× devient Ultra (AI Weekly)","https://aiweekly.co/alerts/anthropic-renames-max-20x-to-ultra-scraps-5-hour-cap-for-verified"],["Claude Design, pas un générateur d’images (TechCrunch)","https://techcrunch.com/2026/04/17/anthropic-launches-claude-design-a-new-product-for-creating-quick-visuals/"],["Offres pour étudiants (AI Toolbox)","https://www.ai-toolbox.co/claude-management-and-productivity/claude-student-discount-2026"],["Prix en France, TVA et conversion (SSD Nodes)","https://www.ssdnodes.com/learn/lang/fr/claude-for-french-businesses-what-you-pay"]]},
+{id:"goo",n:"Gemini",org:"Google",hq:"États-Unis",em:"own",
+ mod:"Gemini 4 Hydrogen (Gratuit, AI Plus) · Gemini 4 Neon (AI Pro) · Gemini 4 Carbon (Ultra)",
+ intro:"L’assistant de Google, intégré à Gmail, Docs et Drive, avec la palette multimédia la plus complète des cinq (images, vidéo, caméra en direct). Plusieurs agents ne sont pas disponibles en France.",
+ quota:"Limites exprimées en multiples : AI Plus = 2× le gratuit, AI Pro = 4×, Ultra = 5× ou 20× AI Pro. Contexte : 32K sans abonnement, 128K en AI Plus, 1M en AI Pro et Ultra.",
+ forts:["Offre étudiante : 12 mois de Google AI Plus offerts, à activer avant le 31 décembre 2026.","Gemini intégré à Gmail, Docs et Drive, et 400 Go à 5 To de stockage selon l’offre.","Contexte 1M tokens dès AI Pro ; Deep Research dès le gratuit.","Multimédia complet : Gemini Live avec caméra gratuit, images Nano Banana, vidéo Veo 3.1 en AI Pro.","Gemini Notebook (ex-NotebookLM) et l’environnement de code Antigravity inclus."],
+ lim:["L’agent Gemini Spark et la navigation autonome ne sont pas disponibles en France.","Gemini 4 Carbon, le modèle le plus avancé, est réservé à Ultra (dès 99,99 €) ; contexte limité à 32K en gratuit.","AI Plus n’inclut plus le modèle Pro depuis novembre 2026.","« Conserver l’activité » activé par défaut ; une partie des échanges est relue par des humains et gardée jusqu’à 3 ans.","Peu d’intégrations Microsoft ; certaines applis tierces sont en anglais uniquement."],
+ data:"Discussions temporaires disponibles. Suppression automatique de l’activité réglable (3, 18 ou 36 mois). Les comptes Workspace et Éducation ne servent pas à l’entraînement.",
+ stud:{st:"yes",s:"Disponible",h:"12 mois de Google AI Plus offerts",t:"Pour les étudiants éligibles de 18 ans et plus, nouveaux utilisateurs ou dont l’essai AI Pro 2025 a expiré. À activer avant le 31 décembre 2026 ; renouvellement à 4,99 € par mois ensuite, sauf résiliation. Valeur ≈ 60 €."},
+ src:[["Formules et prix en France (Google)","https://gemini.google/fr/subscriptions/?gl=FR&hl=fr"],["Limites et fenêtres de contexte (centre d’aide Google)","https://support.google.com/gemini/answer/16275805"],["Confidentialité des applis Gemini (Google)","https://support.google.com/gemini/answer/13594961"],["Disponibilité de Gemini Spark (Google)","https://support.google.com/gemini/answer/17171264"],["Applis connectées et MCP (Google)","https://support.google.com/gemini/answer/13695044?hl=en"],["Offre étudiante AI Plus (blog Google France)","https://blog.google/intl/fr-fr/nouveautes-produits/explorez-obtenez-des-reponses/offre-google-etudiants-ai-plus-gemini/"],["Date limite du 31 décembre (Journal du Geek)","https://www.journaldugeek.com/2026/09/05/google-offre-un-an-de-gemini-aux-etudiants/"],["Gemini 4 Carbon (Google)","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"],["Gemini 4 Neon réservé à Pro et Ultra (Selectra)","https://selectra.info/telecom/actualites/marche/gemini-4-neon-google-gratuit-abonnement"],["Offres Antigravity (Google)","https://antigravity.google/docs/plans/?hl=en"],["Échanges relus gardés 3 ans (Notebookcheck)","https://www.notebookcheck.net/Google-Gemini-keeps-reviewed-chats-for-three-years.1389300.0.html"]]},
+{id:"mis",n:"Mistral",sub:"Vibe, ex-Le Chat",org:"Mistral AI",hq:"France",em:"stu",
+ mod:"Mistral Medium 3.5 (par défaut) · Mistral Large 4 (préversion, terminal Vibe)",
+ intro:"L’assistant de la société française Mistral AI, rebaptisé Vibe en mai 2026, qui réunit chat, agent Work et agent de code. C’est l’offre standard la moins chère des cinq, avec des données hébergées dans l’UE.",
+ quota:"Limites exprimées en multiples du gratuit : en Pro, messages ×6, recherches web ×5, images ×40, 150 réponses « Flash » par jour, usage raisonnable. Aucun plafond absolu publié.",
+ forts:["Offre standard la moins chère (≈ 17,99 € TTC) et tarif étudiant à 5,99 € HT pendant 12 mois.","Société française ; données hébergées dans l’UE par défaut.","Mode Work (agent), plus de 100 connecteurs et MCP dès le gratuit.","Vibe Code (terminal, VS Code, agents distants) inclus en Pro.","Modèles à poids ouverts (Medium 3.5, Large 4), auditables et déployables."],
+ lim:["Indice Artificial Analysis nettement plus bas que les offres standard concurrentes (26, contre 57 à 62).","Pas de génération vidéo, ni de caméra en direct, ni d’agent navigateur.","Pas d’offre premium grand public au-delà de Pro.","Entraînement activé par défaut sur les comptes individuels (désactivable), avec une documentation contradictoire.","Quotas exprimés en multiples du gratuit, sans chiffres absolus."],
+ data:"Données hébergées dans l’UE par défaut. Durée de conservation non publiée. Réglage : désactiver « Autoriser l’utilisation de vos interactions pour entraîner nos modèles ».",
+ stud:{st:"yes",s:"Disponible",h:"Pro à 5,99 € HT par mois",t:"≈ 7,19 € TTC, jusqu’à 12 mois, pour les étudiants vérifiés d’un établissement d’enseignement supérieur (conditions dans la FAQ Mistral). Promotion annoncée le 17 novembre 2026 : 3 mois de Pro avec le code LECHONK en Europe, durée limitée, à vérifier."},
+ src:[["Tarifs et FAQ étudiants (Mistral AI)","https://mistral.ai/en/pricing"],["Le Chat devient Vibe (Mistral AI)","https://mistral.ai/news/vibe-agent/"],["Refuser l’entraînement (centre d’aide Mistral)","https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training"],["Page de documentation contradictoire (Mistral AI)","https://docs.mistral.ai/fr/admin/monitor-comply/privacy-data-controls"],["Mistral Medium 3.5 et agents distants (Mistral AI)","https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5"],["Mistral Large 4 en préversion (Mistral AI)","https://docs.mistral.ai/resources/release-notes/2026-10-06-mistral-large-4-public-preview"],["Prix, tarif étudiant et remise annuelle (Zemith)","https://www.zemith.com/fr/learn/mistral-le-chat-pricing"],["Hébergement dans l’UE (Projet Celsius)","https://projetcelsius.com/ia/palmares/assistants/vibe/"],["Appli desktop et code LECHONK (TestingCatalog)","https://www.testingcatalog.com/icymi-mistral-launches-vibe-desktop-for-macos-and-windows/"]]},
+{id:"ppx",n:"Perplexity",org:"Perplexity AI",hq:"États-Unis",em:"stu",
+ mod:"Sonar (Gratuit) · GPT-6.1 Sol, Claude Sonnet 5.5, Gemini 3.8 Flash, Kimi K3, GLM 5.3 (Pro) · + Opus 5.5, GPT-6 Astra, Gemini 4 Argon, Fable 5.1 (Max)",
+ intro:"Un moteur de réponses sourcées qui donne accès, dans un même abonnement, à des modèles d’OpenAI, d’Anthropic, de Google et d’autres éditeurs. Facturé en dollars hors taxes.",
+ quota:"Gratuit : 3 recherches Pro par jour et 1 Research par mois. Pro et Education Pro : limites hebdomadaires et mensuelles « usage moyen ». Max : « usage avancé » et 10 000 crédits Computer par mois.",
+ forts:["Réponses systématiquement sourcées et Deep Research : l’usage pour lequel le service est conçu.","Plusieurs éditeurs dans un même abonnement : GPT-6.1 Sol, Claude Sonnet 5.5, Gemini, Kimi, GLM.","Agent Computer (usage hebdomadaire inclus en Pro) et navigateur Comet avec assistant.","Education Pro à 10 $ par mois, soit la moitié du prix de Pro.","Connecteurs (Drive, Gmail, Notion, GitHub…) et MCP dès Pro."],
+ lim:["Gratuit très limité : 3 recherches Pro par jour, 1 Research par mois, pas de choix de modèle.","Les modèles les plus puissants sont réservés à Max (≈ 215 €).","Facturé en dollars ; quotas décrits comme « usage moyen », sans chiffres.","Pas de vision en direct documentée ; vidéo uniquement via l’agent.","« AI data retention » activé par défaut, et le refus ne vaut que pour l’avenir."],
+ data:"Mode navigation privée disponible. Refus de l’entraînement dans Préférences, sans effet sur les données déjà collectées. Les données Entreprise ne servent jamais à l’entraînement.",
+ stud:{st:"yes",s:"Disponible",h:"Education Pro à 10 $ par mois",t:"≈ 10,75 € TTC pour les étudiants et enseignants vérifiés via SheerID, soit −50 % sur Pro. L’offre « 1 an offert » de Bouygues Telecom a expiré le 11 février 2026."},
+ src:[["Comparatif des offres (centre d’aide Perplexity)","https://perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"],["Modèles inclus par offre (Perplexity)","https://perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription"],["Collecte de données et refus (Perplexity)","https://perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"],["Crédits Computer (Perplexity)","https://intercom.help/perplexity-ai/en/articles/13838041-how-credits-work-on-perplexity"],["Usage hebdomadaire de Computer en Pro (Perplexity)","https://perplexity.ai/hub/blog/perplexity-pro-now-includes-weekly-computer-usage"],["Connecteurs et intégrations (Perplexity)","https://intercom.help/perplexity-ai/en/collections/18799295-connectors-integrations"],["Prix en euros et offre Bouygues expirée (GEO Toolbox)","https://geotoolbox.ai/fr/blog/prix-perplexity"],["Paiement annuel Pro et Max (Data Studios)","https://www.datastudios.org/post/perplexity-pro-vs-perplexity-max-comparison"]]}
+];
+const IND=[["Comparatif des chatbots et indice par offre (Artificial Analysis)","https://artificialanalysis.ai/agents/chatbots"],["Mistral Large 4, meilleur modèle hors États-Unis et Chine sur l’indice (DeepLearning.AI)","https://www.deeplearning.ai/the-batch/mistrals-skills-match-its-global-appeal/"]];
+
+const PL={
+oai:[{n:"Gratuit",lv:"g",eur:0,bill:"—",q:"GPT-6 Luna, outils limités, publicités possibles"},{n:"Go",lv:"e",eur:8,bill:"Mensuel",q:"Plus de messages, fichiers, images et mémoire ; publicités possibles"},{n:"Plus",lv:"s",eur:23,bill:"Mensuel",q:"Raisonnement GPT-6 Sol, Work, Codex et Deep Research étendus, un Dot ; sans publicité"},{n:"Pro 100",sn:"Pro",lv:"p",eur:103,bill:"Mensuel",q:"5× l’usage de Plus, GPT-6 Pro (Astra), contexte 400K"},{n:"Pro 200",lv:"p",eur:229,bill:"Mensuel",q:"10× l’usage de Plus pour Work et Codex (20× avant le DevDay de septembre 2026)"},{n:"Pro 500",lv:"p",eur:510,bill:"Mensuel",q:"Jusqu’à 25× l’usage de Plus, mode Astra Ultrafast"}],
+ant:[{n:"Gratuit",lv:"g",eur:0,bill:"—",q:"Sonnet 5.5 et Haiku 5.5, limites variables selon la demande"},{n:"Pro",lv:"s",eur:21.5,ap:1,cur:"20 $ HT",bill:"Mensuel, ou annuel à 17 $ HT/mois (≈ 18,30 €)",q:"Opus 5.5, Claude Code, Cowork, Research ; limite par session de 5 h et plafond hebdomadaire"},{n:"Max",lv:"p",eur:107.5,ap:1,cur:"100 $ HT",bill:"Mensuel",q:"5× Pro par 5 h et par semaine, Fable 5.2 inclus, 100 $ de crédits API par mois"},{n:"Ultra",lv:"p",eur:215,ap:1,cur:"200 $ HT",bill:"Mensuel",q:"10× Pro par semaine, sans limite de 5 h (comptes vérifiés), 200 $ de crédits API par mois"}],
+goo:[{n:"Gratuit",lv:"g",eur:0,bill:"—",q:"Gemini 4 Hydrogen en accès de base, contexte 32K, 15 Go"},{n:"AI Plus",lv:"e",eur:4.99,sf:1,bill:"Mensuel",q:"Limites ×2, contexte 128K, Gemini dans Gmail, 400 Go ; 12 mois offerts aux étudiants"},{n:"AI Pro",lv:"s",eur:21.99,bill:"Mensuel",q:"Gemini 4 Neon, limites ×4, contexte 1M, Veo 3.1, 5 To, YouTube Premium Lite"},{n:"AI Ultra",sn:"Ultra",lv:"p",eur:99.99,bill:"Mensuel",q:"5× AI Pro, Gemini 4 Carbon, 20 To"},{n:"AI Ultra 20×",lv:"p",eur:219.99,bill:"Mensuel",q:"20× AI Pro, YouTube Premium Family"}],
+mis:[{n:"Gratuit",lv:"g",eur:0,bill:"—",q:"Modes Chat, Work et Code limités, plus de 100 connecteurs, 2 projets"},{n:"Étudiant",sn:"Étud.",lv:"s",eur:7.19,ap:1,stu:1,cur:"5,99 € HT",bill:"Mensuel, 12 mois maximum",q:"Toutes les fonctions Pro, étudiants vérifiés"},{n:"Pro",lv:"s",eur:17.99,ap:1,cur:"14,99 € HT",bill:"Mensuel, ou annuel avec −20 %",q:"Messages ×6, recherches ×5, images ×40, 100 projets, 15 Go, Vibe Code toute la journée"}],
+ppx:[{n:"Gratuit",lv:"g",eur:0,bill:"—",q:"3 recherches Pro par jour, 1 Research par mois, pas de choix de modèle"},{n:"Education Pro",sn:"Edu Pro",lv:"s",eur:10.75,ap:1,stu:1,cur:"10 $ HT",bill:"Mensuel",q:"Fonctions Pro à −50 %, vérification SheerID"},{n:"Pro",lv:"s",eur:21.5,ap:1,cur:"20 $ HT",bill:"Mensuel, ou annuel à 200 $ (≈ 17,90 €/mois)",q:"Choix des modèles, Research, assistant Comet, agent Computer (usage hebdomadaire)"},{n:"Max",lv:"p",eur:215,ap:1,cur:"200 $ HT",bill:"Mensuel, ou annuel à 2 000 $",q:"Modèles les plus puissants, 10 000 crédits Computer par mois"}]
+};
+
+const CATS=[{id:"q",n:"Qualité des modèles",s:"Modèles"},{id:"c",n:"Code et espaces interactifs",s:"Code"},{id:"e",n:"Connecteurs et écosystème",s:"Connecteurs"},{id:"r",n:"Recherche web et Deep Research",s:"Recherche"},{id:"a",n:"Agents et automatisation",s:"Agents"},{id:"o",n:"Organisation et personnalisation",s:"Organisation"},{id:"m",n:"Multimodalité",s:"Multimodal"},{id:"p",n:"Confidentialité et données",s:"Confidentialité"}];
+
+const R=(id,c,l,h,v,k)=>({id,c,l,h,v,k});
+const ROWS=[
+R("raison","q","Mode raisonnement avancé","Modèles qui « réfléchissent » avant de répondre : utiles en maths, sciences et logique.",{
+ oai:[.5,.5,1,1,"Gratuit : raisonnement non garanti (« variable » selon OpenAI). Go : limité. Plus : GPT-6 Sol en réflexion moyenne ou élevée. Pro : réflexion « Extra High » et GPT-6 Pro (Astra)."],
+ ant:[.5,.5,1,1,"Réflexion étendue dès le gratuit avec Sonnet 5.5, quotas serrés. Pro : Opus 5.5. Max et Ultra : Fable 5.2 en plus."],
+ goo:[.5,.5,1,1,"Gratuit : Gemini 4 Hydrogen en accès de base. AI Plus : même modèle, limites ×2. AI Pro : Gemini 4 Neon. Ultra : Gemini 4 Carbon."],
+ mis:[.5,.5,1,1,"Medium 3.5, qui intègre le raisonnement, dès le gratuit ; davantage de réflexion étendue en Pro."],
+ ppx:[0,0,1,1,"Gratuit : modèle maison, sans choix. Pro : GPT-6.1 Sol, Claude Sonnet 5.5… Max : GPT-6 Astra, Claude Opus 5.5, Gemini 4 Argon, Claude Fable 5.1."]}),
+R("haut","q","Modèle le plus avancé de la marque inclus","Le modèle le plus puissant que l’éditeur propose dans son appli, inclus sans surcoût.",{
+ oai:[0,0,.5,1,"Plus : GPT-6 Sol (Astra seulement dans Work et Codex). Pro : GPT-6 Pro, basé sur Astra."],
+ ant:[0,0,.5,1,"Pro : Opus 5.5 inclus, Fable 5.2 via des crédits payants. Max et Ultra : Fable 5.2 inclus, dans la limite de 50 % des quotas hebdomadaires."],
+ goo:[0,0,.5,1,"AI Pro : Gemini 4 Neon (Carbon en accès limité via le mode IA de la recherche Google). Ultra : Gemini 4 Carbon."],
+ mis:[.5,.5,.5,.5,"Medium 3.5 par défaut ; Large 4 (préversion) sélectionnable dans le terminal Vibe, pas encore dans le mode Work."],
+ ppx:[0,0,.5,1,"Pro : GPT-6.1 Sol, Claude Sonnet 5.5, Gemini 3.8 Flash, Kimi K3, GLM 5.3. Claude Opus 5.5, GPT-6 Astra, Gemini 4 Argon et Claude Fable 5.1 sont réservés à Max."]}),
+R("ctx","q","Fenêtre de contexte (gros PDF, cours)","Quantité de texte que l’IA garde en tête dans une conversation ; 1M tokens ≈ 1 500 à 2 500 pages selon les éditeurs. Couleur : 500K et plus inclus, 100K à 499K ou non publié limité, moins de 100K absent.",{
+ oai:[0,.5,.5,.5,"Mode instantané : 27K (Gratuit), 54K (Go, Plus), 128K (Pro). Mode raisonnement : 256K (Go, Plus), 400K (Pro). * = mode raisonnement.",["27K","256K*","256K*","400K*"]],
+ ant:[.5,.5,1,1,"Jusqu’à 1M tokens pour les modèles récents dans les offres payantes ; variable selon la demande en gratuit.",["var.","var.","1M","1M"]],
+ goo:[0,.5,1,1,"32K sans abonnement, 128K avec AI Plus, 1M avec AI Pro et Ultra.",["32K","128K","1M","1M"]],
+ mis:[.5,.5,.5,.5,"Medium 3.5 accepte 256K tokens (fiche du modèle) ; le plafond appliqué dans l’appli n’est pas publié.",["256K*","256K*","256K*","256K*"]],
+ ppx:[.5,.5,.5,.5,"Non communiqué : dépend du modèle choisi et des quotas de fichiers.",["n.c.","n.c.","n.c.","n.c."]]},"txt"),
+R("aa","q","Indice Artificial Analysis du meilleur modèle","Indice indépendant qui agrège une dizaine de tests, relevé le 8 décembre 2026. Information seulement : il ne mesure ni les quotas ni la qualité ressentie, et n’entre pas dans le score de l’aide au choix.",{
+ oai:[24,24,57,57,"Gratuit et Go : l’indice retient GPT-5.6 Luna alors qu’OpenAI annonce GPT-6 Luna pour ces offres, valeur possiblement sous-estimée. Plus : GPT-6.2 Sol. Pro : GPT-6 Astra."],
+ ant:[55,55,59,65,"Gratuit : Sonnet 5.5. Pro : Opus 5.5. Max et Ultra : Fable 5.2."],
+ goo:[54,54,62,62,"Gratuit et AI Plus : Gemini 4 Hydrogen. AI Pro et Ultra : Gemini 4 Neon."],
+ mis:[26,26,26,26,"Gratuit et Pro : Mistral Large 4, selon l’indice."],
+ ppx:[null,null,62,65,"Gratuit : Sonar 2, non évalué. Pro : Gemini 4 Neon selon l’indice, modèle absent de la liste officielle de Perplexity, à vérifier. Max : Claude Fable 5.2."]},"num"),
+R("canvas","c","Espace interactif avec aperçu (Artifacts, Canvas…)","Zone où l’IA crée et met à jour des documents, pages web ou mini-applis avec un aperçu.",{
+ oai:[.5,.5,1,1,"Canvas a été retiré en 2026, remplacé par des blocs d’écriture et de code dans le chat. ChatGPT Work produit documents, présentations et web apps : sur desktop pour tous, sur web et mobile dès Plus."],
+ ant:[1,1,1,1,"Artifacts (applis, pages, graphiques) dès le gratuit ; Sheets et Whiteboards (bêta) dans les offres payantes."],
+ goo:[1,1,1,1,"Canvas dès le gratuit : pages web, applis et aperçu en direct."],
+ mis:[.5,.5,1,1,"Canvas du mode Work (mini-applis, tableurs) ; quotas plus élevés en Pro."],
+ ppx:[0,0,1,1,"Création de fichiers, tableaux de bord et applis, avec quotas mensuels, dès Pro."]}),
+R("codeag","c","Agent de code (terminal, éditeur, cloud)","Assistant qui écrit, exécute et corrige du code dans votre terminal, votre éditeur ou dans le cloud.",{
+ oai:[.5,.5,1,1,"Codex : limité en Gratuit et Go, étendu en Plus, maximal en Pro."],
+ ant:[0,0,1,1,"Claude Code (terminal, éditeur, web, desktop) dès Pro ; absent en gratuit."],
+ goo:[.5,.5,1,1,"Antigravity : quota hebdomadaire sans abonnement ou avec AI Plus, limites plus élevées en AI Pro, ×5 ou ×20 en Ultra. Gemini CLI et Jules ont été arrêtés en 2026."],
+ mis:[.5,.5,1,1,"Vibe Code (terminal, VS Code, agents distants) : sessions limitées en gratuit, usage « toute la journée » en Pro."],
+ ppx:[0,0,.5,1,"Pas d’agent de code dédié ; l’agent Computer peut coder (usage hebdomadaire en Pro, crédits en Max)."]}),
+R("google","e","Google Drive, Gmail, Agenda","Lire et agir dans vos e-mails, votre agenda et vos fichiers Google.",{
+ oai:[.5,.5,1,1,"Plugins Gmail, Google Drive, Agenda… (usage limité en gratuit)."],
+ ant:[1,1,1,1,"Connecteurs Google Workspace (Gmail, Agenda, Drive) dès le gratuit."],
+ goo:[1,1,1,1,"Applis Google connectées dès le gratuit ; Gemini intégré dans Gmail, Docs… dès AI Plus."],
+ mis:[1,1,1,1,"Connecteurs Gmail, Google Drive et Agenda dès le gratuit."],
+ ppx:[.5,.5,1,1,"Recherche dans Google Drive pour tous ; Gmail et Agenda connectables."]}),
+R("ms","e","Microsoft (Outlook, OneDrive, Office)","Lire et agir dans Outlook, OneDrive ou les applis Office.",{
+ oai:[.5,.5,1,1,"Plugins SharePoint, Teams, Outlook… (usage limité en gratuit)."],
+ ant:[0,0,1,1,"Claude pour Microsoft 365 et Outlook (Excel, PowerPoint…) dès Pro."],
+ goo:[0,0,0,0,"Pas d’intégration Microsoft documentée pour les comptes personnels."],
+ mis:[.5,.5,.5,.5,"Connecteur Outlook ; pas d’intégration dans les applis Office."],
+ ppx:[0,0,.5,.5,"Outlook et SharePoint surtout dans les offres Entreprise ; ajout par MCP possible dès Pro."]}),
+R("mcp","e","Applis tierces et MCP (Notion, GitHub, Slack…)","Connexion à des applis tierces ; MCP est le standard ouvert qui permet d’en ajouter soi-même.",{
+ oai:[.5,.5,1,1,"Plus de 4 000 applis via les plugins ; mode développeur MCP (bêta) réservé aux offres payantes."],
+ ant:[1,1,1,1,"Répertoire de connecteurs et serveurs MCP distants dès le gratuit."],
+ goo:[.5,.5,.5,.5,"Plus de 50 applis tierces ; MCP personnalisé sur le web, d’abord en anglais et aux États-Unis."],
+ mis:[1,1,1,1,"Plus de 100 connecteurs et MCP personnalisés dès le gratuit."],
+ ppx:[0,0,1,1,"Connecteurs (Notion, GitHub, Slack…) et serveurs MCP locaux ou distants dès Pro."]}),
+R("web","r","Recherche web avec sources citées","Réponses appuyées sur des pages web citées.",{
+ oai:[1,1,1,1,"Recherche web dès le gratuit."],
+ ant:[1,1,1,1,"Recherche web dès le gratuit."],
+ goo:[1,1,1,1,"Recherche Google intégrée dès le gratuit."],
+ mis:[1,1,1,1,"Recherche web dès le gratuit (×5 en Pro)."],
+ ppx:[1,1,1,1,"Cœur du produit : chaque réponse est sourcée ; 3 recherches Pro par jour en gratuit."]}),
+R("deep","r","Deep Research (rapport sourcé en plusieurs étapes)","Recherche longue et autonome qui produit un rapport structuré avec ses sources.",{
+ oai:[.5,.5,1,1,"Limité en Gratuit et Go, étendu en Plus, maximal en Pro."],
+ ant:[0,0,1,1,"Research inclus dès Pro ; absent en gratuit."],
+ goo:[.5,.5,1,1,"Inclus dès le gratuit avec des quotas réduits ; ×2 en AI Plus, ×4 en AI Pro."],
+ mis:[.5,.5,1,1,"Compétence Deep Research du mode Work ; davantage de rapports en Pro."],
+ ppx:[.5,.5,1,1,"1 Research par mois en gratuit ; limites mensuelles en Pro, plus larges en Max."]}),
+R("multi","r","Modèles de plusieurs éditeurs au choix","Possibilité de choisir des modèles de plusieurs entreprises dans un même abonnement.",{
+ oai:[0,0,0,0,"Modèles OpenAI uniquement."],
+ ant:[0,0,0,0,"Modèles Anthropic uniquement."],
+ goo:[0,0,0,0,"Modèles Google dans l’appli (Antigravity propose aussi quelques modèles tiers pour coder)."],
+ mis:[0,0,0,0,"Modèles Mistral dans l’appli."],
+ ppx:[0,0,1,1,"OpenAI, Anthropic, Google, Moonshot (Kimi), Z.ai (GLM) et le modèle maison Sonar."]}),
+R("agent","a","Agent autonome multi-étapes","L’IA enchaîne seule plusieurs étapes (fichiers, applis, web) pour livrer un résultat.",{
+ oai:[.5,.5,1,1,"ChatGPT Work : sur desktop pour tous, sur web et mobile dès Plus. Les « Dots », agents toujours actifs (18 ans et plus), sont inclus dès Plus, y compris dans l’UE depuis le 2 décembre 2026."],
+ ant:[0,0,1,1,"Cowork (desktop, web, mobile) dès Pro ; les tâches continuent dans le cloud."],
+ goo:["x","x","x","x","Gemini Spark, l’agent qui travaille 24 h sur 24, n’est pas disponible dans l’Espace économique européen, donc pas en France."],
+ mis:[.5,.5,1,1,"Mode Work (agent multi-étapes) dès le gratuit avec des limites ; étendu en Pro."],
+ ppx:[0,0,1,1,"Agent Computer : usage hebdomadaire inclus en Pro, 10 000 crédits par mois en Max."]}),
+R("browse","a","Navigation web autonome","L’IA pilote un navigateur : clics, formulaires, onglets.",{
+ oai:[.5,.5,1,1,"Navigateur intégré à ChatGPT Work sur desktop, où l’ancien navigateur Atlas a été fusionné."],
+ ant:[0,0,1,1,"Claude in Chrome (extension) dès Pro."],
+ goo:["x","x","x","x","Navigation autonome via Spark et Chrome : non disponible dans l’Espace économique européen."],
+ mis:[0,0,0,0,"Pas d’agent navigateur documenté."],
+ ppx:[0,0,1,1,"Navigateur Comet gratuit ; son assistant (agent) dès Pro."]}),
+R("sched","a","Tâches planifiées ou récurrentes","Tâches qui se relancent seules : veille hebdomadaire, résumé du lundi…",{
+ oai:[0,0,1,1,"Tâches planifiées dès Plus (ChatGPT Work et tâches)."],
+ ant:[0,0,1,1,"Tâches planifiées exécutées dans le cloud dès Pro."],
+ goo:[0,0,.5,.5,"Actions programmées avec AI Pro et Ultra ; disponibilité en France non vérifiée."],
+ mis:[.5,.5,1,1,"Jusqu’à 5 tâches planifiées en gratuit, sans limite en Pro (usage raisonnable)."],
+ ppx:[0,0,1,1,"Recherches planifiées dès Pro ; disponibilité en gratuit non précisée."]}),
+R("proj","o","Projets ou espaces de travail","Dossiers qui regroupent conversations, fichiers et consignes par cours ou par projet.",{
+ oai:[.5,.5,1,1,"Projets complets dès Plus."],
+ ant:[.5,.5,1,1,"5 projets en gratuit, illimités dans les offres payantes."],
+ goo:[.5,1,1,1,"Gemini Notebook (ex-NotebookLM) : de base en gratuit, étendu en AI Plus, ×5 en AI Pro."],
+ mis:[.5,.5,1,1,"2 projets en gratuit, 100 en Pro ; bibliothèques de documents."],
+ ppx:[.5,.5,1,1,"Projects (ex-Spaces) avec fichiers et consignes."]}),
+R("custom","o","Assistants sur mesure (GPTs, Gems, Skills…)","Assistants configurés une fois pour un usage précis : tuteur, correcteur, coach d’oral…",{
+ oai:[.5,.5,1,1,"Utiliser des GPTs dès le gratuit ; en créer dès Plus."],
+ ant:[.5,.5,1,1,"Consignes de projet et compétences (Skills) ; 5 projets en gratuit."],
+ goo:[1,1,1,1,"Gems (assistants personnalisés) dès le gratuit."],
+ mis:[1,1,1,1,"Compétences (Skills) réutilisables dès le gratuit."],
+ ppx:[.5,.5,1,1,"Consignes par projet."]}),
+R("mem","o","Mémoire persistante","L’IA retient des informations d’une conversation à l’autre.",{
+ oai:[.5,1,1,1,"Limitée en Gratuit, plus longue en Go, étendue en Plus, maximale en Pro."],
+ ant:[1,1,1,1,"Mémoire entre conversations dès le gratuit."],
+ goo:[1,1,1,1,"« Mémoire » des conversations passées disponible en France depuis avril 2026, activée par défaut ; « Personal Intelligence » (Gmail, Photos…) pas encore généralisée en Europe."],
+ mis:[1,1,1,1,"Base de connaissances (ex-Mémoires) dès le gratuit."],
+ ppx:[.5,.5,1,1,"Mémoire ; « Brain » en préversion pour Max."]}),
+R("voice","m","Conversation vocale en temps réel","Conversation orale fluide, utile pour s’entraîner à l’oral ou en langues.",{
+ oai:[1,1,1,1,"Mode vocal dès le gratuit, avec davantage de conversations en Go et Plus."],
+ ant:[1,1,1,1,"Mode vocal dès le gratuit."],
+ goo:[1,1,1,1,"Gemini Live dès le gratuit."],
+ mis:[1,1,1,1,"Mode vocal disponible."],
+ ppx:[1,1,1,1,"Mode vocal dans les applis."]}),
+R("live","m","Caméra ou partage d’écran en direct","Montrer à l’IA ce que filme votre caméra ou ce qu’affiche votre écran pendant la conversation.",{
+ oai:[0,0,1,1,"Voix avec vidéo dans Plus et Pro ; absente en gratuit, non précisée pour Go."],
+ ant:[0,0,0,0,"Pas de vidéo en direct ; analyse des images importées."],
+ goo:[1,1,1,1,"Gemini Live : caméra et partage d’écran dès le gratuit."],
+ mis:[0,0,0,0,"Pas de vidéo en direct ; analyse des images importées."],
+ ppx:[0,0,0,0,"Non documenté ; analyse des images importées."]}),
+R("img","m","Génération d’images","Créer ou retoucher des images à partir d’une description.",{
+ oai:[.5,1,1,1,"ChatGPT Images 2.5 : limité en Gratuit, davantage en Go, mode « Thinking » dès Plus, illimité en Pro."],
+ ant:[0,0,0,0,"Pas de génération d’images ; visuels par le code (SVG, graphiques) et maquettes avec Claude Design."],
+ goo:[1,1,1,1,"Nano Banana dès le gratuit, quotas croissants selon l’offre."],
+ mis:[.5,.5,1,1,"Génération d’images, ×40 en Pro par rapport au gratuit."],
+ ppx:[0,0,1,1,"Génération d’images dès Pro."]}),
+R("video","m","Génération vidéo","Créer de courtes vidéos à partir d’un texte ou d’une image.",{
+ oai:[0,0,0,0,"Plus de vidéo : Sora a fermé (appli le 26 avril 2026, API le 24 septembre 2026)."],
+ ant:[0,0,0,0,"Pas de génération vidéo."],
+ goo:[0,.5,1,1,"AI Plus : accès limité (Gemini Omni Flash). AI Pro : Veo 3.1 et Flow (1 000 crédits). Ultra : 10 000 à 25 000 crédits."],
+ mis:[0,0,0,0,"Pas de génération vidéo."],
+ ppx:[0,0,.5,1,"Vidéo via l’agent Computer (modèles Seedance, MiniMax), décomptée de l’usage ou des crédits."]}),
+R("train","p","Entraînement sur vos conversations","Sur les comptes personnels, les cinq services permettent de refuser que vos échanges entraînent leurs modèles ; l’option est activée par défaut ou proposée à l’inscription.",{
+ oai:[.5,.5,.5,.5,"Activé par défaut. À désactiver : Paramètres › Gestion des données › « Améliorer le modèle pour tous »."],
+ ant:[.5,.5,.5,.5,"Réglage « Aider à améliorer Claude » (Paramètres › Confidentialité). Activé : données conservées 5 ans ; désactivé : 30 jours."],
+ goo:[.5,.5,.5,.5,"« Conserver l’activité » activé par défaut à partir de 18 ans ; une partie des échanges est relue par des humains et gardée jusqu’à 3 ans."],
+ mis:[.5,.5,.5,.5,"Comptes individuels : activé par défaut selon le centre d’aide (décembre 2026), désactivable dans les paramètres ; une page de documentation affirme l’inverse pour Pro, vérifiez le réglage."],
+ ppx:[.5,.5,.5,.5,"« AI data retention » activé par défaut (Gratuit, Pro, Max) ; désactivable dans Préférences, sans effet sur les données déjà collectées."]},"opt"),
+R("eph","p","Mode éphémère ou incognito","Conversations non enregistrées dans l’historique.",{
+ oai:[1,1,1,1,"Discussions temporaires : hors historique et hors entraînement, conservées 30 jours au plus."],
+ ant:[1,1,1,1,"Chats incognito dès le gratuit."],
+ goo:[1,1,1,1,"Discussions temporaires."],
+ mis:[.5,.5,1,1,"Mode incognito documenté pour Pro."],
+ ppx:[1,1,1,1,"Mode navigation privée (Incognito)."]}),
+R("eu","p","Données hébergées dans l’UE par défaut","Lieu d’hébergement par défaut des données des comptes personnels.",{
+ oai:[0,0,0,0,"Société américaine ; pas d’hébergement européen garanti pour les comptes personnels."],
+ ant:[0,0,0,0,"Société américaine ; pas d’hébergement européen garanti pour les comptes personnels."],
+ goo:[0,0,0,0,"Société américaine ; pas d’hébergement européen garanti pour les comptes personnels."],
+ mis:[1,1,1,1,"Société française ; données hébergées dans l’UE par défaut, avec des transferts possibles selon la fonction utilisée."],
+ ppx:[0,0,0,0,"Société américaine ; pas d’hébergement européen garanti pour les comptes personnels."]})
+];
+const RI=Object.fromEntries(ROWS.map(r=>[r.id,r]));
+
+const NEEDS=[
+ {id:"redac",l:"Rédiger (dissertations, mails)",r:["haut","canvas","mem"]},
+ {id:"sci",l:"Maths, sciences, raisonnement",r:["raison","haut","canvas"]},
+ {id:"pdf",l:"Gros PDF et cours entiers",r:["ctx","proj","mem"]},
+ {id:"biblio",l:"Recherche sourcée, bibliographie",r:["web","deep","multi"]},
+ {id:"code",l:"Programmer",r:["codeag","canvas","mcp"]},
+ {id:"visuel",l:"Images et vidéos",r:["img","video"]},
+ {id:"oral",l:"Oral et langues (voix)",r:["voice","live"]},
+ {id:"auto",l:"Automatiser des tâches",r:["agent","browse","sched"]},
+ {id:"orga",l:"Organiser ses cours",r:["proj","custom","mem"]},
+ {id:"google",l:"Écosystème Google",r:["google"]},
+ {id:"ms",l:"Écosystème Microsoft",r:["ms"]},
+ {id:"prive",l:"Confidentialité, données en Europe",r:["eu","eph","train"]}
+];
+const PROF=[
+ {id:"tous",l:"Tous les critères",c:["q","c","e","r","a","o","m","p"]},
+ {id:"lettres",l:"Lettres et sciences humaines",c:["q","r","o","m","p"]},
+ {id:"sciences",l:"Sciences et ingénierie",c:["q","c","r","o"]},
+ {id:"info",l:"Informatique",c:["q","c","e","a"]},
+ {id:"eco",l:"Éco, gestion, droit",c:["q","r","e","o","p"]},
+ {id:"arts",l:"Arts et design",c:["q","c","m"]},
+ {id:"langues",l:"Langues",c:["q","m","o"]}
+];
+const BUD=[{v:0,l:"0 €"},{v:11,l:"≤ 11 €"},{v:25,l:"≤ 25 €"},{v:110,l:"≤ 110 €"},{v:1e9,l:"Sans limite"}];
+
+const DEF={v:1,tier:"s",stu:true,prof:"tous",cats:CATS.map(c=>c.id),fiche:"oai",budget:25,needs:{redac:2,pdf:2,biblio:1,orga:1},touched:false};
+let ST=DEF;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===1)ST=Object.assign({},DEF,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+
+const P=id=>PV.find(p=>p.id===id);
+const premiums=id=>PL[id].filter(p=>p.lv==="p");
+const stdPlan=id=>PL[id].find(p=>p.lv==="s"&&!p.stu);
+function planAt(id,t,stu){
+ const ps=PL[id],g=ps.find(p=>p.lv==="g");
+ if(t==="g")return{p:g};
+ if(t==="s")return{p:stdPlan(id)};
+ if(t==="p"){const pr=premiums(id);return pr.length?{p:pr[0],multi:pr.length>1}:{p:stdPlan(id),fb:"pas d’offre premium"}}
+ const e=ps.find(p=>p.lv==="e");if(e)return{p:e};
+ const st=ps.find(p=>p.stu);if(st&&stu)return{p:st};
+ return{p:g,fb:"pas d’offre à ce prix"};
+}
+function idx(id,t,stu){
+ if(t==="g")return 0;if(t==="s")return 2;
+ if(t==="p")return premiums(id).length?3:2;
+ const em=P(id).em;if(em==="own")return 1;
+ if(em==="stu"&&stu)return 2;return 0;
+}
+const val=(r,id,t,stu)=>r.v[id][idx(id,t,stu)];
+const num=v=>v==="x"?0:(+v||0);
+const priceOf=(pl,stu)=>pl.sf&&stu&&OFFER_OK?0:pl.eur;
+function priceTxt(pl,stu){if(pl.sf&&stu&&OFFER_OK)return"offert 12 mois";return eur(pl.eur,pl.ap)}
+function planLabel(id,t,stu){const a=planAt(id,t,stu);if(a.fb)return a.p.n+" ("+a.fb+")";return a.p.n+" · "+(a.multi?"dès ":"")+priceTxt(a.p,stu)}
+const cls=v=>v==="x"?"sx":v>=1?"s1":v>0?"s5":"s0";
+const GL={s1:"●",s5:"◐",s0:"–",sx:"✕"};
+const TX={s1:"Inclus",s5:"Limité",s0:"Absent",sx:"Pas en France"};
+
+/* ---------- Matrice ---------- */
+function buildControls(){
+ $("#tierSeg").innerHTML=TIERS.map(t=>`<button type="button" role="radio" data-t="${t.id}" aria-checked="${t.id===ST.tier}">${t.l}</button>`).join("");
+ $("#profChips").innerHTML=PROF.map(p=>`<button type="button" class="chip" data-p="${p.id}" aria-pressed="${p.id===ST.prof}">${p.l}</button>`).join("");
+ $("#catChips").innerHTML=CATS.map(c=>`<button type="button" class="chip" data-c="${c.id}" aria-pressed="${ST.cats.includes(c.id)}" title="${c.n}">${c.s}</button>`).join("");
+ $("#stud").checked=ST.stu;$("#stud2").checked=ST.stu;
+}
+function buildMatrix(){
+ let h=`<div class="mh"><div class="ph0"></div>`+PV.map(p=>`<div class="ph">${p.n}<small data-plan="${p.id}"></small><span class="sn" data-sn="${p.id}"></span></div>`).join("")+`</div>`;
+ let ri=0;
+ CATS.forEach(c=>{
+  if(!ST.cats.includes(c.id))return;
+  h+=`<div class="mcat">${c.n}</div>`;
+  ROWS.filter(r=>r.c===c.id).forEach(r=>{
+   h+=`<div class="mrow"><div class="lab">${nb(r.l)}</div>`+PV.map((p,pi)=>`<button type="button" class="cell" data-r="${r.id}" data-p="${p.id}" style="--d:${Math.min(ri*16+pi*45,700)}ms"><span class="gl" aria-hidden="true"></span><span class="t"></span></button>`).join("")+`</div>`;
+   ri++;
+  });
+ });
+ if(!ri)h+=`<p class="mut" style="padding:16px 0">Aucun critère sélectionné : activez au moins une catégorie ci-dessus.</p>`;
+ $("#mx").innerHTML=h;
+ paintMatrix();
+}
+function paintMatrix(){
+ const t=ST.tier,stu=ST.stu;
+ $$("#mx [data-plan]").forEach(s=>{s.textContent=nb(planLabel(s.dataset.plan,t,stu))});
+ $$("#mx [data-sn]").forEach(s=>{const a=planAt(s.dataset.sn,t,stu);s.textContent=a.p.sn||a.p.n});
+ $$("#mx .cell").forEach(b=>{
+  const r=RI[b.dataset.r],id=b.dataset.p,v=val(r,id,t,stu),g=b.querySelector(".gl"),tx=b.querySelector(".t");
+  let c,label;
+  if(r.k==="num"){c="num";tx.textContent=v==null?"n.c.":String(v);g.className="gl";g.hidden=true;b.style.setProperty("--w",(v==null?0:v/70*100)+"%");label=v==null?"non évalué":"indice "+v}
+  else{c=cls(v);g.className="gl "+c;g.hidden=false;
+   if(r.k==="txt"){c+=" txt";tx.textContent=r.v[id][5][idx(id,t,stu)];label=tx.textContent}
+   else if(r.k==="opt"){tx.textContent="Désactivable";label="activé par défaut, désactivable"}
+   else{tx.textContent=TX[c];label=TX[c]}}
+  b.className="cell "+c;
+  b.setAttribute("aria-label",P(id).n+", "+r.l+" : "+label);
+ });
+}
+
+/* ---------- Fiche détail (feuille) ---------- */
+let lastCell=null;
+function openSheet(rid,id,btn){
+ const r=RI[rid],p=P(id);lastCell=btn||null;
+ $("#shT").textContent=p.n+" — "+r.l;
+ $("#shH").textContent=nb(r.h);
+ $("#shTiers").innerHTML=TIERS.map(t=>{
+  const v=val(r,id,t.id,ST.stu),a=planAt(id,t.id,ST.stu);
+  let inner,c;
+  if(r.k==="num"){c="na";inner=v==null?"n.c.":v}
+  else{c=cls(v);inner=r.k==="txt"?r.v[id][5][idx(id,t.id,ST.stu)]:`<span class="gl ${c}"></span>`}
+  return `<div><div class="sq ${c}">${inner}</div>${t.l}<small>${nb((a.p.sn||a.p.n)+(a.fb?"*":""))}</small></div>`;
+ }).join("")+(TIERS.some(t=>planAt(id,t.id,ST.stu).fb)?`<p class="mut" style="grid-column:1/-1;font-size:13px;margin:0">* pas d’offre à ce palier : valeurs de l’offre indiquée.</p>`:"");
+ $("#shN").textContent=nb(r.v[id][4]);
+ $("#shF").dataset.p=id;
+ const sh=$("#sheet");sh.classList.add("on");$("#shX").focus();
+}
+function closeSheet(){$("#sheet").classList.remove("on");if(lastCell)lastCell.focus()}
+
+/* ---------- Fiches ---------- */
+function buildPills(){
+ $("#pills").innerHTML=PV.map(p=>`<button type="button" class="pill" role="tab" data-p="${p.id}" aria-selected="${p.id===ST.fiche}">${p.n}</button>`).join("");
+}
+function renderFiche(){
+ const p=P(ST.fiche),stu=ST.stu;
+ $$("#pills .pill").forEach(b=>b.setAttribute("aria-selected",b.dataset.p===p.id));
+ const rows=PL[p.id].map(pl=>`<tr><td data-l="Offre"><b>${pl.n}</b>${pl.stu?' <span class="mut">(étudiants)</span>':""}</td><td data-l="Prix/mois" class="pr">${nb(eur(pl.eur,pl.ap))}${pl.cur?`<br><span class="mut" style="font-weight:400">${nb(pl.cur)}</span>`:""}</td><td data-l="Contenu">${nb(pl.q)}</td></tr>`).join("");
+ const heads=TIERS.map(t=>{const a=planAt(p.id,t.id,stu);return `<span>${t.id==="e"?"Petit<br>budget":t.l}<br><b style="color:var(--ink)">${nb(a.fb?"—":(a.p.sn||a.p.n))}</b></span>`}).join("");
+ let crit="";
+ CATS.forEach(c=>{
+  crit+=`<div class="ccat">${c.n}</div>`;
+  ROWS.filter(r=>r.c===c.id).forEach(r=>{
+   const sq=TIERS.map(t=>{const a=planAt(p.id,t.id,stu),v=val(r,p.id,t.id,stu);
+    if(a.fb&&t.id!=="g")return `<div class="sq na" title="${t.l} : pas d’offre">—</div>`;
+    if(r.k==="num")return `<div class="sq na">${v==null?"n.c.":v}</div>`;
+    const k=cls(v);return `<div class="sq ${k}" title="${t.l} : ${TX[k]}">${r.k==="txt"?r.v[p.id][5][idx(p.id,t.id,stu)]:`<span class="gl ${k}"></span>`}</div>`}).join("");
+   crit+=`<div class="crow"><div><b>${nb(r.l)}</b><p>${nb(r.v[p.id][4])}</p></div>${sq}</div>`;
+  });
+ });
+ const sd=p.stud;
+ $("#fiche").innerHTML=`
+ <header class="fhead"><h2>${p.n}${p.sub?` <span class="org">${p.sub}</span>`:""} <span class="org">${p.org} · ${p.hq}</span></h2><p>${nb(p.intro)}</p><p class="mut" style="font-size:15px">Modèles : ${nb(p.mod)}</p></header>
+ <div class="fgrid">
+  <section class="card"><h3>Offres et prix (France, TTC)</h3><table class="stack"><thead><tr><th>Offre</th><th>Prix/mois</th><th>Contenu et quotas</th></tr></thead><tbody>${rows}</tbody></table><p class="mut" style="font-size:14px;margin:12px 0 0"><b style="color:var(--ink)">Quotas :</b> ${nb(p.quota)}</p></section>
+  <section class="card"><h3>Points forts</h3><ul class="plist plus">${p.forts.map(x=>`<li>${nb(x)}</li>`).join("")}</ul><h3 class="sp">Limites</h3><ul class="plist minus">${p.lim.map(x=>`<li>${nb(x)}</li>`).join("")}</ul></section>
+  <section class="card wide"><h3>Les 8 critères, offre par offre</h3><div class="thead"><span style="text-align:left">Critère</span>${heads}</div>${crit}</section>
+  <section class="card"><h3>Données personnelles</h3><p style="margin:0 0 8px;font-size:15px">${nb(RI.train.v[p.id][4])}</p><p style="margin:0;font-size:15px" class="mut">${nb(p.data)}</p></section>
+  <section class="card"><h3>Offre étudiante</h3><span class="stat ${sd.st}">${sd.s}</span><p style="margin:0 0 4px;font-weight:700">${nb(sd.h)}</p><p style="margin:0;font-size:15px">${nb(sd.t)}</p></section>
+  <section class="card wide"><h3>Sources</h3><ul class="src">${p.src.map(s=>`<li><a href="${s[1]}" rel="noopener">${s[0]}</a></li>`).join("")}</ul></section>
+ </div>`;
+}
+
+/* ---------- Tarifs ---------- */
+function renderTarifs(){
+ const stu=ST.stu,MAX=25,W=w=>Math.min(w/MAX*100,100);
+ let h=`<div class="axis"><span class="sp"></span><div class="ax">${[0,5,10,15,20,25].map(v=>`<span style="left:${W(v)}%">${nb(v+" €")}</span>`).join("")}</div><span class="sp"></span></div>`;
+ PV.forEach(p=>{
+  const mk=PL[p.id].filter(pl=>pl.eur>0&&pl.eur<=MAX).map(pl=>{
+   const x=W(pl.eur),side=x<8?" L":x>88?" R":"",c=pl.stu?" stu":pl.lv==="e"?" e":"";
+   const pr=pl.sf&&stu&&OFFER_OK?"offert 1 an":eur(pl.eur,pl.ap);
+   return `<span class="mk${c}${side}" style="left:${x}%"><span class="a">${pl.n}</span><span class="b">${nb(pr)}</span></span>`}).join("");
+  const pr=premiums(p.id);
+  h+=`<div class="prow"><div class="pn">${p.n}</div><div class="track">${mk}</div><div class="prem">${pr.length?pr.map(pl=>`<span>${pl.n} ${nb(eur(pl.eur,pl.ap))}</span>`).join(""):'<span class="mut" style="background:none;font-weight:500">Pas d’offre premium</span>'}</div></div>`;
+ });
+ $("#chart").innerHTML=h;
+ const rows=PV.map(p=>PL[p.id].map((pl,i)=>`<tr><td data-l="Service">${i===0?`<b>${p.n}</b>`:`<span class="mut">${p.n}</span>`}</td><td data-l="Offre"><b>${pl.n}</b>${pl.stu?' <span class="mut">(étudiants)</span>':""}</td><td data-l="Prix/mois" class="pr">${nb(eur(pl.eur,pl.ap))}</td><td data-l="Facturation">${nb(pl.cur?pl.cur+" · "+pl.bill:pl.bill)}</td><td data-l="Contenu">${nb(pl.q)}</td></tr>`).join("")).join("");
+ $("#ptab").innerHTML=`<thead><tr><th>Service</th><th>Offre</th><th>Prix/mois TTC</th><th>Facturation</th><th>Contenu et quotas</th></tr></thead><tbody>${rows}</tbody>`;
+ $("#stu").innerHTML=PV.map(p=>`<div class="card"><span class="stat ${p.stud.st}">${p.stud.s}</span><h4>${p.n}</h4><p><b>${nb(p.stud.h)}</b></p><p>${nb(p.stud.t)}</p></div>`).join("");
+}
+
+/* ---------- Aide au choix ---------- */
+function buildTool(){
+ $("#budSeg").innerHTML=BUD.map(b=>`<button type="button" role="radio" data-b="${b.v}" aria-checked="${b.v===ST.budget}">${b.l}</button>`).join("");
+ $("#needChips").innerHTML=NEEDS.map(n=>{const w=ST.needs[n.id]||0;return `<button type="button" class="chip need" data-n="${n.id}" data-w="${w}" aria-pressed="${w>0}">${n.l}</button>`}).join("");
+ $("#exNote").hidden=!!ST.touched;
+}
+function score(id,pl){
+ const i=pl.lv==="g"?0:pl.lv==="e"?1:pl.lv==="s"?2:3;
+ let tw=0,ts=0;const det=[];
+ Object.entries(ST.needs).forEach(([k,w])=>{if(!w)return;const n=NEEDS.find(x=>x.id===k);if(!n)return;
+  const vals=n.r.map(rid=>RI[rid].v[id][i]);const s=vals.reduce((a,v)=>a+num(v),0)/vals.length;
+  tw+=w;ts+=w*s;det.push({n,s,x:vals.includes("x")});});
+ return{s:tw?ts/tw:0,det,aa:RI.aa.v[id][i]};
+}
+let prevW={};
+function compute(){
+ const res=$("#res"),act=Object.values(ST.needs).some(w=>w>0);
+ if(!act){res.innerHTML=`<div class="empty">Choisissez au moins un usage pour voir le classement.</div>`;$("#topbar").innerHTML="Choisissez au moins un usage";return}
+ const out=PV.map(p=>{
+  const c=PL[p.id].filter(pl=>(!pl.stu||ST.stu)&&priceOf(pl,ST.stu)<=ST.budget);
+  let best=null;
+  c.forEach(pl=>{const sc=score(p.id,pl),pr=priceOf(pl,ST.stu);if(!best||sc.s>best.s+1e-9||(Math.abs(sc.s-best.s)<1e-9&&pr<best.pr))best={p,pl,pr,...sc}});
+  return best;
+ }).filter(Boolean);
+ out.sort((a,b)=>Math.round(b.s*100)-Math.round(a.s*100)||a.pr-b.pr||a.p.n.localeCompare(b.p.n,"fr"));
+ const top=Math.round(out[0].s*100);
+ const first=new Map($$(".rc",res).map(el=>[el.dataset.p,el.getBoundingClientRect().top]));
+ let rank=0,prev=null;
+ res.innerHTML=out.map((o,i)=>{
+  const pc=Math.round(o.s*100);if(pc!==prev){rank=i+1;prev=pc}
+  const tie=out.filter(x=>Math.round(x.s*100)===pc).length>1;
+  const lst=o.det.map(d=>`<li><span class="gl ${d.s>=.999?"s1":d.s>0?"s5":"s0"}" style="color:${d.s>=.999?"var(--ok)":d.s>0?"#8f9cf0":"var(--mut)"}"></span> ${d.n.l}</li>`).join("");
+  const xs=o.det.filter(d=>d.x).map(d=>d.n.l);
+  const prTxt=o.pl.sf&&ST.stu&&OFFER_OK?"offert 12 mois, puis 4,99 €/mois":(o.pr===0?"0 €":eur(o.pl.eur,o.pl.ap)+"/mois");
+  return `<div class="rc${pc===top?" top":""}" data-p="${o.p.id}"><div class="rk">${tie?"=":""}${rank}</div><div>
+   <div class="rt"><h4>${o.p.n} <small>${o.pl.n} · ${nb(prTxt)}</small></h4><span class="pc">${pc}\u00a0%</span></div>
+   <div class="bar"><i data-w="${pc}" style="width:${prevW[o.p.id]??0}%"></i></div>
+   <ul class="nl">${lst}</ul>
+   ${xs.length?`<p class="warn">Indisponible en France pour : ${xs.join(", ")}.</p>`:""}
+   <p class="aa">Indice Artificial Analysis du meilleur modèle de l’offre : ${o.aa==null?"non évalué":o.aa} (information, hors score)</p></div></div>`;
+ }).join("");
+ $$(".rc",res).forEach(el=>{const f=first.get(el.dataset.p);if(f==null)return;const d=f-el.getBoundingClientRect().top;if(!d)return;
+  el.style.transition="none";el.style.transform=`translateY(${d}px)`;
+  requestAnimationFrame(()=>{el.style.transition="transform .45s cubic-bezier(.2,.8,.2,1)";el.style.transform=""})});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$(".bar i",res).forEach(i=>{i.style.width=i.dataset.w+"%";prevW[i.closest(".rc").dataset.p]=+i.dataset.w})));
+ const best=out.filter(o=>Math.round(o.s*100)===top).map(o=>o.p.n+" "+o.pl.n);
+ $("#topbar").innerHTML=`<span>${best.length>1?"Ex aequo":"En tête"} : <b>${best.join(", ")}</b></span><b class="nw">${top}\u00a0%</b>`;
+}
+
+/* ---------- Méthode ---------- */
+function renderSources(){
+ $("#allSrc").innerHTML=PV.map(p=>`<h4>${p.n} (${p.org})</h4><ul class="src">${p.src.map(s=>`<li><a href="${s[1]}" rel="noopener">${s[0]}</a></li>`).join("")}</ul>`).join("")+`<h4>Sources indépendantes</h4><ul class="src">${IND.map(s=>`<li><a href="${s[1]}" rel="noopener">${s[0]}</a></li>`).join("")}</ul>`;
+}
+
+/* ---------- Navigation ---------- */
+const VIEWS=["matrice","fiches","tarifs","choix","methode"];
+function show(v){
+ if(!VIEWS.includes(v))v="matrice";
+ $$(".panel").forEach(p=>{const on=p.id==="p-"+v;p.hidden=!on;if(on){p.classList.remove("on");void p.offsetWidth;p.classList.add("on")}});
+ $$(".tab").forEach(b=>{const on=b.dataset.v===v;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ document.body.dataset.view=v;
+ const a=$(`.tab[data-v="${v}"]`);if(a)a.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function go(v){const h=$(".hero"),y=h.offsetTop+h.offsetHeight;if(location.hash.slice(1)!==v)location.hash=v;else show(v);if(scrollY>y+2)scrollTo({top:y,behavior:"smooth"})}
+
+/* ---------- Événements ---------- */
+$(".tabrow").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)});
+$(".hero").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;e.preventDefault();const v=a.getAttribute("href").slice(1);go(v);const h=$(".hero");scrollTo({top:h.offsetTop+h.offsetHeight,behavior:"smooth"})});
+$(".tabrow").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const t=$$(".tab"),i=t.indexOf(document.activeElement);if(i<0)return;const n=t[(i+(e.key==="ArrowRight"?1:t.length-1))%t.length];n.focus();go(n.dataset.v)});
+$("#tierSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ST.tier=b.dataset.t;$$("#tierSeg button").forEach(x=>x.setAttribute("aria-checked",x===b));paintMatrix();save()});
+$("#profChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const p=PROF.find(x=>x.id===b.dataset.p);ST.prof=p.id;ST.cats=[...p.c];buildControls();buildMatrix();save()});
+$("#catChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;ST.cats=ST.cats.includes(c)?ST.cats.filter(x=>x!==c):[...ST.cats,c];ST.cats.sort((a,b)=>CATS.findIndex(x=>x.id===a)-CATS.findIndex(x=>x.id===b));ST.prof="";buildControls();buildMatrix();save()});
+function setStu(on){ST.stu=on;$("#stud").checked=on;$("#stud2").checked=on;paintMatrix();renderFiche();renderTarifs();compute();save()}
+$("#stud").addEventListener("change",e=>setStu(e.target.checked));
+$("#stud2").addEventListener("change",e=>{ST.touched=true;$("#exNote").hidden=true;setStu(e.target.checked)});
+$("#mx").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b)openSheet(b.dataset.r,b.dataset.p,b)});
+$("#shX").addEventListener("click",closeSheet);
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sheet").classList.contains("on"))closeSheet()});
+$("#shF").addEventListener("click",e=>{ST.fiche=e.currentTarget.dataset.p;save();renderFiche();$("#sheet").classList.remove("on");lastCell=null;go("fiches")});
+$("#pills").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;ST.fiche=b.dataset.p;save();renderFiche()});
+$("#budSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ST.budget=+b.dataset.b;ST.touched=true;$("#exNote").hidden=true;$$("#budSeg button").forEach(x=>x.setAttribute("aria-checked",x===b));compute();save()});
+$("#needChips").addEventListener("click",e=>{const b=e.target.closest(".need");if(!b)return;const w=((+b.dataset.w||0)+1)%3;ST.needs[b.dataset.n]=w;b.dataset.w=w;b.setAttribute("aria-pressed",w>0);ST.touched=true;$("#exNote").hidden=true;compute();save()});
+$("#reset").addEventListener("click",()=>{ST.needs={};ST.touched=true;buildTool();compute();save()});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* ---------- Démarrage ---------- */
+const tabsEl=$(".tabs");
+const ro=new ResizeObserver(()=>document.documentElement.style.setProperty("--th",tabsEl.offsetHeight+"px"));
+ro.observe(tabsEl);
+const days=Math.ceil((new Date(2026,11,31)-new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()))/864e5);
+$("#kDays").textContent=days>=0?"J-"+days:"expirée";
+if(matchMedia("(max-width:700px)").matches)$("#filt").open=false;
+buildControls();buildMatrix();buildPills();renderFiche();renderTarifs();buildTool();compute();renderSources();
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

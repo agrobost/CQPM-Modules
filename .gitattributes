@@ -1,0 +1,6 @@
+# Fins de ligne identiques sur Windows, macOS et Linux : évite les fichiers « entièrement modifiés » dans les comparaisons.
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.stl binary

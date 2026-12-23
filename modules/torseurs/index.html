@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les torseurs en mécanique</title>
+<meta name="claude:search" content="Cours interactif en français sur les torseurs en mécanique, pour réviser un CQPM de dessinateur-projeteur. Douze chapitres courts en cinq parties, avec un sommaire, des boutons précédent et suivant et une progression mémorisée ; des scènes 3D à faire tourner (clé, liaisons normalisées, poutre, arbre, roue, poutre coupée) et des calculs pas à pas. Un espace séparé pour approfondir, une fiche mémo, des pièges, un quiz et un glossaire, sur fond blanc et bleu plan.">
+<script>document.documentElement.classList.add('js');(function(){var h=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(h))h='accueil';var s=document.createElement('style');s.id='boot';s.textContent='.js #'+h+'.view{display:block}';document.head.appendChild(s)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1120);--ink:light-dark(#0b1a33,#e6edf8);--mute:light-dark(#4a5a74,#9eb1cc);--plan:light-dark(#1546a3,#163f8c);--deep:light-dark(#22304d,#16223a);--soft:light-dark(#eef3fb,#111c31);--line:light-dark(#d4ddea,#26364f);--F:light-dark(#d9431a,#ff7550);--M:light-dark(#6f37e0,#b49aff);--V:light-dark(#0a8273,#38d4be);--W:light-dark(#c9246b,#ff7db9);--vp1:light-dark(#fbfcfe,#1b2537);--vp2:light-dark(#d9e1ec,#0c1321);--steel:light-dark(#c3ccd8,#b4bfcd);--part:light-dark(#7aa3df,#7aa3e6);--part2:light-dark(#e8b04a,#e8b04a);--grid:light-dark(#c3cddc,#2d3c56);--hatch:light-dark(#5e6e87,#93a5c0);--bati:light-dark(#aab6c7,#5b6a82);--warn:light-dark(#fff0ea,#2b1810)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#0b1a33;--mute:#4a5a74;--plan:#1546a3;--deep:#22304d;--soft:#eef3fb;--line:#d4ddea;--F:#d9431a;--M:#6f37e0;--V:#0a8273;--W:#c9246b;--vp1:#fbfcfe;--vp2:#d9e1ec;--steel:#c3ccd8;--part:#7aa3df;--part2:#e8b04a;--grid:#c3cddc;--hatch:#5e6e87;--bati:#aab6c7;--warn:#fff0ea}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0 0 .45em}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(25px,2.7vw,31px);margin-top:1.4em}h3{font-size:22px;margin-top:1.1em}
+p,li{max-width:72ch}a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.cF{color:var(--F)}.cM{color:var(--M)}.cV{color:var(--V)}.cW{color:var(--W)}.z0{opacity:.42}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.katex{font-size:1.08em;position:relative}.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:.8em 0;position:relative}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.js .view{display:none}.js .view.on{display:block}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:57px;padding:0 max(2vw,12px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-size:23px;text-decoration:none;white-space:nowrap}
+.where{flex:1;font-weight:600;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.pg span{width:110px;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--V);transition:width .3s}
+.mb{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.hb{display:grid;gap:4px}.hb i{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
+@media(max-width:560px){.brand{display:none}.pg span{width:54px}}
+.shell{display:grid;grid-template-columns:minmax(0,1fr)}
+.side{background:var(--soft);padding:12px 10px 48px;font-size:15px}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;text-decoration:none;min-height:42px;line-height:1.25}
+.side a:hover{background:var(--bg)}
+.side a[aria-current=true]{background:var(--plan);color:#fff}
+.n{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.ok .n{background:var(--V);color:#fff;border-color:var(--V)}
+.side a[aria-current=true] .n{background:#fff;color:var(--plan);border-color:#fff}
+.s-h{margin:18px 10px 4px;font-weight:700;font-size:14px;color:var(--mute)}
+.s-h small{font-weight:600;color:var(--W)}
+.side a.s-h{display:block;min-height:0;padding:0 10px;border-radius:0;color:var(--mute)}.side a.s-h:hover{background:none;text-decoration:underline}.side a.s-h[aria-current=true]{background:none;color:var(--ink);text-decoration:underline}
+h1:focus{outline:none}
+@media(min-width:1200px){.shell{grid-template-columns:286px minmax(0,1fr)}.side{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;border-right:1px solid var(--line)}.mb{display:none}.scrim{display:none}}
+@media(max-width:1199px){.side{position:fixed;z-index:40;top:57px;bottom:0;left:0;width:min(340px,88vw);overflow:auto;transform:translateX(-103%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 12px 40px rgba(0,0,0,.28)}.side.open{transform:none;visibility:visible}.scrim{position:fixed;inset:57px 0 0;background:rgba(5,12,30,.4);z-index:35}}
+.view{container-type:inline-size}
+.vh{background:var(--plan);color:#fff;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px}
+.vh{padding-block:clamp(22px,3vw,38px)}.vh h1{margin-bottom:.3em}
+.vh .kick{margin:0 0 8px;font-weight:600;font-size:16px;opacity:.9}
+.vh .goal{margin:0;font-size:19px;max-width:62ch}
+.deep .vh{background-color:var(--deep)}
+.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.16);font-size:14px;font-weight:600;vertical-align:middle}
+.box{border-radius:14px;padding:16px 20px;margin:20px 0}
+.box>b:first-child{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:21px;margin-bottom:4px}
+.box p,.box li{max-width:none}.box>:last-child{margin-bottom:0}.box ul{padding-left:1.2em}
+.def{background:var(--soft)}.warn{background:var(--warn)}.ex{border:1px solid var(--line)}.key{background:var(--plan);color:#fff}
+.key .cF,.hero .cF,.plan .cF,.vh .cF{color:#ffb7a1}.key .cM,.hero .cM,.plan .cM,.vh .cM{color:#dccdff}.key .cV,.plan .cV,.vh .cV{color:#9ff0e2}.key .cW,.plan .cW,.vh .cW{color:#ffc2de}
+.key a{color:#fff}
+.more{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--soft);text-decoration:none;margin:20px 0}
+.more b{display:block}.more span{color:var(--mute);font-size:15px}
+.more::before{content:"";flex:none;width:10px;align-self:stretch;border-radius:6px;background:var(--deep)}
+.lab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start;margin:24px 0}
+@container (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.vp{position:relative;margin:0;border-radius:14px;overflow:hidden;background:linear-gradient(170deg,var(--vp1),var(--vp2));aspect-ratio:4/3;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.vp.grab{cursor:grabbing}.vp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vp .lyr{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font-weight:700;font-size:15px;line-height:1.1;padding:2px 5px;border-radius:6px;background:color-mix(in srgb,var(--vp1) 72%,transparent);color:var(--ink)}
+.lbl.ax{background:none;font-weight:500;color:var(--mute);font-size:14px}.lbl.pt{background:none}.lbl.big{font-size:17px}.lbl.cote{background:none;color:var(--mute);font-weight:600;font-size:14px}
+.lbl.cF{color:var(--F)}.lbl.cM{color:var(--M)}.lbl.cV{color:var(--V)}.lbl.cW{color:var(--W)}
+.vp .hint{position:absolute;left:12px;bottom:9px;font-size:13px;color:var(--mute);pointer-events:none}
+.vp .cap{position:absolute;left:12px;top:10px;right:12px;font-size:14px;font-weight:600;pointer-events:none}
+.vp .fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);background:var(--soft)}
+.panel{background:var(--soft);border-radius:14px;padding:18px 20px}.panel p{margin:.5em 0}
+.ctl{display:grid;margin:0 0 6px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:16px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--plan);font-weight:700;white-space:nowrap}
+:root[data-theme=dark] .ctl output{color:#9ec0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ctl output{color:#9ec0ff}}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--plan);background:transparent;cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button.seg{min-height:44px;padding:8px 15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:600 15px/1.1 Barlow,sans-serif;cursor:pointer}
+button.seg:hover{border-color:var(--plan)}
+button.seg[aria-pressed=true]{background:var(--plan);color:#fff;border-color:var(--plan)}
+:focus-visible{outline:3px solid var(--F);outline-offset:2px}
+.num{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
+.read{font-size:16px}.read .katex-display{margin:.4em 0}
+.tbl{overflow-x:auto;margin:18px 0;position:relative}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,28px);align-items:start}
+.plan{background:var(--plan);color:#fff}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details[open]{padding-bottom:12px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--plan)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.pn a{display:block;padding:13px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--bg)}
+.pn a:hover{border-color:var(--plan)}
+.pn small{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.pn b{font-size:17px}.pn .nx{text-align:right}.pn .nx b{color:var(--plan)}
+:root[data-theme=dark] .pn .nx b{color:#9ec0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pn .nx b{color:#9ec0ff}}
+.done{align-self:center;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--V);background:var(--bg);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+.done[aria-pressed=true]{background:var(--V);color:#fff}
+@container (max-width:680px){.pn{grid-template-columns:minmax(0,1fr)}.pn .nx{text-align:left}.done{justify-self:start}}
+.end{background:var(--soft);padding-block:24px}
+svg text{font-family:Barlow,sans-serif}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--ink)"/></marker>
+<marker id="mF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--F)"/></marker>
+<marker id="mM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--M)"/></marker>
+<marker id="mP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--plan)"/></marker>
+</defs></svg>
+
+<header class="bar">
+<button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="side"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>Sommaire</button>
+<a class="brand" href="#accueil">Les torseurs</a>
+<span class="where" id="where"></span>
+<span class="pg" title="Chapitres marqués comme compris"><span><i id="pgb"></i></span><b id="pgt">0/12</b></span>
+</header>
+
+<div class="shell">
+<nav class="side" id="side" aria-label="Sommaire du cours"></nav>
+<main id="main">
+
+<!-- ======================= ACCUEIL ======================= -->
+<style>
+.hero{background:var(--plan);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,3.5vw,48px);align-items:center}
+@container (max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,5.6vw,62px);margin-bottom:.3em}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);line-height:1.5}
+.hero .katex-display{font-size:1.3em;margin:.4em 0}
+.hero .vp{aspect-ratio:5/4;box-shadow:0 18px 50px rgba(3,15,45,.35)}
+.hero figcaption{font-size:15px;margin-top:10px;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:12px;background:#fff;color:#0b1a33;font-weight:700;font-size:17px;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.code{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600;font-size:15px;margin:10px 0 0}
+.homebar{display:flex;align-items:center;gap:12px;margin:8px 0 20px;font-weight:600;color:var(--mute)}
+.homebar span{flex:1;max-width:340px;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.homebar i{display:block;height:100%;width:0;background:var(--V)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.part{background:var(--soft);border-radius:16px;padding:16px 16px 10px}
+.part h3{margin:0 0 6px;font-size:22px}
+.part a{display:flex;gap:11px;align-items:flex-start;padding:8px;border-radius:10px;text-decoration:none}
+.part a:hover{background:var(--bg)}
+.part a small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.part a b{display:block;line-height:1.25}
+.part.deep{background:var(--deep);color:#fff}.part.deep a:hover{background:rgba(255,255,255,.1)}.part.deep small{color:#c9d3e6}.part.deep .n{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+</style>
+<section class="view" id="accueil" data-kind="home" data-title="Accueil">
+<div class="hero band">
+<div class="wrap hero-grid">
+<div>
+<h1>Les torseurs, enfin clairs</h1>
+<p class="lead">Un torseur, c'est la fiche d'identité complète d'une action mécanique&nbsp;: ce qu'elle <b>pousse</b> (la résultante $\vR$) et ce qu'elle <b>fait tourner</b> autour d'un point (le moment $\cM{\vec M_A}$). Deux vecteurs et un point. Tout le reste en découle.</p>
+$$\{\T\}=\Tc{\vR\\ \cM{\vec M_A}}_A$$
+<div class="cta"><a class="btn" id="go" href="#bases">Commencer le cours</a><a class="btn ghost" href="#memo">Fiche mémo</a></div>
+<p class="code" aria-label="Code couleur du cours"><span class="cF">force, résultante</span><span class="cM">moment</span><span style="color:#9ff0e2">vitesse</span><span style="color:#ffc2de">vitesse de rotation</span></p>
+</div>
+<figure style="margin:0">
+<div class="vp" id="v-hero" role="img" aria-label="Clé polygonale sur un écrou. Une force pousse le bout du manche ; au centre O de l'écrou, son action se résume à une résultante et à un moment vertical."><span class="hint">Glisse pour tourner la vue</span></div>
+<figcaption>Une main pousse le bout de la clé. Réduite au centre O de l'écrou, son action devient $\vR$ (qui pousse) et $\cM{\vec M_O}$ (qui fait tourner, autour de l'axe de la vis).</figcaption>
+</figure>
+</div>
+</div>
+<div class="band">
+<div class="wrap">
+<h2 style="margin-top:0">Ton parcours</h2>
+<p>Douze chapitres courts, rangés en cinq parties. Chacun se termine par l'essentiel à retenir&nbsp;; le bouton en bas de page mène au suivant. Le sommaire reste accessible en haut à gauche, et ta progression est gardée sur cet appareil.</p>
+<div class="homebar"><span><i id="hb"></i></span><b id="hbt"></b></div>
+<div class="parts" id="parts"></div>
+<h2>Réviser et aller plus loin</h2>
+<div class="parts" id="parts2"></div>
+</div>
+</div>
+</section>
+
+<!-- ======================= 1. BASES ======================= -->
+<style>
+.fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:24px;align-items:center}
+@container (max-width:700px){.fig{grid-template-columns:minmax(0,1fr)}}
+.fig svg{width:100%;height:auto;max-width:280px;justify-self:center}
+</style>
+<section class="view" id="bases" data-kind="chap" data-group="Partie 1 · Les outils de base" data-title="Repère, vecteur et force" data-desc="Le vocabulaire et les notations de départ.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Repère, vecteur et force</h1><p class="goal">Objectif&nbsp;: lire et écrire une force sans ambiguïté. Un torseur n'est qu'un assemblage de ces briques.</p></div></header>
+<div class="band"><div class="wrap">
+<div class="fig">
+<div>
+<h2 style="margin-top:0">Le repère orthonormé direct</h2>
+<p>On décrit tout dans un repère $\mathcal R=(O,\vec x,\vec y,\vec z)$&nbsp;: une origine $O$ et trois vecteurs de longueur 1, perpendiculaires deux à deux. Il est <b>direct</b> s'il respecte la règle de la main droite&nbsp;: pouce $=\vec x$, index $=\vec y$, majeur $=\vec z$.</p>
+<p>Autre façon de le vérifier&nbsp;: si tu tournes de $\vec x$ vers $\vec y$, un tire-bouchon (ou une vis ordinaire) avance suivant $\vec z$.</p>
+</div>
+<svg viewBox="0 0 260 215" role="img" aria-label="Trièdre direct : z vers le haut, y vers la droite, x vers l'avant ; tourner de x vers y fait avancer une vis suivant z.">
+<g stroke="var(--ink)" stroke-width="2.2" fill="none"><line x1="105" y1="140" x2="105" y2="34" marker-end="url(#mI)"/><line x1="105" y1="140" x2="232" y2="140" marker-end="url(#mI)"/><line x1="105" y1="140" x2="45" y2="194" marker-end="url(#mI)"/></g>
+<path d="M70 172 Q 120 205 168 160" fill="none" stroke="var(--F)" stroke-width="2.4" marker-end="url(#mF)"/>
+<g font-size="20" font-style="italic" font-weight="600" fill="var(--ink)"><text x="113" y="38">z</text><text x="232" y="132">y</text><text x="28" y="200">x</text><text x="86" y="152" font-style="normal" font-size="16">O</text></g>
+<text x="130" y="206" font-size="14" fill="var(--F)">de x vers y</text>
+</svg>
+</div>
+<h2>Le vecteur</h2>
+<p>Un vecteur a une <b>direction</b> (la droite qui le porte), un <b>sens</b> et une <b>norme</b> (sa longueur, ou son intensité). Dans le repère, on l'écrit avec ses trois composantes&nbsp;:</p>
+$$\vF=F_x\,\vec x+F_y\,\vec y+F_z\,\vec z\qquad\text{noté}\qquad \vF\begin{pmatrix}F_x\\F_y\\F_z\end{pmatrix}\qquad\|\vF\|=\sqrt{F_x^2+F_y^2+F_z^2}$$
+<h2>La force</h2>
+<p>Une action mécanique localisée en un point se modélise par une <b>force</b>&nbsp;: un vecteur lié à son point d'application. Elle a quatre caractéristiques&nbsp;: un <b>point d'application</b>, une <b>droite d'action</b> (sa direction), un <b>sens</b> et une <b>intensité</b> en newtons (N).</p>
+<div class="box def"><b>Notation</b><p>$\vec A_{1\to2}$ (ou $\vec F_{1\to2}$) se lit «&nbsp;action du solide 1 sur le solide 2, au point A&nbsp;». L'ordre des indices compte&nbsp;: on écrit toujours <b>qui agit → sur qui</b>.</p>
+<p><b>Principe des actions réciproques</b>&nbsp;: si 1 agit sur 2, alors 2 agit sur 1 avec une force opposée, $\vec A_{2\to1}=-\vec A_{1\to2}$ (même droite d'action, même intensité, sens contraire).</p></div>
+<div class="box ex"><b>Exemple</b><p>Un colis de 20 kg posé sur une table. Son poids vaut $P=m\,g=20\times9{,}81=196{,}2$ N, vertical vers le bas, appliqué au centre de gravité G. La table pousse le colis vers le haut avec 196,2 N&nbsp;; le colis pousse la table vers le bas avec 196,2 N.</p></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Repère direct&nbsp;: pouce $\vec x$, index $\vec y$, majeur $\vec z$.</li>
+<li>Une force&nbsp;: point d'application, droite d'action, sens, intensité en N.</li>
+<li>$\vec A_{1\to2}$&nbsp;: «&nbsp;de 1 sur 2&nbsp;», et $\vec A_{2\to1}=-\vec A_{1\to2}$.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 2. MOMENT ======================= -->
+<section class="view" id="moment" data-kind="chap" data-group="Partie 1 · Les outils de base" data-title="Le moment d'une force" data-desc="L'effet de rotation, avec une clé en 3D.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le moment d'une force</h1><p class="goal">Objectif&nbsp;: mesurer l'effet de rotation d'une force autour d'un point, avec le bras de levier.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Pourquoi une clé longue desserre-t-elle plus facilement un écrou&nbsp;? Parce que l'effet de rotation d'une force dépend de son intensité <b>et</b> de la distance à laquelle elle agit. Cet effet de rotation s'appelle le <b>moment</b>.</p>
+<div class="box def"><b>Définition (problème plan)</b>
+<p>Le moment d'une force $\vF$ par rapport à un point O vaut $M_O(\vF)=\pm\,F\times d$.</p>
+<p>$d$ est le <b>bras de levier</b>&nbsp;: la distance entre O et la droite d'action de la force, mesurée perpendiculairement à cette droite. Signe + si la force fait tourner dans le sens trigonométrique (anti-horaire), − sinon. Unité&nbsp;: le newton-mètre (N·m).</p></div>
+<div class="lab">
+<div class="vp" id="v-mom" role="img" aria-label="Clé sur un écrou vue en 3D : la force, sa droite d'action, le bras de levier d et le moment au centre O."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<div class="ctl"><label for="m-F"><span>Intensité F</span> <output id="o-F"></output></label><input type="range" id="m-F" min="0" max="300" step="5" value="120"></div>
+<div class="ctl"><label for="m-r"><span>Prise sur le manche OP</span> <output id="o-r"></output></label><input type="range" id="m-r" min="50" max="300" step="5" value="250"></div>
+<div class="ctl"><label for="m-a"><span>Angle manche / force</span> <output id="o-a"></output></label><input type="range" id="m-a" min="0" max="360" step="1" value="90"></div>
+<div class="read" id="m-out" aria-live="polite"></div>
+<p style="font-size:15px;color:var(--mute)">Mets l'angle à 0° ou 180°&nbsp;: la force est dans l'axe du manche, le bras de levier est nul, plus rien ne tourne. Au-delà de 180°, le moment s'inverse&nbsp;: c'est le sens du serrage pour une vis ordinaire.</p>
+</div>
+</div>
+<h2>Le moment est un vecteur</h2>
+<p>En 3D, une rotation se fait autour d'un axe&nbsp;: le moment est donc un vecteur. On le calcule avec un produit vectoriel (chapitre suivant), A étant le point d'application de la force&nbsp;:</p>
+$$\cM{\vec M_O(\vF)}=\vect{OA}\wedge\vF$$
+<ul>
+<li><b>Direction</b>&nbsp;: l'axe de rotation, perpendiculaire au plan formé par $\vect{OA}$ et $\vF$.</li>
+<li><b>Sens</b>&nbsp;: règle du tire-bouchon. Le moment pointe là où avancerait une vis qui tourne dans le même sens.</li>
+<li><b>Norme</b>&nbsp;: $F\times d$.</li>
+</ul>
+<p>Pour ne pas le confondre avec une force, on dessine souvent un moment avec une <b>double flèche</b>. Dans ce cours, il est toujours violet, et une flèche courbe rappelle le sens de rotation.</p>
+<div class="box ex"><b>Exemple</b><p>Clé de 250 mm, effort de 80 N perpendiculaire au manche&nbsp;: $M=80\times0{,}25=20$ N·m, soit 20 000 N·mm.</p></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>$M=F\times d$, avec $d$ mesuré perpendiculairement à la droite d'action.</li>
+<li>Si la droite d'action passe par O, le moment est nul. On peut faire glisser une force sur sa droite d'action sans changer son moment.</li>
+<li>Longueurs en m → N·m&nbsp;; longueurs en mm → N·mm. 1 N·m = 1 000 N·mm.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 3. PRODUIT VECTORIEL ======================= -->
+<style>
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@container (max-width:700px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv-in{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+.pv-in>span{font-weight:700;padding-right:6px}
+.pv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,64px));gap:4px;justify-content:start;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.pv-grid div{text-align:center;padding:6px 4px;border-radius:6px;background:var(--bg);font-weight:600}
+.pv-grid .cp{opacity:.55}.pv-grid .p{background:color-mix(in srgb,var(--F) 26%,var(--bg))}.pv-grid .m{background:color-mix(in srgb,var(--M) 26%,var(--bg))}
+.cyc{max-width:200px}
+</style>
+<section class="view" id="produit-vectoriel" data-kind="chap" data-group="Partie 1 · Les outils de base" data-title="Le produit vectoriel" data-desc="L'outil de calcul du moment, pas à pas.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le produit vectoriel</h1><p class="goal">Objectif&nbsp;: calculer $\vec u\wedge\vec v$ sans erreur de signe, en composantes.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Le produit vectoriel fabrique, à partir de deux vecteurs, un troisième vecteur perpendiculaire aux deux. C'est exactement ce qu'il faut pour calculer un moment.</p>
+<div class="box def"><b>Définition</b>
+<p>$\vec w=\vec u\wedge\vec v$ (se lit «&nbsp;$u$ vectoriel $v$&nbsp;») est le vecteur&nbsp;:</p>
+<ul><li>perpendiculaire à $\vec u$ et à $\vec v$&nbsp;;</li>
+<li>de sens tel que $(\vec u,\vec v,\vec w)$ soit direct (pouce $\vec u$, index $\vec v$, majeur $\vec w$)&nbsp;;</li>
+<li>de norme $\|\vec w\|=\|\vec u\|\,\|\vec v\|\,|\sin\theta|$, qui est aussi l'aire du parallélogramme construit sur $\vec u$ et $\vec v$.</li></ul></div>
+<div class="lab">
+<div class="vp" id="v-pv" role="img" aria-label="Deux vecteurs u et v, le parallélogramme qu'ils forment et leur produit vectoriel w perpendiculaire."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<div class="ctl"><label for="p-t"><span>Angle θ de $\vec u$ vers $\vec v$</span> <output id="o-t"></output></label><input type="range" id="p-t" min="-180" max="180" step="1" value="60"></div>
+<div class="ctl"><label for="p-n"><span>Norme de $\vec v$</span> <output id="o-n"></output></label><input type="range" id="p-n" min="0.5" max="2.5" step="0.1" value="1.8"></div>
+<div class="btns"><button class="seg" id="p-sw" aria-pressed="false">Inverser l'ordre&nbsp;: $\vec v\wedge\vec u$</button></div>
+<div class="read" id="p-out" aria-live="polite"></div>
+</div>
+</div>
+<div class="two">
+<div>
+<h2 style="margin-top:0">Les propriétés à connaître</h2>
+<ul>
+<li>$\vec v\wedge\vec u=-\,\vec u\wedge\vec v$&nbsp;: l'ordre compte.</li>
+<li>Si $\vec u$ et $\vec v$ sont colinéaires, $\vec u\wedge\vec v=\vec 0$.</li>
+<li>$\vec u\wedge(\vec v+\vec w)=\vec u\wedge\vec v+\vec u\wedge\vec w$ et $\vec u\wedge(k\,\vec v)=k\,(\vec u\wedge\vec v)$.</li>
+<li>$\vec x\wedge\vec y=\vec z$, $\vec y\wedge\vec z=\vec x$, $\vec z\wedge\vec x=\vec y$. À contre-sens, c'est négatif&nbsp;: $\vec y\wedge\vec x=-\vec z$, etc.</li>
+</ul>
+</div>
+<svg class="cyc" viewBox="0 0 200 175" role="img" aria-label="Cycle x vers y vers z vers x : dans ce sens le produit vectoriel est positif.">
+<g fill="none" stroke="var(--plan)" stroke-width="2.6"><path d="M117 32.7A55 55 0 0 1 153.8 96.4" marker-end="url(#mP)"/><path d="M136.8 125.9A55 55 0 0 1 63.2 125.9" marker-end="url(#mP)"/><path d="M46.2 96.4A55 55 0 0 1 83 32.7" marker-end="url(#mP)"/></g>
+<g font-size="24" font-style="italic" font-weight="700" fill="var(--ink)" text-anchor="middle"><text x="100" y="38">x</text><text x="150" y="120">y</text><text x="50" y="120">z</text></g>
+<text x="100" y="93" text-anchor="middle" font-size="30" font-weight="700" fill="var(--plan)">+</text>
+<text x="100" y="170" text-anchor="middle" font-size="14" fill="var(--mute)">dans le sens des flèches&nbsp;: +</text>
+</svg>
+</div>
+<h2>Le calcul en composantes</h2>
+$$\begin{pmatrix}a\\b\\c\end{pmatrix}\wedge\begin{pmatrix}d\\e\\f\end{pmatrix}=\begin{pmatrix}b\,f-c\,e\\c\,d-a\,f\\a\,e-b\,d\end{pmatrix}$$
+<p>La méthode qui évite les erreurs&nbsp;: recopie les deux premières lignes sous chaque vecteur, puis fais des produits en croix sur deux lignes consécutives&nbsp;: <span class="cF">(haut-gauche × bas-droite)</span> − <span class="cM">(bas-gauche × haut-droite)</span>. Essaie avec tes propres valeurs&nbsp;:</p>
+<div class="panel pv" id="pv">
+<div>
+<div class="pv-in">
+<span>$\vec u$</span><input class="num" id="pv-a" inputmode="decimal" value="0,2" aria-label="u, composante x"><input class="num" id="pv-b" inputmode="decimal" value="0" aria-label="u, composante y"><input class="num" id="pv-c" inputmode="decimal" value="0" aria-label="u, composante z">
+<span>$\vec v$</span><input class="num" id="pv-d" inputmode="decimal" value="0" aria-label="v, composante x"><input class="num" id="pv-e" inputmode="decimal" value="-50" aria-label="v, composante y"><input class="num" id="pv-f" inputmode="decimal" value="30" aria-label="v, composante z">
+</div>
+<p style="font-size:15px;color:var(--mute)">Valeurs d'exemple&nbsp;: moment en O d'une force $\vF=(0\,;-50\,;30)$ N appliquée en A, avec $\vect{OA}=(0{,}2\,;0\,;0)$ m.</p>
+<div class="btns" id="pv-k"><button class="seg" data-k="0" aria-pressed="true">1<sup>re</sup> composante</button><button class="seg" data-k="1" aria-pressed="false">2<sup>e</sup></button><button class="seg" data-k="2" aria-pressed="false">3<sup>e</sup></button></div>
+</div>
+<div>
+<div class="pv-grid" id="pv-grid" aria-hidden="true"></div>
+<div class="read" id="pv-out" aria-live="polite"></div>
+</div>
+</div>
+<div class="box key"><b>À retenir</b><ul>
+<li>$\vec u\wedge\vec v$ est perpendiculaire à $\vec u$ et $\vec v$, de sens donné par la main droite.</li>
+<li>L'ordre compte&nbsp;: $\vec v\wedge\vec u=-\,\vec u\wedge\vec v$.</li>
+<li>En composantes&nbsp;: recopier les deux premières lignes, puis produits en croix.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 4. TORSEUR ======================= -->
+<style>
+.dec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+@container (max-width:700px){.dec{grid-template-columns:minmax(0,1fr)}}
+.dec-f{font-size:clamp(17px,2.4vw,25px);overflow-x:auto;text-align:center;padding:10px 0;position:relative}
+.tk{cursor:pointer;border-radius:6px;padding:0 2px}
+.tk:hover,.tk:focus,.tk.on{background:color-mix(in srgb,var(--plan) 22%,transparent);outline:none}
+.dec-x{min-height:150px}.dec-x b{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:22px}
+</style>
+<section class="view" id="torseur" data-kind="chap" data-group="Partie 2 · Le torseur" data-title="Le torseur : définition et écriture" data-desc="Deux vecteurs, un point, et comment le lire.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le torseur&nbsp;: définition et écriture</h1><p class="goal">Objectif&nbsp;: savoir ce que contient un torseur et lire chaque symbole de son écriture.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Un solide subit souvent plusieurs actions&nbsp;: forces, couples, pressions… Plutôt que de traîner une liste de vecteurs, on les résume en un seul objet. C'est le torseur.</p>
+<div class="box def"><b>Définition</b>
+<p>Un torseur $\{\T\}$ est défini, en un point A, par deux vecteurs appelés ses <b>éléments de réduction</b> en A&nbsp;:</p>
+<ul><li>la <b>résultante</b> $\vR$, somme des forces. Elle est <b>la même quel que soit le point</b>&nbsp;;</li>
+<li>le <b>moment résultant en A</b>, $\cM{\vec M_A}$, somme des moments par rapport à A. Il <b>dépend du point</b>.</li></ul>
+<p>Le point A est le <b>point de réduction</b>. Un torseur écrit sans son point de réduction n'a pas de sens.</p></div>
+<h2>Les deux écritures</h2>
+<p><b>Écriture vectorielle</b>, qui se lit «&nbsp;torseur de l'action mécanique de 1 sur 2, réduit au point A&nbsp;»&nbsp;:</p>
+$$\{\T_{1\to2}\}=\Tc{\cF{\vec R_{1\to2}}\\ \cM{\vec M_{A,\,1\to2}}}_A$$
+<p><b>Écriture en composantes</b>, la plus utilisée dans les calculs. Touche ou survole chaque élément pour savoir ce qu'il désigne&nbsp;:</p>
+<div class="panel dec">
+<div class="dec-f" id="dec-f"></div>
+<div class="dec-x" id="dec-x" aria-live="polite"><b>Clique sur un élément</b><p>Chaque morceau de l'écriture a un sens précis. Rien n'est décoratif.</p></div>
+</div>
+<p>Les deux écritures disent la même chose&nbsp;: $\cF{\vec R_{1\to2}}=X_{12}\,\vec x+Y_{12}\,\vec y+Z_{12}\,\vec z$ et $\cM{\vec M_{A,1\to2}}=L_{12}\,\vec x+M_{12}\,\vec y+N_{12}\,\vec z$.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Symbole</th><th>Désigne</th><th>Unité</th></tr></thead>
+<tbody>
+<tr><td>$X,\ Y,\ Z$</td><td>composantes de la résultante sur $\vec x,\ \vec y,\ \vec z$</td><td>N</td></tr>
+<tr><td>$L,\ M,\ N$</td><td>composantes du moment en A sur $\vec x,\ \vec y,\ \vec z$</td><td>N·m ou N·mm</td></tr>
+<tr><td>$A$ (en indice)</td><td>point de réduction</td><td>—</td></tr>
+<tr><td>$(\vec x,\vec y,\vec z)$</td><td>base dans laquelle on lit les composantes</td><td>—</td></tr>
+</tbody></table></div>
+<div class="box warn"><b>Attention aux homonymes</b><ul>
+<li>$M_{12}$, composante du moment sur $\vec y$, n'est pas $\cM{\vec M_A}$, le vecteur moment entier.</li>
+<li>La lettre N&nbsp;: ici, composante du moment sur $\vec z$. Mais N est aussi le newton (l'unité) et, en RDM, l'effort normal. Le contexte et l'unité tranchent.</li>
+<li>D'autres cours écrivent $\{\T\}=\{\vR\,;\,\cM{\vec M_A}\}_A$, ou notent les composantes du moment $M_x,M_y,M_z$. C'est la même chose.</li></ul></div>
+<div class="two">
+<div>
+<h2>Le torseur d'une force</h2>
+<p>Une force $\vF$ appliquée en A, réduite en A, a un moment nul en A (le bras de levier est nul)&nbsp;:</p>
+$$\{\T\}=\Tc{\vF\\ \vec 0}_A$$
+<p>Par exemple, 200 N suivant $\vec y$ en A&nbsp;: $\{\T\}=\Tc{0 & 0\\ 200 & 0\\ 0 & 0}_{A}$. Pour l'écrire ailleurs qu'en A, il faut la formule du chapitre suivant.</p>
+</div>
+<div>
+<h2>Additionner des torseurs</h2>
+<p>On additionne les résultantes entre elles et les moments entre eux, <b>à condition que les torseurs soient écrits au même point et dans la même base</b>&nbsp;:</p>
+$$\{\T_1\}+\{\T_2\}=\Tc{\vec R_1+\vec R_2\\ \vec M_{A,1}+\vec M_{A,2}}_A$$
+</div>
+</div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Torseur = résultante (même partout) + moment (dépend du point), écrits en un point précis.</li>
+<li>Colonne de gauche&nbsp;: $X,Y,Z$ en N. Colonne de droite&nbsp;: $L,M,N$ en N·m.</li>
+<li>On n'additionne que des torseurs écrits au même point, dans la même base.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 5. TRANSPORT ======================= -->
+<style>
+.io{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px 8px;align-items:center;margin:4px 0 12px}
+.io>span{font-weight:700;font-size:16px;padding-right:4px;white-space:nowrap}
+.io .h{font-size:13px;color:var(--mute);text-align:center;font-weight:600}
+</style>
+<section class="view" id="transport" data-kind="chap" data-group="Partie 2 · Le torseur" data-title="Changer de point : la formule BABAR" data-desc="La formule à connaître par cœur.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Changer de point&nbsp;: la formule BABAR</h1><p class="goal">Objectif&nbsp;: écrire un torseur en n'importe quel point. C'est la formule la plus utilisée de tout le cours.</p></div></header>
+<div class="band"><div class="wrap">
+<p>La résultante ne change jamais. Le moment, lui, change selon le point&nbsp;: l'effet de rotation d'une force n'est pas le même autour de chaque point. Pour passer du point A au point B, une seule formule.</p>
+<div class="box key"><b>La formule à connaître par cœur</b>
+$$\cM{\vec M_B}=\cM{\vec M_A}+\vect{BA}\wedge\vR$$
+<p>Retiens «&nbsp;BABAR&nbsp;»&nbsp;: M de <b>B</b> = M de <b>A</b> + <b>BA</b> vectoriel <b>R</b>.</p></div>
+<details><summary>D'où vient-elle&nbsp;?</summary><p>Pour une force appliquée en P&nbsp;: $\vec M_B=\vect{BP}\wedge\vF=(\vect{BA}+\vect{AP})\wedge\vF=\vect{AP}\wedge\vF+\vect{BA}\wedge\vF=\vec M_A+\vect{BA}\wedge\vR$ (relation de Chasles, puis distributivité).</p></details>
+<div class="lab">
+<div class="vp" id="v-tr" role="img" aria-label="Points A et B, la résultante, le moment en A, le vecteur BA et le moment en B calculé par la formule de transport."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<div class="btns" id="tr-pre"><button class="seg" data-p="ex" aria-pressed="true">Exemple du cours</button><button class="seg" data-p="gl" aria-pressed="false">Glisseur</button><button class="seg" data-p="co" aria-pressed="false">Couple</button></div>
+<div class="io">
+<span></span><i class="h">x</i><i class="h">y</i><i class="h">z</i>
+<span>Point A</span><input class="num" id="tr-ax" inputmode="decimal" aria-label="x de A"><input class="num" id="tr-ay" inputmode="decimal" aria-label="y de A"><input class="num" id="tr-az" inputmode="decimal" aria-label="z de A">
+<span>Point B</span><input class="num" id="tr-bx" inputmode="decimal" aria-label="x de B"><input class="num" id="tr-by" inputmode="decimal" aria-label="y de B"><input class="num" id="tr-bz" inputmode="decimal" aria-label="z de B">
+<span class="cF">$\vR$</span><input class="num" id="tr-rx" inputmode="decimal" aria-label="X"><input class="num" id="tr-ry" inputmode="decimal" aria-label="Y"><input class="num" id="tr-rz" inputmode="decimal" aria-label="Z">
+<span class="cM">$\vec M_A$</span><input class="num" id="tr-mx" inputmode="decimal" aria-label="L"><input class="num" id="tr-my" inputmode="decimal" aria-label="M"><input class="num" id="tr-mz" inputmode="decimal" aria-label="N">
+</div>
+<p style="font-size:14px;color:var(--mute);margin-top:0">Coordonnées en m, efforts en N, moments en N·m. Change n'importe quelle valeur&nbsp;: la 3D et le calcul suivent. Pratique pour vérifier tes exercices.</p>
+<div class="read" id="tr-out" aria-live="polite"></div>
+</div>
+</div>
+<div class="box warn"><b>Le piège du vecteur $\vect{BA}$</b><p>$\vect{BA}$ va de B vers A. Ses composantes sont $(x_A-x_B\,;\ y_A-y_B\,;\ z_A-z_B)$&nbsp;: «&nbsp;arrivée moins départ&nbsp;». L'inverser change le signe du résultat.</p></div>
+<div class="box ex"><b>Exemple guidé</b>
+<p>Une force de 200 N suivant $\vec y$ est appliquée en A. Le point B est tel que $\vect{AB}=0{,}3\,\vec x$ (m). On cherche le torseur en B.</p>
+<p>1. Vecteur de transport&nbsp;: $\vect{BA}=-0{,}3\,\vec x$.</p>
+<p>2. Produit vectoriel&nbsp;: $\vect{BA}\wedge\vR=(-0{,}3\,\vec x)\wedge(200\,\vec y)=-60\,(\vec x\wedge\vec y)=-60\,\vec z$.</p>
+<p>3. Moment en B&nbsp;: $\cM{\vec M_B}=\vec 0+(-60\,\vec z)=-60\,\vec z$ N·m, d'où $\{\T\}=\Tc{0 & 0\\ 200 & 0\\ 0 & -60}_B$.</p>
+<p>4. Bon sens&nbsp;: la force pousse vers le haut, à gauche de B. Autour de B, elle fait tourner dans le sens horaire, donc le moment est négatif sur $\vec z$. Le calcul est cohérent.</p></div>
+<div class="box def"><b>Deux remarques utiles</b><ul>
+<li>Si on se déplace parallèlement à $\vR$, le moment ne change pas, car $\vect{BA}\wedge\vR=\vec 0$.</li>
+<li>Tu trouveras aussi l'écriture $\vec M_B=\vec M_A+\vR\wedge\vect{AB}$. C'est la même formule&nbsp;: on a inversé l'ordre du produit <b>et</b> le sens du vecteur, deux changements de signe qui s'annulent.</li></ul></div>
+<a class="more" href="#equiprojectivite"><span><b>Pour approfondir&nbsp;: équiprojectivité et automoment</b><span>Deux propriétés qui servent à vérifier un calcul. Facultatif.</span></span></a>
+<div class="box key"><b>À retenir</b><ul>
+<li>$\vec M_B=\vec M_A+\vect{BA}\wedge\vR$. La résultante, elle, ne change pas.</li>
+<li>$\vect{BA}$ = coordonnées de A moins coordonnées de B.</li>
+<li>Vérifie toujours le signe avec le bon sens (sens de rotation autour du point).</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 6. GLISSEUR ET COUPLE ======================= -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:22px 0}
+.card{background:var(--soft);border-radius:14px;padding:18px 20px}
+.card h3{margin-top:0}.card p{margin:.45em 0}
+</style>
+<section class="view" id="particuliers" data-kind="chap" data-group="Partie 2 · Le torseur" data-title="Glisseur et couple" data-desc="Les deux cas que tu croiseras tout le temps.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Glisseur et couple</h1><p class="goal">Objectif&nbsp;: reconnaître d'un coup d'œil une force seule et un couple pur.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Deux cas reviennent sans arrêt. La vue montre le moment calculé en chaque point d'un plan avec BABAR&nbsp;; le point P qui tourne montre le moment en un point qui se déplace.</p>
+<div class="lab">
+<div class="vp" id="v-ch" role="img" aria-label="Champ des moments d'un torseur : flèches de moment en chaque point d'une grille."><span class="cap" id="ch-cap"></span><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<div class="btns" id="ch-pre"><button class="seg" data-p="gl" aria-pressed="true">Glisseur</button><button class="seg" data-p="co" aria-pressed="false">Couple</button></div>
+<div class="read" id="ch-out" aria-live="polite"></div>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>Le glisseur&nbsp;: une force seule</h3>
+<p>$\vR\neq\vec 0$ et il existe un point où le moment est nul. Le moment est alors nul sur toute la droite passant par ce point et parallèle à $\vR$&nbsp;: l'<b>axe du glisseur</b>, qui est la droite d'action de la force.</p>
+<p>Écriture en un point I de l'axe&nbsp;: $\Tc{\vR\\ \vec 0}_I$.</p>
+<p>Exemples&nbsp;: une force ponctuelle, le poids (axe vertical passant par G), l'action d'une rotule en son centre.</p></div>
+<div class="card"><h3>Le couple&nbsp;: une rotation pure</h3>
+<p>$\vR=\vec 0$ et $\vec M\neq\vec 0$. Comme $\vect{BA}\wedge\vec 0=\vec 0$, le moment est <b>le même en tout point</b>&nbsp;: $\Tc{\vec 0\\ \vec C}_{\forall P}$.</p>
+<p>Deux forces opposées de même intensité F, sur deux droites parallèles distantes de d, forment un couple $C=F\times d$.</p>
+<p>Exemples&nbsp;: couple moteur sur un arbre, deux mains sur un volant, un tourne-à-gauche de taraudage.</p></div>
+<div class="card"><h3>Le torseur nul</h3>
+<p>$\{0\}$&nbsp;: résultante nulle et moment nul. C'est ce qu'on écrit à droite du signe égal dans le principe fondamental de la statique.</p></div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Torseur</th><th>Résultante</th><th>Moment</th><th>Exemple</th></tr></thead>
+<tbody>
+<tr><td>Glisseur</td><td>$\neq\vec 0$</td><td>nul sur l'axe, grandit avec la distance à l'axe</td><td>une force, le poids</td></tr>
+<tr><td>Couple</td><td>$\vec 0$</td><td>identique en tout point</td><td>couple moteur</td></tr>
+<tr><td>Nul</td><td>$\vec 0$</td><td>$\vec 0$ partout</td><td>second membre du PFS</td></tr>
+</tbody></table></div>
+<a class="more" href="#axe-central"><span><b>Pour approfondir&nbsp;: le torseur quelconque et son axe central</b><span>Quand un torseur n'est ni un glisseur ni un couple (pousser et tourner à la fois). Facultatif.</span></span></a>
+<div class="box key"><b>À retenir</b><ul>
+<li>Glisseur = une force seule&nbsp;: moment nul sur sa droite d'action.</li>
+<li>Couple = rotation pure&nbsp;: résultante nulle, moment identique partout.</li>
+<li>Deux forces opposées distantes de d&nbsp;: couple $C=F\times d$.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 7. ACTIONS ======================= -->
+<style>
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:22px 0}
+.act{background:var(--soft);border-radius:14px;padding:16px 18px;display:grid;grid-template-rows:auto auto 1fr;gap:6px}
+.act svg{width:100%;max-width:220px;height:auto;justify-self:center}
+.act h3{margin:0}.act p{margin:.3em 0;font-size:16px}
+</style>
+<section class="view" id="actions" data-kind="chap" data-group="Partie 3 · Modéliser un mécanisme" data-title="Les actions mécaniques" data-desc="Poids, contact, pression, couple, ressort.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Les actions mécaniques</h1><p class="goal">Objectif&nbsp;: choisir le bon modèle et écrire le torseur de chaque action connue.</p></div></header>
+<div class="band"><div class="wrap">
+<p>On distingue les actions <b>à distance</b> (pesanteur, magnétisme) et les actions <b>de contact</b> (ponctuelles, linéiques, surfaciques). Une action est <b>extérieure</b> ou <b>intérieure</b> selon ce que tu isoles&nbsp;: c'est la frontière d'isolement qui décide.</p>
+<div class="acts">
+<div class="act">
+<svg viewBox="0 0 220 120" role="img" aria-label="Bloc avec son centre de gravité G et le poids vertical vers le bas."><rect x="65" y="14" width="90" height="62" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="110" cy="45" r="4" fill="var(--ink)"/><line x1="110" y1="45" x2="110" y2="110" stroke="var(--F)" stroke-width="3" marker-end="url(#mF)"/><text x="118" y="42" font-size="16" font-weight="700" fill="var(--ink)">G</text><text x="118" y="104" font-size="17" font-weight="700" font-style="italic" fill="var(--F)">P</text></svg>
+<h3>Le poids</h3>
+<p>$\{\T_{pes\to S}\}=\Tc{0 & 0\\ 0 & 0\\ -m\,g & 0}_G$ avec $\vec z$ vertical ascendant, G centre de gravité, $g=9{,}81$ m/s². C'est un glisseur d'axe vertical passant par G.</p></div>
+<div class="act">
+<svg viewBox="0 0 220 120" role="img" aria-label="Sphère posée sur un plan ; force de contact normale au point I."><circle cx="110" cy="56" r="34" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><line x1="20" y1="90" x2="200" y2="90" stroke="var(--ink)" stroke-width="2"/><g stroke="var(--mute)" stroke-width="1.4"><line x1="30" y1="90" x2="20" y2="104"/><line x1="55" y1="90" x2="45" y2="104"/><line x1="80" y1="90" x2="70" y2="104"/><line x1="140" y1="90" x2="130" y2="104"/><line x1="165" y1="90" x2="155" y2="104"/><line x1="190" y1="90" x2="180" y2="104"/></g><line x1="110" y1="90" x2="110" y2="34" stroke="var(--F)" stroke-width="3" marker-end="url(#mF)"/><text x="98" y="110" font-size="16" font-weight="700" fill="var(--ink)">I</text></svg>
+<h3>Le contact ponctuel</h3>
+<p>Sans frottement, la force passe par le point de contact I et suit la normale au contact&nbsp;: $\Tc{F\,\vec n\\ \vec 0}_I$. Avec frottement, elle peut s'incliner d'un angle $\varphi$ au plus, avec $\tan\varphi=f$, coefficient de frottement.</p></div>
+<div class="act">
+<svg viewBox="0 0 220 120" role="img" aria-label="Poutre chargée par une charge répartie uniforme, équivalente à une force unique au milieu."><rect x="20" y="78" width="180" height="16" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><g stroke="var(--mute)" stroke-width="2"><line x1="30" y1="40" x2="30" y2="70" marker-end="url(#mI)"/><line x1="56" y1="40" x2="56" y2="70" marker-end="url(#mI)"/><line x1="82" y1="40" x2="82" y2="70" marker-end="url(#mI)"/><line x1="138" y1="40" x2="138" y2="70" marker-end="url(#mI)"/><line x1="164" y1="40" x2="164" y2="70" marker-end="url(#mI)"/><line x1="190" y1="40" x2="190" y2="70" marker-end="url(#mI)"/><line x1="28" y1="40" x2="192" y2="40"/></g><line x1="110" y1="8" x2="110" y2="72" stroke="var(--F)" stroke-width="3.4" marker-end="url(#mF)"/><text x="118" y="24" font-size="15" font-weight="700" fill="var(--F)">q·ℓ</text><text x="24" y="112" font-size="14" fill="var(--mute)">q en N/m sur la longueur ℓ</text></svg>
+<h3>La charge répartie</h3>
+<p>Une charge linéique uniforme $q$ (N/m) sur une longueur $\ell$ équivaut à une force unique $q\,\ell$ appliquée au milieu de la longueur chargée.</p></div>
+<div class="act">
+<svg viewBox="0 0 220 120" role="img" aria-label="Vérin : la pression pousse sur le piston, équivalente à une force F égale à p fois S."><path d="M20 22H160M20 98H160M20 22V98" fill="none" stroke="var(--ink)" stroke-width="2.4"/><rect x="120" y="26" width="16" height="68" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="136" y="53" width="70" height="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><g stroke="var(--mute)" stroke-width="2"><line x1="70" y1="38" x2="114" y2="38" marker-end="url(#mI)"/><line x1="70" y1="60" x2="114" y2="60" marker-end="url(#mI)"/><line x1="70" y1="82" x2="114" y2="82" marker-end="url(#mI)"/></g><text x="34" y="66" font-size="18" font-weight="700" font-style="italic" fill="var(--mute)">p</text><line x1="150" y1="35" x2="205" y2="35" stroke="var(--F)" stroke-width="3" marker-end="url(#mF)"/><text x="150" y="24" font-size="14" font-weight="700" fill="var(--F)">F = p·S</text></svg>
+<h3>La pression</h3>
+<p>Une pression uniforme $p$ sur une surface plane $S$ équivaut à une force $F=p\times S$, normale à la surface, en son centre. Vérin de Ø 50 mm à 6 bar&nbsp;: $S=\pi\times25^2\approx1\,963{,}5$ mm² et $F=0{,}6\times1\,963{,}5\approx1\,178$ N (1 bar = 0,1 MPa = 0,1 N/mm²).</p></div>
+<div class="act">
+<svg viewBox="0 0 220 120" role="img" aria-label="Arbre soumis à un couple moteur, représenté par une flèche courbe et une double flèche."><rect x="16" y="52" width="188" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M96 34 A 16 30 0 1 0 96 86" fill="none" stroke="var(--M)" stroke-width="3" marker-end="url(#mM)"/><line x1="130" y1="30" x2="196" y2="30" stroke="var(--M)" stroke-width="3" marker-end="url(#mM)"/><path d="M181 25 L190 30 L181 35" fill="none" stroke="var(--M)" stroke-width="3"/><text x="134" y="22" font-size="15" font-weight="700" fill="var(--M)">C<tspan font-size="11" dy="4">m</tspan></text></svg>
+<h3>Le couple moteur</h3>
+<p>$\{\T_{mot\to arbre}\}=\Tc{\vec 0\\ C_m\,\vec x}_{\forall P}$. Moteur de 1,5 kW à 1 450 tr/min&nbsp;: $\omega=\frac{2\pi\times1\,450}{60}\approx151{,}8$ rad/s, donc $C_m=\frac{P}{\omega}\approx9{,}9$ N·m.</p></div>
+<div class="act">
+<svg viewBox="0 0 220 120" role="img" aria-label="Ressort comprimé entre deux appuis, force portée par son axe."><line x1="40" y1="20" x2="40" y2="100" stroke="var(--ink)" stroke-width="3"/><line x1="180" y1="20" x2="180" y2="100" stroke="var(--ink)" stroke-width="3"/><polyline points="40,60 52,60 60,40 76,80 92,40 108,80 124,40 140,80 156,40 164,60 180,60" fill="none" stroke="var(--ink)" stroke-width="2.4"/><line x1="180" y1="60" x2="212" y2="60" stroke="var(--F)" stroke-width="3" marker-end="url(#mF)"/><text x="186" y="50" font-size="15" font-weight="700" fill="var(--F)">F</text></svg>
+<h3>Le ressort</h3>
+<p>Force portée par l'axe du ressort, d'intensité $F=k\,\Delta\ell$ ($k$ raideur en N/mm, $\Delta\ell$ variation de longueur). Exemple&nbsp;: $k=5$ N/mm, comprimé de 12 mm → 60 N.</p></div>
+</div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Poids&nbsp;: glisseur vertical en G, $-m\,g$ suivant $\vec z$ ascendant.</li>
+<li>Charge répartie ou pression&nbsp;: une force équivalente au centre ($q\,\ell$ ou $p\times S$).</li>
+<li>Couple moteur&nbsp;: torseur couple, $C=P/\omega$.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 8. LIAISONS ======================= -->
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{min-width:44px;min-height:36px;text-align:center;padding:5px 9px;border-radius:8px;font:700 15px Barlow,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--mute);text-decoration:line-through;text-decoration-thickness:1.5px}
+.chip.on{background:color-mix(in srgb,var(--V) 18%,var(--bg));color:var(--ink);border-color:var(--V);text-decoration:none;cursor:pointer}
+.chip.go{background:var(--V);color:#fff}
+.tors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@container (max-width:480px){.tors{grid-template-columns:minmax(0,1fr)}}
+.tors>div{background:var(--bg);border-radius:10px;padding:8px 10px;text-align:center}
+.tors b{display:block;font-size:15px}
+#li-tab td{white-space:nowrap}#li-tab td:first-child{white-space:normal;min-width:170px}
+</style>
+<section class="view" id="liaisons" data-kind="chap" data-group="Partie 3 · Modéliser un mécanisme" data-title="Les liaisons et leurs torseurs" data-desc="Les 11 liaisons animées et leur tableau.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Les liaisons et leurs torseurs</h1><p class="goal">Objectif&nbsp;: écrire le torseur des efforts transmissibles de chaque liaison, avec ses inconnues.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Une liaison relie deux pièces et supprime certains de leurs mouvements relatifs. <b>Ce qu'elle bloque, elle peut le transmettre sous forme d'effort.</b> Toute la logique des torseurs de liaison tient dans cette phrase.</p>
+<p>Un solide libre a 6 <b>degrés de liberté</b> (ddl)&nbsp;: 3 translations $T_x,T_y,T_z$ et 3 rotations $R_x,R_y,R_z$. On suppose les liaisons <b>parfaites</b>&nbsp;: sans jeu, sans frottement, avec des surfaces de contact géométriquement parfaites.</p>
+<div class="box key"><b>La règle d'or</b>
+<p><b>Mouvement possible</b> ⇒ aucun effort transmis dans ce sens. <b>Mouvement bloqué</b> ⇒ effort transmissible&nbsp;: une inconnue.</p>
+<p>Translation libre suivant $\vec x$ ⇒ $X=0$. Rotation libre autour de $\vec x$ ⇒ $L=0$. Donc&nbsp;: <b>inconnues statiques = 6 − nombre de ddl</b>.</p></div>
+<p>Choisis une liaison&nbsp;: la pièce bleue montre chacun de ses mouvements possibles. Le <span class="cV">torseur cinématique</span> liste ces mouvements ($\omega$ pour les rotations, $V$ pour les translations)&nbsp;; le <span class="cF">torseur statique</span> donne les efforts transmissibles. Clique sur un ddl pour ne voir que lui.</p>
+<div class="pick" id="li-pick" role="group" aria-label="Choix de la liaison"></div>
+<div class="lab">
+<div class="vp" id="v-li" role="img" aria-label="Modèle 3D de la liaison choisie : pièce fixe grise, pièce mobile bleue qui montre les mouvements autorisés."><span class="cap" id="li-cap"></span><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel" id="li-info">
+<h3 style="margin-top:0" id="li-nom"></h3>
+<p id="li-ctc"></p>
+<div class="chips" id="li-ddl"></div>
+<div class="tors"><div><b class="cV">Torseur cinématique</b><div id="li-cin"></div></div><div><b class="cF">Torseur statique</b><div id="li-sta"></div></div></div>
+<p id="li-val"></p>
+<p id="li-note" style="font-size:16px;color:var(--mute)"></p>
+</div>
+</div>
+<h2>Le tableau de référence des 11 liaisons</h2>
+<p>Les symboles de ces liaisons pour le schéma cinématique sont normalisés (NF EN ISO 3952). Les torseurs sont écrits dans la base $(\vec x,\vec y,\vec z)$ associée à chaque liaison, <b>au point indiqué</b>&nbsp;: c'est seulement là que la forme simplifiée est valable.</p>
+<div class="tbl"><table id="li-tab"><thead><tr><th>Liaison</th><th>ddl</th><th>Torseur cinématique</th><th>Torseur statique</th><th>Forme valable</th></tr></thead><tbody></tbody></table></div>
+<h2>Les problèmes plans</h2>
+<p>Quand le mécanisme admet un plan de symétrie (géométrie et efforts), on travaille dans ce plan, par exemple $(O,\vec x,\vec y)$. Il ne reste que trois composantes utiles&nbsp;: $X$, $Y$ et $N$. Les autres sont notées «&nbsp;–&nbsp;» (ou 0).</p>
+$$\{\T\}=\Tc{X & \nd\\ Y & \nd\\ \nd & N}_A$$
+<div class="tbl"><table class="stack">
+<thead><tr><th>Liaison dans le plan $(\vec x,\vec y)$</th><th>Inconnues</th><th>Nombre</th></tr></thead>
+<tbody>
+<tr><td>Encastrement</td><td>$X,\ Y,\ N$</td><td>3</td></tr>
+<tr><td>Pivot d'axe $(A,\vec z)$ (et rotule, pivot glissant d'axe $\vec z$)</td><td>$X,\ Y$</td><td>2</td></tr>
+<tr><td>Glissière de direction $\vec x$</td><td>$Y,\ N$</td><td>2</td></tr>
+<tr><td>Appui simple de normale $\vec y$ (ponctuelle, linéaire rectiligne)</td><td>$Y$</td><td>1</td></tr>
+</tbody></table></div>
+<a class="more" href="#comoment"><span><b>Pour approfondir&nbsp;: pourquoi les deux torseurs sont «&nbsp;en miroir&nbsp;»</b><span>La démonstration de la règle d'or par la puissance. Facultatif.</span></span></a>
+<div class="box key"><b>À retenir</b><ul>
+<li>Ce qui bouge ne transmet pas d'effort&nbsp;; ce qui est bloqué donne une inconnue.</li>
+<li>Inconnues statiques = 6 − ddl (3 au maximum dans un problème plan).</li>
+<li>La forme simplifiée n'est valable qu'au point indiqué (centre, axe…).</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 9. PFS ======================= -->
+<style>
+.meth{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px;counter-reset:m}
+.meth li{counter-increment:m;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;max-width:none}
+.meth li::before{content:counter(m);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--plan);color:#fff;font-weight:700;font-size:19px}
+.meth b{display:block}
+.eq .katex-display{margin:.35em 0}
+</style>
+<section class="view" id="pfs" data-kind="chap" data-group="Partie 4 · Calculer et dimensionner" data-title="Le PFS et sa méthode" data-desc="Calculer des efforts inconnus, en 7 étapes.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le principe fondamental de la statique</h1><p class="goal">Objectif&nbsp;: calculer les efforts inconnus dans les liaisons d'un mécanisme à l'équilibre.</p></div></header>
+<div class="band"><div class="wrap">
+<div class="box key"><b>Énoncé</b>
+<p>Si un ensemble matériel S isolé est en équilibre, la somme des torseurs des actions mécaniques extérieures qu'il subit est nulle&nbsp;:</p>
+$$\sum\{\T_{\bar S\to S}\}=\{0\}$$
+<p>tous les torseurs étant écrits <b>au même point</b> et <b>dans la même base</b>. $\bar S$ désigne l'extérieur de S.</p></div>
+<p>«&nbsp;En équilibre&nbsp;» veut dire&nbsp;: immobile, ou en translation rectiligne uniforme, par rapport à un repère galiléen (en pratique, le sol de l'atelier). Le PFS contient deux théorèmes&nbsp;:</p>
+<ul>
+<li><b>Théorème de la résultante statique</b>&nbsp;: $\sum\vec R=\vec 0$, soit 3 équations (sur $\vec x$, $\vec y$, $\vec z$).</li>
+<li><b>Théorème du moment statique</b>&nbsp;: $\sum\vec M_A=\vec 0$ en un point A quelconque, soit 3 équations.</li>
+</ul>
+<p>Au total&nbsp;: <b>6 équations dans l'espace, 3 dans un problème plan</b> ($\sum X=0$, $\sum Y=0$, $\sum N_A=0$).</p>
+<h2>La méthode en 7 étapes</h2>
+<ol class="meth">
+<li><div><b>Isoler</b>Choisir le solide (ou l'ensemble) étudié et tracer sa frontière.</div></li>
+<li><div><b>Faire le bilan des actions mécaniques extérieures (BAME)</b>Tout ce qui traverse la frontière&nbsp;: liaisons, poids, efforts connus. N'oublie rien.</div></li>
+<li><div><b>Écrire chaque torseur en son point «&nbsp;naturel&nbsp;»</b>Centre de la liaison, point d'application de l'effort, avec ses inconnues.</div></li>
+<li><div><b>Choisir le point de réduction</b>Celui où il y a le plus d'inconnues&nbsp;: elles disparaissent de l'équation des moments.</div></li>
+<li><div><b>Transporter tous les torseurs en ce point</b>Avec BABAR.</div></li>
+<li><div><b>Écrire le PFS composante par composante</b>Une équation par ligne du torseur.</div></li>
+<li><div><b>Résoudre, vérifier, conclure</b>Signes, unités, ordre de grandeur. Puis les actions réciproques si besoin.</div></li>
+</ol>
+<h2>Exemple guidé&nbsp;: une poutre sur deux appuis</h2>
+<p>Une poutre 1 de longueur $L=2$ m (poids négligé) est liée au bâti 0 par une liaison pivot d'axe $(A,\vec z)$ et repose en B sur un appui ponctuel de normale $(B,\vec y)$. Une charge $\vF=-F\,\vec y$ s'exerce en C, à la distance $a$ de A. On cherche les actions en A et en B. Déplace la charge&nbsp;: tout se recalcule.</p>
+<div class="lab">
+<div class="vp" id="v-bm" style="aspect-ratio:16/10" role="img" aria-label="Poutre sur une chape en A et un appui ponctuel en B, chargée en C ; les réactions sont des flèches proportionnelles à leur valeur."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<div class="ctl"><label for="b-a"><span>Position de la charge a</span> <output id="o-ba"></output></label><input type="range" id="b-a" min="0" max="2" step="0.05" value="0.6"></div>
+<div class="ctl"><label for="b-F"><span>Intensité F</span> <output id="o-bF"></output></label><input type="range" id="b-F" min="100" max="3000" step="50" value="1000"></div>
+<div class="read" id="b-res" aria-live="polite"></div>
+</div>
+</div>
+<div class="two eq" id="b-steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"></div>
+<div class="box def"><b>Trois remarques qui évitent des erreurs</b><ul>
+<li>Un résultat négatif n'est pas une erreur&nbsp;: l'effort est simplement dans le sens opposé à l'axe choisi.</li>
+<li><b>Isostatique ou hyperstatique</b>&nbsp;: si les équations utiles suffisent à trouver toutes les inconnues, le montage est isostatique. S'il y a plus d'inconnues que d'équations utiles, il est hyperstatique&nbsp;: la statique seule ne suffit plus.</li>
+<li><b>Actions réciproques</b>&nbsp;: une fois $\{\T_{0\to1}\}$ trouvé, l'action de 1 sur 0 est son opposé, $\{\T_{1\to0}\}=-\{\T_{0\to1}\}$.</li></ul></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Équilibre ⇒ somme des torseurs extérieurs nulle, au même point et dans la même base.</li>
+<li>6 équations dans l'espace, 3 dans le plan.</li>
+<li>Réduire au point qui porte le plus d'inconnues.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 10. EXERCICE ======================= -->
+<section class="view" id="exercice" data-kind="chap" data-group="Partie 4 · Calculer et dimensionner" data-title="Exercice corrigé : l'arbre de treuil" data-desc="Un arbre sur deux paliers, en 3D.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Exercice corrigé&nbsp;: l'arbre de treuil</h1><p class="goal">Objectif&nbsp;: appliquer la méthode du PFS à un vrai problème en 3D. Cherche d'abord, puis ouvre les étapes une à une.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Un arbre 1 d'axe $(A,\vec x)$ est guidé par une <b>rotule</b> de centre A et une <b>linéaire annulaire</b> de centre B et d'axe $(B,\vec x)$. Un câble enroulé sur un tambour solidaire de l'arbre soutient une charge&nbsp;: il tire en D, sur le bord du tambour, avec $\vF=-1\,500\,\vec z$ (N). Un moteur exerce le couple $C_m\,\vec x$. On donne, en mm&nbsp;: $\vect{AB}=200\,\vec x$ et $\vect{AD}=80\,\vec x+40\,\vec y$. On néglige le poids et on suppose l'arbre en équilibre. Calcule $C_m$ et les actions en A et B.</p>
+<div class="lab">
+<div class="vp" id="v-ar" style="aspect-ratio:16/10" role="img" aria-label="Arbre sur deux paliers A et B, tambour en C dont le câble tire en D, moteur à droite."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<label class="chk"><input type="checkbox" id="ar-sol"> Afficher les efforts trouvés</label>
+<p style="font-size:16px">Ce montage rotule + linéaire annulaire est le modèle classique d'un arbre sur deux roulements&nbsp;: il est <b>isostatique</b>, les 6 équations suffisent.</p>
+</div>
+</div>
+<details><summary>Étape 1&nbsp;: isolement et bilan des actions extérieures</summary>
+<p>On isole l'arbre 1 (avec son tambour). Quatre actions extérieures&nbsp;:</p>
+<div class="two eq">
+<div>$$\{\T_A\}=\Tc{X_A & 0\\ Y_A & 0\\ Z_A & 0}_A\ \text{rotule}$$</div>
+<div>$$\{\T_B\}=\Tc{0 & 0\\ Y_B & 0\\ Z_B & 0}_B\ \text{lin. annulaire}$$</div>
+<div>$$\{\T_D\}=\Tc{0 & 0\\ 0 & 0\\ -1\,500 & 0}_D\ \text{câble}$$</div>
+<div>$$\{\T_m\}=\Tc{0 & C_m\\ 0 & 0\\ 0 & 0}_{\forall P}\ \text{moteur}$$</div>
+</div>
+<p>6 inconnues ($X_A,Y_A,Z_A,Y_B,Z_B,C_m$) pour 6 équations&nbsp;: le problème est soluble.</p>
+</details>
+<details><summary>Étape 2&nbsp;: transport de tous les torseurs en A</summary>
+<p>A porte 3 inconnues&nbsp;: c'est le meilleur point. Le torseur de la rotule y est déjà. Le couple moteur est le même partout. Restent B et D (longueurs en mm, moments en N·mm)&nbsp;:</p>
+$$\vec M_A(\T_B)=\vect{AB}\wedge\vec R_B=\begin{pmatrix}200\\0\\0\end{pmatrix}\wedge\begin{pmatrix}0\\Y_B\\Z_B\end{pmatrix}=\begin{pmatrix}0\\-200\,Z_B\\200\,Y_B\end{pmatrix}$$
+$$\vec M_A(\T_D)=\vect{AD}\wedge\vec R_D=\begin{pmatrix}80\\40\\0\end{pmatrix}\wedge\begin{pmatrix}0\\0\\-1\,500\end{pmatrix}=\begin{pmatrix}-60\,000\\120\,000\\0\end{pmatrix}$$
+</details>
+<details><summary>Étape 3&nbsp;: PFS en A, ligne par ligne</summary>
+<div class="two eq">
+<div><p><b>Résultante</b></p>$$\begin{aligned}x&:\ X_A=0\\ y&:\ Y_A+Y_B=0\\ z&:\ Z_A+Z_B-1\,500=0\end{aligned}$$</div>
+<div><p><b>Moments en A</b></p>$$\begin{aligned}x&:\ C_m-60\,000=0\\ y&:\ -200\,Z_B+120\,000=0\\ z&:\ 200\,Y_B=0\end{aligned}$$</div>
+</div>
+</details>
+<details><summary>Étape 4&nbsp;: résolution et vérification</summary>
+<p>$C_m=60\,000$ N·mm $=60$ N·m&nbsp;; $Z_B=600$ N&nbsp;; $Y_B=0$ donc $Y_A=0$&nbsp;; $Z_A=1\,500-600=900$ N&nbsp;; $X_A=0$.</p>
+$$\{\T_A\}=\Tc{0 & 0\\ 0 & 0\\ 900 & 0}_A\qquad\{\T_B\}=\Tc{0 & 0\\ 0 & 0\\ 600 & 0}_B\qquad C_m=60\ \text{N·m}$$
+<p>Vérification&nbsp;: la charge est à 80 mm de A sur 200 mm, donc B reprend 80/200 = 40 % de 1 500 N, soit 600 N. Et le couple moteur équilibre celui du câble&nbsp;: 1 500 N × 40 mm = 60 N·m. Tout est cohérent.</p>
+</details>
+<div class="box key"><b>À retenir</b><ul>
+<li>Réduire au point qui porte le plus d'inconnues (ici A, la rotule).</li>
+<li>Un couple pur se recopie tel quel en tout point.</li>
+<li>Vérifier avec un raisonnement simple (bras de levier, proportions).</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 11. COHESION ======================= -->
+<style>
+.diag{display:grid;gap:4px;margin-top:10px}
+.diag svg{width:100%;height:150px;display:block;background:var(--bg);border-radius:10px}
+.diag text{font-size:13px}
+.solls .katex-display{margin:.3em 0}
+</style>
+<section class="view" id="cohesion" data-kind="chap" data-group="Partie 4 · Calculer et dimensionner" data-title="Le torseur de cohésion" data-desc="Vers la RDM : les efforts dans la matière.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le torseur de cohésion</h1><p class="goal">Objectif&nbsp;: trouver les efforts à l'intérieur d'une poutre, puis reconnaître la sollicitation pour la dimensionner.</p></div></header>
+<div class="band"><div class="wrap">
+<div class="box def"><b>Définition</b>
+<p>On coupe la poutre par la pensée en G, centre de la section d'abscisse $x$, en une partie gauche (I) et une partie droite (II). $\vec x$ suit la ligne moyenne de la poutre, $\vec y$ et $\vec z$ sont dans le plan de la section. La convention la plus répandue pose&nbsp;:</p>
+$$\{\T_{coh}\}=\{\T_{II\to I}\}_G=\Tc{N & M_t\\ T_y & M_{fy}\\ T_z & M_{fz}}_{G,(\vec x,\vec y,\vec z)}$$
+<p>En isolant la partie I, on obtient la règle de calcul&nbsp;: «&nbsp;moins ce qui est à gauche, ou plus ce qui est à droite&nbsp;».</p>
+$$\{\T_{coh}\}=-\{\T_{ext\to I}\}_G=\{\T_{ext\to II}\}_G$$</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Composante</th><th>Nom</th><th>Unité</th><th>Sollicitation</th></tr></thead>
+<tbody>
+<tr><td>$N$</td><td>effort normal</td><td>N</td><td>traction si $N&gt;0$, compression si $N&lt;0$</td></tr>
+<tr><td>$T_y,\ T_z$</td><td>efforts tranchants</td><td>N</td><td>cisaillement</td></tr>
+<tr><td>$M_t$</td><td>moment de torsion</td><td>N·m</td><td>torsion</td></tr>
+<tr><td>$M_{fy},\ M_{fz}$</td><td>moments fléchissants</td><td>N·m</td><td>flexion</td></tr>
+</tbody></table></div>
+<div class="box warn"><b>Convention</b><p>Certains cours définissent la cohésion comme l'action de la partie gauche sur la partie droite. Tous les signes s'inversent. Demande la convention de ton centre de formation et garde-la du début à la fin.</p></div>
+<p>Reprenons la poutre du PFS ($L=2$ m, $F=1\,000$ N). Déplace la coupure&nbsp;: la vue montre l'action de II sur I sur la face coupée, et les diagrammes suivent.</p>
+<div class="lab">
+<div>
+<div class="vp" id="v-co" style="aspect-ratio:16/9" role="img" aria-label="Poutre coupée en deux à l'abscisse x ; sur la face coupée, l'effort tranchant et le moment fléchissant."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="diag"><svg id="co-T" role="img" aria-label="Diagramme de l'effort tranchant le long de la poutre"></svg><svg id="co-M" role="img" aria-label="Diagramme du moment fléchissant le long de la poutre"></svg></div>
+</div>
+<div class="panel">
+<div class="ctl"><label for="c-x"><span>Position de la coupure x</span> <output id="o-cx"></output></label><input type="range" id="c-x" min="0.02" max="1.98" step="0.02" value="0.4"></div>
+<div class="ctl"><label for="c-a"><span>Position de la charge a</span> <output id="o-ca"></output></label><input type="range" id="c-a" min="0.2" max="1.8" step="0.05" value="0.6"></div>
+<div class="read" id="c-out" aria-live="polite"></div>
+</div>
+</div>
+<p>Le moment fléchissant est maximal sous la charge, là où l'effort tranchant change de signe&nbsp;: $M_{f\max}=\dfrac{a\,(L-a)\,F}{L}$. C'est la section à vérifier en priorité.</p>
+<h2>Les sollicitations simples</h2>
+<p>Selon les composantes non nulles du torseur de cohésion, la poutre est tendue, comprimée, cisaillée, tordue ou fléchie. Les déformations sont exagérées pour être visibles&nbsp;; en flexion, les couleurs montrent les fibres tendues (orange) et comprimées (bleu).</p>
+<div class="lab">
+<div class="vp" id="v-so" style="aspect-ratio:16/10" role="img" aria-label="Poutre qui se déforme selon la sollicitation choisie."><span class="cap" id="so-cap"></span><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel solls">
+<div class="btns" id="so-mode"><button class="seg" data-m="trac" aria-pressed="true">Traction</button><button class="seg" data-m="comp" aria-pressed="false">Compression</button><button class="seg" data-m="cis" aria-pressed="false">Cisaillement</button><button class="seg" data-m="tors" aria-pressed="false">Torsion</button><button class="seg" data-m="flex" aria-pressed="false">Flexion</button></div>
+<div class="read" id="so-out" aria-live="polite"></div>
+</div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Sollicitation</th><th>Composantes non nulles</th><th>Contrainte</th><th>Exemples</th></tr></thead>
+<tbody>
+<tr><td>Traction, compression</td><td>$N$</td><td>$\sigma=\dfrac{N}{S}$</td><td>tirant, câble&nbsp;; pied de table, poteau</td></tr>
+<tr><td>Cisaillement</td><td>$T_y$ ou $T_z$</td><td>$\tau_{moy}=\dfrac{T}{S}$</td><td>goupille, rivet, axe de chape</td></tr>
+<tr><td>Torsion</td><td>$M_t$</td><td>$\tau_{max}=\dfrac{M_t}{I_0}\,R$</td><td>arbre de transmission</td></tr>
+<tr><td>Flexion</td><td>$M_{fz}$ (et $T_y$ en flexion simple)</td><td>$\sigma_{max}=\dfrac{|M_{fz}|}{I_{Gz}}\,v$</td><td>poutre, arbre chargé</td></tr>
+</tbody></table></div>
+<p>Condition de résistance&nbsp;: $\sigma_{max}\le R_{pe}=\dfrac{R_e}{s}$ ($R_e$&nbsp;: limite élastique du matériau, $s$&nbsp;: coefficient de sécurité). Section circulaire pleine de diamètre $d$&nbsp;: $I_0=\dfrac{\pi d^4}{32}$ et $R=d/2$. Section rectangulaire $b\times h$ fléchie autour de $\vec z$&nbsp;: $I_{Gz}=\dfrac{b\,h^3}{12}$ et $v=h/2$. Avec des longueurs en mm et des efforts en N, les contraintes sortent en MPa (1 MPa = 1 N/mm²).</p>
+<a class="more" href="#rdm-plus"><span><b>Pour approfondir&nbsp;: charge, effort tranchant et moment fléchissant</b><span>Les relations entre les diagrammes et la charge répartie. Facultatif.</span></span></a>
+<div class="box key"><b>À retenir</b><ul>
+<li>Cohésion = action de la partie droite sur la partie gauche&nbsp;: moins ce qui est à gauche.</li>
+<li>$N$ traction/compression, $T$ cisaillement, $M_t$ torsion, $M_f$ flexion.</li>
+<li>On dimensionne sur la section la plus chargée&nbsp;: $\sigma_{max}\le R_{pe}$.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= 12. CINEMATIQUE ======================= -->
+<section class="view" id="cinematique" data-kind="chap" data-group="Partie 5 · Les mouvements" data-title="Le torseur cinématique" data-desc="Les vitesses, avec le même outil.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le torseur cinématique</h1><p class="goal">Objectif&nbsp;: décrire le mouvement d'une pièce et calculer la vitesse de n'importe lequel de ses points.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Le même outil décrit aussi les mouvements. À la place de «&nbsp;force et moment&nbsp;», on a «&nbsp;vitesse de rotation et vitesse d'un point&nbsp;». Et la formule de transport est… la même.</p>
+<div class="box def"><b>Définition</b>
+$$\{\Vc_{2/1}\}=\Tc{\cW{\vec\Omega_{2/1}}\\ \cV{\vec V_{A\in2/1}}}_A=\Tc{\omega_x & V_x\\ \omega_y & V_y\\ \omega_z & V_z}_{A,(\vec x,\vec y,\vec z)}$$
+<ul><li>$\cW{\vec\Omega_{2/1}}$&nbsp;: vecteur vitesse de rotation de 2 par rapport à 1, en rad/s. C'est la «&nbsp;résultante&nbsp;»&nbsp;: la même pour tous les points.</li>
+<li>$\cV{\vec V_{A\in2/1}}$&nbsp;: vitesse du point A appartenant à 2, dans son mouvement par rapport à 1, en m/s. C'est le «&nbsp;moment&nbsp;»&nbsp;: il dépend du point.</li></ul></div>
+<div class="box key"><b>Encore BABAR</b>
+$$\cV{\vec V_{B\in2/1}}=\cV{\vec V_{A\in2/1}}+\vect{BA}\wedge\cW{\vec\Omega_{2/1}}$$</div>
+<div class="lab">
+<div class="vp" id="v-rw" style="aspect-ratio:16/10" role="img" aria-label="Roue qui roule sur le sol, avec les vecteurs vitesse de plusieurs points de la jante."><span class="cap" id="rw-cap"></span><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<div class="btns" id="rw-mode"><button class="seg" data-m="roul" aria-pressed="true">Roulement sans glissement</button><button class="seg" data-m="trans" aria-pressed="false">Translation seule</button><button class="seg" data-m="rot" aria-pressed="false">Rotation seule</button></div>
+<label class="chk"><input type="checkbox" id="rw-tr" checked> Trajectoire d'un point de la jante</label>
+<div class="read" id="rw-out" aria-live="polite"></div>
+</div>
+</div>
+<div class="two">
+<div>
+<h2 style="margin-top:0">Trois mouvements types</h2>
+<ul>
+<li><b>Translation</b>&nbsp;: $\vec\Omega=\vec 0$, tous les points ont la même vitesse.</li>
+<li><b>Rotation autour d'un axe fixe</b>&nbsp;: vitesse nulle sur l'axe. Un point à la distance $R$ de l'axe va à $V=R\,\omega$.</li>
+<li><b>Roulement sans glissement</b>&nbsp;: au point de contact I, $\vec V_{I\in2/1}=\vec 0$.</li>
+</ul>
+</div>
+<div>
+<h2 style="margin-top:0">Conversions à connaître</h2>
+$$\omega=\frac{2\pi N}{60}=\frac{\pi N}{30}\qquad(\omega\ \text{en rad/s},\ N\ \text{en tr/min})$$
+<p>Disque de Ø 200 mm à 1 500 tr/min&nbsp;: $\omega\approx157{,}1$ rad/s et, à la périphérie, $V=0{,}1\times157{,}1\approx15{,}7$ m/s.</p>
+</div>
+</div>
+<p>Lien avec les liaisons&nbsp;: le torseur cinématique d'une liaison ne garde que les mouvements qu'elle autorise, c'est la colonne verte du <a href="#liaisons">tableau des liaisons</a>.</p>
+<a class="more" href="#comoment"><span><b>Pour approfondir&nbsp;: puissance et comoment</b><span>Comment torseur statique et torseur cinématique se combinent pour donner une puissance. Facultatif.</span></span></a>
+<div class="box key"><b>À retenir</b><ul>
+<li>$\{\Vc\}$&nbsp;: $\vec\Omega$ (rad/s, même partout) et $\vec V_A$ (m/s, dépend du point).</li>
+<li>Même formule de transport&nbsp;: $\vec V_B=\vec V_A+\vect{BA}\wedge\vec\Omega$.</li>
+<li>$\omega=\pi N/30$ et $V=R\,\omega$.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= REVISIONS ======================= -->
+<style>
+.memo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.memo>div{background:var(--plan);color:#fff;border-radius:14px;padding:14px 16px}
+.memo b{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:20px}
+.memo .katex-display{margin:.4em 0}.memo p{margin:.3em 0;font-size:16px}
+.memo .cF{color:#ffb7a1}.memo .cM{color:#dccdff}.memo .cV{color:#9ff0e2}.memo .cW{color:#ffc2de}
+</style>
+<section class="view" id="memo" data-kind="rev" data-group="Révisions" data-title="Fiche mémo" data-desc="Tout l'essentiel sur un écran.">
+<header class="vh band"><div class="wrap"><h1>Fiche mémo</h1><p class="goal">Tout l'essentiel sur un écran, à relire la veille de l'épreuve.</p></div></header>
+<div class="band"><div class="wrap">
+<div class="memo">
+<div><b>Torseur</b>$$\{\T\}=\Tc{\vR\\ \cM{\vec M_A}}_A=\Tc{X & L\\ Y & M\\ Z & N}_{A}$$<p>$\vR$ ne dépend pas du point, $\vec M_A$ si.</p></div>
+<div><b>Transport (BABAR)</b>$$\cM{\vec M_B}=\cM{\vec M_A}+\vect{BA}\wedge\vR$$<p>$\vect{BA}$&nbsp;: coordonnées de A moins celles de B.</p></div>
+<div><b>Moment d'une force</b>$$\cM{\vec M_O(\vF)}=\vect{OA}\wedge\vF\qquad\|\vec M_O\|=F\times d$$<p>$d$&nbsp;: bras de levier, perpendiculaire à la droite d'action.</p></div>
+<div><b>Produit vectoriel</b>$$\begin{pmatrix}a\\b\\c\end{pmatrix}\wedge\begin{pmatrix}d\\e\\f\end{pmatrix}=\begin{pmatrix}bf-ce\\cd-af\\ae-bd\end{pmatrix}$$<p>$\vec x\wedge\vec y=\vec z$, et l'ordre compte.</p></div>
+<div><b>Glisseur et couple</b><p>Glisseur&nbsp;: une force, moment nul sur sa droite d'action. Couple&nbsp;: $\vR=\vec 0$, moment identique partout, $C=F\times d$.</p></div>
+<div><b>PFS</b>$$\sum\{\T_{\bar S\to S}\}=\{0\}$$<p>Au même point, même base. 6 équations (3 en plan).</p></div>
+<div><b>Liaisons</b><p>Mouvement libre ⇒ effort nul dans ce sens. Inconnues statiques = 6 − ddl. Forme simplifiée valable seulement au point indiqué.</p></div>
+<div><b>Cohésion</b>$$\{\T_{coh}\}=-\{\T_{ext\to I}\}_G=\{\T_{ext\to II}\}_G$$<p>$N,\ T_y,\ T_z,\ M_t,\ M_{fy},\ M_{fz}$.</p></div>
+<div><b>Cinématique</b>$$\cV{\vec V_B}=\cV{\vec V_A}+\vect{BA}\wedge\cW{\vec\Omega}\qquad\omega=\frac{\pi N}{30}$$</div>
+<div><b>Unités</b><p>Force en N, moment en N·m (1 N·m = 1 000 N·mm), ω en rad/s, V en m/s, contrainte en MPa (1 MPa = 1 N/mm²), 1 bar = 0,1 MPa.</p></div>
+</div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<section class="view" id="pieges" data-kind="rev" data-group="Révisions" data-title="Les 10 pièges classiques" data-desc="Les erreurs qui coûtent des points.">
+<header class="vh band"><div class="wrap"><h1>Les 10 pièges classiques</h1><p class="goal">Les erreurs qui coûtent le plus de points, et comment les éviter.</p></div></header>
+<div class="band"><div class="wrap">
+<ol style="display:grid;gap:10px;padding-left:1.4em">
+<li><b>Oublier le point de réduction.</b> Un torseur sans son point n'a pas de sens.</li>
+<li><b>Additionner des torseurs écrits en des points différents.</b> Transporte d'abord tout au même point.</li>
+<li><b>Écrire $\vect{AB}$ au lieu de $\vect{BA}$ dans BABAR.</b> Le signe du résultat s'inverse.</li>
+<li><b>Inverser l'ordre d'un produit vectoriel.</b> $\vec u\wedge\vec v=-\,\vec v\wedge\vec u$.</li>
+<li><b>Mélanger les unités.</b> Longueurs en mm → moments en N·mm. Convertis avant de conclure.</li>
+<li><b>Confondre les homonymes.</b> $M$ (composante sur $\vec y$) et $\vec M$ (vecteur moment), N (moment sur $\vec z$), N (newton) et $N$ (effort normal).</li>
+<li><b>Oublier une action dans le bilan.</b> Poids, couple moteur, ressort, effort d'un opérateur&nbsp;: tout ce qui traverse la frontière.</li>
+<li><b>Mettre une inconnue là où la liaison laisse un mouvement.</b> Une glissière de direction $\vec x$ a toujours $X=0$.</li>
+<li><b>Utiliser la forme simplifiée d'un torseur de liaison au mauvais point.</b> Une rotule s'écrit à trois inconnues seulement en son centre.</li>
+<li><b>Prendre un résultat négatif pour une erreur.</b> Il indique juste que l'effort est dans l'autre sens que l'axe choisi.</li>
+</ol>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<style>
+.q{background:var(--bg);border-radius:14px;padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.q legend{font-weight:700;font-size:18px;padding:0;margin-bottom:8px;float:left;width:100%}
+.q fieldset{border:0;margin:0;padding:0;min-width:0}
+.q .opts{display:grid;gap:8px;clear:both}
+.q button{text-align:left;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:500 16px/1.35 Barlow,sans-serif;cursor:pointer}
+.q button:hover:not(:disabled){border-color:var(--plan)}
+.q button.ok{background:color-mix(in srgb,var(--V) 22%,var(--bg));border-color:var(--V)}
+.q button.ko{background:color-mix(in srgb,var(--F) 20%,var(--bg));border-color:var(--F)}
+.q button:disabled{cursor:default}
+.q .why{margin:10px 0 0;font-size:16px}
+.score{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:30px;font-weight:700}
+</style>
+<section class="view" id="quiz" data-kind="rev" data-group="Révisions" data-title="Quiz" data-desc="Quatorze questions, correction immédiate.">
+<header class="vh band"><div class="wrap"><h1>Teste-toi</h1><p class="goal">Quatorze questions sur l'essentiel, correction immédiate. Si tu bloques, le chapitre correspondant est dans le sommaire.</p></div></header>
+<div class="band" style="background:var(--soft)"><div class="wrap">
+<div id="qz"></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><p class="score" id="qz-score" aria-live="polite" style="margin:0"></p><button class="seg" id="qz-re">Recommencer</button></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<style>
+.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 36px;margin:0}
+.glo div{padding:10px 0;border-bottom:1px solid var(--line)}
+.glo dt{font-weight:700}.glo dd{margin:2px 0 0}
+.glo .adv{font-weight:600;font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="glossaire" data-kind="rev" data-group="Révisions" data-title="Glossaire" data-desc="Toutes les définitions, de A à Z.">
+<header class="vh band"><div class="wrap"><h1>Glossaire</h1><p class="goal">Toutes les définitions du cours, de A à Z. Les notions marquées «&nbsp;approfondir&nbsp;» sont facultatives.</p></div></header>
+<div class="band"><div class="wrap">
+<dl class="glo">
+<div><dt>Action mécanique</dt><dd>Toute cause capable de déplacer, déformer ou maintenir en équilibre un solide. Elle se modélise par un torseur.</dd></div>
+<div><dt>Actions réciproques (ou mutuelles)</dt><dd>$\{\T_{2\to1}\}=-\{\T_{1\to2}\}$&nbsp;: l'action de 2 sur 1 est l'opposée de celle de 1 sur 2.</dd></div>
+<div><dt>Automoment <span class="adv">· <a href="#equiprojectivite">approfondir</a></span></dt><dd>Produit scalaire $\vR\cdot\vec M_A$. Même valeur en tout point.</dd></div>
+<div><dt>Axe central <span class="adv">· <a href="#axe-central">approfondir</a></span></dt><dd>Droite parallèle à $\vR$ où le moment est parallèle à $\vR$ et minimal.</dd></div>
+<div><dt>BAME</dt><dd>Bilan des actions mécaniques extérieures appliquées au système isolé.</dd></div>
+<div><dt>Bras de levier</dt><dd>Distance entre le point considéré et la droite d'action de la force, mesurée perpendiculairement.</dd></div>
+<div><dt>Comoment <span class="adv">· <a href="#comoment">approfondir</a></span></dt><dd>Produit de deux torseurs écrits au même point&nbsp;: $\vec R_1\cdot\vec M_{2A}+\vec R_2\cdot\vec M_{1A}$. Entre torseur statique et cinématique, il donne une puissance.</dd></div>
+<div><dt>Couple (torseur couple)</dt><dd>Torseur de résultante nulle&nbsp;; son moment est le même en tout point.</dd></div>
+<div><dt>Degré de liberté (ddl)</dt><dd>Mouvement élémentaire possible entre deux pièces&nbsp;: translation $T$ ou rotation $R$ suivant un axe. 6 au maximum.</dd></div>
+<div><dt>Éléments de réduction</dt><dd>Le couple de vecteurs $(\vR\,;\,\vec M_A)$ qui définit le torseur au point A.</dd></div>
+<div><dt>Équiprojectivité <span class="adv">· <a href="#equiprojectivite">approfondir</a></span></dt><dd>$\vec M_A\cdot\vect{AB}=\vec M_B\cdot\vect{AB}$&nbsp;: les moments en A et en B ont la même projection sur (AB).</dd></div>
+<div><dt>Glisseur</dt><dd>Torseur de résultante non nulle dont le moment est nul en au moins un point (donc sur tout son axe). Modèle d'une force seule.</dd></div>
+<div><dt>Hyperstatique</dt><dd>Montage avec plus d'inconnues de liaison que d'équations utiles&nbsp;: la statique seule ne suffit pas.</dd></div>
+<div><dt>Isoler</dt><dd>Choisir le système étudié et le séparer par la pensée du reste du mécanisme.</dd></div>
+<div><dt>Isostatique</dt><dd>Montage dont toutes les inconnues de liaison se calculent avec la statique.</dd></div>
+<div><dt>Liaison parfaite</dt><dd>Liaison sans jeu, sans frottement, à surfaces géométriquement parfaites.</dd></div>
+<div><dt>Moment</dt><dd>Effet de rotation d'une action autour d'un point&nbsp;: $\vec M_O(\vF)=\vect{OA}\wedge\vF$, en N·m.</dd></div>
+<div><dt>Pas (p)</dt><dd>Avance d'une vis par tour, en mm. Lie rotation et translation dans une liaison hélicoïdale.</dd></div>
+<div><dt>PFS</dt><dd>Principe fondamental de la statique&nbsp;: la somme des torseurs des actions extérieures sur un système en équilibre est nulle.</dd></div>
+<div><dt>Point de réduction</dt><dd>Point où l'on exprime le moment du torseur.</dd></div>
+<div><dt>Produit vectoriel</dt><dd>$\vec u\wedge\vec v$&nbsp;: vecteur perpendiculaire à $\vec u$ et $\vec v$, de norme $\|\vec u\|\|\vec v\||\sin\theta|$, de sens donné par la main droite.</dd></div>
+<div><dt>Repère orthonormé direct</dt><dd>Origine et trois vecteurs unitaires perpendiculaires, orientés selon la règle de la main droite.</dd></div>
+<div><dt>Résultante</dt><dd>Somme des forces d'un torseur. Elle ne dépend pas du point.</dd></div>
+<div><dt>Torseur</dt><dd>Objet formé d'une résultante et d'un moment, liés par $\vec M_B=\vec M_A+\vect{BA}\wedge\vR$.</dd></div>
+<div><dt>Torseur cinématique</dt><dd>$\{\Vc_{2/1}\}=\{\vec\Omega_{2/1}\,;\,\vec V_{A\in2/1}\}_A$&nbsp;: décrit le mouvement de 2 par rapport à 1.</dd></div>
+<div><dt>Torseur de cohésion</dt><dd>Action de la partie droite d'une poutre sur la partie gauche, en G&nbsp;: $N,T_y,T_z,M_t,M_{fy},M_{fz}$.</dd></div>
+<div><dt>Torseur statique</dt><dd>Torseur des actions mécaniques transmissibles par une liaison, ou d'une action extérieure.</dd></div>
+</dl>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<!-- ======================= POUR APPROFONDIR ======================= -->
+<section class="view deep" id="approfondir" data-kind="deepidx" data-group="Pour approfondir" data-title="Pour approfondir" data-desc="Quatre pages facultatives.">
+<header class="vh band"><div class="wrap"><h1>Pour approfondir <span class="tag">facultatif</span></h1><p class="goal">Ces pages vont plus loin que l'essentiel. Elles ne sont pas nécessaires pour suivre le cours ni pour résoudre les exercices classiques&nbsp;: lis-les si tu veux comprendre le «&nbsp;pourquoi&nbsp;», ou si ton formateur les aborde.</p></div></header>
+<div class="band"><div class="wrap">
+<div class="parts" id="deep-list"></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<section class="view deep" id="equiprojectivite" data-kind="deep" data-group="Pour approfondir" data-title="Équiprojectivité et automoment" data-desc="Deux propriétés pour vérifier un calcul et classer un torseur.">
+<header class="vh band"><div class="wrap"><p class="kick">Pour approfondir · facultatif</p><h1>Équiprojectivité et automoment</h1><p class="goal">Deux propriétés du champ des moments, utiles pour vérifier un calcul et reconnaître un torseur.</p></div></header>
+<div class="band"><div class="wrap">
+<h2 style="margin-top:0">L'équiprojectivité</h2>
+$$\vec M_A\cdot\vect{AB}=\vec M_B\cdot\vect{AB}$$
+<p>Les moments en A et en B ont la même projection sur la droite (AB). Pourquoi&nbsp;: d'après BABAR, $\vec M_B-\vec M_A=\vect{BA}\wedge\vR$. Ce vecteur est perpendiculaire à $\vect{BA}$, donc à $\vect{AB}$&nbsp;: son produit scalaire avec $\vect{AB}$ est nul.</p>
+<h2>L'automoment</h2>
+$$\vR\cdot\vec M_A=\vR\cdot\vec M_B$$
+<p>Le produit scalaire de la résultante et du moment a la même valeur en tout point&nbsp;: $\vR\cdot\vec M_B=\vR\cdot\vec M_A+\vR\cdot(\vect{BA}\wedge\vR)$, et le dernier terme est nul car $\vect{BA}\wedge\vR$ est perpendiculaire à $\vR$. C'est l'invariant scalaire du torseur.</p>
+<p>Il sert à classer les torseurs&nbsp;: résultante non nulle et automoment nul → <b>glisseur</b>&nbsp;; résultante nulle → <b>couple</b>&nbsp;; résultante et automoment non nuls → torseur <b>quelconque</b>.</p>
+<div class="box ex"><b>Exemple de vérification</b>
+<p>En A (origine)&nbsp;: $\vR=(100\,;0\,;0)$ N et $\vec M_A=(10\,;0\,;5)$ N·m. Point B&nbsp;: $(0{,}2\,;0{,}3\,;0)$ m.</p>
+<p>BABAR&nbsp;: $\vect{BA}=(-0{,}2\,;-0{,}3\,;0)$, $\vect{BA}\wedge\vR=(0\,;0\,;30)$, donc $\vec M_B=(10\,;0\,;35)$ N·m.</p>
+<p>Équiprojectivité&nbsp;: $\vec M_A\cdot\vect{AB}=10\times0{,}2=2$ et $\vec M_B\cdot\vect{AB}=10\times0{,}2+35\times0=2$. Égaux&nbsp;: le calcul est cohérent.</p>
+<p>Automoment&nbsp;: $\vR\cdot\vec M_A=100\times10=1\,000$ et $\vR\cdot\vec M_B=1\,000$. Même valeur, non nulle&nbsp;: c'est un torseur quelconque.</p></div>
+<p>Tu peux refaire ce calcul dans la calculatrice du chapitre <a href="#transport">Changer de point</a>.</p>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<section class="view deep" id="axe-central" data-kind="deep" data-group="Pour approfondir" data-title="Torseur quelconque et axe central" data-desc="Pousser et tourner en même temps.">
+<header class="vh band"><div class="wrap"><p class="kick">Pour approfondir · facultatif</p><h1>Torseur quelconque et axe central</h1><p class="goal">Quand un torseur n'est ni un glisseur ni un couple&nbsp;: pousser et tourner en même temps.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Un torseur est <b>quelconque</b> quand $\vR\neq\vec 0$ et $\vR\cdot\vec M_A\neq0$. Il n'existe alors aucun point où le moment est nul. Exemples&nbsp;: un foret qui perce (effort d'avance + couple de coupe), une visseuse. Il se décompose toujours en un glisseur plus un couple.</p>
+<div class="lab">
+<div class="vp" id="v-ch2" role="img" aria-label="Champ des moments d'un torseur quelconque : les flèches s'enroulent en hélice autour de l'axe central."><span class="cap" id="ch2-cap"></span><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="panel">
+<div class="btns" id="ch2-pre"><button class="seg" data-p="qq" aria-pressed="true">Quelconque</button><button class="seg" data-p="gl" aria-pressed="false">Glisseur</button><button class="seg" data-p="co" aria-pressed="false">Couple</button></div>
+<div class="read" id="ch2-out" aria-live="polite"></div>
+</div>
+</div>
+<h2>L'axe central</h2>
+<p>Si $\vR\neq\vec 0$, il existe une droite parallèle à $\vR$ où le moment est parallèle à $\vR$ et le plus petit possible&nbsp;: l'axe central. Le champ des moments s'enroule autour, comme le pas d'une vis. Il passe par le point $P_0$ tel que&nbsp;:</p>
+$$\vect{AP_0}=\frac{\vR\wedge\vec M_A}{\|\vR\|^2}$$
+<div class="box ex"><b>Exemple</b>
+<p>$\vR=(0\,;0\,;100)$ N et $\vec M_A=(30\,;0\,;20)$ N·m en A (origine).</p>
+<p>$\vR\wedge\vec M_A=(0\,;3\,000\,;0)$ et $\|\vR\|^2=10\,000$, donc $\vect{AP_0}=(0\,;0{,}3\,;0)$ m.</p>
+<p>Vérification&nbsp;: $\vec M_{P_0}=\vec M_A+\vect{P_0A}\wedge\vR=(30\,;0\,;20)+(-30\,;0\,;0)=(0\,;0\,;20)$, bien parallèle à $\vR$.</p></div>
+<p>Pour un glisseur, l'axe central est la droite d'action de la force, et le moment y est nul.</p>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<section class="view deep" id="comoment" data-kind="deep" data-group="Pour approfondir" data-title="Puissance et comoment" data-desc="Pourquoi les torseurs des liaisons sont en miroir.">
+<header class="vh band"><div class="wrap"><p class="kick">Pour approfondir · facultatif</p><h1>Puissance et comoment</h1><p class="goal">Pourquoi, dans le tableau des liaisons, les zéros du torseur statique sont exactement en face des mouvements permis.</p></div></header>
+<div class="band"><div class="wrap">
+<h2 style="margin-top:0">Le comoment</h2>
+<p>Le comoment de deux torseurs écrits au même point A se calcule en croisant résultante et moment. Il a la même valeur quel que soit A&nbsp;:</p>
+$$\{\T_1\}\otimes\{\T_2\}=\vec R_1\cdot\vec M_{A,2}+\vec R_2\cdot\vec M_{A,1}$$
+<h2>La puissance d'une action mécanique</h2>
+<p>La puissance de l'action de 1 sur 2, dans le mouvement de 2 par rapport à 1, est le comoment du torseur statique et du torseur cinématique&nbsp;:</p>
+$$P=\{\T_{1\to2}\}\otimes\{\Vc_{2/1}\}=\vR\cdot\cV{\vec V_{A}}+\cM{\vec M_A}\cdot\cW{\vec\Omega}=X\,V_x+Y\,V_y+Z\,V_z+L\,\omega_x+M\,\omega_y+N\,\omega_z$$
+<h2>Liaison parfaite&nbsp;: puissance nulle</h2>
+<p>Sans frottement, une liaison ne dissipe rien&nbsp;: $P=0$ quel que soit le mouvement permis. Dès qu'un mouvement existe ($V_x\neq0$), l'effort correspondant doit être nul ($X=0$), et inversement. C'est la règle d'or des liaisons, démontrée.</p>
+<div class="box ex"><b>Exemple&nbsp;: d'où vient la relation de la liaison hélicoïdale&nbsp;?</b>
+<p>Seuls $\omega_x$ et $V_x$ sont possibles, liés par le pas&nbsp;: $V_x=\frac{p}{2\pi}\,\omega_x$ (pas à droite).</p>
+<p>$P=X\,V_x+L\,\omega_x=\left(\frac{p}{2\pi}\,X+L\right)\omega_x=0$ pour tout $\omega_x$, donc $L=-\frac{p}{2\pi}\,X$. C'est la relation donnée dans le tableau des liaisons.</p></div>
+<div class="box ex"><b>Exemple&nbsp;: la puissance d'un moteur</b>
+<p>Un moteur fournit $C_m=9{,}9$ N·m à $\omega=151{,}8$ rad/s&nbsp;: $P=C_m\,\omega\approx1\,500$ W. C'est le comoment d'un couple pur et d'une rotation pure.</p></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<section class="view deep" id="rdm-plus" data-kind="deep" data-group="Pour approfondir" data-title="Charge, effort tranchant et moment fléchissant" data-desc="Les relations entre les diagrammes de la RDM.">
+<header class="vh band"><div class="wrap"><p class="kick">Pour approfondir · facultatif</p><h1>Charge, effort tranchant et moment fléchissant</h1><p class="goal">Les relations qui permettent de tracer les diagrammes plus vite et de trouver la section la plus chargée.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Avec la convention du cours (cohésion = action de la partie droite sur la partie gauche) et une charge linéique $p(x)$ comptée positivement suivant $\vec y$, en N/m&nbsp;:</p>
+$$\frac{dT_y}{dx}=-p(x)\qquad\qquad\frac{dM_{fz}}{dx}=-T_y$$
+<ul>
+<li>Sans charge répartie, $T_y$ est constant par morceaux et $M_{fz}$ est fait de segments de droite, comme dans l'exemple de la poutre.</li>
+<li>Une force ponctuelle crée un saut de $T_y$ égal à son intensité.</li>
+<li>$M_{fz}$ est extrémal là où $T_y$ s'annule ou change de signe&nbsp;: c'est la section la plus sollicitée en flexion.</li>
+</ul>
+<div class="box ex"><b>Exemple&nbsp;: poutre sur deux appuis, charge répartie uniforme</b>
+<p>Charge $q$ (N/m) vers le bas sur toute la longueur $L$, donc $p=-q$. Par symétrie, $Y_A=Y_B=\frac{q\,L}{2}$.</p>
+<p>$T_y(x)=-\frac{q\,L}{2}+q\,x$ et $M_{fz}(x)=\frac{q\,x\,(L-x)}{2}$.</p>
+<p>Le maximum est au milieu, là où $T_y=0$&nbsp;: $M_{f\max}=\frac{q\,L^2}{8}$. Avec $q=500$ N/m et $L=2$ m&nbsp;: $M_{f\max}=\frac{500\times2^2}{8}=250$ N·m.</p></div>
+<p>Avec la convention inverse (gauche sur droite), ces relations changent de signe. Ce qui compte, c'est de garder la même convention du début à la fin.</p>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script src="kit.js"></script>
+<script src="scenes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

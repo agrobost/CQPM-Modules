@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mécanismes de génie</title>
+<meta name="claude:search" content="Page interactive en français qui présente dix mécanismes ingénieux sans engrenage, chacun animé dans son onglet : vis à billes, croix de Malte, moteur Wankel, jambe de Jansen, joint homocinétique, variateur CVT, roue libre à galets, échappement à ancre, régulateur à boules et serrure à goupilles. On choisit un onglet, on règle la vitesse ou le mode, et on lit le principe, la nomenclature et la fiche technique. Style planche de dessin industriel, bandeau jaune. Aussi : encyclopédie de mécanismes, explicateur technique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   everyday learning: an engineer showing a curious friend the mechanisms they love
+   IDEA    a sheet of technical drawings: numbered repères, nomenclature, cartouche, hatched fixed parts
+   PICTURE each mechanism drawn large and running on drawing paper, parts numbered like on a real plan
+   COLOUR  white sheet and black ink, industrial safety yellow as the one big field; orange = input, blue = output, hatching = fixed
+   TYPE    Barlow Condensed 700, the DIN-like lettering of machine plates, with Barlow for text
+   LAYOUT  laptop: yellow title band, tab strip, drawing left beside the explanation; phone: title, tabs, drawing, readout, controls, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#141414,#ecebe6);--mut:light-dark(#4b5157,#a9afb5);--line:light-dark(#d7dbdf,#2d3237);--paper:light-dark(#fdfdfb,#171a1d);--grid:light-dark(rgba(20,20,20,.06),rgba(255,255,255,.05));--tint:light-dark(#fff3c4,#2b2510);--yel:#ffc81e;--c-in:light-dark(#e0461c,#ff6d42);--c-out:light-dark(#1c5ad6,#62a0ff);--c-fix:light-dark(#8c939a,#6b737b);--c-st:light-dark(#b7bfc7,#8d97a1);--c-st2:light-dark(#e9edf1,#cfd6dd);--c-std:light-dark(#5f6973,#47505a);--c-edge:light-dark(#1d2227,#08090b);--c-brass:light-dark(#c8991f,#d5ab3f);--c-rub:light-dark(#2a2e32,#0f1113)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--yel);color:#141414;padding:clamp(20px,3.6vw,40px) max(5vw,16px) clamp(16px,2.6vw,26px)}
+.top .in{max-width:1240px;margin:0 auto;display:grid;gap:8px}
+.top h1{font-size:clamp(38px,6vw,58px)}
+.top p{margin:0;max-width:64ch;font-size:17px}
+</style>
+<header class="top"><div class="in">
+<h1>Mécanismes de génie</h1>
+<p>Dix inventions sans engrenage qui transforment, transmettent ou maîtrisent un mouvement. Chaque onglet montre la pièce en marche, numérotée comme sur un plan.</p>
+</div></header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+.tabs .sc{position:relative;max-width:1240px;margin:0 auto;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:8px max(5vw,16px) 9px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.tabs .sc::-webkit-scrollbar{display:none}
+.grp{flex:none;display:grid;gap:3px}
+.grp>span{font-size:13px;color:var(--mut);padding-left:12px;white-space:nowrap}
+.grp>div{display:flex;gap:2px}
+.tab{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;color:var(--ink);transition:color .25s}
+.tab:hover{text-decoration:underline;text-underline-offset:4px}
+.tab[aria-selected=true]{color:var(--bg);text-decoration:none}
+.tab:focus-visible{outline:3px solid var(--c-out);outline-offset:2px}
+.pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--ink);transition:transform .38s cubic-bezier(.3,.75,.2,1),width .38s cubic-bezier(.3,.75,.2,1)}
+</style>
+<nav class="tabs" aria-label="Mécanismes">
+<div class="sc" role="tablist">
+<span class="pill" aria-hidden="true"></span>
+<div class="grp" role="presentation"><span>Transformer le mouvement</span><div role="presentation"><a class="tab" role="tab" id="t-vis-a-billes" href="#vis-a-billes" data-key="vis-a-billes" aria-controls="m-vis-a-billes">Vis à billes</a><a class="tab" role="tab" id="t-croix-de-malte" href="#croix-de-malte" data-key="croix-de-malte" aria-controls="m-croix-de-malte">Croix de Malte</a><a class="tab" role="tab" id="t-moteur-wankel" href="#moteur-wankel" data-key="moteur-wankel" aria-controls="m-moteur-wankel">Moteur Wankel</a><a class="tab" role="tab" id="t-jansen" href="#jansen" data-key="jansen" aria-controls="m-jansen">Jambe de Jansen</a></div></div>
+<div class="grp" role="presentation"><span>Transmettre</span><div role="presentation"><a class="tab" role="tab" id="t-joint-homocinetique" href="#joint-homocinetique" data-key="joint-homocinetique" aria-controls="m-joint-homocinetique">Joint homocinétique</a><a class="tab" role="tab" id="t-variateur-cvt" href="#variateur-cvt" data-key="variateur-cvt" aria-controls="m-variateur-cvt">Variateur CVT</a><a class="tab" role="tab" id="t-roue-libre" href="#roue-libre" data-key="roue-libre" aria-controls="m-roue-libre">Roue libre à galets</a></div></div>
+<div class="grp" role="presentation"><span>Réguler et verrouiller</span><div role="presentation"><a class="tab" role="tab" id="t-echappement" href="#echappement" data-key="echappement" aria-controls="m-echappement">Échappement à ancre</a><a class="tab" role="tab" id="t-regulateur" href="#regulateur" data-key="regulateur" aria-controls="m-regulateur">Régulateur à boules</a><a class="tab" role="tab" id="t-serrure" href="#serrure" data-key="serrure" aria-controls="m-serrure">Serrure à goupilles</a></div></div>
+</div>
+</nav>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
+.mech{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 44px;align-items:start}
+.mech[hidden]{display:none}
+.mech h2{font-size:clamp(32px,4.4vw,46px)}
+.lede{margin:0;font-size:18px;max-width:64ch}
+.figc{display:grid;gap:14px;align-content:start}
+.stage{position:relative;aspect-ratio:var(--ar,1.4);max-height:76vh;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hud{margin:0;display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px;font-variant-numeric:tabular-nums;min-height:1.55em}
+.hud span{white-space:nowrap}
+.ctrls{display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.btn.on{background:var(--yel);color:#141414}
+.btn:hover{background:var(--tint)}.btn.on:hover{background:var(--yel)}
+.btn:focus-visible,.seg input:focus-visible+label,.chk input:focus-visible{outline:3px solid var(--c-out);outline-offset:2px}
+.rng{display:flex;align-items:center;gap:10px;flex:1 1 230px;min-height:44px;font-size:15.5px}
+.rng span{white-space:nowrap}
+.rng output{min-width:4.6em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:30px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--yel);border:2px solid var(--ink);margin-top:-10px}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--yel);border:2px solid var(--ink)}
+input[type=range]:focus-visible{outline:3px solid var(--c-out);outline-offset:3px}
+.seg{border:0;padding:0;margin:0;min-width:0}
+.seg legend{font-size:15.5px;padding:0;margin-bottom:6px}
+.seg>div{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:inline-flex;align-items:center;min-height:42px;padding:6px 15px;border:1.5px solid var(--ink);border-radius:999px;cursor:pointer;font-weight:600;font-size:15.5px;transition:background .2s,color .2s}
+.seg label:hover{background:var(--tint)}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15.5px;margin-right:14px}
+.chk input{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:28px;margin:0;border-radius:14px;border:1.5px solid var(--ink);background:var(--bg);position:relative;cursor:pointer;transition:background .2s}
+.chk input::after{content:"";position:absolute;top:3.5px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.chk input:checked{background:var(--yel)}.chk input:checked::after{transform:translateX(17px);background:#141414}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:14px;color:var(--mut)}
+.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--c-edge);border-radius:2px;margin-right:7px;vertical-align:-2px}
+.sw.in{background:var(--c-in)}.sw.out{background:var(--c-out)}.sw.st{background:var(--c-st)}.sw.ball{background:radial-gradient(circle at 35% 30%,#fff,var(--c-st) 70%)}.sw.yel{background:var(--yel)}.sw.brass{background:var(--c-brass)}.sw.rub{background:var(--c-rub)}
+.sw.fix{background:repeating-linear-gradient(-45deg,var(--c-fix) 0 1.5px,var(--paper) 1.5px 4.5px)}
+table{border-collapse:collapse;width:100%}
+caption{text-align:left;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;padding-bottom:7px}
+.nomen{font-size:15px}
+.nomen th,.nomen td,.cart th,.cart td{border:1px solid var(--ink);padding:6px 9px;text-align:left;vertical-align:top}
+.nomen thead th{background:var(--tint);font-weight:600}
+.nomen td:first-child,.nomen th:first-child{width:3.2em;text-align:center;font-weight:700}
+.nomen tbody tr{cursor:pointer}
+.nomen tbody tr:hover td,.nomen tbody tr.hl td{background:var(--tint)}
+.nomen tbody tr:focus-visible{outline:3px solid var(--c-out);outline-offset:-3px}
+.txt{display:grid;gap:24px;align-content:start}
+.txt h3{font-size:25px;margin-bottom:10px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);font-weight:700;font-size:15px}
+.cart{border:2px solid var(--ink);font-size:15.5px}
+.cart th{width:36%;background:var(--tint);font-weight:600}
+.uses{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.uses li{border:1.5px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:15px}
+.fact{margin:0;background:var(--tint);padding:14px 16px}
+.pn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:6px}
+.pn a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600}
+.pn a:hover{background:var(--tint)}
+.pn a:focus-visible{outline:3px solid var(--c-out);outline-offset:2px}
+@media (min-width:980px){
+.mech{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.mech h2,.lede{grid-column:1/-1}
+.figc{position:sticky;top:104px}
+}
+@media (max-width:979px){.figc{order:2}.lede{order:3}.txt{order:4}}
+@media (max-width:600px){.top p{font-size:16px}.lede{font-size:17px}.nomen,.cart{font-size:14.5px}.nomen th,.nomen td,.cart th,.cart td{padding:5px 7px}.cart th{width:40%}.hud{font-size:15px;gap:2px 14px}}
+</style>
+<main id="main" class="wrap">
+
+<article class="mech" id="m-vis-a-billes" data-key="vis-a-billes" role="tabpanel" aria-labelledby="t-vis-a-billes">
+<h2>Vis à billes</h2>
+<p class="lede">Une vis et un écrou qui ne frottent plus l’un contre l’autre&nbsp;: des billes d’acier roulent entre les deux filets, puis reviennent au départ par un petit tube.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation d’une vis à billes : la vis tourne, l’écrou avance et les billes reviennent par le tube de retour"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw in" aria-hidden="true"></i>Moteur</td><td>Fait tourner la vis</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw st" aria-hidden="true"></i>Vis à gorge</td><td>Tourne sur place</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw out" aria-hidden="true"></i>Écrou à billes</td><td>Avance sans tourner</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw ball" aria-hidden="true"></i>Billes</td><td>Roulent entre vis et écrou, la jaune sert de repère</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw out" aria-hidden="true"></i>Tube de retour</td><td>Ramène les billes au début</td></tr>
+<tr data-n="6"><td>6</td><td><i class="sw fix" aria-hidden="true"></i>Paliers et bâti</td><td>Tiennent la vis</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>Le moteur fait tourner la vis. L’écrou, empêché de tourner par la machine, avance d’un pas à chaque tour.</li>
+<li>Entre les deux, les billes roulent dans des gorges en arc&nbsp;: le frottement de glissement d’une vis ordinaire devient un roulement.</li>
+<li>Au bout de l’écrou, chaque bille est aiguillée dans le tube de retour et réinjectée à l’autre extrémité. Suis la bille jaune pour voir le circuit complet.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Inventeurs</th><td>H.&nbsp;M. Stevenson et D. Glenn, chacun de son côté</td></tr>
+<tr><th scope="row">Brevets</th><td>1898</td></tr>
+<tr><th scope="row">Rendement</th><td>≈&nbsp;90&nbsp;%, contre 20 à 25&nbsp;% pour une vis trapézoïdale de même taille</td></tr>
+<tr><th scope="row">Loi</th><td>vitesse de l’écrou = tours par seconde × pas</td></tr>
+<tr><th scope="row">Jeu</th><td>nul quand les billes sont préchargées</td></tr>
+<tr><th scope="row">Revers</th><td>réversible&nbsp;: une charge peut faire tourner la vis, d’où un frein sur les axes verticaux</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Machines-outils à commande numérique</li><li>Robots et axes linéaires</li><li>Vérins électriques</li><li>Directions assistées électriques</li><li>Actionneurs d’avion</li><li>Presses à injecter</li></ul></section>
+<p class="fact"><b>À savoir.</b> Le premier grand succès est venu de l’automobile&nbsp;: en 1940, la division Saginaw de General Motors lance la direction à recirculation de billes, d’abord sur les Cadillac. On la trouve encore sur des camions et des 4×4.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-joint-homocinetique" data-key="joint-homocinetique" role="tabpanel" aria-labelledby="t-joint-homocinetique">
+<h2>Joint homocinétique</h2>
+<p class="lede">Faire tourner une roue qui braque, sans à-coups. Six billes restent toujours dans le plan qui coupe l’angle en deux&nbsp;: l’arbre de sortie tourne exactement à la même vitesse que l’arbre d’entrée.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Coupe animée d’un joint homocinétique à billes, avec en dessous la vitesse de sortie comparée à celle d’un cardan simple"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw in" aria-hidden="true"></i>Arbre de transmission</td><td>Vient de la boîte</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw in" aria-hidden="true"></i>Noix</td><td>Porte les chemins intérieurs</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw st" aria-hidden="true"></i>Cage</td><td>Guide les billes</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw ball" aria-hidden="true"></i>Billes ×6</td><td>Transmettent le couple</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw out" aria-hidden="true"></i>Bol et fusée</td><td>Vers la roue</td></tr>
+<tr data-n="6"><td>6</td><td><i class="sw rub" aria-hidden="true"></i>Soufflet</td><td>Garde la graisse</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>La noix, sur l’arbre, et le bol, côté roue, portent chacun six chemins de roulement courbes, face à face.</li>
+<li>Six billes tenues par une cage passent le couple d’un chemin à l’autre, comme les dents de deux engrenages coniques identiques.</li>
+<li>La forme des chemins oblige les billes à rester dans le plan bissecteur, en pointillés. Par symétrie, les deux arbres tournent à la même vitesse, quel que soit l’angle. La courbe du dessous compare la vitesse de sortie sur un tour&nbsp;: elle ondule avec un cardan simple, elle reste plate ici.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Inventeur</th><td>Alfred H. Rzeppa, ingénieur chez Ford</td></tr>
+<tr><th scope="row">Date</th><td>1926</td></tr>
+<tr><th scope="row">Billes</th><td>6, dans le plan bissecteur</td></tr>
+<tr><th scope="row">Cardan simple à 30°</th><td>vitesse qui oscille entre 87 et 115&nbsp;%, deux fois par tour</td></tr>
+<tr><th scope="row">Joint homocinétique</th><td>100&nbsp;% à tout angle</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Arbres de roue des tractions avant</li><li>4×4 et SUV</li><li>Quads et voiturettes</li><li>Arbres de transmission</li></ul></section>
+<p class="fact"><b>À savoir.</b> Une traction avant porte deux joints par arbre de roue&nbsp;: un joint à billes fixe côté roue, qui encaisse le braquage, et un joint coulissant, souvent tripode, côté boîte, qui absorbe les mouvements de suspension.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-variateur-cvt" data-key="variateur-cvt" role="tabpanel" aria-labelledby="t-variateur-cvt">
+<h2>Variateur CVT</h2>
+<p class="lede">Deux poulies en V dont les flasques s’écartent ou se rapprochent&nbsp;: la courroie monte ou descend, et le rapport varie en continu, sans aucun cran.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation d’un variateur à courroie : les diamètres des deux poulies changent en sens contraire, avec leur coupe en dessous"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw in" aria-hidden="true"></i>Poulie menante</td><td>Côté moteur</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw rub" aria-hidden="true"></i>Courroie</td><td>Maillons d’acier poussés</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw out" aria-hidden="true"></i>Poulie menée</td><td>Côté roues</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw yel" aria-hidden="true"></i>Flasques mobiles</td><td>Glissent sur l’axe</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>Chaque poulie est faite de deux flasques coniques&nbsp;; l’un des deux peut glisser le long de l’axe.</li>
+<li>Quand les flasques se rapprochent, la courroie est chassée vers l’extérieur et tourne sur un grand diamètre. Quand ils s’écartent, elle redescend.</li>
+<li>Les deux poulies bougent en sens contraire pour garder la courroie tendue. Le rapport glisse du court au long&nbsp;: le moteur peut rester à son régime idéal pendant que la voiture accélère.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Pionnier</th><td>Hub van Doorne, fondateur de DAF</td></tr>
+<tr><th scope="row">Lancement</th><td>1958, DAF&nbsp;600 «&nbsp;Variomatic&nbsp;»</td></tr>
+<tr><th scope="row">Rapports</th><td>une infinité, entre deux butées</td></tr>
+<tr><th scope="row">Atout</th><td>régime moteur constant pendant l’accélération</td></tr>
+<tr><th scope="row">Courroie</th><td>aujourd’hui en acier, poussée plutôt que tirée</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Scooters et maxi-scooters</li><li>Citadines et SUV à boîte CVT</li><li>Quads et motoneiges</li><li>Tondeuses autoportées</li></ul></section>
+<p class="fact"><b>À savoir.</b> Présentée au salon d’Amsterdam en 1958, la DAF&nbsp;600 a été la première voiture à boîte CVT à connaître le succès. Les brevets de van Doorne ont été repris par Bosch en 1995.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-croix-de-malte" data-key="croix-de-malte" role="tabpanel" aria-labelledby="t-croix-de-malte">
+<h2>Croix de Malte</h2>
+<p class="lede">Un tour continu à l’entrée, des quarts de tour saccadés à la sortie, et un verrouillage parfait entre deux pas. C’est elle qui faisait défiler la pellicule au cinéma, image par image.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation d’une croix de Malte entraînant une pellicule image par image"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw in" aria-hidden="true"></i>Plateau menant</td><td>Tourne en continu</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw ball" aria-hidden="true"></i>Doigt</td><td>Entre dans les rainures</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw in" aria-hidden="true"></i>Disque de verrouillage</td><td>Bloque la croix entre deux pas</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw out" aria-hidden="true"></i>Croix de Malte</td><td>Avance par quarts de tour</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw rub" aria-hidden="true"></i>Pellicule</td><td>Avance d’une image par pas</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>Le plateau tourne sans arrêt. À chaque tour, son doigt entre dans une rainure de la croix et la fait pivoter d’un quart de tour.</li>
+<li>Le doigt ressort de la rainure&nbsp;: la croix s’arrête net.</li>
+<li>Entre deux pas, le disque de verrouillage s’emboîte dans un creux de la croix&nbsp;: impossible de la faire bouger, même en forçant.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Origine</th><td>horlogerie, d’où son nom anglais de «&nbsp;Geneva drive&nbsp;»</td></tr>
+<tr><th scope="row">Premier usage</th><td>arrêtoir qui empêche de trop remonter un ressort de montre</td></tr>
+<tr><th scope="row">Ici</th><td>4 rainures&nbsp;: un quart de tour par tour de plateau</td></tr>
+<tr><th scope="row">Mouvement</th><td>pendant 90° sur 360°, soit un quart du cycle</td></tr>
+<tr><th scope="row">Repos</th><td>les trois autres quarts, verrouillée</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Projecteurs et caméras argentiques</li><li>Tables d’indexation en usine</li><li>Machines d’emballage</li><li>Changeurs d’outils</li></ul></section>
+<p class="fact"><b>À savoir.</b> Au cinéma, chaque image doit rester parfaitement immobile devant l’objectif, puis avancer très vite pendant que l’obturateur est fermé. La lumière ne passe que pendant les phases de repos&nbsp;: c’est ce que montre la fenêtre éclairée.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-echappement" data-key="echappement" role="tabpanel" aria-labelledby="t-echappement">
+<h2>Échappement à ancre</h2>
+<p class="lede">Le cœur de l’horloge à pendule&nbsp;: il libère la roue dent par dent au rythme du balancier, et lui rend à chaque passage une petite poussée pour qu’il ne s’arrête jamais.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation d’un échappement à ancre avec son pendule et une trotteuse"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw brass" aria-hidden="true"></i>Roue d’échappement</td><td>Poussée par le poids, 30 dents</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw st" aria-hidden="true"></i>Ancre</td><td>Oscille avec le pendule</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw st" aria-hidden="true"></i>Palettes</td><td>Bloquent puis libèrent les dents</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw brass" aria-hidden="true"></i>Pendule</td><td>Bat la seconde</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw in" aria-hidden="true"></i>Trotteuse</td><td>Portée par l’axe de la roue</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>Le poids, par l’intermédiaire du rouage, pousse en permanence la roue d’échappement.</li>
+<li>L’ancre, solidaire du pendule, la retient avec l’une de ses deux palettes.</li>
+<li>À chaque oscillation, une palette libère une dent et l’autre rattrape la suivante&nbsp;: tic, tac. En glissant sur la palette, la dent pousse le pendule, et c’est ce qui l’entretient.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Pendule</th><td>Christiaan Huygens, 1656</td></tr>
+<tr><th scope="row">Ancre</th><td>vers 1670, attribuée à Robert Hooke ou à William Clement</td></tr>
+<tr><th scope="row">Amplitude</th><td>4 à 6°, contre bien plus pour l’ancien échappement à verge</td></tr>
+<tr><th scope="row">Ici</th><td>30 dents, une seconde par battement, un tour de roue par minute</td></tr>
+<tr><th scope="row">Variante</th><td>échappement à repos de Graham, vers 1715, sans recul</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Horloges comtoises</li><li>Horloges de parquet</li><li>Pendules et carillons</li><li>Sa cousine, l’ancre suisse, dans les montres mécaniques</li></ul></section>
+<p class="fact"><b>À savoir.</b> Regarde la trotteuse&nbsp;: après chaque battement, elle recule d’un cheveu. C’est la signature de l’ancre à recul, et un moyen de la reconnaître sur une vieille horloge.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-moteur-wankel" data-key="moteur-wankel" role="tabpanel" aria-labelledby="t-moteur-wankel">
+<h2>Moteur Wankel</h2>
+<p class="lede">Ni pistons ni bielles&nbsp;: un rotor triangulaire tourne dans un carter en forme de huit aplati. Ses trois faces font chacune un cycle à quatre temps complet à chaque tour.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation d’un moteur Wankel : le rotor tourne dans le carter et les trois chambres passent par admission, compression, explosion, détente et échappement"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw fix" aria-hidden="true"></i>Carter épitrochoïde</td><td>Fixe</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw st" aria-hidden="true"></i>Rotor</td><td>Triangle bombé</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw yel" aria-hidden="true"></i>Segments d’apex</td><td>Étanchéité des sommets</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw out" aria-hidden="true"></i>Arbre excentrique</td><td>Sortie du moteur</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw fix" aria-hidden="true"></i>Pignon fixe</td><td>Impose le rapport 3&nbsp;:&nbsp;2</td></tr>
+<tr data-n="6"><td>6</td><td>Bougies</td><td>Allument le mélange</td></tr>
+<tr data-n="7"><td>7</td><td>Lumière d’admission</td><td>Entrée de l’air et de l’essence</td></tr>
+<tr data-n="8"><td>8</td><td>Lumière d’échappement</td><td>Sortie des gaz brûlés</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>Le rotor tourne autour de l’excentrique&nbsp;; ses trois sommets glissent contre le carter et découpent trois chambres.</li>
+<li>En tournant, chaque chambre grandit puis rétrécit&nbsp;: admission, compression, explosion, détente, échappement. Pas de soupapes&nbsp;: le rotor découvre lui-même les lumières.</li>
+<li>Un engrenage intérieur de rapport 3&nbsp;:&nbsp;2 règle la cadence&nbsp;: l’arbre fait trois tours quand le rotor en fait un, et reçoit une explosion à chaque tour.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Inventeur</th><td>Felix Wankel, avec NSU</td></tr>
+<tr><th scope="row">Premier essai</th><td>DKM&nbsp;54, le 1ᵉʳ février 1957</td></tr>
+<tr><th scope="row">Première voiture</th><td>NSU Wankel Spider, présentée en 1963</td></tr>
+<tr><th scope="row">Cadence</th><td>3 tours d’arbre pour 1 tour de rotor</td></tr>
+<tr><th scope="row">Explosions</th><td>3 par tour de rotor, soit 1 par tour d’arbre</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Mazda RX-7 et RX-8</li><li>Prolongateur d’autonomie du Mazda MX-30</li><li>NSU Ro&nbsp;80</li><li>Drones et aviation légère</li></ul></section>
+<p class="fact"><b>À savoir.</b> En 1991, la Mazda 787B, propulsée par un Wankel à quatre rotors, remporte les 24 Heures du Mans&nbsp;: la seule victoire d’un moteur sans pistons alternatifs.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-jansen" data-key="jansen" role="tabpanel" aria-labelledby="t-jansen">
+<h2>Jambe de Jansen</h2>
+<p class="lede">Onze barres et une manivelle&nbsp;: il suffit de tourner pour que le pied dessine une vraie foulée, plate au sol et relevée au retour. C’est la jambe des Strandbeests, les créatures de plage de Theo Jansen.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation de deux jambes de Jansen symétriques entraînées par une manivelle, avec la trajectoire des pieds"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw in" aria-hidden="true"></i>Manivelle</td><td>Tourne en continu</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw fix" aria-hidden="true"></i>Points fixes du bâti</td><td>Axes du corps</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw yel" aria-hidden="true"></i>Triangle supérieur</td><td>Pivote sur le point fixe</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw yel" aria-hidden="true"></i>Triangle de jambe</td><td>Porte le pied</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw out" aria-hidden="true"></i>Pied</td><td>Trace la foulée en pointillés</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>La manivelle tourne en continu autour de son axe.</li>
+<li>Deux bielles transmettent ce mouvement au triangle supérieur et au triangle de jambe, qui pivotent autour du point fixe.</li>
+<li>Le pied décrit une boucle en D&nbsp;: la partie plate glisse au sol à vitesse presque constante, la partie bombée relève le pied pour le ramener. Avec des paires de jambes décalées, le corps avance sans à-coups.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Créateur</th><td>Theo Jansen, artiste néerlandais</td></tr>
+<tr><th scope="row">Depuis</th><td>1990</td></tr>
+<tr><th scope="row">Méthode</th><td>longueurs trouvées par algorithme évolutif, ordinateur allumé des semaines</td></tr>
+<tr><th scope="row">Nombres sacrés</th><td>a&nbsp;38, b&nbsp;41,5, c&nbsp;39,3, d&nbsp;40,1, e&nbsp;55,8, f&nbsp;39,4, g&nbsp;36,7, h&nbsp;65,7, i&nbsp;49, j&nbsp;50, k&nbsp;61,9, l&nbsp;7,8, m&nbsp;15</td></tr>
+<tr><th scope="row">Pied au sol</th><td>près de la moitié du tour de manivelle</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Sculptures cinétiques Strandbeest</li><li>Robots marcheurs</li><li>Kits et jouets pédagogiques</li></ul></section>
+<p class="fact"><b>À savoir.</b> Les Strandbeests sont faits de tubes électriques en PVC jaune et marchent sur les plages néerlandaises, poussés par le vent. Active les lettres des barres pour retrouver les nombres sacrés sur le dessin.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-roue-libre" data-key="roue-libre" role="tabpanel" aria-labelledby="t-roue-libre">
+<h2>Roue libre à galets</h2>
+<p class="lede">Elle entraîne dans un sens et laisse filer dans l’autre. Des galets se coincent entre une rampe et une bague quand on pousse, puis se dégagent dès que la sortie va plus vite que l’entrée.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation d’une roue libre à galets : en pédalant les galets se coincent et entraînent la roue, en roue libre ils roulent sur place"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw in" aria-hidden="true"></i>Bague intérieure à rampes</td><td>Côté pédalier</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw ball" aria-hidden="true"></i>Galets ×6</td><td>Se coincent ou roulent</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw yel" aria-hidden="true"></i>Ressorts</td><td>Poussent chaque galet vers le coin</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw out" aria-hidden="true"></i>Bague extérieure</td><td>Côté roue</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>Chaque galet loge dans une poche qui se rétrécit&nbsp;: un petit ressort le pousse vers la partie étroite.</li>
+<li>Quand la bague intérieure entraîne, les galets se coincent entre la rampe et la bague extérieure, aux points jaunes&nbsp;: les deux bagues tournent d’un bloc.</li>
+<li>Quand la bague extérieure va plus vite, parce qu’on arrête de pédaler, elle chasse les galets vers la partie large&nbsp;: ils roulent sur place et plus rien n’est transmis.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Principe</th><td>coincement par effet de coin, ou arc-boutement</td></tr>
+<tr><th scope="row">Sens bloqué</th><td>verrouillage instantané, sans jeu</td></tr>
+<tr><th scope="row">Sens libre</th><td>aucun couple transmis, les galets roulent</td></tr>
+<tr><th scope="row">Bruit</th><td>silencieuse, contrairement à une roue libre à cliquets</td></tr>
+<tr><th scope="row">Variante</th><td>roue libre à cames, ou sprags, à la place des galets</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Démarreurs de moteurs</li><li>Hélicoptères</li><li>Boîtes automatiques</li><li>Convoyeurs, pour empêcher le retour</li><li>Vélos électriques</li></ul></section>
+<p class="fact"><b>À savoir.</b> Sur un hélicoptère, une roue libre relie le moteur au rotor. Si le moteur s’arrête, le rotor continue de tourner plus vite que lui et l’appareil peut descendre en autorotation.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-regulateur" data-key="regulateur" role="tabpanel" aria-labelledby="t-regulateur">
+<h2>Régulateur à boules</h2>
+<p class="lede">Plus la machine tourne vite, plus les boules s’écartent, et plus elles referment l’arrivée de vapeur. Une boucle de rétroaction purement mécanique, deux siècles avant l’électronique.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Animation d’un régulateur à boules de Watt qui ouvre ou ferme la vanne de vapeur selon la vitesse de la machine"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw in" aria-hidden="true"></i>Volant de la machine</td><td>Entraîne l’axe par une courroie</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw st" aria-hidden="true"></i>Axe du régulateur</td><td>Tourne avec la machine</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw brass" aria-hidden="true"></i>Boules et bras</td><td>S’écartent avec la vitesse</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw brass" aria-hidden="true"></i>Manchon coulissant</td><td>Monte quand les boules s’écartent</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw st" aria-hidden="true"></i>Levier</td><td>Renvoie le mouvement vers la vanne</td></tr>
+<tr data-n="6"><td>6</td><td><i class="sw out" aria-hidden="true"></i>Vanne papillon</td><td>Dose la vapeur</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>La machine entraîne l’axe du régulateur par une courroie&nbsp;: il tourne à une vitesse proportionnelle à la sienne.</li>
+<li>La force centrifuge écarte les boules. En montant, elles soulèvent le manchon, qui fait pivoter le levier.</li>
+<li>Le levier referme la vanne de vapeur quand la machine s’emballe, et l’ouvre quand elle ralentit. Change la charge pour voir la boucle se rééquilibrer, après quelques oscillations.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Origine</th><td>moulins à vent, au XVIIᵉ siècle, attribué à Christiaan Huygens</td></tr>
+<tr><th scope="row">Machine à vapeur</th><td>James Watt, 1788</td></tr>
+<tr><th scope="row">Théorie</th><td>James Clerk Maxwell, «&nbsp;On Governors&nbsp;», 1868</td></tr>
+<tr><th scope="row">Type</th><td>proportionnel&nbsp;: la vitesse baisse un peu quand la charge augmente</td></tr>
+<tr><th scope="row">Défaut</th><td>le pompage, des oscillations que les ingénieurs du XIXᵉ appelaient «&nbsp;hunting&nbsp;»</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Machines à vapeur</li><li>Moteurs fixes et groupes électrogènes</li><li>Turbines</li><li>Certaines horloges à sonnerie</li></ul></section>
+<p class="fact"><b>À savoir.</b> Le régulateur de Watt est le premier grand exemple de rétroaction automatique. En 1868, Maxwell en fait la théorie dans «&nbsp;On Governors&nbsp;», un article fondateur de l’automatique, la science qui pilote aujourd’hui drones et régulateurs de vitesse.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+<article class="mech" id="m-serrure" data-key="serrure" role="tabpanel" aria-labelledby="t-serrure">
+<h2>Serrure à goupilles</h2>
+<p class="lede">Cinq petites piles de goupilles bloquent le barillet. Seule la bonne clé les soulève exactement jusqu’à la frontière entre barillet et corps&nbsp;: la ligne de cisaillement.</p>
+<div class="figc">
+<div class="stage"><canvas role="img" aria-label="Coupe animée d’une serrure à goupilles : la clé entre, aligne les goupilles et le barillet tourne"></canvas></div>
+<p class="hud"></p>
+<div class="ctrls"></div>
+<table class="nomen"><caption>Nomenclature</caption><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Rôle</th></tr></thead><tbody>
+<tr data-n="1"><td>1</td><td><i class="sw fix" aria-hidden="true"></i>Corps, ou stator</td><td>Fixe</td></tr>
+<tr data-n="2"><td>2</td><td><i class="sw out" aria-hidden="true"></i>Barillet, ou rotor</td><td>Tourne si tout est aligné</td></tr>
+<tr data-n="3"><td>3</td><td><i class="sw brass" aria-hidden="true"></i>Goupilles de clé</td><td>Longueurs toutes différentes</td></tr>
+<tr data-n="4"><td>4</td><td><i class="sw st" aria-hidden="true"></i>Goupilles motrices</td><td>Bloquent la ligne de cisaillement</td></tr>
+<tr data-n="5"><td>5</td><td><i class="sw yel" aria-hidden="true"></i>Ressorts</td><td>Repoussent les goupilles</td></tr>
+<tr data-n="6"><td>6</td><td><i class="sw in" aria-hidden="true"></i>Clé</td><td>Soulève chaque pile à sa hauteur</td></tr>
+</tbody></table>
+</div>
+<div class="txt">
+<section><h3>Comment ça marche</h3><ol class="steps">
+<li>Sans clé, les ressorts poussent chaque pile vers le bas&nbsp;: les goupilles motrices chevauchent la ligne de cisaillement et bloquent le barillet.</li>
+<li>En entrant, la clé soulève les goupilles. Les creux de sa denture sont taillés pour que chaque pile s’arrête pile sur la ligne.</li>
+<li>Toutes alignées, la ligne est libre&nbsp;: le barillet tourne et entraîne le pêne, visible dans la vue de face. Avec une mauvaise clé, une seule goupille mal placée suffit à tout bloquer.</li>
+</ol></section>
+<table class="cart"><caption>Fiche technique</caption><tbody>
+<tr><th scope="row">Ancêtre</th><td>serrures en bois à chevilles de l’Égypte ancienne</td></tr>
+<tr><th scope="row">Version moderne</th><td>Linus Yale Sr., 1848</td></tr>
+<tr><th scope="row">Clé plate dentelée</th><td>Linus Yale Jr., brevetée en 1861</td></tr>
+<tr><th scope="row">Ici</th><td>5 goupilles, 6 hauteurs possibles chacune</td></tr>
+<tr><th scope="row">Combinaisons</th><td>6⁵ = 7&nbsp;776</td></tr>
+</tbody></table>
+<section><h3>On le trouve dans</h3><ul class="uses"><li>Portes d’entrée</li><li>Cadenas</li><li>Boîtes aux lettres</li><li>Casiers et meubles</li></ul></section>
+<p class="fact"><b>À savoir.</b> Le principe vient des serrures égyptiennes en bois, où des chevilles tombaient dans le verrou. Les Yale l’ont miniaturisé dans un cylindre, avec une clé plate assez petite pour tenir dans une poche.</p>
+<nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
+</div>
+</article>
+
+</main>
+
+<style>
+.foot{border-top:1.5px solid var(--ink);padding:22px max(5vw,16px) 34px;font-size:15px;color:var(--mut)}
+.foot .in{max-width:1240px;margin:0 auto;display:grid;gap:8px}
+.foot p{margin:0}
+.foot a{color:var(--ink);text-underline-offset:3px}
+</style>
+<footer class="foot"><div class="in">
+<p><b>Sources&nbsp;:</b> <a href="https://en.wikipedia.org/wiki/Ball_screw">Ball screw</a>, <a href="https://en.wikipedia.org/wiki/Geneva_drive">Geneva drive</a>, <a href="https://www.audi.com/en/media-releases/sporty-beautiful-and-innovative-the-nsuwankel-spider-15608">Audi Tradition, NSU Wankel Spider</a>, <a href="https://mathworld.wolfram.com/JansenLinkage.html">MathWorld, Jansen linkage</a>, <a href="https://en.wikipedia.org/wiki/Alfred_H._Rzeppa">Alfred H. Rzeppa</a>, <a href="https://en.wikipedia.org/wiki/Variomatic">Variomatic</a>, <a href="https://en.wikipedia.org/wiki/Sprag_clutch">Sprag clutch</a>, <a href="https://en.wikipedia.org/wiki/Anchor_escapement">Anchor escapement</a>, <a href="https://en.wikipedia.org/wiki/Centrifugal_governor">Centrifugal governor</a>, <a href="https://en.wikisource.org/wiki/Page:On_Governors.pdf/1">Maxwell, On Governors</a>, <a href="https://en.wikipedia.org/wiki/Pin_tumbler_lock">Pin tumbler lock</a>.</p>
+<p>Animations schématiques&nbsp;: proportions choisies pour la lisibilité. Touche un numéro sur le dessin ou une ligne de la nomenclature pour repérer la pièce.</p>
+</div></footer>
+
+<script>
+{
+'use strict';
+const TAU=Math.PI*2,PA=20*Math.PI/180,D2R=Math.PI/180,NB=' ';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const inv=a=>Math.tan(a)-a;
+const nf=(x,d=1)=>{const v=Math.abs(x)<Math.pow(10,-d)/2?0:x;return v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−')};
+const pct=x=>Math.round(x*100);
+
+/* ---------- palette read from CSS so canvases follow the theme ---------- */
+const P={};
+const PN={ink:'ink',mut:'mut',paper:'paper',grid:'grid',bg:'bg',yel:'yel',in:'c-in',out:'c-out',fix:'c-fix',st:'c-st',st2:'c-st2',std:'c-std',edge:'c-edge',brass:'c-brass',rub:'c-rub'};
+function parseCol(s){let m=s.match(/color\(srgb\s+([^)]+)\)/);if(m){const v=m[1].split(/[\s/]+/).filter(Boolean).map(Number);return[v[0]*255,v[1]*255,v[2]*255,isNaN(v[3])?1:v[3]]}m=s.match(/rgba?\(([^)]+)\)/);if(m){const v=m[1].split(/[\s,/]+/).filter(Boolean).map(Number);return[v[0],v[1],v[2],isNaN(v[3])?1:v[3]]}return[128,128,128,1]}
+const col=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${((c[3]??1)*a).toFixed(3)})`;
+const mixc=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t),a[3]??1];
+const lite=(c,t)=>mixc(c,[255,255,255],t),dark=(c,t)=>mixc(c,[0,0,0],t);
+const CACHE=new Map();
+const cached=(k,f)=>{let v=CACHE.get(k);if(v===undefined){v=f();CACHE.set(k,v)}return v};
+const stages=new Map();
+function readPalette(){const el=document.createElement('span');el.style.display='none';document.body.appendChild(el);for(const[k,n]of Object.entries(PN)){el.style.color='var(--'+n+')';P[k]=parseCol(getComputedStyle(el).color)}el.remove();P.dark=(P.paper[0]+P.paper[1]+P.paper[2])/3<128;CACHE.clear();for(const s of stages.values())s.mark()}
+
+/* ---------- drawing helpers ---------- */
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function hatch(g,key='fix'){const dp=g.k*g.dpr;return cached('h'+key+(P.dark?1:0)+'|'+dp.toFixed(3),()=>{const T=Math.max(6,Math.round(7*g.dpr)),cv=document.createElement('canvas');cv.width=cv.height=T;const x=cv.getContext('2d'),b=P[key];x.fillStyle=col(lite(b,P.dark?0.12:0.55));x.fillRect(0,0,T,T);x.strokeStyle=col(dark(b,P.dark?0.2:0.22));x.lineWidth=Math.max(1,0.9*g.dpr);x.beginPath();for(const o of[-T,0,T]){x.moveTo(o,T);x.lineTo(o+T,0)}x.stroke();const p=g.ctx.createPattern(cv,'repeat');if(p&&p.setTransform)p.setTransform(new DOMMatrix([1/dp,0,0,1/dp,0,0]));return p})}
+function lit(c,R,base,ang=0,a=1){const ca=Math.cos(-ang),sa=Math.sin(-ang),k=R*0.8,x0=-k*ca+k*sa,y0=-k*sa-k*ca,gr=c.createLinearGradient(x0,y0,-x0,-y0);gr.addColorStop(0,col(lite(base,0.45),a));gr.addColorStop(0.5,col(base,a));gr.addColorStop(1,col(dark(base,0.3),a));return gr}
+function wgrad(c,x,y,R,base,a=1){const gr=c.createLinearGradient(x-R*.8,y-R*.8,x+R*.8,y+R*.8);gr.addColorStop(0,col(lite(base,0.45),a));gr.addColorStop(0.5,col(base,a));gr.addColorStop(1,col(dark(base,0.3),a));return gr}
+function part(g,path,x,y,ang,fill,R,alpha=1){const c=g.ctx;c.save();c.translate(x,y);c.rotate(ang);c.globalAlpha=alpha;c.fillStyle=fill==='hatch'?hatch(g):Array.isArray(fill)?lit(c,R,fill,ang):fill;c.fill(path,'evenodd');c.lineWidth=1.1*g.px;c.strokeStyle=col(P.edge,0.9);c.stroke(path);c.restore()}
+function holes(p,list){for(const[x,y,r]of list){p.moveTo(x+r,y);p.arc(x,y,r,0,TAU);p.closePath()}return p}
+const ring=(n,R,r,a0=0)=>Array.from({length:n},(_,i)=>[R*Math.cos(a0+i*TAU/n),R*Math.sin(a0+i*TAU/n),r]);
+function ballSprite(rd,c){return cached('b'+rd+'|'+c.map(v=>v|0).join(','),()=>{const s=rd*2+2,cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d'),o=rd+1,gr=x.createRadialGradient(o-rd*.38,o-rd*.42,rd*.06,o,o,rd);gr.addColorStop(0,'#fff');gr.addColorStop(.22,col(lite(c,.6)));gr.addColorStop(.62,col(c));gr.addColorStop(1,col(dark(c,.55)));x.fillStyle=gr;x.beginPath();x.arc(o,o,rd,0,TAU);x.fill();x.lineWidth=Math.max(1,rd*.07);x.strokeStyle=col(dark(c,.65),.9);x.stroke();return cv})}
+function ball(g,x,y,r,c,a=1){const dp=g.k*g.dpr,rd=Math.max(2,Math.round(r*dp)),sp=ballSprite(rd,c),s=sp.width/dp;g.ctx.globalAlpha=a;g.ctx.drawImage(sp,x-s/2,y-s/2,s,s);g.ctx.globalAlpha=1}
+function txt(g,s,x,y,o={}){const c=g.ctx,sz=(o.size||13)*g.px;c.font=`${o.w||600} ${sz}px Barlow, system-ui, sans-serif`;c.textAlign=o.al||'center';c.textBaseline=o.bl||'middle';c.lineJoin='round';c.lineWidth=4*g.px;c.strokeStyle=col(P.paper,.95);c.strokeText(s,x,y);c.fillStyle=col(o.c||P.ink);c.fillText(s,x,y)}
+function axis(g,x0,y0,x1,y1){const c=g.ctx;c.save();c.setLineDash([14*g.px,4*g.px,3*g.px,4*g.px]);c.lineWidth=g.px;c.strokeStyle=col(P.ink,.5);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.restore()}
+function dot(g,x,y,r=4.5){const c=g.ctx;c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=col(P.paper);c.fill();c.lineWidth=1.2*g.px;c.strokeStyle=col(P.edge);c.stroke()}
+
+/* involute spur gear, tooth 0 centred on angle 0 */
+function extGearPath(z,m,o={}){const r=m*z/2,rb=r*Math.cos(PA),ra=r+m*(o.add??1),rf=r-m*(o.ded??1.25),bp=Math.PI/(2*z),ip=inv(PA),pmin=bp*.12,psi=rho=>rho<=rb?bp+ip:Math.max(pmin,bp+ip-inv(Math.acos(rb/rho))),r0=Math.max(rb,rf),N=5,p=new Path2D(),pt=(rho,a)=>[rho*Math.cos(a),rho*Math.sin(a)];
+for(let k=0;k<z;k++){const c=k*TAU/z,p0=psi(r0),q=pt(rf,c-p0);k?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]);for(let i=0;i<=N;i++){const rho=r0+(ra-r0)*i/N;p.lineTo(...pt(rho,c-psi(rho)))}p.arc(0,0,ra,c-psi(ra),c+psi(ra));for(let i=N;i>=0;i--){const rho=r0+(ra-r0)*i/N;p.lineTo(...pt(rho,c+psi(rho)))}p.lineTo(...pt(rf,c+p0));p.arc(0,0,rf,c+p0,c+TAU/z-p0)}p.closePath();return p}
+/* internal gear: teeth centred on k*2π/z, optional outer rim radius Ro */
+function ringGearPath(z,m,Ro){const r=m*z/2,rb=r*Math.cos(PA),rt=r-m,rr=r+1.25*m,bp=Math.PI/(2*z),ip=inv(PA),pmin=bp*.12,psi=rho=>rho<=rb?bp+ip:Math.max(pmin,bp+ip-inv(Math.acos(rb/rho))),N=5,p=new Path2D(),pt=(rho,a)=>[rho*Math.cos(a),rho*Math.sin(a)];
+if(Ro){p.moveTo(Ro,0);p.arc(0,0,Ro,0,TAU);p.closePath()}
+for(let k=0;k<z;k++){const s=(k+.5)*TAU/z,q=pt(rt,s-psi(rt));k?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]);for(let i=1;i<=N;i++){const rho=rt+(rr-rt)*i/N;p.lineTo(...pt(rho,s-psi(rho)))}p.arc(0,0,rr,s-psi(rr),s+psi(rr));for(let i=N;i>=0;i--){const rho=rt+(rr-rt)*i/N;p.lineTo(...pt(rho,s+psi(rho)))}p.arc(0,0,rt,s+psi(rt),s+TAU/z-psi(rt))}p.closePath();return p}
+
+const MECH={};
+
+/* ===== Vis à billes ===== */
+MECH['vis-a-billes']=(()=>{
+const cy=222,R=40,rb=9.5,p=38,nT=3,x0=124,x1=800,Rn=64,Ln=nT*p+28,Rf=Rn+18,Xc0=462,rn=rb*.95;
+const Lt=Math.hypot(TAU*R,p),Sh=nT*Lt,yt=cy-Rn-30,rc=16,leg=(cy-R)-(yt+rc),L3=nT*p-2*rc,qa=Math.PI*rc/2,St=2*leg+2*qa+L3,Stot=Sh+St;
+const NBL=Math.floor(Stot/(2*rb+.8)),spc=Stot/NBL,OMA=TAU*4,TCY=8;
+function prof(t){const u=((t/TCY)%1+1)%1,h=u<.5;let x=h?u/.5:(u-.5)/.5;x=clamp((x-.07)/.86,0,1);const a=.22,v=1/(1-a),s=x<a?.5*v*x*x/a:x<1-a?.5*v*a+v*(x-a):1-.5*v*(1-x)*(1-x)/a;return h?2*s-1:1-2*s}
+function tubePt(d,Xs,Xe){if(d<leg)return[Xe,cy-R-d];d-=leg;if(d<qa){const f=d/rc;return[Xe-rc+rc*Math.cos(f),yt+rc-rc*Math.sin(f)]}d-=qa;if(d<L3)return[Xe-rc-d,yt];d-=L3;if(d<qa){const f=d/rc;return[Xs+rc-rc*Math.sin(f),yt+rc-rc*Math.cos(f)]}d-=qa;return[Xs,yt+rc+Math.min(d,leg)]}
+return{vw:820,vh:420,
+init(S){S.om=OMA*prof(S.t)},
+step(S){S.om=OMA*prof(S.t)},
+draw(g,S){const c=g.ctx,px=g.px,om=S.om,Xn=Xc0-p*om/TAU,nL=Xn-Ln/2,nR=Xn+Ln/2,Xs=nL+14,Xe=Xs+nT*p;
+c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);
+c.fillStyle=hatch(g);c.fillRect(8,cy+80,806,16);c.strokeRect(8,cy+80,806,16);
+for(const bx of[130,772]){rrect(c,bx,cy-34,24,114,3);c.fillStyle=hatch(g);c.fill();c.stroke()}
+const s0=om/(2*TAU)*Lt,back=[],front=[],tube=[];
+for(let i=0;i<NBL;i++){const s=((s0+i*spc)%Stot+Stot)%Stot;if(s<Sh){const ph=TAU*s/Lt,X=Xs+p*ph/TAU,Y=cy-R*Math.cos(ph),Z=R*Math.sin(ph);(Z<0?back:front).push([X,Y,Z,i])}else{const q=tubePt(s-Sh,Xs,Xe);tube.push([q[0],q[1],0,i])}}
+back.sort((a,b)=>a[2]-b[2]);front.sort((a,b)=>a[2]-b[2]);
+const bc=i=>i===0?P.yel:P.st2;
+for(const b of back)ball(g,b[0],b[1],rb,bc(b[3]),.95);
+const kmin=Math.floor((x0-Xs)/p)-1,kmax=Math.ceil((x1-Xs)/p)+1,body=new Path2D();body.moveTo(x0,cy-R);
+for(let k=kmin;k<=kmax;k++){const X=Xs+k*p;if(X-rn<x0+1||X+rn>x1-1)continue;body.lineTo(X-rn,cy-R);body.arc(X,cy-R,rn,Math.PI,0,true)}
+body.lineTo(x1,cy-R);body.lineTo(x1,cy+R);
+for(let k=kmax;k>=kmin;k--){const X=Xs+k*p+p/2;if(X-rn<x0+1||X+rn>x1-1)continue;body.lineTo(X+rn,cy+R);body.arc(X,cy+R,rn,0,-Math.PI,true)}
+body.lineTo(x0,cy+R);body.closePath();
+const gr=c.createLinearGradient(0,cy-R,0,cy+R);gr.addColorStop(0,col(lite(P.st,.35)));gr.addColorStop(.28,col(lite(P.st,.7)));gr.addColorStop(.6,col(P.st));gr.addColorStop(1,col(dark(P.st,.45)));c.fillStyle=gr;c.fill(body);
+c.save();c.clip(body);
+for(let k=kmin;k<=kmax;k++){const Xt=Xs+k*p;c.beginPath();for(let j=0;j<=18;j++){const f=Math.PI*j/18;c.lineTo(Xt+p*f/TAU-rn,cy-R*Math.cos(f))}for(let j=18;j>=0;j--){const f=Math.PI*j/18;c.lineTo(Xt+p*f/TAU+rn,cy-R*Math.cos(f))}c.closePath();c.fillStyle=col(dark(P.st,.55),.42);c.fill();
+c.beginPath();for(let j=0;j<=18;j++){const f=Math.PI*j/18;c.lineTo(Xt+p*f/TAU+rn,cy-R*Math.cos(f))}c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.3*px;c.stroke()}
+c.restore();c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.stroke(body);
+let fb=null,bd=1e9;for(const b of front){if(b[2]>R*.5){const d=Math.abs(b[0]-(Xn-24))+Math.abs(b[1]-cy);if(d<bd){bd=d;fb=b}}}S._fb=fb?[fb[0],fb[1]]:null;
+for(const b of front)ball(g,b[0],b[1],rb,bc(b[3]));
+const ng=c.createLinearGradient(0,cy-Rf,0,cy+Rf);ng.addColorStop(0,col(lite(P.out,.5),.62));ng.addColorStop(.5,col(P.out,.34));ng.addColorStop(1,col(dark(P.out,.35),.62));
+rrect(c,nL,cy-Rn,Ln,2*Rn,6);c.fillStyle=ng;c.fill();c.strokeStyle=col(dark(P.out,.3));c.lineWidth=1.4*px;c.stroke();
+rrect(c,nL-16,cy-Rf,16,2*Rf,3);c.fillStyle=ng;c.fill();c.stroke();
+for(const yy of[cy-Rf+10,cy+Rf-10]){c.beginPath();c.ellipse(nL-8,yy,3,5,0,0,TAU);c.fillStyle=col(P.paper);c.fill();c.stroke()}
+c.beginPath();c.moveTo(nL+6,cy-Rn+5);c.lineTo(nR-6,cy-Rn+5);c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2*px;c.stroke();
+const tp=new Path2D(),y0=cy-R-rb*.6;tp.moveTo(Xe,y0);tp.lineTo(Xe,yt+rc);tp.arc(Xe-rc,yt+rc,rc,0,-Math.PI/2,true);tp.lineTo(Xs+rc,yt);tp.arc(Xs+rc,yt+rc,rc,-Math.PI/2,-Math.PI,true);tp.lineTo(Xs,y0);
+c.lineCap='round';c.strokeStyle=col(dark(P.out,.3),.95);c.lineWidth=2*rb+8;c.stroke(tp);c.strokeStyle=col(P.paper,.9);c.lineWidth=2*rb+3.5;c.stroke(tp);c.lineCap='butt';
+for(const b of tube)ball(g,b[0],b[1],rb,bc(b[3]));
+rrect(c,14,cy-52,86,104,8);const mg=c.createLinearGradient(0,cy-52,0,cy+52);mg.addColorStop(0,col(lite(P.in,.35)));mg.addColorStop(.5,col(P.in));mg.addColorStop(1,col(dark(P.in,.35)));c.fillStyle=mg;c.fill();c.strokeStyle=col(P.edge,.9);c.lineWidth=1.1*px;c.stroke();
+c.beginPath();for(let x=22;x<=92;x+=7){c.moveTo(x,cy-44);c.lineTo(x,cy-27);c.moveTo(x,cy+27);c.lineTo(x,cy+44)}c.strokeStyle=col(dark(P.in,.45),.5);c.lineWidth=1.5;c.stroke();
+c.beginPath();c.arc(57,cy,19,0,TAU);c.fillStyle=col(P.paper);c.fill();c.strokeStyle=col(P.edge);c.lineWidth=1.1*px;c.stroke();
+c.fillStyle=col(P.ink);c.font='700 21px Barlow, system-ui, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('M',57,cy+1);
+const kg=c.createLinearGradient(0,cy-22,0,cy+22);kg.addColorStop(0,col(lite(P.std,.5)));kg.addColorStop(.4,col(lite(P.std,.2)));kg.addColorStop(1,col(dark(P.std,.4)));c.fillStyle=kg;c.fillRect(100,cy-22,24,44);c.strokeRect(100,cy-22,24,44);
+c.beginPath();for(let j=0;j<6;j++){const f=om+j*Math.PI/3;if(Math.sin(f)>.05){const y=cy-22*Math.cos(f);c.moveTo(101,y);c.lineTo(123,y)}}c.strokeStyle=col(P.paper,.75);c.lineWidth=1.6*px;c.stroke();
+axis(g,92,cy,814,cy)},
+hud(S){const t=(S.om+OMA)/TAU;return[`Vis : ${nf(t,1)} tr`,`Écrou : ${nf(t*5,1)} mm`,`Pas : 5${NB}mm par tour`]},
+balloons(S){const Xn=Xc0-p*S.om/TAU,fb=S._fb||[Xn,cy];return[{n:1,x:57,y:100,ax:57,ay:cy-52},{n:2,x:742,y:342,ax:742,ay:cy+R-6},{n:3,x:Xn+96,y:384,ax:Xn+44,ay:cy+Rn-5},{n:4,x:Xn-96,y:384,ax:fb[0],ay:fb[1]},{n:5,x:Xn-4,y:62,ax:Xn-4,ay:yt-rb-4},{n:6,x:60,y:384,ax:142,ay:cy+46}]}};
+})();
+
+/* ===== Joint homocinétique ===== */
+MECH['joint-homocinetique']=(()=>{
+const ox=430,oy=172,Rb=116,Ri=88,Rin=58,Rbl=72,rbl=15,gx0=86,gx1=726,gy0=372,gy1=496,vmin=.72,vmax=1.34;
+const syncTb=S=>{S.tb=Math.asin(clamp((S.b-20)/17,-1,1))/.6};
+return{vw:760,vh:524,state:{b:30,auto:true},
+controls:[{type:'range',key:'b',label:'Angle',min:0,max:40,step:1,fmt:v=>`${Math.round(v)}°`},{type:'check',key:'auto',label:'Braquage automatique'}],
+on(S,key,st){if(key==='b'&&S.auto){S.auto=false;st.setCtl('auto',false)}if(key==='auto'&&S.auto)syncTb(S)},
+sync(S,st){if(S.auto)st.setCtl('b',Math.round(S.b))},
+init(S){S.th=0;syncTb(S)},
+step(S,dt){S.th+=2.2*dt;if(S.auto){S.tb+=dt;S.b=20+17*Math.sin(S.tb*.6)}},
+draw(g,S){const c=g.ctx,px=g.px,b=S.b*D2R,th=S.th,cb=Math.cos(b),sb=Math.sin(b),toW=(x,y)=>[ox+x*cb-y*sb,oy+x*sb+y*cb];
+axis(g,ox-150,oy,754,oy);axis(g,ox,oy,ox-360*cb,oy-360*sb);
+c.save();c.translate(ox,oy);c.rotate(b);const sg=c.createLinearGradient(0,-21,0,21);sg.addColorStop(0,col(lite(P.in,.4)));sg.addColorStop(.5,col(P.in));sg.addColorStop(1,col(dark(P.in,.35)));c.fillStyle=sg;c.fillRect(-352,-21,314,42);c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.strokeRect(-352,-21,314,42);
+c.beginPath();for(let j=0;j<4;j++){const a=th+j*Math.PI/2;if(Math.cos(a)>.08){const y=21*Math.sin(a);c.moveTo(-342,y);c.lineTo(-64,y)}}c.strokeStyle=col(dark(P.in,.5),.75);c.lineWidth=2*px;c.stroke();c.restore();
+const lipT=[ox+Rb*Math.cos(-2.36),oy+Rb*Math.sin(-2.36)],lipB=[ox+Rb*Math.cos(2.36),oy+Rb*Math.sin(2.36)],colT=toW(-178,-25),colB=toW(-178,25);
+for(const[p0,p1,s2]of[[lipT,colT,-1],[lipB,colB,1]]){const dx=p1[0]-p0[0],dy=p1[1]-p0[1],L=Math.hypot(dx,dy),nx=s2*dy/L,ny=-s2*dx/L;c.beginPath();for(let i=0;i<=8;i++){const t=i/8,amp=(i%2&&i<8)?10:0;c.lineTo(p0[0]+dx*t+nx*amp,p0[1]+dy*t+ny*amp)}c.lineJoin='round';c.strokeStyle=col(P.rub);c.lineWidth=6;c.stroke()}
+S._boot=[(lipB[0]+colB[0])/2,(lipB[1]+colB[1])/2];
+c.save();c.translate(ox,oy);c.rotate(b);c.beginPath();c.arc(0,0,Rin,0,TAU);c.fillStyle=hatch(g,'in');c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.beginPath();c.arc(0,0,21,0,TAU);c.fillStyle=col(P.in);c.fill();c.stroke();c.restore();
+const e1x=-Math.sin(b/2),e1y=Math.cos(b/2),bl=[];for(let i=0;i<6;i++){const a=th+i*Math.PI/3,cs=Math.cos(a);bl.push([ox+Rbl*cs*e1x,oy+Rbl*cs*e1y,Math.sin(a)])}bl.sort((p,q)=>p[2]-q[2]);
+for(const q of bl)if(q[2]<0)ball(g,q[0],q[1],rbl*(.86+.14*q[2]),P.st2,.9);
+c.save();c.translate(ox,oy);c.rotate(b/2);for(const[a0,a1]of[[-Math.PI/2+.25,Math.PI/2-.25],[Math.PI/2+.25,1.5*Math.PI-.25]]){c.beginPath();c.arc(0,0,80,a0,a1);c.arc(0,0,64,a1,a0,true);c.closePath();c.fillStyle=hatch(g,'st');c.fill();c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.stroke()}c.restore();
+const sg2=c.createLinearGradient(0,oy-30,0,oy+30);sg2.addColorStop(0,col(lite(P.out,.4)));sg2.addColorStop(.5,col(P.out));sg2.addColorStop(1,col(dark(P.out,.35)));c.fillStyle=sg2;c.fillRect(ox+96,oy-30,656-ox,60);c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.strokeRect(ox+96,oy-30,656-ox,60);
+c.beginPath();for(let j=0;j<4;j++){const a=th+j*Math.PI/2;if(Math.cos(a)>.08){const y=oy+30*Math.sin(a);c.moveTo(ox+Rb+4,y);c.lineTo(742,y)}}for(let x=700;x<748;x+=5){c.moveTo(x,oy-30);c.lineTo(x,oy-22);c.moveTo(x,oy+22);c.lineTo(x,oy+30)}c.strokeStyle=col(dark(P.out,.45),.8);c.lineWidth=2*px;c.stroke();
+const bw=new Path2D();bw.arc(ox,oy,Rb,-2.36,2.36);bw.arc(ox,oy,Ri,2.36,-2.36,true);bw.closePath();c.fillStyle=hatch(g,'out');c.fill(bw);c.lineWidth=1.3*px;c.strokeStyle=col(P.edge,.9);c.stroke(bw);
+let fr=null;for(const q of bl)if(q[2]>=0){ball(g,q[0],q[1],rbl*(.86+.14*q[2]),P.st2);fr=q}S._fb=fr;
+c.save();c.setLineDash([6*px,5*px]);c.lineWidth=1.5*px;c.strokeStyle=col(P.ink,.8);c.beginPath();c.moveTo(ox-110*e1x,oy-110*e1y);c.lineTo(ox+110*e1x,oy+110*e1y);c.stroke();c.restore();
+txt(g,'plan bissecteur',ox-128*e1x,oy-128*e1y,{size:12.5,w:600});
+c.beginPath();c.arc(ox,oy,246,Math.PI,Math.PI+b);c.lineWidth=1.2*px;c.strokeStyle=col(P.ink,.6);c.stroke();
+if(S.b>3)txt(g,`${Math.round(S.b)}°`,ox+246*Math.cos(Math.PI+b/2)-26*px,oy+246*Math.sin(Math.PI+b/2),{al:'right',size:13,w:700});
+const Y=v=>gy1-(v-vmin)/(vmax-vmin)*(gy1-gy0),X=t=>gx0+t/TAU*(gx1-gx0);
+{const ly=gy0-20;let lx=gx0;for(const[t,cc]of[['Cardan simple',P.in],['Homocinétique',P.out]]){c.beginPath();c.moveTo(lx,ly);c.lineTo(lx+22*px,ly);c.strokeStyle=col(cc);c.lineWidth=3*px;c.stroke();txt(g,t,lx+28*px,ly,{al:'left',size:12.5,w:700,c:cc});c.font=`700 ${12.5*px}px Barlow, system-ui, sans-serif`;lx+=28*px+c.measureText(t).width+22*px}}
+c.lineWidth=px;c.strokeStyle=col(P.ink,.22);for(const v of[.8,1,1.2]){c.beginPath();c.moveTo(gx0,Y(v));c.lineTo(gx1,Y(v));c.stroke();txt(g,`${Math.round(v*100)}${NB}%`,gx0-8,Y(v),{al:'right',size:12,w:500,c:P.mut})}
+c.beginPath();c.moveTo(gx0,gy1);c.lineTo(gx1,gy1);c.strokeStyle=col(P.ink,.6);c.stroke();
+for(let q=0;q<=4;q++)txt(g,`${q*90}°`,X(q*TAU/4),gy1+13,{size:12,w:500,c:P.mut});
+const s2b=sb*sb,f=t=>cb/(1-s2b*Math.cos(t)**2);
+c.beginPath();for(let i=0;i<=120;i++){const t=i/120*TAU;i?c.lineTo(X(t),Y(f(t))):c.moveTo(X(t),Y(f(t)))}c.strokeStyle=col(P.in);c.lineWidth=2.4*px;c.stroke();
+c.beginPath();c.moveTo(gx0,Y(1));c.lineTo(gx1,Y(1));c.strokeStyle=col(P.out);c.lineWidth=2.8*px;c.stroke();
+const tc=((th%TAU)+TAU)%TAU;for(const[v,cc]of[[f(tc),P.in],[1,P.out]]){c.beginPath();c.arc(X(tc),Y(v),5*px,0,TAU);c.fillStyle=col(cc);c.fill();c.strokeStyle=col(P.paper);c.lineWidth=1.5*px;c.stroke()}
+},
+hud(S){const b=S.b*D2R;return[`Angle : ${Math.round(S.b)}°`,`Cardan simple : ${pct(Math.cos(b))} à ${pct(1/Math.cos(b))}${NB}%`,`Homocinétique : 100${NB}% constant`]},
+balloons(S){const b=S.b*D2R,cb=Math.cos(b),sb=Math.sin(b),toW=(x,y)=>[ox+x*cb-y*sb,oy+x*sb+y*cb],sA=toW(-262,0),nA=toW(-30,30),cg=[ox+72*Math.cos(b/2),oy+72*Math.sin(b/2)],fb=S._fb||[ox,oy+72],bt=S._boot||[300,180];return[{n:1,x:60,y:304,ax:sA[0],ay:sA[1]},{n:6,x:180,y:304,ax:bt[0],ay:bt[1]},{n:2,x:330,y:304,ax:nA[0],ay:nA[1]},{n:3,x:520,y:304,ax:cg[0],ay:cg[1]},{n:4,x:600,y:304,ax:fb[0],ay:fb[1]},{n:5,x:690,y:304,ax:690,ay:oy+18}]}};
+})();
+
+/* ===== Variateur CVT ===== */
+MECH['variateur-cvt']=(()=>{
+const A=[215,212],B=[545,212],C=330,RF=150,R1a=52,R1b=128,W1=3,L0=2*C+TAU*90;
+const blen=(r1,r2)=>{const d=r1-r2;return 2*Math.sqrt(C*C-d*d)+Math.PI*(r1+r2)+2*d*Math.asin(d/C)};
+const r2of=r1=>{let lo=20,hi=175;for(let i=0;i<36;i++){const m=(lo+hi)/2;if(blen(r1,m)>L0)hi=m;else lo=m}return(lo+hi)/2};
+const ratio=u=>{const r1=lerp(R1a,R1b,u);return r2of(r1)/r1};
+const autoU=t=>{const u=t%10;return u<6.5?sstep(u/6.5):u<8?1:u<9.2?1-sstep((u-8)/1.2):0};
+function inset(g,xc,r,movR,cl){const c=g.ctx,px=g.px,yb=484-r*.5,ref=484-90*.5,bx=xc+(movR?1:-1)*.5*(yb-ref),ym=Math.min(478,yb+22),top=409,bot=478,xl=y=>bx-9-(yb+4-y)*.5,xr=y=>bx+9+(yb+4-y)*.5;
+const L=new Path2D();L.moveTo(xc-62,top);L.lineTo(xl(top),top);L.lineTo(xl(ym),ym);L.lineTo(bx-1,ym);L.lineTo(bx-1,bot);L.lineTo(xc-62,bot);L.closePath();
+const Rr=new Path2D();Rr.moveTo(xr(top),top);Rr.lineTo(xc+62,top);Rr.lineTo(xc+62,bot);Rr.lineTo(bx+1,bot);Rr.lineTo(bx+1,ym);Rr.lineTo(xr(ym),ym);Rr.closePath();
+c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.fillStyle=hatch(g,movR?'st':'yel');c.fill(L);c.stroke(L);c.fillStyle=hatch(g,movR?'yel':'st');c.fill(Rr);c.stroke(Rr);
+c.beginPath();c.moveTo(bx-13,yb-4);c.lineTo(bx+13,yb-4);c.lineTo(bx+9,yb+4);c.lineTo(bx-9,yb+4);c.closePath();c.fillStyle=col(P.rub);c.fill();c.stroke();
+c.fillStyle=col(cl);c.fillRect(xc-62,bot,124,10);c.strokeRect(xc-62,bot,124,10);axis(g,xc-76,483,xc+76,483);
+return[movR?xc+40:xc-40,432]}
+return{vw:760,vh:500,state:{auto:true,ut:.3},
+controls:[{type:'check',key:'auto',label:'Accélération automatique'},{type:'range',key:'ut',label:'Rapport',min:0,max:1,step:.01,fmt:v=>`${nf(ratio(v),2)}${NB}:${NB}1`}],
+on(S,key,st){if(key==='ut'&&S.auto){S.auto=false;st.setCtl('auto',false)}if(key==='auto'&&S.auto)S.ta=0},
+sync(S,st){if(S.auto)st.setCtl('ut',S.u.toFixed(2))},
+init(S){S.ta=0;S.u=S.auto?0:S.ut;S.p1=0;S.p2=0;S.bp=0},
+step(S,dt){if(S.auto){S.ta+=dt;S.u=autoU(S.ta)}else S.u+=(S.ut-S.u)*Math.min(1,dt*5);const r1=lerp(R1a,R1b,S.u),r2=r2of(r1),v=W1*r1;S.p1+=W1*dt;S.p2+=v/r2*dt;S.bp+=v*dt},
+draw(g,S){const c=g.ctx,px=g.px,r1=lerp(R1a,R1b,S.u),r2=r2of(r1);
+for(const[P0,rr]of[[A,r1],[B,r2]]){c.beginPath();c.arc(P0[0],P0[1],RF,0,TAU);const gg=c.createRadialGradient(P0[0]-40,P0[1]-50,10,P0[0],P0[1],RF);gg.addColorStop(0,col(lite(P.st,.35)));gg.addColorStop(1,col(dark(P.st,.28)));c.fillStyle=gg;c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.beginPath();c.arc(P0[0],P0[1],rr+11,0,TAU);c.strokeStyle=col(dark(P.st,.45),.5);c.lineWidth=px;c.stroke()}
+const d=r1-r2,al=Math.acos(d/C),Ls=Math.sqrt(C*C-d*d),bp=new Path2D();bp.arc(A[0],A[1],r1,al,TAU-al);bp.arc(B[0],B[1],r2,-al,al);bp.closePath();
+c.lineWidth=15;c.strokeStyle=col(P.rub);c.stroke(bp);
+const tA=[A[0]+r1*Math.cos(al),A[1]-r1*Math.sin(al)],tB=[B[0]+r2*Math.cos(al),B[1]-r2*Math.sin(al)],bB=[B[0]+r2*Math.cos(al),B[1]+r2*Math.sin(al)],bA=[A[0]+r1*Math.cos(al),A[1]+r1*Math.sin(al)],Lb=2*Ls+2*al*r2+(TAU-2*al)*r1;
+const at=s=>{s=((s%Lb)+Lb)%Lb;if(s<Ls){const t=s/Ls;return[lerp(tA[0],tB[0],t),lerp(tA[1],tB[1],t),Math.atan2(tB[1]-tA[1],tB[0]-tA[0])]}s-=Ls;if(s<2*al*r2){const f=-al+s/r2;return[B[0]+r2*Math.cos(f),B[1]+r2*Math.sin(f),f+Math.PI/2]}s-=2*al*r2;if(s<Ls){const t=s/Ls;return[lerp(bB[0],bA[0],t),lerp(bB[1],bA[1],t),Math.atan2(bA[1]-bB[1],bA[0]-bB[0])]}s-=Ls;const f=al+s/r1;return[A[0]+r1*Math.cos(f),A[1]+r1*Math.sin(f),f+Math.PI/2]};
+c.beginPath();for(let s=((S.bp%10)+10)%10;s<Lb;s+=10){const[x,y,a]=at(s),nx=-Math.sin(a),ny=Math.cos(a);c.moveTo(x-nx*6.5,y-ny*6.5);c.lineTo(x+nx*6.5,y+ny*6.5)}c.strokeStyle=col(lite(P.rub,.5));c.lineWidth=2.2;c.stroke();
+for(const[P0,ph,cl]of[[A,S.p1,P.in],[B,S.p2,P.out]]){c.save();c.globalAlpha=.4;c.beginPath();c.arc(P0[0],P0[1],RF,0,TAU);c.fillStyle=col(lite(P.st,.3));c.fill();c.restore();
+c.beginPath();for(let j=0;j<5;j++){const a=ph+j*TAU/5;c.moveTo(P0[0]+30*Math.cos(a),P0[1]+30*Math.sin(a));c.lineTo(P0[0]+(RF-10)*Math.cos(a),P0[1]+(RF-10)*Math.sin(a))}c.lineCap='round';c.strokeStyle=col(dark(P.st,.25),.5);c.lineWidth=7;c.stroke();c.lineCap='butt';
+c.beginPath();c.arc(P0[0],P0[1],RF,0,TAU);c.lineWidth=1.4*px;c.strokeStyle=col(P.edge,.9);c.stroke();
+c.beginPath();c.arc(P0[0],P0[1],24,0,TAU);c.fillStyle=wgrad(c,P0[0],P0[1],24,cl);c.fill();c.lineWidth=1.2*px;c.stroke();c.beginPath();c.moveTo(P0[0],P0[1]);c.lineTo(P0[0]+19*Math.cos(ph),P0[1]+19*Math.sin(ph));c.strokeStyle=col(P.paper);c.lineWidth=3;c.stroke()}
+S._mv=[inset(g,A[0],r1,true,P.in),inset(g,B[0],r2,false,P.out)];
+txt(g,'Coupe, poulie menante',A[0],396,{size:12,w:600,c:P.mut});txt(g,'Coupe, poulie menée',B[0],396,{size:12,w:600,c:P.mut})},
+hud(S){const i=ratio(S.u);return[`Rapport : ${nf(i,2)}${NB}:${NB}1`,`Moteur : 3${' '}000 tr/min`,`Roues : ${Math.round(3000/i).toLocaleString('fr-FR')} tr/min`]},
+balloons(S){const r1=lerp(R1a,R1b,S.u),r2=r2of(r1),al=Math.acos((r1-r2)/C),tA=[A[0]+r1*Math.cos(al),A[1]-r1*Math.sin(al)],tB=[B[0]+r2*Math.cos(al),B[1]-r2*Math.sin(al)],t=(380-tA[0])/(tB[0]-tA[0]),by=lerp(tA[1],tB[1],t),mv=S._mv||[[255,432]];return[{n:1,x:40,y:42,ax:A[0]-106,ay:A[1]-106},{n:2,x:380,y:28,ax:380,ay:by},{n:3,x:720,y:42,ax:B[0]+106,ay:B[1]-106},{n:4,x:380,y:446,ax:mv[0][0],ay:mv[0][1]}]}};
+})();
+
+/* ===== Roue libre à galets ===== */
+MECH['roue-libre']=(()=>{
+const cx=360,cy=262,N=6,Ro=176,Rout=214,r=21,land=Ro-3,rd=118,half=26*D2R,hubR=40;
+const P1=[rd*Math.cos(-half),rd*Math.sin(-half)],P2=[land*Math.cos(half),land*Math.sin(half)],ddx=P2[0]-P1[0],ddy=P2[1]-P1[1],dl=Math.hypot(ddx,ddy),ux=ddx/dl,uy=ddy/dl,nx=uy,ny=-ux,h=nx*P1[0]+ny*P1[1];
+const yl=Math.sqrt((Ro-r)**2-(h+r)**2),CL=[nx*(h+r)+ux*yl,ny*(h+r)+uy*yl],aL=Math.atan2(CL[1],CL[0]),CF=[(Ro-r)*Math.cos(aL-7*D2R),(Ro-r)*Math.sin(aL-7*D2R)];
+const star=()=>cached('rl',()=>{const p=new Path2D();for(let k=0;k<N;k++){const c=k*TAU/N,cs=Math.cos(c),sn=Math.sin(c),rot=q=>[q[0]*cs-q[1]*sn,q[0]*sn+q[1]*cs],a=rot(P1),b=rot(P2),w0=[land*Math.cos(c-half),land*Math.sin(c-half)];k?p.lineTo(w0[0],w0[1]):p.moveTo(w0[0],w0[1]);p.lineTo(a[0],a[1]);p.lineTo(b[0],b[1]);p.arc(0,0,land,c+half,c+TAU/N-half)}p.closePath();return holes(p,[[0,0,hubR],...ring(6,84,13,TAU/12)])});
+const ringP=()=>cached('rlo',()=>holes(holes(new Path2D(),[[0,0,Rout]]),[[0,0,Ro],...ring(8,Rout-18,5)]));
+return{vw:720,vh:524,state:{mode:0},
+controls:[{type:'seg',key:'mode',label:'Situation',options:[[0,'Cycle automatique'],[1,'On pédale'],[2,'On arrête de pédaler']]}],
+init(S){S.ai=0;S.ao=0;S.wi=-1.4;S.wo=-1.4;S.lk=1;S.rs=0},
+step(S,dt){const u=S.t%8,ped=S.mode===1||(S.mode===0&&(u<3.8||u>=6.8));S.wi+=((ped?-1.4:0)-S.wi)*Math.min(1,dt*(ped?2.2:5));let locked=false;if(S.wi<=S.wo+1e-4){S.wo=S.wi;locked=true}else if(S.mode===2)S.wo+=(-1.2-S.wo)*Math.min(1,dt*1.5);else S.wo*=1-.12*dt;S.lk+=((locked?1:0)-S.lk)*Math.min(1,dt*9);S.ai+=S.wi*dt;S.ao+=S.wo*dt;if(!locked)S.rs+=(S.wo-S.wi)*Ro/r*dt},
+draw(g,S){const c=g.ctx,px=g.px,ai=S.ai,ao=S.ao,lk=S.lk;
+c.beginPath();for(let j=0;j<16;j++){const a=ao+j*TAU/16;c.moveTo(cx+(Rout-6)*Math.cos(a),cy+(Rout-6)*Math.sin(a));c.lineTo(cx+296*Math.cos(a),cy+296*Math.sin(a))}c.strokeStyle=col(P.std,.5);c.lineWidth=2*px;c.stroke();
+part(g,ringP(),cx,cy,ao,P.out,Rout);part(g,star(),cx,cy,ai,P.in,land);
+const R0=[lerp(CF[0],CL[0],lk),lerp(CF[1],CL[1],lk)];S._r=[];
+for(let k=0;k<N;k++){const a=ai+k*TAU/N,ca=Math.cos(a),sa=Math.sin(a),X=cx+R0[0]*ca-R0[1]*sa,Y=cy+R0[0]*sa+R0[1]*ca;
+const wa=a-half+1.6*D2R,wr=150,Wx=cx+wr*Math.cos(wa),Wy=cy+wr*Math.sin(wa),vx=X-Wx,vy=Y-Wy,vl=Math.hypot(vx,vy),ex=Wx+vx/vl*(vl-r),ey=Wy+vy/vl*(vl-r),qx=-vy/vl,qy=vx/vl;
+c.beginPath();c.moveTo(Wx,Wy);for(let i=1;i<10;i++){const t=i/10,s=(i%2?1:-1)*5;c.lineTo(lerp(Wx,ex,t)+qx*s,lerp(Wy,ey,t)+qy*s)}c.lineTo(ex,ey);c.lineJoin='round';c.strokeStyle=col(P.edge,.9);c.lineWidth=3.6;c.stroke();c.strokeStyle=col(P.yel);c.lineWidth=2;c.stroke();
+const rg=c.createRadialGradient(X-r*.35,Y-r*.4,2,X,Y,r);rg.addColorStop(0,col(lite(P.st2,.6)));rg.addColorStop(.6,col(P.st2));rg.addColorStop(1,col(dark(P.st,.35)));c.beginPath();c.arc(X,Y,r,0,TAU);c.fillStyle=rg;c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();
+const s2=ai+S.rs+k;c.beginPath();c.moveTo(X-r*.72*Math.cos(s2),Y-r*.72*Math.sin(s2));c.lineTo(X+r*.72*Math.cos(s2),Y+r*.72*Math.sin(s2));c.strokeStyle=col(P.std,.85);c.lineWidth=2*px;c.stroke();dot(g,X,Y,3);
+S._r.push([X,Y,Wx,Wy,ex,ey]);
+if(lk>.85){const nxr=nx*ca-ny*sa,nyr=nx*sa+ny*ca,cr=Math.hypot(X-cx,Y-cy);for(const[q1,q2]of[[cx+(X-cx)*Ro/cr,cy+(Y-cy)*Ro/cr],[X-nxr*r,Y-nyr*r]]){c.beginPath();c.arc(q1,q2,4.5,0,TAU);c.fillStyle=col(P.yel);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge);c.stroke()}}}
+const ka=ai+TAU/12;c.save();c.translate(cx,cy);c.rotate(ka);rrect(c,-24,-15,128,30,15);c.fillStyle=lit(c,110,dark(P.in,.25),ka);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();rrect(c,86,-24,30,48,5);c.fillStyle=col(P.rub);c.fill();c.stroke();c.restore();
+dot(g,cx,cy,9)},
+hud(S){const rpm=w=>`${Math.round(Math.abs(w)/1.4*70)} tr/min`;return[`Pédalier : ${rpm(S.wi)}`,`Roue : ${rpm(S.wo)}`,`Galets : ${S.lk>.5?'coincés, le couple passe':'libres, rien ne passe'}`]},
+balloons(S){const rs=S._r;if(!rs)return[];const near=(pts,x,y)=>pts.reduce((b,p)=>Math.hypot(p[0]-x,p[1]-y)<Math.hypot(b[0]-x,b[1]-y)?p:b);const st=near(Array.from({length:N},(_,k)=>{const a=S.ai+k*TAU/N;return[cx+100*Math.cos(a),cy+100*Math.sin(a)]}),70,96),rl=near(rs.map(r0=>[r0[0],r0[1]]),650,96),sp=near(rs.map(r0=>[(r0[2]+r0[4])/2,(r0[3]+r0[5])/2]),650,440),R4=[cx+196*Math.cos(2.3),cy+196*Math.sin(2.3)];return[{n:1,x:70,y:96,ax:st[0],ay:st[1]},{n:2,x:650,y:96,ax:rl[0],ay:rl[1]},{n:3,x:650,y:440,ax:sp[0],ay:sp[1]},{n:4,x:70,y:440,ax:R4[0],ay:R4[1]}]}};
+})();
+/* ===== Croix de Malte ===== */
+MECH['croix-de-malte']=(()=>{
+const D=[190,250],G=[410,250],C=220,a=C*Math.SQRT1_2,b=a,w=14.5,rp=13,rbot=47;
+const K=[b*Math.cos(.75*Math.PI)+w*Math.cos(1.25*Math.PI),b*Math.sin(.75*Math.PI)+w*Math.sin(1.25*Math.PI)],rhoL=Math.hypot(K[0]+C,K[1]),rL=rhoL-1.8,Rcut=Math.hypot(K[0],K[1])+5;
+const cross=()=>cached('gv',()=>{const p=new Path2D();for(let j=0;j<4;j++){const s=Math.PI/4+j*Math.PI/2,ux=Math.cos(s),uy=Math.sin(s),nx=-uy,ny=ux,m1x=b*ux-w*nx,m1y=b*uy-w*ny;j?p.lineTo(m1x,m1y):p.moveTo(m1x,m1y);p.lineTo(rbot*ux-w*nx,rbot*uy-w*ny);p.arc(rbot*ux,rbot*uy,w,s-Math.PI/2,s+Math.PI/2,true);const kx=b*ux+w*nx,ky=b*uy+w*ny;p.lineTo(kx,ky);const am=s+Math.PI/4,pcx=C*Math.cos(am),pcy=C*Math.sin(am),s2=s+Math.PI/2,u2x=Math.cos(s2),u2y=Math.sin(s2),ex=b*u2x+w*u2y,ey=b*u2y-w*u2x,a0=Math.atan2(ky-pcy,kx-pcx);let da=Math.atan2(ey-pcy,ex-pcx)-a0;while(da>Math.PI)da-=TAU;while(da<-Math.PI)da+=TAU;p.arc(pcx,pcy,rhoL,a0,a0+da,da<0)}p.closePath();return holes(p,[[0,0,18],...ring(4,62,9)])});
+const psiOf=phi=>{const q=phi+Math.PI/4,k=Math.floor(q/TAU),r=q-k*TAU;if(r<=Math.PI/2){const px=D[0]+a*Math.cos(phi),py=D[1]+a*Math.sin(phi);let d=Math.atan2(py-G[1],px-G[0])-1.25*Math.PI;while(d>Math.PI)d-=TAU;while(d<=-Math.PI)d+=TAU;return{psi:-k*Math.PI/2+d,eng:true}}return{psi:-(k+1)*Math.PI/2,eng:false}};
+return{vw:760,vh:500,
+init(S){S.phi=-Math.PI},
+step(S,dt){S.phi+=1.5*dt},
+draw(g,S){const c=g.ctx,px=g.px,phi=S.phi,{psi,eng}=psiOf(phi),pinX=D[0]+a*Math.cos(phi),pinY=D[1]+a*Math.sin(phi);
+c.save();c.translate(D[0],D[1]);c.rotate(phi);rrect(c,-44,-27,a+70,54,27);c.fillStyle=lit(c,a,P.in,phi);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.restore();
+part(g,cross(),G[0],G[1],psi,P.out,160);
+c.beginPath();c.arc(G[0],G[1],13,0,TAU);c.fillStyle=col(P.std);c.fill();c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.beginPath();c.moveTo(G[0],G[1]);c.lineTo(G[0]+11*Math.cos(psi),G[1]+11*Math.sin(psi));c.strokeStyle=col(P.paper);c.lineWidth=2.5;c.stroke();
+const qx=D[0]+C*Math.cos(phi),qy=D[1]+C*Math.sin(phi);c.save();const cp=new Path2D();cp.rect(-60,-60,900,640);cp.moveTo(qx+Rcut,qy);cp.arc(qx,qy,Rcut,0,TAU);c.clip(cp,'evenodd');c.beginPath();c.arc(D[0],D[1],rL,0,TAU);c.fillStyle=wgrad(c,D[0],D[1],rL,lite(P.in,.3));c.fill();c.lineWidth=1.3*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.restore();
+c.save();c.beginPath();c.arc(D[0],D[1],rL,0,TAU);c.clip();c.beginPath();c.arc(qx,qy,Rcut,0,TAU);c.lineWidth=1.3*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.restore();
+c.beginPath();c.arc(D[0],D[1],22,0,TAU);c.fillStyle=col(dark(P.in,.2));c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.beginPath();c.moveTo(D[0],D[1]);c.lineTo(D[0]+18*Math.cos(phi),D[1]+18*Math.sin(phi));c.strokeStyle=col(P.paper);c.lineWidth=3;c.stroke();
+ball(g,pinX,pinY,rp,P.st2);
+const fx=612,fw=86,fr=-psi/(Math.PI/2),off=((fr%1)+1)%1*80,base=Math.floor(fr+1e-9);
+c.save();c.beginPath();c.rect(fx,6,fw,488);c.clip();c.fillStyle='rgb(48,40,32)';c.fillRect(fx,6,fw,488);
+for(let j=-1;j<8;j++){const y=-30+off+j*80,idx=base+(3-j),hg=Math.abs(Math.sin(idx*Math.PI/6)),bx=fx+fw/2;c.fillStyle='rgba(250,246,236,.93)';c.fillRect(fx+15,y+7,fw-30,66);c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(bx,y+67,9*(1-hg*.45),2.4,0,0,TAU);c.fill();c.fillStyle=col(P.in);c.beginPath();c.arc(bx,y+63-hg*40,8,0,TAU);c.fill()}
+c.fillStyle='rgba(250,246,236,.9)';for(let y=((off%20)+20)%20-20;y<500;y+=20){rrect(c,fx+3,y+5,8,11,2);c.fill();rrect(c,fx+fw-11,y+5,8,11,2);c.fill()}
+c.restore();
+c.fillStyle=eng?'rgba(0,0,0,.45)':'rgba(255,214,90,.3)';c.fillRect(fx-4,208,fw+8,84);c.lineWidth=2*px;c.strokeStyle=col(P.ink);c.strokeRect(fx-4,208,fw+8,84);
+c.beginPath();c.arc(742,250,16,Math.PI/2,1.5*Math.PI);c.closePath();c.fillStyle=eng?col(P.std):col(P.yel);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge);c.stroke();
+if(!eng){c.beginPath();for(const a2 of[-.5,-.25,0,.25,.5]){c.moveTo(742-21*Math.cos(a2),250+21*Math.sin(a2));c.lineTo(742-33*Math.cos(a2),250+33*Math.sin(a2))}c.strokeStyle=col(P.yel);c.lineWidth=2.6*px;c.stroke()}},
+hud(S){const{psi,eng}=psiOf(S.phi),fr=Math.floor(-psi/(Math.PI/2)+1e-9);return[`Plateau : ${nf((S.phi+Math.PI)/TAU,1)} tr`,`Croix : ${fr} quarts de tour`,`Image : n° ${fr+1}, ${eng?'en mouvement':'immobile et éclairée'}`]},
+balloons(S){const phi=S.phi,{psi}=psiOf(phi),cr=[D[0]+176*Math.cos(phi+.1),D[1]+176*Math.sin(phi+.1)],pin=[D[0]+a*Math.cos(phi),D[1]+a*Math.sin(phi)],ld=[D[0]+100*Math.cos(phi+Math.PI*.75),D[1]+100*Math.sin(phi+Math.PI*.75)],arm=[G[0]+100*Math.cos(psi+Math.PI*.75+.2),G[1]+100*Math.sin(psi+Math.PI*.75+.2)];return[{n:1,x:40,y:470,ax:cr[0],ay:cr[1]},{n:2,x:40,y:34,ax:pin[0],ay:pin[1]},{n:3,x:190,y:474,ax:ld[0],ay:ld[1]},{n:4,x:420,y:474,ax:arm[0],ay:arm[1]},{n:5,x:556,y:474,ax:640,ay:430}]}};
+})();
+
+/* ===== Échappement à ancre ===== */
+MECH['echappement']=(()=>{
+const Pv=[320,70],R=120,Wc=[320,70+R*Math.SQRT2],Lp=430,A=.105,pit=TAU/30,Dx=548,Dy=468;
+const wheel=()=>cached('ew',()=>{const p=new Path2D(),rr=R-22;for(let k=0;k<30;k++){const t=k*pit,bk=t-pit*.86,sx=rr*Math.cos(bk),sy=rr*Math.sin(bk);k?p.lineTo(sx,sy):p.moveTo(sx,sy);const cm=t-pit*.33,cr=R-5;p.quadraticCurveTo(cr*Math.cos(cm),cr*Math.sin(cm),R*Math.cos(t),R*Math.sin(t));p.lineTo(rr*Math.cos(t+.015),rr*Math.sin(t+.015));p.arc(0,0,rr,t+.015,t+pit*.14)}p.closePath();for(let s=0;s<5;s++){const a0=s*TAU/5+.17,a1=(s+1)*TAU/5-.17;p.moveTo(84*Math.cos(a0),84*Math.sin(a0));p.arc(0,0,84,a0,a1);p.arc(0,0,30,a1-.3,a0+.3,true);p.closePath()}p.moveTo(8,0);p.arc(0,0,8,0,TAU);return p});
+const pal=ang=>{const ux=Math.cos(ang),uy=Math.sin(ang),vx=-uy,vy=ux,tx=Wc[0]+(R+2)*ux,ty=Wc[1]+(R+2)*uy;return[[tx-5.5*vx,ty-5.5*vy],[tx+5.5*vx+6*ux,ty+5.5*vy+6*uy],[tx+5.5*vx+30*ux,ty+5.5*vy+30*uy],[tx-5.5*vx+30*ux,ty-5.5*vy+30*uy]]};
+const PR=pal(-Math.PI/4),PL=pal(-.75*Math.PI);
+const wheelAng=S=>{const n=Math.floor(S.ph/Math.PI),fr=S.ph/Math.PI-n,a=A*Math.cos(S.ph);return n*6*D2R+1.5*D2R*sstep((fr-.3)/.15)+4.5*D2R*Math.pow(clamp((fr-.45)/.15,0,1),2)-D2R*sstep((Math.abs(a)/A-.55)/.45)};
+const rotP=(p,a)=>{const dx=p[0]-Pv[0],dy=p[1]-Pv[1];return[Pv[0]+dx*Math.cos(a)-dy*Math.sin(a),Pv[1]+dx*Math.sin(a)+dy*Math.cos(a)]};
+return{vw:640,vh:560,
+init(S){S.ph=0;S.ln=-1;S.ev=null},
+step(S,dt){S.ph+=Math.PI*dt;const n=Math.floor(S.ph/Math.PI),fr=S.ph/Math.PI-n;if(fr>=.6&&S.ln!==n){S.ln=n;S.ev={t:S.t,L:n%2===0,txt:n%2===0?'tic':'tac'}}},
+draw(g,S){const c=g.ctx,px=g.px,a=A*Math.cos(S.ph),W=wheelAng(S);
+c.fillStyle=hatch(g);c.fillRect(270,36,100,18);c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.strokeRect(270,36,100,18);
+c.save();c.translate(Pv[0],Pv[1]);c.rotate(a);c.fillStyle=col(P.std);c.fillRect(-3.5,0,7,Lp);c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.strokeRect(-3.5,0,7,Lp);
+const bg=c.createRadialGradient(-12,Lp-14,4,0,Lp,36);bg.addColorStop(0,col(lite(P.brass,.6)));bg.addColorStop(.6,col(P.brass));bg.addColorStop(1,col(dark(P.brass,.4)));c.beginPath();c.arc(0,Lp,34,0,TAU);c.fillStyle=bg;c.fill();c.stroke();c.restore();
+part(g,wheel(),Wc[0],Wc[1],W,P.brass,R);c.beginPath();c.arc(Wc[0],Wc[1],7,0,TAU);c.fillStyle=col(P.std);c.fill();
+c.beginPath();c.arc(Wc[0],Wc[1],58,2.45,3.45);const ea=3.45,ex=Wc[0]+58*Math.cos(ea),ey=Wc[1]+58*Math.sin(ea);c.moveTo(ex,ey);c.lineTo(ex+10*Math.cos(ea+4.26),ey+10*Math.sin(ea+4.26));c.moveTo(ex,ey);c.lineTo(ex+10*Math.cos(ea+5.16),ey+10*Math.sin(ea+5.16));c.strokeStyle=col(P.ink,.55);c.lineWidth=2*px;c.stroke();
+c.save();c.translate(Pv[0],Pv[1]);c.rotate(a);c.translate(-Pv[0],-Pv[1]);
+const mb=q=>[(q[2][0]+q[3][0])/2,(q[2][1]+q[3][1])/2],lb=mb(PL),rb2=mb(PR);
+c.beginPath();c.moveTo(lb[0],lb[1]);c.quadraticCurveTo(Pv[0]-78,Pv[1]+6,Pv[0],Pv[1]);c.quadraticCurveTo(Pv[0]+78,Pv[1]+6,rb2[0],rb2[1]);c.lineCap='round';c.lineWidth=15;c.strokeStyle=col(P.edge,.9);c.stroke();c.lineWidth=12;c.strokeStyle=col(P.std);c.stroke();c.lineWidth=3;c.strokeStyle=col(lite(P.std,.45));c.stroke();c.lineCap='butt';
+for(const q of[PL,PR]){c.beginPath();q.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col(lite(P.std,.35));c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.95);c.stroke()}
+c.beginPath();c.arc(Pv[0],Pv[1],15,0,TAU);c.fillStyle=col(P.std);c.fill();c.stroke();c.beginPath();c.arc(Pv[0],Pv[1],4,0,TAU);c.fillStyle=col(P.paper);c.fill();
+c.restore();
+c.beginPath();c.arc(Dx,Dy,54,0,TAU);c.fillStyle=col(P.bg);c.fill();c.lineWidth=1.4*px;c.strokeStyle=col(P.ink);c.stroke();
+c.beginPath();for(let i=0;i<60;i++){const an=i*TAU/60-Math.PI/2,r0=i%5?47:41;c.moveTo(Dx+r0*Math.cos(an),Dy+r0*Math.sin(an));c.lineTo(Dx+51*Math.cos(an),Dy+51*Math.sin(an))}c.lineWidth=px;c.stroke();
+const ha=W-Math.PI/2;c.beginPath();c.moveTo(Dx-10*Math.cos(ha),Dy-10*Math.sin(ha));c.lineTo(Dx+46*Math.cos(ha),Dy+46*Math.sin(ha));c.strokeStyle=col(P.in);c.lineWidth=2.4*px;c.stroke();c.beginPath();c.arc(Dx,Dy,4,0,TAU);c.fillStyle=col(P.in);c.fill();
+if(S.ev){const age=S.t-S.ev.t;if(age>=0&&age<.8){c.save();c.globalAlpha=1-age/.8;txt(g,S.ev.txt,S.ev.L?150:490,150-age*30,{size:22,w:700,c:P.in});c.restore()}}},
+hud(S){const n=Math.max(0,Math.floor(S.ph/Math.PI-.6)+1);return[`Battements : ${n}`,`Trotteuse : ${n%60} s`,`Pendule : 1${NB}s par battement`]},
+balloons(S){const a=A*Math.cos(S.ph),pr=rotP([(PR[0][0]+PR[2][0])/2,(PR[0][1]+PR[2][1])/2],a),an=rotP([Pv[0]-46,Pv[1]+22],a),pd=rotP([Pv[0],Pv[1]+380],a);return[{n:1,x:70,y:330,ax:Wc[0]-62,ay:Wc[1]+40},{n:2,x:130,y:40,ax:an[0],ay:an[1]},{n:3,x:520,y:110,ax:pr[0],ay:pr[1]},{n:4,x:150,y:480,ax:pd[0],ay:pd[1]},{n:5,x:470,y:396,ax:Dx-38,ay:Dy-38}]}};
+})();
+
+/* ===== Moteur Wankel ===== */
+MECH['moteur-wankel']=(()=>{
+const H=[350,284],R=150,e=22,wall=22,zi=30,mi=4.4,zp=20;
+const hp=al=>[R*Math.cos(al)+e*Math.cos(3*al),R*Math.sin(al)+e*Math.sin(3*al)];
+const hn=al=>{const tx=-R*Math.sin(al)-3*e*Math.sin(3*al),ty=R*Math.cos(al)+3*e*Math.cos(3*al),l=Math.hypot(tx,ty);return[ty/l,-tx/l]};
+const toV=(x,y)=>[H[0]+y,H[1]-x];
+const KEYS=[[-90,[100,165,255,.28]],[0,[100,165,255,.55]],[80,[255,185,60,.72]],[92,[255,120,30,.95]],[135,[255,95,50,.6]],[180,[150,140,130,.45]],[270,[130,130,130,.28]]];
+function chamber(gm){const d=gm/D2R;let i=0;while(i<KEYS.length-2&&d>KEYS[i+1][0])i++;const[a0,c0]=KEYS[i],[a1,c1]=KEYS[i+1],t=clamp((d-a0)/(a1-a0),0,1),cc=c0.map((v,j)=>lerp(v,c1[j],t));return{fill:`rgba(${cc[0]|0},${cc[1]|0},${cc[2]|0},${cc[3].toFixed(3)})`,lab:d<0?'Admission':d<84?'Compression':d<110?'Explosion':d<180?'Détente':'Échappement',flash:d>=84&&d<122?Math.max(0,1-Math.abs(d-95)/27):0}}
+const rotor=()=>cached('wr',()=>{const NB2=720,env=new Float64Array(NB2).fill(1e9),NA=540,NT=720,hx=new Float64Array(NA),hy=new Float64Array(NA);for(let i=0;i<NA;i++){const q=hp(i/NA*TAU);hx[i]=q[0];hy[i]=q[1]}
+for(let it=0;it<NT;it++){const th=it/NT*3*TAU,ccx=e*Math.cos(th),ccy=e*Math.sin(th),cr=Math.cos(th/3),sr=Math.sin(th/3);for(let i=0;i<NA;i++){const dx=hx[i]-ccx,dy=hy[i]-ccy,qx=dx*cr+dy*sr,qy=-dx*sr+dy*cr;let bi=Math.floor((Math.atan2(qy,qx)+Math.PI)/TAU*NB2);if(bi>=NB2)bi=NB2-1;const d=Math.hypot(qx,qy);if(d<env[bi])env[bi]=d}}
+const rad=new Float64Array(NB2),p=new Path2D();for(let bi=0;bi<NB2;bi++){let m=1e9;for(let k=-2;k<=2;k++)m=Math.min(m,env[(bi+k+NB2)%NB2]);rad[bi]=m-1.5;const an=(bi+.5)/NB2*TAU-Math.PI;bi?p.lineTo(rad[bi]*Math.cos(an),rad[bi]*Math.sin(an)):p.moveTo(rad[bi]*Math.cos(an),rad[bi]*Math.sin(an))}p.closePath();p.addPath(ringGearPath(zi,mi,0));
+const rAt=an=>rad[((Math.floor((an+Math.PI)/TAU*NB2)%NB2)+NB2)%NB2];return{p,rAt}});
+const housing=()=>cached('wh',()=>{const p=new Path2D(),n=360;for(let i=0;i<=n;i++){const al=i/n*TAU,q=hp(al),nn=hn(al);i?p.lineTo(q[0]+nn[0]*wall,q[1]+nn[1]*wall):p.moveTo(q[0]+nn[0]*wall,q[1]+nn[1]*wall)}p.closePath();for(let i=0;i<=n;i++){const q=hp(-i/n*TAU);i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1])}p.closePath();return p});
+function port(g,a1,a2,inn){const c=g.ctx,px=g.px,pts=[];for(let j=0;j<=12;j++)pts.push(hp(a1+(a2-a1)*j/12));const n1=hn(a1),n2=hn(a2),nm=[(n1[0]+n2[0])/2,(n1[1]+n2[1])/2],L=104,o0=[pts[0][0]+nm[0]*L,pts[0][1]+nm[1]*L],o1=[pts[12][0]+nm[0]*L,pts[12][1]+nm[1]*L];
+c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.lineTo(o1[0],o1[1]);c.lineTo(o0[0],o0[1]);c.closePath();c.fillStyle=col(P.paper);c.fill();
+c.beginPath();c.moveTo(pts[0][0],pts[0][1]);c.lineTo(o0[0],o0[1]);c.moveTo(pts[12][0],pts[12][1]);c.lineTo(o1[0],o1[1]);c.lineWidth=1.3*px;c.strokeStyle=col(P.edge,.9);c.stroke();
+const m=hp((a1+a2)/2),A0=[m[0]+nm[0]*(L-14),m[1]+nm[1]*(L-14)],A1=[m[0]+nm[0]*20,m[1]+nm[1]*20],s=inn?A0:A1,t=inn?A1:A0,ang=Math.atan2(t[1]-s[1],t[0]-s[0]);
+c.beginPath();c.moveTo(s[0],s[1]);c.lineTo(t[0],t[1]);c.moveTo(t[0],t[1]);c.lineTo(t[0]-12*Math.cos(ang-.5),t[1]-12*Math.sin(ang-.5));c.moveTo(t[0],t[1]);c.lineTo(t[0]-12*Math.cos(ang+.5),t[1]-12*Math.sin(ang+.5));c.strokeStyle=inn?'rgb(60,130,235)':'rgb(125,125,125)';c.lineWidth=4;c.lineCap='round';c.stroke();c.lineCap='butt';
+return[(o0[0]+o1[0])/2,(o0[1]+o1[1])/2]}
+return{vw:700,vh:560,
+init(S){S.th=0},
+step(S,dt){S.th+=3.6*dt},
+draw(g,S){const c=g.ctx,px=g.px,th=S.th,rt=th/3,cxr=e*Math.cos(th),cyr=e*Math.sin(th),ro=rotor(),labs=[];let fl=0;
+c.save();c.translate(H[0],H[1]);c.rotate(-Math.PI/2);
+for(let i=0;i<3;i++){const a0=rt+i*TAU/3,a1=a0+TAU/3;c.beginPath();for(let j=0;j<=40;j++){const q=hp(a0+(a1-a0)*j/40);j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.closePath();let gm=((a0+Math.PI/3)%TAU+TAU)%TAU;if(gm>=1.5*Math.PI)gm-=TAU;const st=chamber(gm);c.fillStyle=st.fill;c.fill();
+const mid=hp(a0+Math.PI/3);if(st.flash>0){const rg=c.createRadialGradient(mid[0]*.9,mid[1]*.9,4,mid[0]*.9,mid[1]*.9,95);rg.addColorStop(0,`rgba(255,244,180,${(.95*st.flash).toFixed(3)})`);rg.addColorStop(1,'rgba(255,140,40,0)');c.fillStyle=rg;c.fill()}
+fl=Math.max(fl,st.flash);labs.push([st.lab,mid[0]*.84+cxr*.16,mid[1]*.84+cyr*.16])}
+c.fillStyle=hatch(g);c.fill(housing(),'evenodd');c.lineWidth=1.3*px;c.strokeStyle=col(P.edge,.9);c.stroke(housing());
+S._pi=port(g,-82*D2R,-58*D2R,true);S._pe=port(g,-122*D2R,-98*D2R,false);
+for(const ang of[80*D2R,100*D2R]){const q=hp(ang),n=hn(ang);c.save();c.translate(q[0]+n[0]*wall,q[1]+n[1]*wall);c.rotate(Math.atan2(n[1],n[0]));c.fillStyle=col(P.std);c.fillRect(0,-9,14,18);c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.strokeRect(0,-9,14,18);c.fillStyle='#f2efe6';c.fillRect(14,-6,30,12);c.strokeRect(14,-6,30,12);c.fillStyle=col(P.std);c.fillRect(44,-3,9,6);c.restore();
+c.beginPath();c.moveTo(q[0]+n[0]*1.5,q[1]+n[1]*1.5);c.lineTo(q[0]+n[0]*wall,q[1]+n[1]*wall);c.lineWidth=3;c.strokeStyle=col(P.std);c.stroke();
+if(fl>.35){c.beginPath();for(let k=0;k<5;k++){const sa=Math.random()*TAU,sl=6+Math.random()*9;c.moveTo(q[0],q[1]);c.lineTo(q[0]+Math.cos(sa)*sl,q[1]+Math.sin(sa)*sl)}c.strokeStyle='rgba(255,236,120,.95)';c.lineWidth=2.2;c.stroke()}}
+c.beginPath();c.arc(cxr,cyr,74,0,TAU);c.fillStyle=col(dark(P.st,.28));c.fill();
+c.save();c.translate(cxr,cyr);c.rotate(rt);c.fillStyle=lit(c,R,P.st,rt-Math.PI/2);c.fill(ro.p,'evenodd');c.lineWidth=1.3*px;c.strokeStyle=col(P.edge,.95);c.stroke(ro.p);
+for(let k=0;k<3;k++){const an=Math.PI/3+k*TAU/3,rr=ro.rAt(an)-13;c.beginPath();c.ellipse(rr*Math.cos(an),rr*Math.sin(an),6,30,an,0,TAU);c.fillStyle=col(dark(P.st,.45),.45);c.fill()}
+for(let k=0;k<3;k++){c.save();c.rotate(k*TAU/3);c.fillStyle=col(P.yel);c.fillRect(R-13,-3.5,12,7);c.lineWidth=px;c.strokeStyle=col(P.edge);c.strokeRect(R-13,-3.5,12,7);c.restore()}
+c.restore();
+part(g,cached('wp',()=>holes(extGearPath(zp,mi),[[0,0,13]])),0,0,-Math.PI/2+Math.PI/zp,'hatch',2*e+mi);
+c.beginPath();c.arc(cxr,cyr,38,0,TAU);c.fillStyle=col(P.out,.78);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();
+c.beginPath();c.arc(0,0,13,0,TAU);c.fillStyle=col(dark(P.out,.25));c.fill();c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(11*Math.cos(th),11*Math.sin(th));c.strokeStyle=col(P.paper);c.lineWidth=2.5;c.stroke();
+S._apex=[cxr+(R-6)*Math.cos(rt),cyr+(R-6)*Math.sin(rt)];
+c.restore();
+for(const[l,x,y]of labs){const q=toV(x,y);txt(g,l,q[0],q[1],{size:13,w:700})}},
+hud(S){const t=S.th/TAU;return[`Arbre excentrique : ${nf(t,1)} tr`,`Rotor : ${nf(t/3,2)} tr`,`Cadence : 1 explosion par tour d’arbre`]},
+balloons(S){const th=S.th,rt=th/3,cxr=e*Math.cos(th),cyr=e*Math.sin(th),hous=toV(-(R+e)-11,0),ra=rt+Math.PI/3+.45,rot=toV(cxr+96*Math.cos(ra),cyr+96*Math.sin(ra)),ap=S._apex?toV(S._apex[0],S._apex[1]):toV(R+e,0),sh=toV(0,0),pn=toV(30*Math.cos(th+Math.PI),30*Math.sin(th+Math.PI)),pl=hp(90*D2R),n9=hn(90*D2R),plg=toV(pl[0]+n9[0]*(wall+30),pl[1]+n9[1]*(wall+30)),pi=S._pi?toV(S._pi[0],S._pi[1]):[150,200],pe=S._pe?toV(S._pe[0],S._pe[1]):[150,360];
+return[{n:1,x:470,y:530,ax:hous[0],ay:hous[1]},{n:2,x:110,y:40,ax:rot[0],ay:rot[1]},{n:3,x:600,y:40,ax:ap[0],ay:ap[1]},{n:4,x:590,y:530,ax:sh[0],ay:sh[1]},{n:5,x:230,y:530,ax:pn[0],ay:pn[1]},{n:6,x:652,y:284,ax:plg[0],ay:plg[1]},{n:7,x:44,y:150,ax:pi[0],ay:pi[1]},{n:8,x:44,y:420,ax:pe[0],ay:pe[1]}]}};
+})();
+/* ===== Jambe de Jansen ===== */
+MECH['jansen']=(()=>{
+const Hn={a:38,b:41.5,c:39.3,d:40.1,e:55.8,f:39.4,g:36.7,h:65.7,i:49,j:50,k:61.9,l:7.8,m:15};
+const X=(p0,r0,p1,r1,side)=>{const dx=p1[0]-p0[0],dy=p1[1]-p0[1],d=Math.hypot(dx,dy),a=(r0*r0-r1*r1+d*d)/(2*d),h=Math.sqrt(Math.max(0,r0*r0-a*a))*(side?-1:1),xm=p0[0]+a*dx/d,ym=p0[1]+a*dy/d;return[xm+h*dy/d,ym-h*dx/d]};
+const leg=th=>{const A=[-Hn.a,-Hn.l],M=[Hn.m*Math.cos(th),Hn.m*Math.sin(th)],B=X(M,Hn.j,A,Hn.b,0),C=X(M,Hn.k,A,Hn.c,1),D=X(A,Hn.d,B,Hn.e,1),E=X(D,Hn.f,C,Hn.g,0),F=X(E,Hn.h,C,Hn.i,0);return{O:[0,0],A,M,B,C,D,E,F}};
+const mir=L=>{const o={};for(const k in L)o[k]=[-L[k][0],L[k][1]];return o};
+const pre=()=>cached('jz',()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const f1=[],f2=[];for(let i=0;i<360;i++){const th=i/360*TAU,L1=leg(th),L2=mir(leg(Math.PI-th));f1.push(L1.F);f2.push(L2.F);for(const L of[L1,L2])for(const k in L){const[x,y]=L[k];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+const s=Math.min((720-80)/(x1-x0),(500-56-74)/(y1-y0)),ox=360-(x0+x1)/2*s,oy=56+y1*s;let vs=0,nv=0;const fy=Math.min(...f1.map(p=>p[1]));for(let i=0;i<360;i++){const p=f1[i],q=f1[(i+1)%360];if(p[1]<fy+1.5){vs+=(q[0]-p[0])/(TAU/360);nv++}}return{s,ox,oy,f1,f2,gy:oy-fy*s,vs:vs/Math.max(1,nv)*s}});
+function drawLeg(g,L,V,al){const c=g.ctx,px=g.px,Q={};for(const k in L)Q[k]=V(L[k]);c.globalAlpha=al;
+for(const t of[['A','B','D'],['C','E','F']]){c.beginPath();t.forEach((k,i)=>i?c.lineTo(Q[k][0],Q[k][1]):c.moveTo(Q[k][0],Q[k][1]));c.closePath();c.fillStyle=col(P.yel,.22);c.fill()}
+c.beginPath();for(const[u,v]of[['M','B'],['M','C'],['A','B'],['A','C'],['A','D'],['B','D'],['D','E'],['C','E'],['C','F'],['E','F']]){c.moveTo(Q[u][0],Q[u][1]);c.lineTo(Q[v][0],Q[v][1])}c.lineCap='round';c.lineWidth=10;c.strokeStyle=col(P.edge,.9);c.stroke();c.lineWidth=7;c.strokeStyle=col(P.yel);c.stroke();c.lineCap='butt';
+for(const k of['A','B','C','D','E'])dot(g,Q[k][0],Q[k][1],4.5);
+c.beginPath();c.arc(Q.F[0],Q.F[1],9,0,TAU);c.fillStyle=col(P.out);c.fill();c.lineWidth=1.3*px;c.strokeStyle=col(P.edge);c.stroke();c.globalAlpha=1;return Q}
+function fixSym(g,p){const c=g.ctx,px=g.px;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]-12,p[1]+18);c.lineTo(p[0]+12,p[1]+18);c.closePath();c.fillStyle=col(P.paper);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.ink);c.stroke();c.beginPath();c.moveTo(p[0]-16,p[1]+18);c.lineTo(p[0]+16,p[1]+18);for(let i=-12;i<=12;i+=6){c.moveTo(p[0]+i,p[1]+18);c.lineTo(p[0]+i-5,p[1]+24)}c.stroke()}
+return{vw:720,vh:500,state:{pairs:true,letters:false},
+controls:[{type:'check',key:'pairs',label:'Deuxième paire de jambes'},{type:'check',key:'letters',label:'Lettres des barres'}],
+init(S){S.th=0;S.gs=0},
+step(S,dt){S.th+=1.5*dt;S.gs+=pre().vs*1.5*dt},
+draw(g,S){const c=g.ctx,px=g.px,z=pre(),th=S.th,V=p=>[z.ox+p[0]*z.s,z.oy-p[1]*z.s];
+const gy=z.gy+9;c.beginPath();c.moveTo(6,gy);c.lineTo(714,gy);c.lineWidth=1.6*px;c.strokeStyle=col(P.ink);c.stroke();
+c.save();c.beginPath();c.rect(6,gy,708,14);c.clip();c.beginPath();const sh=((S.gs%14)+14)%14;for(let x=-14+sh;x<730;x+=14){c.moveTo(x,gy+14);c.lineTo(x+14,gy)}c.lineWidth=px;c.strokeStyle=col(P.ink,.45);c.stroke();c.restore();
+c.save();c.setLineDash([4*px,4*px]);c.lineWidth=1.3*px;c.strokeStyle=col(P.out,.65);for(const f of[z.f1,z.f2]){c.beginPath();f.forEach((p,i)=>{const q=V(p);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.stroke()}c.restore();
+for(const p of[[-Hn.a,-Hn.l],[Hn.a,-Hn.l]])fixSym(g,V(p));
+const O=V([0,0]);
+if(S.pairs){const Lb=leg(th+Math.PI);drawLeg(g,Lb,V,.3);drawLeg(g,mir(leg(-th)),V,.3);const M2=V(Lb.M);c.globalAlpha=.3;c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(M2[0],M2[1]);c.lineCap='round';c.lineWidth=10;c.strokeStyle=col(P.in);c.stroke();c.lineCap='butt';c.globalAlpha=1}
+const L1=leg(th),Q1=drawLeg(g,L1,V,1);drawLeg(g,mir(leg(Math.PI-th)),V,1);
+const M=V(L1.M);c.beginPath();c.arc(O[0],O[1],Hn.m*z.s+12,0,TAU);c.fillStyle=col(P.in,.22);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.8);c.stroke();
+c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(M[0],M[1]);c.lineCap='round';c.lineWidth=13;c.strokeStyle=col(P.edge,.9);c.stroke();c.lineWidth=10;c.strokeStyle=col(P.in);c.stroke();c.lineCap='butt';dot(g,O[0],O[1],5);dot(g,M[0],M[1],4.5);
+S._Q=Q1;
+if(S.letters){const lab=(u,v,t)=>{const mx=(u[0]+v[0])/2,my=(u[1]+v[1])/2,dx=v[0]-u[0],dy=v[1]-u[1],l=Math.hypot(dx,dy)||1;txt(g,t,mx-dy/l*14,my+dx/l*14,{size:14,w:700,c:P.out})},q=Q1;
+lab(q.M,q.B,'j');lab(q.M,q.C,'k');lab(q.A,q.B,'b');lab(q.A,q.C,'c');lab(q.A,q.D,'d');lab(q.B,q.D,'e');lab(q.D,q.E,'f');lab(q.C,q.E,'g');lab(q.C,q.F,'i');lab(q.E,q.F,'h');lab(O,M,'m');
+const Ax=V([-Hn.a,0]);c.save();c.setLineDash([3*px,3*px]);c.lineWidth=px;c.strokeStyle=col(P.ink,.6);c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(Ax[0],Ax[1]);c.lineTo(q.A[0],q.A[1]);c.stroke();c.restore();txt(g,'a',(O[0]+Ax[0])/2,O[1]-12,{size:14,w:700,c:P.out});txt(g,'l',Ax[0]-12,(Ax[1]+q.A[1])/2,{size:14,w:700,c:P.out})}},
+hud(S){return[`Manivelle : ${nf(S.th/TAU,1)} tr`,`Pied au sol : près de la moitié du tour`,`Proportions : nombres sacrés de Jansen`]},
+balloons(S){const Q=S._Q;if(!Q)return[];const cen=(...k)=>[k.reduce((s,n)=>s+Q[n][0],0)/k.length,k.reduce((s,n)=>s+Q[n][1],0)/k.length],u=cen('A','B','D'),lo=cen('C','E','F');return[{n:1,x:470,y:26,ax:Q.M[0],ay:Q.M[1]},{n:2,x:250,y:26,ax:Q.A[0],ay:Q.A[1]+6},{n:3,x:34,y:110,ax:u[0],ay:u[1]},{n:4,x:34,y:290,ax:lo[0],ay:lo[1]},{n:5,x:34,y:440,ax:Q.F[0],ay:Q.F[1]}]}};
+})();
+
+/* ===== Régulateur à boules ===== */
+MECH['regulateur']=(()=>{
+const X0=250,Y0=96,L=150,L2=80,Ll=82,es=10,rB=26,cosN=Math.cos(35*D2R),LV=[370,262],la=120,lb=150,VA=[576,150],FW=[600,402],FR=86,GP=[X0,470];
+const ysOf=al=>Y0+L2*Math.cos(al)+Math.sqrt(Ll*Ll-(L2*Math.sin(al)-es)**2);
+const NAMES=['variable','légère','normale','lourde'];
+const autoLoad=t=>{const u=t%15;return u<5?1:u<10?1.45:.6};
+function belt(c,p1,r1,p2,r2){const vx=p2[0]-p1[0],vy=p2[1]-p1[1],d=Math.hypot(vx,vy),th=Math.atan2(vy,vx),k=Math.acos((r1-r2)/d);c.beginPath();for(const s of[1,-1]){const ps=th+s*k,nx=Math.cos(ps),ny=Math.sin(ps);c.moveTo(p1[0]+r1*nx,p1[1]+r1*ny);c.lineTo(p2[0]+r2*nx,p2[1]+r2*ny)}c.stroke()}
+return{vw:720,vh:524,state:{mode:0},
+controls:[{type:'seg',key:'mode',label:'Charge de la machine',options:[[0,'Variable'],[1,'Légère'],[2,'Normale'],[3,'Lourde']]}],
+init(S){S.w=1;S.al=35*D2R;S.av=0;S.u=.5;S.ld=1;S.ph=0;S.fw=0;S.fl=0},
+step(S,dt){const n=Math.ceil(dt/.006),h=dt/n,tgt=S.mode===0?autoLoad(S.t):[1,.6,1,1.45][S.mode];for(let i=0;i<n;i++){S.ld+=(tgt-S.ld)*Math.min(1,h*3);const ca=clamp(cosN/(S.w*S.w),Math.cos(68*D2R),Math.cos(10*D2R)),aeq=Math.acos(ca);S.av+=(38*(aeq-S.al)-8.5*S.av)*h;S.al=clamp(S.al+S.av*h,10*D2R,68*D2R);S.u=clamp(.5-(S.al-35*D2R)/(40*D2R),.03,1);S.w=Math.max(.2,S.w+(2*S.u-S.ld)/1.6*h)}S.ph+=2.6*S.w*dt;S.fw+=1.4*S.w*dt;S.fl+=150*S.u*dt},
+draw(g,S){const c=g.ctx,px=g.px,al=S.al,ys=ysOf(al),sa=Math.sin(al),ca=Math.cos(al);
+c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);
+c.save();c.lineWidth=5;c.strokeStyle=col(P.rub);c.setLineDash([16,6]);c.lineDashOffset=-S.fw*30;belt(c,GP,20,FW,30);c.restore();
+c.beginPath();c.arc(FW[0],FW[1],FR,0,TAU);c.arc(FW[0],FW[1],FR-14,0,TAU,true);c.fillStyle=wgrad(c,FW[0],FW[1],FR,P.in);c.fill('evenodd');c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();
+c.beginPath();for(let j=0;j<6;j++){const a=S.fw+j*TAU/6;c.moveTo(FW[0]+30*Math.cos(a),FW[1]+30*Math.sin(a));c.lineTo(FW[0]+(FR-12)*Math.cos(a),FW[1]+(FR-12)*Math.sin(a))}c.lineCap='round';c.lineWidth=9;c.strokeStyle=col(P.edge,.85);c.stroke();c.lineWidth=6;c.strokeStyle=col(P.in);c.stroke();c.lineCap='butt';
+c.beginPath();c.arc(FW[0],FW[1],30,0,TAU);c.fillStyle=col(P.std);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();dot(g,FW[0],FW[1],6);
+c.fillStyle=hatch(g);rrect(c,X0-24,326,48,20,3);c.fill();c.stroke();c.fillRect(X0+24,330,LV[0]-X0-18,12);c.strokeRect(X0+24,330,LV[0]-X0-18,12);c.fillRect(LV[0]-7,LV[1],14,70);c.strokeRect(LV[0]-7,LV[1],14,70);
+const P1=[440,128],pw=274;const pg=c.createLinearGradient(0,128,0,172);pg.addColorStop(0,col(lite(P.st,.4)));pg.addColorStop(.5,col(P.st));pg.addColorStop(1,col(dark(P.st,.35)));c.fillStyle=pg;c.fillRect(P1[0],P1[1],pw,44);c.strokeRect(P1[0],P1[1],pw,44);
+c.save();c.beginPath();c.rect(P1[0],P1[1]+4,pw,36);c.clip();c.fillStyle=col(P.paper,.85);for(let i=0;i<14;i++){for(const[dy,ph]of[[-10,0],[0,11],[10,23]]){const x=P1[0]+((S.fl+i*20+ph)%pw+pw)%pw;c.beginPath();c.arc(x,150+dy,2.6,0,TAU);c.fill()}}c.restore();
+for(const fx of[470,680]){c.fillStyle=col(P.std);c.fillRect(fx-5,122,10,56);c.strokeRect(fx-5,122,10,56)}
+c.beginPath();c.moveTo(P1[0]-4,150);c.lineTo(P1[0]+22,150);c.moveTo(P1[0]+14,142);c.lineTo(P1[0]+22,150);c.lineTo(P1[0]+14,158);c.strokeStyle=col(P.ink,.7);c.lineWidth=2.4*px;c.stroke();
+const tv=(1-S.u)*Math.PI/2;c.save();c.translate(VA[0],VA[1]);c.rotate(tv);c.lineCap='round';c.lineWidth=7;c.strokeStyle=col(P.edge,.9);c.beginPath();c.moveTo(-19,0);c.lineTo(19,0);c.stroke();c.lineWidth=5;c.strokeStyle=col(P.out);c.stroke();c.restore();
+const gm=60*D2R+tv,ce=[VA[0]+44*Math.cos(gm),VA[1]+44*Math.sin(gm)];c.beginPath();c.moveTo(VA[0],VA[1]);c.lineTo(ce[0],ce[1]);c.lineCap='round';c.lineWidth=8;c.strokeStyle=col(P.edge,.9);c.stroke();c.lineWidth=5;c.strokeStyle=col(P.out);c.stroke();dot(g,VA[0],VA[1],4);
+const sb=(ys+18-LV[1])/la,cb=Math.sqrt(Math.max(0,1-sb*sb)),le=[LV[0]-la*cb,ys+18],re=[LV[0]+lb*cb,LV[1]-lb*sb];
+c.beginPath();c.moveTo(re[0],re[1]);c.lineTo(ce[0],ce[1]);c.lineWidth=4;c.strokeStyle=col(P.std);c.stroke();c.lineCap='butt';dot(g,ce[0],ce[1],4);
+const arms=[];for(const ph of[S.ph,S.ph+Math.PI]){const cp=Math.cos(ph),z=Math.sin(ph);arms.push({z,tip:[X0+L*sa*cp,Y0+L*ca],mid:[X0+L2*sa*cp,Y0+L2*ca],hg:[X0+es*cp,ys],z2:z})}arms.sort((p,q)=>p.z-q.z);
+const drawArm=A2=>{c.lineCap='round';c.beginPath();c.moveTo(X0,Y0);c.lineTo(A2.tip[0],A2.tip[1]);c.moveTo(A2.mid[0],A2.mid[1]);c.lineTo(A2.hg[0],A2.hg[1]);c.lineWidth=8;c.strokeStyle=col(P.edge,.9);c.stroke();c.lineWidth=5;c.strokeStyle=col(lite(P.brass,.1));c.stroke();c.lineCap='butt';dot(g,A2.mid[0],A2.mid[1],3.5);
+const r=rB*(1+.1*A2.z),bg=c.createRadialGradient(A2.tip[0]-r*.35,A2.tip[1]-r*.4,2,A2.tip[0],A2.tip[1],r);bg.addColorStop(0,col(lite(P.brass,.65)));bg.addColorStop(.55,col(P.brass));bg.addColorStop(1,col(dark(P.brass,.45)));c.beginPath();c.arc(A2.tip[0],A2.tip[1],r,0,TAU);c.fillStyle=bg;c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke()};
+if(arms[0].z<0)drawArm(arms[0]);
+const sg=c.createLinearGradient(X0-6,0,X0+6,0);sg.addColorStop(0,col(lite(P.st,.4)));sg.addColorStop(.5,col(P.st));sg.addColorStop(1,col(dark(P.st,.4)));c.fillStyle=sg;c.fillRect(X0-6,Y0-24,12,GP[1]-Y0+24);c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.strokeRect(X0-6,Y0-24,12,GP[1]-Y0+24);
+c.beginPath();for(let j=0;j<3;j++){const a=S.ph+j*TAU/3;if(Math.cos(a)>.1){const x=X0+6*Math.sin(a);c.moveTo(x,ys+40);c.lineTo(x,320)}}c.strokeStyle=col(dark(P.st,.5),.7);c.lineWidth=1.5*px;c.stroke();
+rrect(c,X0-14,Y0-30,28,18,4);c.fillStyle=col(P.std);c.fill();c.stroke();
+c.beginPath();c.arc(GP[0],GP[1],20,0,TAU);c.fillStyle=col(P.std);c.fill();c.stroke();c.beginPath();c.moveTo(GP[0],GP[1]);c.lineTo(GP[0]+16*Math.cos(S.ph),GP[1]+16*Math.sin(S.ph)*.35);c.strokeStyle=col(P.paper);c.lineWidth=2.5;c.stroke();
+rrect(c,X0-22,ys,44,34,4);const mg2=c.createLinearGradient(X0-22,0,X0+22,0);mg2.addColorStop(0,col(lite(P.brass,.35)));mg2.addColorStop(.5,col(P.brass));mg2.addColorStop(1,col(dark(P.brass,.4)));c.fillStyle=mg2;c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.fillStyle=col(dark(P.brass,.45));c.fillRect(X0-22,ys+15,44,6);
+c.beginPath();c.moveTo(le[0],le[1]);c.lineTo(LV[0],LV[1]);c.lineTo(re[0],re[1]);c.lineCap='round';c.lineWidth=11;c.strokeStyle=col(P.edge,.9);c.stroke();c.lineWidth=8;c.strokeStyle=col(P.std);c.stroke();c.lineCap='butt';dot(g,LV[0],LV[1],4.5);dot(g,re[0],re[1],3.5);
+c.beginPath();c.arc(X0,Y0,7,0,TAU);c.fillStyle=col(P.std);c.fill();c.stroke();
+drawArm(arms[1]);if(arms[0].z>=0)drawArm(arms[0]);
+S._ball=arms[1].tip;S._le=le;S._re=re},
+hud(S){return[`Vitesse machine : ${pct(S.w)}${NB}%`,`Vapeur admise : ${pct(S.u)}${NB}%`,`Charge : ${S.mode?NAMES[S.mode]:(S.ld>1.2?'lourde':S.ld<.8?'légère':'normale')}`]},
+balloons(S){const ys=ysOf(S.al),b=S._ball||[X0+100,Y0+120],re=S._re||[480,262];return[{n:1,x:470,y:500,ax:FW[0]-FR*.66,ay:FW[1]+FR*.66},{n:2,x:110,y:440,ax:X0-3,ay:400},{n:3,x:50,y:50,ax:b[0],ay:b[1]},{n:4,x:110,y:300,ax:X0-18,ay:ys+8},{n:5,x:430,y:330,ax:(LV[0]+re[0])/2,ay:(LV[1]+re[1])/2},{n:6,x:576,y:56,ax:VA[0],ay:VA[1]-22}]}};
+})();
+
+/* ===== Serrure à goupilles ===== */
+MECH['serrure']=(()=>{
+const PX=[270,330,390,450,510],LK=[40,56,30,50,44],LD=44,SH=240,TOP=80,BW=24,PW=20,KB=330,REST=300,XIN=590,XOUT=150,KL=410,EV=[705,150];
+const GOOD=LK.map(l=>SH+l),BAD=[292,282,288,268,298];
+const prof=(cuts,s)=>{let y=262;for(let i=0;i<5;i++){const si=XIN-PX[i],dep=cuts[i]-262-Math.max(0,Math.abs(s-si)-3);if(dep>0)y=Math.max(y,262+dep)}if(s<30)y=Math.max(y,262+(30-s)*1.3);return Math.min(y,KB-4)};
+const cyc=t=>{const u=t%9;if(u<.6)return{x:XOUT,r:0};if(u<3)return{x:lerp(XOUT,XIN,sstep((u-.6)/2.4)),r:0};if(u<3.6)return{x:XIN,r:0};if(u<4.6)return{x:XIN,r:sstep(u-3.6)};if(u<5.8)return{x:XIN,r:1};if(u<6.6)return{x:XIN,r:1-sstep((u-5.8)/.8)};if(u<8.4)return{x:lerp(XIN,XOUT,sstep((u-6.6)/1.8)),r:0};return{x:XOUT,r:0}};
+const body=()=>cached('lk',()=>{const p=new Path2D();p.rect(200,60,400,SH-60);p.rect(200,340,400,30);for(const x of PX)p.rect(x-BW/2,TOP,BW,SH-TOP);return p});
+const plug=()=>cached('lp',()=>{const p=new Path2D();p.rect(200,SH,400,100);p.rect(200,262,400,68);for(const x of PX)p.rect(x-BW/2,SH,BW,22);const q=new Path2D();q.rect(186,232,14,116);q.addPath(p);return q});
+return{vw:780,vh:432,state:{key:0},
+controls:[{type:'seg',key:'key',label:'Clé',options:[[0,'La bonne clé'],[1,'Une mauvaise clé']]}],
+init(S){},
+draw(g,S){const c=g.ctx,px=g.px,cs=cyc(S.t),kx=cs.x,cuts=S.key?BAD:GOOD,full=kx>XIN-1;let n=0;const pins=[];
+for(let i=0;i<5;i++){const s=kx-PX[i],kt=s>=0&&s<=KL?prof(cuts,s):null,bot=kt===null?REST:Math.min(REST,kt),top=bot-LK[i],ok=Math.abs(top-SH)<1.2;if(ok)n++;pins.push({bot,top,dt:top-LD,ok})}
+const open=n===5&&full,block=full&&!open&&cs.r>0,rho=open?cs.r*Math.PI/2:block?Math.sin(cs.r*Math.PI*4)*5*D2R*(1-cs.r*.3):0;S._st={n,open:open&&cs.r>.5,block};S._kx=kx;S._pins=pins;
+c.fillStyle=hatch(g);c.fill(body(),'evenodd');c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke(body());
+c.fillStyle=hatch(g,'out');c.fill(plug(),'evenodd');c.stroke(plug());
+if(open&&cs.r>0){c.fillStyle=col(P.out,.22*cs.r);c.fill(plug(),'evenodd')}
+const k0=kx-KL;if(kx>-40){c.beginPath();c.moveTo(kx,prof(cuts,0));for(let s=2;s<=KL;s+=2)c.lineTo(kx-s,prof(cuts,s));c.lineTo(k0,KB-2);c.lineTo(kx-6,KB-2);c.quadraticCurveTo(kx,KB-2,kx,KB-8);c.closePath();c.fillStyle=wgrad(c,kx-200,300,200,lite(P.in,.15));c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();
+rrect(c,k0-118,244,122,104,20);c.fillStyle=wgrad(c,k0-60,296,70,P.in);c.fill();c.stroke();c.beginPath();c.arc(k0-82,296,13,0,TAU);c.fillStyle=col(P.paper);c.fill();c.stroke()}
+for(let i=0;i<5;i++){const x=PX[i],q=pins[i],x0=x-PW/2;
+c.beginPath();c.moveTo(x-8,TOP);for(let j=1;j<=8;j++){const y=lerp(TOP,q.dt,j/8);c.lineTo(x+(j%2?8:-8),y)}c.lineTo(x,q.dt);c.lineJoin='round';c.strokeStyle=col(P.edge,.9);c.lineWidth=3.4;c.stroke();c.strokeStyle=col(P.yel);c.lineWidth=2;c.stroke();
+c.beginPath();c.rect(x0,q.dt,PW,LD);c.fillStyle=wgrad(c,x,q.dt+LD/2,22,P.st);c.fill();c.lineWidth=1.1*px;c.strokeStyle=col(P.edge,.9);c.stroke();
+c.beginPath();c.moveTo(x0,q.top);c.lineTo(x0+PW,q.top);c.lineTo(x0+PW,q.bot-7);c.quadraticCurveTo(x0+PW,q.bot,x,q.bot);c.quadraticCurveTo(x0,q.bot,x0,q.bot-7);c.closePath();c.fillStyle=wgrad(c,x,(q.top+q.bot)/2,24,P.brass);c.fill();c.stroke();
+if(full&&!q.ok){c.beginPath();c.rect(x0-3,SH-10,PW+6,20);c.lineWidth=2.4*px;c.strokeStyle=col(P.in);c.stroke()}}
+c.save();c.setLineDash([7*px,4*px]);c.beginPath();c.moveTo(186,SH);c.lineTo(604,SH);c.lineWidth=(open?2.4:1.4)*px;c.strokeStyle=open?'rgb(24,150,80)':col(P.ink,.6);c.stroke();c.restore();
+txt(g,'ligne de',612,SH-9*px,{al:'left',size:12,w:600,c:open?[24,150,80,1]:P.ink});txt(g,'cisaillement',612,SH+9*px,{al:'left',size:12,w:600,c:open?[24,150,80,1]:P.ink});
+txt(g,'Vue de face',EV[0],78,{size:12,w:600,c:P.mut});
+c.beginPath();c.arc(EV[0],EV[1],58,0,TAU);c.arc(EV[0],EV[1],38,0,TAU,true);c.fillStyle=hatch(g);c.fill('evenodd');c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.fillStyle=col(P.paper);c.fillRect(EV[0]-6,EV[1]-58,12,20);c.strokeRect(EV[0]-6,EV[1]-58,12,20);
+c.save();c.translate(EV[0],EV[1]);c.rotate(rho);c.beginPath();c.arc(0,0,38,0,TAU);c.fillStyle=lit(c,38,P.out,rho);c.fill();c.lineWidth=1.2*px;c.strokeStyle=col(P.edge,.9);c.stroke();c.fillStyle=col(P.paper);c.fillRect(-6,-38,12,13);c.strokeRect(-6,-38,12,13);
+c.beginPath();c.moveTo(-4,-22);c.lineTo(4,-22);c.lineTo(4,-4);c.lineTo(7,2);c.lineTo(4,8);c.lineTo(4,28);c.lineTo(-4,28);c.lineTo(-4,10);c.lineTo(-7,4);c.lineTo(-4,-2);c.closePath();c.fillStyle=kx>200?col(P.in):col(P.paper);c.fill();c.stroke();c.restore();
+const bs=open?cs.r*34:0;c.fillStyle=hatch(g);c.fillRect(652,268,108,34);c.strokeRect(652,268,108,34);c.fillStyle=wgrad(c,700,285,40,P.out);c.fillRect(668-bs,274,104,22);c.strokeRect(668-bs,274,104,22);txt(g,'pêne',705-bs,318,{size:12,w:600,c:P.mut})},
+hud(S){const st=S._st||{n:0,open:false,block:false};return[`Clé : ${S.key?'mauvaise':'la bonne'}`,`Goupilles sur la ligne : ${st.n}/5`,`Barillet : ${st.open?'tourne, le pêne s’efface':st.block?'bloqué':'au repos'}`]},
+balloons(S){const kx=S._kx??XOUT,pins=S._pins;if(!pins)return[];return[{n:1,x:150,y:28,ax:236,ay:140},{n:4,x:330,y:28,ax:PX[1],ay:pins[1].dt+LD/2},{n:5,x:450,y:28,ax:PX[3]+4,ay:(TOP+pins[3].dt)/2},{n:2,x:600,y:404,ax:585,ay:251},{n:3,x:270,y:406,ax:PX[0],ay:(pins[0].top+pins[0].bot)/2},{n:6,x:120,y:406,ax:Math.max(30,Math.min(kx-60,560)),ay:318}]}};
+})();
+/*MECHS*/
+
+/* ---------- stage: one canvas, its controls, readout and part numbers ---------- */
+const ICON={play:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></svg>',reset:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5.6 12a6.4 6.4 0 1 0 1.9-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.8 3.4l.7 4.3 4.3-.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+class Stage{
+constructor(art,spec){this.art=art;this.key=art.dataset.key;this.spec=spec;this.box=art.querySelector('.stage');this.cv=this.box.querySelector('canvas');this.ctx=this.cv.getContext('2d');this.hudEl=art.querySelector('.hud');this.hudT=0;this.hudS='';
+this.S={t:0,speed:1,playing:!RM.matches,hl:0,...(spec.state||{})};spec.init?.(this.S);
+this.g={ctx:this.ctx,k:1,px:1,dpr:1};this.box.style.setProperty('--ar',(spec.vw/spec.vh).toFixed(4));
+this.W=0;this.H=0;this.k=1;this.ox=0;this.oy=0;this.dpr=1;this.vis=true;this.dirty=true;this.bad=false;
+this.controls();this.nomen();
+this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(this.box);
+this.io=new IntersectionObserver(es=>{for(const e of es)this.vis=e.isIntersecting;if(this.vis)this.mark()},{rootMargin:'60px'});this.io.observe(this.box);
+this.cv.addEventListener('pointerdown',e=>this.pick(e))}
+mark(){this.dirty=true;this.hudT=0}
+resize(){const r=this.box.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(2.5,devicePixelRatio||1),sp=this.spec;this.dpr=d;this.W=r.width;this.H=r.height;this.cv.width=Math.round(r.width*d);this.cv.height=Math.round(r.height*d);this.k=Math.min(r.width/sp.vw,r.height/sp.vh);this.ox=(r.width-sp.vw*this.k)/2;this.oy=(r.height-sp.vh*this.k)/2;this.draw();this.mark()}
+tick(dt){const S=this.S;if(S.playing&&dt>0){const d=Math.min(dt,.05)*S.speed;S.t+=d;this.spec.step?.(S,d)}this.draw();const now=performance.now();if(now-this.hudT>120){this.hudT=now;this.hud();this.spec.sync?.(S,this)}}
+hud(){let lines=[];try{lines=this.spec.hud?.(this.S)||[]}catch(e){}const s=lines.join('|');if(s===this.hudS)return;this.hudS=s;this.hudEl.replaceChildren(...lines.map(l=>{const sp=document.createElement('span'),i=l.indexOf(':');if(i>0){const b=document.createElement('b');b.textContent=l.slice(i+1).trim();sp.append(l.slice(0,i).trim()+NB+': ',b)}else sp.textContent=l;return sp}))}
+draw(){if(!this.W)return;const c=this.ctx,d=this.dpr,g=this.g;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,this.W,this.H);c.fillStyle=col(P.paper);c.fillRect(0,0,this.W,this.H);c.strokeStyle=col(P.grid);c.lineWidth=1;c.beginPath();const gs=24;for(let x=gs+.5;x<this.W;x+=gs){c.moveTo(x,0);c.lineTo(x,this.H)}for(let y=gs+.5;y<this.H;y+=gs){c.moveTo(0,y);c.lineTo(this.W,y)}c.stroke();
+g.k=this.k;g.px=1/this.k;g.dpr=d;c.setTransform(d*this.k,0,0,d*this.k,d*this.ox,d*this.oy);c.lineJoin='round';c.lineCap='butt';c.setLineDash([]);
+if(!this.bad){try{this.spec.draw(g,this.S)}catch(e){this.bad=true;console.error(e)}}
+c.setTransform(d,0,0,d,0,0);c.globalAlpha=1;
+if(this.bad){c.fillStyle=col(P.ink);c.font='600 15px Barlow, system-ui, sans-serif';c.textAlign='center';c.fillText('Animation indisponible sur cet appareil',this.W/2,this.H/2);return}
+let bl=[];try{bl=this.spec.balloons?.(this.S)||[]}catch(e){}for(const b of bl)this.balloon(b)}
+balloon(b){const c=this.ctx,X=this.ox+b.x*this.k,Y=this.oy+b.y*this.k,AX=this.ox+b.ax*this.k,AY=this.oy+b.ay*this.k,hl=this.S.hl===b.n,r=hl?13:11,dx=AX-X,dy=AY-Y,dd=Math.hypot(dx,dy)||1;
+c.lineCap='round';c.beginPath();c.moveTo(X+dx/dd*r,Y+dy/dd*r);c.lineTo(AX,AY);c.strokeStyle=col(P.paper,.9);c.lineWidth=hl?4.5:3.4;c.stroke();c.strokeStyle=col(P.ink,hl?1:.8);c.lineWidth=hl?1.8:1.15;c.stroke();c.lineCap='butt';
+c.beginPath();c.arc(AX,AY,hl?3.4:2.6,0,TAU);c.fillStyle=col(P.ink);c.fill();c.lineWidth=1.2;c.strokeStyle=col(P.paper);c.stroke();
+c.beginPath();c.arc(X,Y,r,0,TAU);c.fillStyle=hl?col(P.yel):col(P.paper);c.fill();c.lineWidth=1.5;c.strokeStyle=col(P.ink);c.stroke();
+c.fillStyle=hl?'#141414':col(P.ink);c.font=`700 ${hl?14:13}px Barlow, system-ui, sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(String(b.n),X,Y+.5)}
+pick(e){const r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=0,bd=28;let bl=[];try{bl=this.spec.balloons?.(this.S)||[]}catch(err){}for(const b of bl){const X=this.ox+b.x*this.k,Y=this.oy+b.y*this.k,dd=Math.hypot(X-x,Y-y);if(dd<bd){bd=dd;best=b.n}}if(best)this.setHl(this.S.hl===best?0:best)}
+setHl(n){this.S.hl=n;for(const tr of this.art.querySelectorAll('.nomen tbody tr[data-n]'))tr.classList.toggle('hl',+tr.dataset.n===n);this.mark()}
+nomen(){for(const tr of this.art.querySelectorAll('.nomen tbody tr[data-n]')){const n=+tr.dataset.n;tr.tabIndex=0;tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')this.setHl(n)});tr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&document.activeElement!==tr)this.setHl(0)});tr.addEventListener('focus',()=>this.setHl(n));tr.addEventListener('blur',()=>this.setHl(0))}}
+controls(){const k=this.key,S=this.S,sp=this.spec,box=this.art.querySelector('.ctrls');
+let h=`<div class="row"><button type="button" class="btn" id="${k}-play"></button><button type="button" class="btn" id="${k}-reset" aria-label="Revenir au début">${ICON.reset}</button><label class="rng" for="${k}-speed"><span>Vitesse</span><input type="range" id="${k}-speed" min="0.1" max="2" step="0.05" value="1"><output id="${k}-speed-o">×1</output></label></div>`;
+for(const c of sp.controls||[]){if(c.type==='seg')h+=`<fieldset class="seg"><legend>${c.label}</legend><div>${c.options.map((o,i)=>`<input type="radio" name="${k}-${c.key}" id="${k}-${c.key}-${i}" value="${o[0]}"${S[c.key]===o[0]?' checked':''}><label for="${k}-${c.key}-${i}">${o[1]}</label>`).join('')}</div></fieldset>`;else if(c.type==='range')h+=`<label class="rng" for="${k}-${c.key}"><span>${c.label}</span><input type="range" id="${k}-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${S[c.key]}"><output id="${k}-${c.key}-o">${c.fmt(S[c.key])}</output></label>`;else if(c.type==='check')h+=`<label class="chk" for="${k}-${c.key}"><input type="checkbox" id="${k}-${c.key}"${S[c.key]?' checked':''}><span>${c.label}</span></label>`}
+h+='<p class="key"><span><i class="sw in"></i>entrée</span><span><i class="sw out"></i>sortie</span><span><i class="sw fix"></i>fixe, hachuré</span></p>';
+box.innerHTML=h;
+const play=box.querySelector(`#${k}-play`),setPlay=()=>{play.innerHTML=S.playing?ICON.pause:ICON.play;play.setAttribute('aria-label',S.playing?'Mettre en pause':'Lancer l’animation');play.classList.toggle('on',S.playing)};setPlay();
+play.addEventListener('click',()=>{S.playing=!S.playing;setPlay();this.mark()});
+box.querySelector(`#${k}-reset`).addEventListener('click',()=>{S.t=0;sp.init?.(S);this.mark()});
+const spd=box.querySelector(`#${k}-speed`),spo=box.querySelector(`#${k}-speed-o`);spd.addEventListener('input',()=>{S.speed=+spd.value;spo.textContent='×'+nf(S.speed,2).replace(/,?0+$/,'');this.mark()});
+for(const c of sp.controls||[]){if(c.type==='seg')box.querySelectorAll(`input[name="${k}-${c.key}"]`).forEach(r=>r.addEventListener('change',()=>{S[c.key]=typeof c.options[0][0]==='number'?+r.value:r.value;sp.on?.(S,c.key,this);this.mark()}));else if(c.type==='range'){const el=box.querySelector(`#${k}-${c.key}`),o=box.querySelector(`#${k}-${c.key}-o`);el.addEventListener('input',()=>{S[c.key]=+el.value;o.textContent=c.fmt(S[c.key]);sp.on?.(S,c.key,this);this.mark()})}else if(c.type==='check'){const el=box.querySelector(`#${k}-${c.key}`);el.addEventListener('change',()=>{S[c.key]=el.checked;sp.on?.(S,c.key,this);this.mark()})}}}
+setCtl(key,val){const el=this.art.querySelector(`#${this.key}-${key}`);if(!el)return;if(el.type==='checkbox'){el.checked=!!val;return}el.value=val;const c=(this.spec.controls||[]).find(q=>q.key===key),o=this.art.querySelector(`#${this.key}-${key}-o`);if(o&&c)o.textContent=c.fmt(+val)}
+}
+
+/* ---------- tabs, routing, swipe, loop ---------- */
+readPalette();
+const mqDark=matchMedia('(prefers-color-scheme: dark)');if(mqDark.addEventListener)mqDark.addEventListener('change',readPalette);
+const themeObserver=new MutationObserver(readPalette);themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const s of stages.values())s.mark()});
+const bar=document.querySelector('.tabs'),sc=bar.querySelector('.sc'),pill=sc.querySelector('.pill'),tabs=[...sc.querySelectorAll('.tab')],keys=tabs.map(t=>t.dataset.key),arts=keys.map(k=>document.getElementById('m-'+k)),main=document.getElementById('main'),names=Object.fromEntries(tabs.map(t=>[t.dataset.key,t.textContent.trim()]));
+arts.forEach((a,i)=>{const pn=a.querySelector('.pn');if(!pn)return;const pv=keys[i-1],nx=keys[i+1];pn.innerHTML=(pv?`<a href="#${pv}" data-go="${pv}"><span aria-hidden="true">←</span> ${names[pv]}</a>`:'<span></span>')+(nx?`<a href="#${nx}" data-go="${nx}">${names[nx]} <span aria-hidden="true">→</span></a>`:'')});
+let cur=null,active=null;
+function movePill(instant){const t=tabs[keys.indexOf(cur)];if(!t)return;if(instant)pill.style.transition='none';pill.style.width=t.offsetWidth+'px';pill.style.height=t.offsetHeight+'px';pill.style.transform=`translate(${t.offsetLeft}px,${t.offsetTop}px)`;if(instant){void pill.offsetWidth;pill.style.transition=''}}
+function show(key,dir=0){if(!keys.includes(key))key=keys[0];if(key===cur)return;const i=keys.indexOf(key),pi=keys.indexOf(cur);cur=key;
+arts.forEach((a,j)=>{a.hidden=j!==i});tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});
+movePill(pi<0);const t=tabs[i];sc.scrollTo({left:t.offsetLeft-sc.clientWidth/2+t.offsetWidth/2,behavior:pi<0||RM.matches?'auto':'smooth'});
+let st=stages.get(key);if(!st&&MECH[key]){st=new Stage(arts[i],MECH[key]);stages.set(key,st)}active=st||null;if(st){st.resize();st.mark()}
+if(pi>=0&&!RM.matches&&arts[i].animate){const d=dir||(i>pi?1:-1);arts[i].animate([{opacity:0,transform:`translateX(${d*26}px)`},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.7,.2,1)'})}}
+function go(key,dir=0){show(key,dir);try{if(location.hash.slice(1)!==key)location.hash=key}catch(e){}const top=main.getBoundingClientRect().top+scrollY-bar.offsetHeight;if(scrollY>top+4)scrollTo({top,behavior:RM.matches?'auto':'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-key],a[data-go]');if(!a)return;e.preventDefault();go(a.dataset.key||a.dataset.go)});
+sc.addEventListener('keydown',e=>{const i=keys.indexOf(cur);let j=null;if(e.key==='ArrowRight')j=Math.min(keys.length-1,i+1);else if(e.key==='ArrowLeft')j=Math.max(0,i-1);else if(e.key==='Home')j=0;else if(e.key==='End')j=keys.length-1;if(j!==null){e.preventDefault();go(keys[j]);tabs[j].focus()}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+let tx=null,ty=0;main.addEventListener('touchstart',e=>{if(e.target.closest('input,button,label,select,.nomen')){tx=null;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+main.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)){const i=keys.indexOf(cur)+(dx<0?1:-1);if(i>=0&&i<keys.length)go(keys[i],dx<0?1:-1)}},{passive:true});
+const barObserver=new ResizeObserver(()=>movePill(true));barObserver.observe(sc);
+show(location.hash.slice(1));
+let last=0;function loop(now){const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(active&&active.vis&&!document.hidden&&(active.S.playing||active.dirty)){active.dirty=false;active.tick(dt)}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
