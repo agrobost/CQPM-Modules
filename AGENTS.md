@@ -54,7 +54,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `tolerances-geometriques` | tu | bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
 | `abonnements-ia` | vous | comparatif neutre ; chaque donnée est datée et sourcée |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
-| `besoin-solution` | tu | rose = besoin, bleu = fonction principale FP, ambre = contrainte FC, violet = solution ; F0 à F3 = flexibilité ; client et niveaux inventés, réducteur réel |
+| `besoin-solution` | tu | rose = besoin, bleu = fonction principale FP, ambre = contrainte FC, violet = solution ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple de la lampe de poche inventé |
 
 Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ressorts, le cône de frottement dans Frottement. L'entraxe s'écrit a dans Engrenages et E dans Courroies. Les deux sont justes.
 
@@ -86,7 +86,7 @@ Si tu ne peux pas lancer un navigateur, dis-le dans la pull request au lieu d'é
 ## Ajouter un module
 
 1. Crée `modules/<nom>/`, en français, en minuscules, sans accent, avec des tirets (`roulements`, `cotation-iso`).
-2. Mets-y `index.html` et tous ses fichiers. Reprends l'en-tête d'un module existant : `lang="fr"`, `viewport`, `<title>`, thème clair et sombre. Reprends aussi son bouton de retour, du commentaire « Retour à l'accueil » jusqu'au lien `#retour-accueil`, et adapte « Sa place ici ». Pour un module de méthode, pars de `modules/besoin-solution` : la fin de sa fiche dit quoi garder et quoi réécrire.
+2. Mets-y `index.html` et tous ses fichiers. Reprends l'en-tête d'un module existant : `lang="fr"`, `viewport`, `<title>`, thème clair et sombre. Reprends aussi son bouton de retour, du commentaire « Retour à l'accueil » jusqu'au lien `#retour-accueil`, et adapte « Sa place ici ». Pour un module de méthode, pars de `modules/besoin-solution` : c'est un cours qui explique et montre, sans QCM ni score, avec un objet du quotidien comme exemple. La fin de sa fiche dit quoi garder et quoi réécrire.
 3. Écris `modules/<nom>/README.md` sur le plan des autres fiches.
 4. Dans `index.html` à la racine, copie un `<li>` existant dans le thème qui convient : `data-m` = nom du dossier, `--c` = couleur de la pièce désignée, `href="modules/<nom>/index.html"`, le numéro de repère suivant dans `rep`, une icône SVG de 120 × 120 qui montre le sujet, le nom en `<b>`, et dans `<small>` ce que la page contient vraiment. Les `id` d'un SVG doivent être uniques dans la page. Si une pièce du plan d'ensemble illustre le module, ajoute-lui un repère (groupe `bl`) avec le même `data-m` ; sinon, ajoute la classe `hors` à `rep`.
 5. Dans la même page, mets à jour le nombre de modules et la date du cartouche `<dl>`, et le résumé `claude:search`.
