@@ -25,7 +25,7 @@ Un site de cours de mécanique, en français, pour préparer un CQPM de technici
 ## Où se trouve quoi
 
 ```
-index.html              accueil : une icône par module
+index.html              accueil : plan d'ensemble animé et une icône par module
 AGENTS.md               ce fichier ; CLAUDE.md et GEMINI.md y renvoient
 README.md               présentation pour les humains
 modules/<nom>/
@@ -85,8 +85,8 @@ Si tu ne peux pas lancer un navigateur, dis-le dans la pull request au lieu d'é
 1. Crée `modules/<nom>/`, en français, en minuscules, sans accent, avec des tirets (`roulements`, `cotation-iso`).
 2. Mets-y `index.html` et tous ses fichiers. Reprends l'en-tête d'un module existant : `lang="fr"`, `viewport`, `<title>`, thème clair et sombre.
 3. Écris `modules/<nom>/README.md` sur le plan des autres fiches.
-4. Dans `index.html` à la racine, copie un `<li>` existant : `href="modules/<nom>/index.html"`, un `title`, une icône SVG de 120 × 120 qui montre le sujet, le nom en `<b>`. Les `id` d'un SVG doivent être uniques dans la page.
-5. Dans la même page, mets à jour le nombre de pages et la date du cartouche `<dl>`, et le résumé `claude:search`.
+4. Dans `index.html` à la racine, copie un `<li>` existant dans le thème qui convient : `data-m` = nom du dossier, `--c` = couleur de la pièce désignée, `href="modules/<nom>/index.html"`, le numéro de repère suivant dans `rep`, une icône SVG de 120 × 120 qui montre le sujet, le nom en `<b>`, et dans `<small>` ce que la page contient vraiment. Les `id` d'un SVG doivent être uniques dans la page. Si une pièce du plan d'ensemble illustre le module, ajoute-lui un repère (groupe `bl`) avec le même `data-m` ; sinon, ajoute la classe `hors` à `rep`.
+5. Dans la même page, mets à jour le nombre de modules et la date du cartouche `<dl>`, et le résumé `claude:search`.
 6. Ajoute une ligne au tableau de `README.md` et à celui de ce fichier.
 
 ## Travailler à plusieurs
