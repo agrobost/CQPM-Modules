@@ -1,0 +1,40 @@
+# CQPM Modules
+
+Cours de mécanique interactifs, en français, pour préparer un CQPM de technicien ou de concepteur en bureau d'études.
+
+**Le site : https://agrobost.github.io/CQPM-Modules/**
+
+## Les modules
+
+| Module | Contenu | Dossier et fiche |
+|---|---|---|
+| [Types d'engrenages](https://agrobost.github.io/CQPM-Modules/modules/engrenages/) | Cours animé, formules et exercices | [`engrenages`](modules/engrenages/README.md) |
+| [Mécanismes de génie](https://agrobost.github.io/CQPM-Modules/modules/mecanismes/) | 10 mécanismes animés | [`mecanismes`](modules/mecanismes/README.md) |
+| [Courroies et chaînes](https://agrobost.github.io/CQPM-Modules/modules/courroies-chaines/) | Cours et quiz | [`courroies-chaines`](modules/courroies-chaines/README.md) |
+| [Réducteur cycloïdal](https://agrobost.github.io/CQPM-Modules/modules/reducteur-cycloidal/) | Maquette 3D animée | [`reducteur-cycloidal`](modules/reducteur-cycloidal/README.md) |
+| [Torseurs](https://agrobost.github.io/CQPM-Modules/modules/torseurs/) | Cours en 12 chapitres | [`torseurs`](modules/torseurs/README.md) |
+| [Ressorts](https://agrobost.github.io/CQPM-Modules/modules/ressorts/) | Cours 3D et 17 exercices | [`ressorts`](modules/ressorts/README.md) |
+| [Matériaux](https://agrobost.github.io/CQPM-Modules/modules/materiaux/) | 55 leçons, 99 fiches, RDM, examen blanc | [`materiaux`](modules/materiaux/README.md) |
+| [Filaments et remplissage](https://agrobost.github.io/CQPM-Modules/modules/filaments/) | Guide d'impression 3D | [`filaments`](modules/filaments/README.md) |
+| [Tolérances géométriques](https://agrobost.github.io/CQPM-Modules/modules/tolerances-geometriques/) | Cours animé et quiz | [`tolerances-geometriques`](modules/tolerances-geometriques/README.md) |
+| [Abonnements IA](https://agrobost.github.io/CQPM-Modules/modules/abonnements-ia/) | Comparatif pour étudiants | [`abonnements-ia`](modules/abonnements-ia/README.md) |
+| [Frottement](https://agrobost.github.io/CQPM-Modules/modules/frottement/) | Cours 3D en 12 chapitres, exercices et quiz | [`frottement`](modules/frottement/README.md) |
+
+## Comment c'est rangé
+
+- `index.html` : la page d'accueil avec les icônes.
+- `modules/<nom>/` : un dossier par module, avec tous ses fichiers et sa fiche `README.md`. Rien n'est partagé entre deux modules : chacun peut avancer sur le sien sans gêner les autres.
+- `AGENTS.md` : le contexte et les règles à donner aux IA.
+
+## Modifier un module
+
+1. Lis la fiche du module : elle dit ce que veulent dire ses couleurs et ses notations, et ce qui ne doit pas bouger.
+2. Crée une branche à partir de `main`, par exemple `ressorts/exercice-raideur`.
+3. Modifie les fichiers du module, puis regarde le résultat sur ton ordinateur : lance `python3 -m http.server 8000` à la racine (sous Windows : `py -m http.server 8000`) et ouvre http://localhost:8000/. Un double-clic sur `index.html` suffit aussi, sauf pour la maquette du réducteur et les courbes des matériaux.
+4. Ouvre une pull request. Une fois fusionnée dans `main`, le site se met à jour tout seul en quelques minutes.
+
+Pour ajouter un module, suis la liste d'[AGENTS.md](AGENTS.md#ajouter-un-module).
+
+## Travailler avec une IA
+
+[AGENTS.md](AGENTS.md) explique le projet aux IA, pour qu'elles ne cassent ni le sens des cours ni les liens. Claude Code, Codex, GitHub Copilot, Gemini CLI, Antigravity et Mistral Vibe le lisent tout seuls quand on ouvre le dépôt. Avec une IA de discussion, commence par lui donner `AGENTS.md` et la fiche du module.
