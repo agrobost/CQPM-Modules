@@ -183,18 +183,8 @@ svg.sp{display:block;width:100%;height:auto;background:var(--zone);border-radius
 </div>
 </header>
 
-<!-- Retour à l'accueil : le même bouton dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
-<style>
-#retour-accueil{all:unset;box-sizing:border-box;position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#0f4c8a;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
-#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-2px}
-#retour-accueil svg{all:unset;display:block;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#retour-accueil:hover{background-color:#1a64ae}#retour-accueil:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px}
-/* Sa place ici */
-.tabs .wrap{align-items:center}#retour-accueil{margin-right:16px}@media(min-width:1260px){#retour-accueil{margin-right:10px}.tabs a{padding:0 5px}.tl a:first-child{margin-left:-5px}}
-</style>
 <nav class="tabs" aria-label="Chapitres du guide">
 <div class="wrap">
-<a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a>
 <button type="button" class="sbt" data-go="panorama:sommaire"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.5h1M2 10h1M2 15.5h1M7 4.5h11M7 10h11M7 15.5h11"/></svg><span>Sommaire</span></button>
 <div class="tl" role="tablist">
 <a role="tab" id="t-panorama" href="#panorama" aria-controls="p-panorama">Panorama</a>
