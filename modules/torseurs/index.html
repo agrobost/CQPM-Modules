@@ -125,7 +125,17 @@ svg text{font-family:Barlow,sans-serif}
 <marker id="mP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--plan)"/></marker>
 </defs></svg>
 
+<!-- Retour à l'accueil : le même bouton discret dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;position:relative;flex:none;display:block;width:22px;height:22px;opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-11px -8px -11px -14px}
+#retour-accueil svg{all:unset;display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover,#retour-accueil:focus-visible{opacity:1}#retour-accueil:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+/* Sa place ici */
+#retour-accueil{margin-left:4px}
+</style>
 <header class="bar">
+<a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="side"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>Sommaire</button>
 <a class="brand" href="#accueil">Les torseurs</a>
 <span class="where" id="where"></span>

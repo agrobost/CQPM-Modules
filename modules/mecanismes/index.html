@@ -50,7 +50,17 @@ a{color:inherit}
 .tab:focus-visible{outline:3px solid var(--c-out);outline-offset:2px}
 .pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--ink);transition:transform .38s cubic-bezier(.3,.75,.2,1),width .38s cubic-bezier(.3,.75,.2,1)}
 </style>
+<!-- Retour à l'accueil : le même bouton discret dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;position:relative;flex:none;display:block;width:22px;height:22px;opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-11px -8px -11px -14px}
+#retour-accueil svg{all:unset;display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover,#retour-accueil:focus-visible{opacity:1}#retour-accueil:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+/* Sa place ici */
+.tabs{--m:max(0px,(100% - 1240px)/2);display:flex;align-items:end;padding-inline:calc(var(--m) + max(5vw,16px)) var(--m)}.tabs .sc{flex:1;margin:0;padding-left:14px}#retour-accueil{margin-bottom:20px}
+</style>
 <nav class="tabs" aria-label="Mécanismes">
+<a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a>
 <div class="sc" role="tablist">
 <span class="pill" aria-hidden="true"></span>
 <div class="grp" role="presentation"><span>Transformer le mouvement</span><div role="presentation"><a class="tab" role="tab" id="t-vis-a-billes" href="#vis-a-billes" data-key="vis-a-billes" aria-controls="m-vis-a-billes">Vis à billes</a><a class="tab" role="tab" id="t-croix-de-malte" href="#croix-de-malte" data-key="croix-de-malte" aria-controls="m-croix-de-malte">Croix de Malte</a><a class="tab" role="tab" id="t-moteur-wankel" href="#moteur-wankel" data-key="moteur-wankel" aria-controls="m-moteur-wankel">Moteur Wankel</a><a class="tab" role="tab" id="t-jansen" href="#jansen" data-key="jansen" aria-controls="m-jansen">Jambe de Jansen</a></div></div>
