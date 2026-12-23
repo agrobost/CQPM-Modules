@@ -26,6 +26,7 @@ Un site de cours de mécanique, en français, pour préparer un CQPM de technici
 
 ```
 index.html              accueil : plan d'ensemble animé et une icône par module
+icone/                  icône du site : icone.svg (le dessin) et ses deux copies PNG, à refaire si le dessin change
 AGENTS.md               ce fichier ; CLAUDE.md et GEMINI.md y renvoient
 README.md               présentation pour les humains
 modules/<nom>/
