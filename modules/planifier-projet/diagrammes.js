@@ -95,8 +95,8 @@ const gantt = (w, o) => {
       const nm = o.court ? t.k : t.n, la = larg(nm, 13, 400), xp = o.promis ? bout(o.promis) - 5 : w - 2, x = Math.min(x1, xp - la);
       noms.push(`<g class="${pale ? 'pale' : ''}">` + pastille(13, y(i) + lh / 2, t.c, cr, 11) + (o.jour ? rect(x - 4, y(i) + 2, la + 8, 15, 'fd', 0) : '') + mot(x, y(i) + 14, nm, 13, 'halo') + '</g>');
     } else noms.push(`<g class="${pale ? 'pale' : ''}">` + pastille(14, y(i) + lh / 2, t.c, cr, 11.5) + mot(34, y(i) + lh / 2 + 5.5, GL < 200 ? t.k : t.n, 15.5, '') + '</g>');
-    /* un lien sort de la fin du premier, descend juste devant le second, et entre par sa gauche */
-    if (o.liens) t.p.forEach(p => { const q = CALCUL.lien(p); if (ix[q.t] === undefined) return; const a = X.R[q.t], v = ix[q.t], cc = cr && a.crit && Math.abs(a.ef - r.es) < 1e-9 && !q.j, ya = y(v) + hb + bh / 2, xa = bout(o.tard ? a.lf : a.ef), xs = x1 - 7, yz = yb + bh / 2; li.push(lien([...(xa < xs - 2 ? [[xa, ya]] : [[xs, ya + bh / 2]]), [xs, xa < xs - 2 ? ya : ya + bh / 2 + 1], [xs, yz], [x1, yz]], cc ? 'crf' : 'fi2', 3, 6)); });
+    /* un lien sort de la fin du premier, descend juste devant le second, et entre par sa gauche ; les liens critiques passent par-dessus les autres */
+    if (o.liens) t.p.forEach(p => { const q = CALCUL.lien(p); if (ix[q.t] === undefined) return; const a = X.R[q.t], v = ix[q.t], cc = cr && a.crit && Math.abs(a.ef - r.es) < 1e-9 && !q.j, ya = y(v) + hb + bh / 2, xa = bout(o.tard ? a.lf : a.ef), xs = x1 - 7, yz = yb + bh / 2; li[cc ? 'push' : 'unshift'](lien([...(xa < xs - 2 ? [[xa, ya]] : [[xs, ya + bh / 2]]), [xs, xa < xs - 2 ? ya : ya + bh / 2 + 1], [xs, yz], [x1, yz]], cc ? 'crf' : 'fi2', 3, 6)); });
   });
   /* jalons, ligne de situation, date promise */
   const J = o.jalons ? E.jalons.filter(q => ix[q.a] !== undefined).map(q => { const x = bout(o.tard ? X.R[q.a].lf : X.R[q.a].ef), yy = y(ix[q.a]) + hb + bh / 2; return losange(x + (tel ? 4 : 1), yy, tel ? 7 : 9, 'jn bo') + (tel ? '' : mot(x + 10, yy - 5, q.c, 13, 'f7 halo')); }).join('') : '';
