@@ -36,6 +36,8 @@ window.projet = main => {
     const b = bilan(), M = Math.max(...b.L.map(x => x[1])); $('#pb', main).innerHTML = b.tot ? `<div class="deux-b">${b.L.map(x => `<h3>${x[0]}</h3>${barre(x[1] / M * 72, `var(--${x[2]})`, kg(x[1]))}`).join('')}</div>` : ''; $('#ph', main).innerHTML = txt(phrase());
   };
   lignes(); maj();
+  /* à l'impression, un champ d'une ligne coupe les textes longs : sa valeur passe dans data-v, que la feuille de style écrit en entier */
+  window.onbeforeprint = () => main.querySelectorAll('label>input:not([type=checkbox])').forEach(x => { x.parentElement.dataset.v = x.value; });
   main.oninput = e => { const t = e.target, d = t.dataset; if (d.k) D[d.k] = t.value; else if (d.a) D.a[d.a][d.c] = t.value; else if (d.m) { D.m[d.m][d.c] = t.value; if (d.c === 'm') { lignes(); $(`[data-m="${d.m}"][data-c="m"]`, pm).focus(); } } else if (d.ok) D.ok[d.ok] = t.checked; garde(); maj(); };
   let sur = 0; main.onclick = e => {
     const p = e.target.closest('[data-plus]'), m = e.target.closest('[data-moins]'), dit = $('#dit', main);

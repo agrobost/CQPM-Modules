@@ -54,6 +54,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `tolerances-geometriques` | tu | bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
 | `abonnements-ia` | vous | comparatif neutre ; chaque donnée est datée et sourcée |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
+| `qualite-eco-conception` | tu | jaune = produit, bleu = preuve, rouge = défaillance, vert = environnement ; quatre couleurs fixes pour les étapes de la vie ; F = fréquence dans l'AMDEC ; un cours sans QCM ni score ; données et calculs dans `produit.js`, normes datées |
 
 Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ressorts, le cône de frottement dans Frottement. L'entraxe s'écrit a dans Engrenages et E dans Courroies. Les deux sont justes.
 
