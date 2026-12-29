@@ -20,6 +20,7 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | [Abonnements IA](https://agrobost.github.io/CQPM-Modules/modules/abonnements-ia/) | Comparatif pour étudiants | [`abonnements-ia`](modules/abonnements-ia/README.md) |
 | [Frottement](https://agrobost.github.io/CQPM-Modules/modules/frottement/) | Cours 3D en 12 chapitres, exercices et quiz | [`frottement`](modules/frottement/README.md) |
 | [Du besoin à la solution](https://agrobost.github.io/CQPM-Modules/modules/besoin-solution/) | Analyse fonctionnelle, cahier des charges et choix d'une solution : cours en 11 chapitres, mémo et fiche de projet | [`besoin-solution`](modules/besoin-solution/README.md) |
+| [Planifier son projet](https://agrobost.github.io/CQPM-Modules/modules/planifier-projet/) | Découpage, PERT, Gantt, budget, revues et suivi : cours en 11 chapitres, mémo et planning à remplir | [`planifier-projet`](modules/planifier-projet/README.md) |
 
 ## Comment c'est rangé
 

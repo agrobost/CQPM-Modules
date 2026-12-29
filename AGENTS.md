@@ -55,6 +55,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `abonnements-ia` | vous | comparatif neutre ; chaque donnée est datée et sourcée |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
 | `besoin-solution` | tu | jaune = produit et solution, bleu = fonction principale FP, gris = contrainte FC, vert = besoin et but ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple du moteur de portail, données inventées et calculs sourcés |
+| `planifier-projet` | tu | bleu = tâche, corail = chemin critique, hachures = marge, vert = fait ou date promise, ocre = argent, losange noir = jalon ; jours ouvrés écoulés ; un cours sans QCM ni score ; dates calculées dans `calcul.js` |
 
 Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ressorts, le cône de frottement dans Frottement. L'entraxe s'écrit a dans Engrenages et E dans Courroies. Les deux sont justes.
 
