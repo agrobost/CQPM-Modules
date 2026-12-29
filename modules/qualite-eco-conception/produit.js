@@ -56,7 +56,7 @@ const FE = {
   alu: { n: 'Aluminium', f: 7.803, r: .562, u: 30, roche: 7 }, acier: { n: 'Acier', f: 2.211, r: .938, u: 10, roche: 9 }, cuivre: { n: 'Cuivre et bronze', f: 1.445, r: 1.304, u: 50, roche: 513 },
   plast: { n: 'Plastique', f: 2.383, r: .202, u: 20 }, carte: { n: 'Carte électronique', f: 432, u: 50 }, carton: { n: 'Carton', f: .39, u: 30 }
 };
-const kwh = .0519, km = .256, camion = .0875 / 1000, bateau = .00554 / 1000, avion = .556 / 1000, finvie = .802, evite = 1.669;
+const kwh = .0519, km = .256, camion = .0875 / 1000, bateau = .00554 / 1000, avion = .556 / 1000, pv = .0439, finvie = .802, evite = 1.669;
 /* la nomenclature : pièce, partie (v vérin, c coffret, e emballage), matière, masse en kg (la carte en m²), dessin */
 const PIECES = [
   { p: 'Tube, carter et nez', o: 'v', m: 'alu', kg: 2.0, d: ['tube', 'carter'] }, { p: 'Vis, tige, engrenages, axes', o: 'v', m: 'acier', kg: 2.9, d: ['vis', 'tige'] }, { p: 'Moteur : tôles et arbre', o: 'v', m: 'acier', kg: .8, d: ['moteur'] },
@@ -75,8 +75,8 @@ const V1 = { veille: 4.5, ans: 10, g: 51.9, alu: 0, m2: .02, transfo: 1, carton:
 const bilan = (o = {}) => {
   const q = { ...V1, ...o }, L = PIECES.map(x => x.m === 'carte' ? { ...x, m2: q.m2 } : x.p === 'Emballage' ? { ...x, kg: q.carton } : x).filter(x => q.transfo || !x.p.startsWith('Transfo')), kg = somme(L, x => x.kg);
   const matiere = somme(L, x => co2(x, x.m === 'alu' ? q.alu : 0)), mouvement = D.Pm * D.duree * D.cyclesJour * 365 * q.ans / 3.6e6, veille = q.veille * (8760 - D.duree * D.cyclesJour * 365 / 3600) * q.ans / 1000;
-  const route = kg * q.km * camion, visite = q.visites * q.trajet * km, usage = (mouvement + veille) * q.g / 1000, fin = kg * finvie;
-  return { kg, matiere, route, visite, livrer: route + visite, mouvement, veille, elec: mouvement + veille, usage, uVeille: veille * q.g / 1000, uMouv: mouvement * q.g / 1000, fin, evite: kg * evite, total: matiere + route + visite + usage + fin, parAn: (matiere + route + visite + usage + fin) / q.ans };
+  const route = kg * q.km * camion, visite = q.visites * q.trajet * km, gr = q.solaire ? pv * 1000 : q.g, usage = (mouvement + veille) * gr / 1000, fin = kg * finvie;
+  return { kg, matiere, route, visite, livrer: route + visite, mouvement, veille, elec: mouvement + veille, usage, uVeille: veille * gr / 1000, uMouv: mouvement * gr / 1000, fin, evite: kg * evite, total: matiere + route + visite + usage + fin, parAn: (matiere + route + visite + usage + fin) / q.ans };
 };
 
 /* ---------- le tube : trois façons d'avoir la même rigidité. E en MPa, rho en kg/dm³, d diamètre extérieur, e épaisseur, L longueur (mm) ---------- */
@@ -91,9 +91,12 @@ const PISTES = [
   { id: 'carte', t: 'Redessiner la carte, plus petite', b: {}, dm2: -.005, eur: -1, sem: 2, im: 'calcul' },
   { id: 'usure', t: 'Rendre l’écrou, les balais et le racleur remplaçables', b: { ans: 15, visites: 2 }, eur: 2, sem: 3, im: 'tournevis' },
   { id: 'carton', t: 'Alléger l’emballage de 200 g', b: { carton: .4 }, eur: -.1, sem: 1, im: 'carton' },
-  { id: 'solaire', t: 'Ajouter un panneau solaire et une batterie', b: { solaire: 1 }, eur: 60, sem: 6, im: 'energie' }
+  { id: 'solaire', t: 'Ajouter un panneau solaire et une batterie', b: { solaire: 1 }, eur: 60, sem: 6, im: 'p:solaire' }
 ];
 const version = ids => { const o = {}; let m2 = V1.m2, eur = D.cout, sem = 0; PISTES.filter(p => ids.includes(p.id)).forEach(p => { Object.assign(o, p.b); m2 += p.dm2 || 0; eur += p.eur; sem += p.sem; }); o.m2 = m2; return { o, eur, sem, ...bilan(o) }; };
 
-window.PRODUIT = { D, essai, AMDEC, FROID, crit, HIVER, COURANT, courant, arret, FE, PIECES, co2, masse, PAYS, V1, bilan, TUBE, PISTES, version, f: { kwh, km, camion, bateau, avion, finvie, evite } };
+/* ce que contient la version 2 du cours */
+const CHOIX = ['veille', 'graisse', 'alu', 'carte', 'usure'];
+
+window.PRODUIT = { CHOIX, D, essai, AMDEC, FROID, crit, HIVER, COURANT, courant, arret, FE, PIECES, co2, masse, PAYS, V1, bilan, TUBE, PISTES, version, f: { kwh, km, camion, bateau, avion, pv, finvie, evite } };
 }

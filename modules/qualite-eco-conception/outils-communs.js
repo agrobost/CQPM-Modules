@@ -28,7 +28,7 @@ const H = window.H = {
   /* la même barre partout : largeur en %, couleur, valeur écrite */
   barre: (pct, m, t = '') => `<span class="ba"><i style="width:${Math.max(.8, Math.min(100, pct)).toFixed(1)}%;background:${m}"></i>${t ? `<b>${t}</b>` : ''}</span>`,
   /* une jauge avec sa limite : sens +1 = au moins, -1 = au plus */
-  jauge: (nom, val, lim, max, u, sens, tl) => { const bon = sens > 0 ? val >= lim : val <= lim, p = x => Math.min(100, x / max * 100); return `<div class="jg ${bon ? 'bon' : 'mal'}"><p><b>${txt(nom)}</b><span>${bon ? oui + 'Tenu' : non + 'Pas tenu'}</span></p><div class="bar"><s style="width:${p(val)}%"></s><u style="left:${p(lim)}%"><span class="${p(lim) > 55 ? 'g' : ''}">${txt(tl)}</span></u><em>${u(val)}</em></div></div>`; },
+  jauge: (nom, val, lim, max, u, sens, tl) => { const bon = sens > 0 ? val >= lim : val <= lim, p = x => Math.min(100, x / max * 100); return `<div class="jg ${bon ? 'bon' : 'mal'}"><p><b>${txt(nom)}</b><span>${bon ? oui + 'Tenu' : non + 'Pas tenu'}</span></p><div class="bar"><s style="width:${p(val)}%"></s><u style="left:${p(lim)}%"><span class="${p(lim) > 55 ? 'g' : ''}">${txt(tl)}</span></u><em${p(val) < 20 ? ` style="left:calc(${Math.max(p(val), Math.abs(p(lim) - p(val)) < 20 ? p(lim) : 0)}% + 10px)"` : ''}>${u(val)}</em></div></div>`; },
   /* le vérin en coupe et ses repères numérotés, au-dessus et au-dessous. L = [{ n, pc, c, dx, cote }] : numéro, pièce, classe de couleur, décalage, côté forcé */
   reperes: (b, label, L, o = {}) => {
     let sel = null; const C = {}, ou = o.s ?? 60, X0 = -28, X1 = 500 + ou, P = VERIN.pt(ou);

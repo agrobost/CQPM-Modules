@@ -128,6 +128,7 @@ O.chainepanne = (b, s) => { let k = Object.keys(s.K)[0]; const d = () => { b.inn
 O.echelles = (b, s) => { b.innerHTML = Object.keys(s.K).map(k => `<section class="ech"><h3><i>${k}</i> ${s.K[k][0]} <span>${txt(s.K[k][1])}</span></h3><ol>${s.K[k][2].map((t, i) => `<li style="--h:${i + 1}"><b>${i + 1}</b><p>${txt(t)}</p></li>`).join('')}</ol></section>`).join(''); };
 
 const teinte = c => c >= 24 ? 'c3' : c >= 16 ? 'c2' : 'c1', notes = n => { const u = (t, v) => `<span><small>${t}</small><b>${v}</b></span>`; return `<div class="crit">${u('Gravité', n[0])}<i>×</i>${u('Fréquence', n[1])}<i>×</i>${u('Non-détection', n[2])}<i>=</i><span class="tt ${teinte(X.crit(n))}"><small>Criticité</small><b>${X.crit(n)}</b></span></div>`; };
+Object.assign(H, { teinte, notes });
 /* l'AMDEC complète : la coupe repérée, la liste rangée, la fiche de la ligne choisie, avant et après les actions */
 O.amdecv = b => {
   const L = X.AMDEC.map((x, i) => ({ ...x, i: i + 1 })); let i = 1, ap = 0; const note = x => ap ? x.ap : x.n, coul = () => Object.fromEntries(L.map(x => [x.i, teinte(X.crit(note(x)))]));

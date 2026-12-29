@@ -1,1 +1,50 @@
-window.projet=()=>{};
+/* projet.js — « Mon projet » : la feuille que l'élève remplit pour son propre dossier. Elle calcule ses criticités et son bilan. Tout reste dans son navigateur. */
+{
+const CLE = 'qualite-eco-conception-projet', { $, txt, num } = K, { nb, barre, teinte } = H, X = PRODUIT, F = X.FE;
+/* matières proposées : nom, facteur de la Base Carbone (kg de CO2e par kilo, ou par m² pour la carte), unité */
+const MAT = [['Aluminium neuf', F.alu.f], ['Aluminium recyclé', F.alu.r], ['Acier neuf', F.acier.f], ['Acier recyclé', F.acier.r], ['Cuivre neuf', F.cuivre.f], ['Cuivre recyclé', F.cuivre.r], ['Zinc', 2.933], ['Plastique', F.plast.f], ['Nylon', 7.63], ['Carton', F.carton.f], ['Carte électronique, en m²', F.carte.f, 'm²'], ['Autre : je donne le facteur', 0]];
+const ligneA = () => ({ p: '', m: '', e: '', a: '', g: '', f: '', d: '' }), ligneM = () => ({ p: '', m: 2, k: '', x: '' });
+const vide = () => ({ nom: '', uf: '', a: [ligneA(), ligneA()], m: [ligneM(), ligneM()], w: '', h: '', v: '', ans: '', pays: 1, km: '', ok: {} });
+let D = vide(); try { D = { ...D, ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch (e) {} const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) {} };
+const at = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), n = s => { const v = parseFloat(String(s).replace(',', '.').replace(/\s/g, '')); return isFinite(v) && v > 0 ? v : 0; };
+const crit = l => n(l.g) * n(l.f) * n(l.d), fac = l => (+l.m === MAT.length - 1 ? n(l.x) : MAT[l.m][1]), co2 = l => n(l.k) * fac(l), kg = v => num(v, v < 10 ? 2 : v < 100 ? 1 : 0) + nb + 'kg';
+const court = v => num(v, 3).replace(/,?0+$/, m => m.includes(',') ? '' : /,/.test(num(v, 3)) ? '' : m);
+const agir = l => crit(l) >= 16 || n(l.g) === 4;
+/* le bilan simplifié : matières, trajets, électricité, fin de vie */
+const bilan = () => { const ans = n(D.ans) || 10, mat = D.m.reduce((s, l) => s + co2(l), 0), masse = D.m.filter(l => MAT[l.m][2] !== 'm²').reduce((s, l) => s + n(l.k), 0), h = n(D.h), kwh = (n(D.w) * h + n(D.v) * (n(D.v) ? 24 - h : 0)) * 365 * ans / 1000, us = kwh * X.PAYS[D.pays][1] / 1000, liv = n(D.km) * X.f.km, fin = masse * X.f.finvie, tot = mat + us + liv + fin; return { ans, masse, kwh, tot, L: [['Fabriquer', mat, 'e1'], ['Livrer et poser', liv, 'e2'], ['Utiliser', us, 'e3'], ['Fin de vie', fin, 'e4']] }; };
+const phrase = () => { const b = bilan(); if (!b.tot) return 'Remplis au moins une matière : le bilan s’écrit ici.'; const m = [...b.L].sort((x, y) => y[1] - x[1])[0]; return `L’impact principal est « ${m[0].toLowerCase()} » : ${kg(m[1])} de CO2e sur ${kg(b.tot)}, soit ${num(m[1] / b.tot * 100)} %. Hypothèses : ${b.ans} ans, pays : ${X.PAYS[D.pays][0]}.`; };
+const texte = () => { const T = CHAPITRES.flatMap(x => x.dossier.map((d, i) => [d.replace(/<[^>]+>/g, ''), D.ok[x.id + i]])), b = bilan(); return `${D.nom || 'Mon projet'}\n\nUNITÉ FONCTIONNELLE\n${D.uf || '…'}\n\nAMDEC\n${D.a.map((l, i) => `${i + 1}. ${l.p || '…'} : ${l.m || '…'}\n   Effet : ${l.e || '…'}\n   Gravité ${l.g || '?'} × fréquence ${l.f || '?'} × non-détection ${l.d || '?'} = ${crit(l) || '?'}${crit(l) ? (agir(l) ? ' (on agit)' : ' (on surveille)') : ''}\n   Action : ${l.a || '…'}`).join('\n')}\n\nBILAN SIMPLIFIÉ, en kg de CO2e\n${D.m.map(l => `${l.p || '…'} : ${l.k || '…'} ${MAT[l.m][2] || 'kg'}, ${MAT[l.m][0].toLowerCase()}, ${num(co2(l), 2)}`).join('\n')}\n${b.L.map(x => `${x[0]} : ${num(x[1], 1)}`).join('\n')}\nTotal : ${num(b.tot, 1)}\n${phrase()}\n\nPRÊT\n${T.filter(t => t[1]).map(t => '- ' + t[0]).join('\n') || 'rien pour l’instant'}\n\nÀ PRÉPARER\n${T.filter(t => !t[1]).map(t => '- ' + t[0]).join('\n')}`; };
+const ch = (k, l, ex, plus = '') => `<label>${l}<input data-k="${k}" value="${at(D[k])}" placeholder="${ex}" autocomplete="off" ${plus}></label>`, NUM = 'inputmode="decimal"';
+
+window.projet = main => {
+  main.className = 'projet';
+  main.innerHTML = `<header class="entete"><div class="cadre">${vignette('mon-projet')}<div><h1 tabindex="-1">Mon projet</h1><p class="intro">${txt('Remplis cette feuille pour ton propre dossier : les multiplications se font toutes seules. Les exemples en gris viennent du moteur de portail. Tout est gardé dans ce navigateur, sur cet appareil : personne d’autre ne le voit.')}</p></div></div></header><div class="cadre">
+  <section><h2>Le projet</h2><div class="champs">${ch('nom', 'Nom du projet', 'Vérin de portail')}${ch('uf', 'Unité fonctionnelle', 'Ouvrir un portail dix fois par jour, pendant dix ans')}</div></section>
+  <section><h2>Mon AMDEC</h2><p class="note">${txt('Trois notes de 1 à 4, avec les échelles du <a href="#amdec-2">chapitre 3</a>. On agit à partir de 16, et toujours quand la gravité vaut 4.')}</p><div id="pa"></div><button class="btn nonimp" data-plus="a">Ajouter une ligne</button></section>
+  <section><h2>Mes matières</h2><p class="note">${txt('Masse × facteur de la Base Carbone. Une carte électronique se compte en mètres carrés.')}</p><div id="pm"></div><button class="btn nonimp" data-plus="m">Ajouter une matière</button></section>
+  <section><h2>Le reste de la vie</h2><div class="champs trois">${ch('w', 'Puissance en marche (W)', '71', NUM)}${ch('h', 'Heures par jour', '0,1', NUM)}${ch('v', 'Veille (W)', '4,5', NUM)}${ch('ans', 'Durée de vie (ans)', '10', NUM)}${ch('km', 'Trajets en voiture (km)', '40', NUM)}<label>Pays d’utilisation<select data-k="pays">${X.PAYS.map((p, i) => `<option value="${i}"${+D.pays === i ? ' selected' : ''}>${p[0]}</option>`).join('')}</select></label></div><div id="pb"></div><p class="phrase" id="ph"></p></section>
+  <section><h2>Ce que je garde pour mon rapport</h2><p class="note">${txt('Une liste pour t’organiser, chapitre par chapitre. Coche ce qui est prêt.')}</p>${CHAPITRES.map((c, k) => `<fieldset class="ck"><legend>${k + 1}. <a href="#${c.id}">${c.t}</a></legend>${c.dossier.map((d, i) => `<label><input type="checkbox" data-ok="${c.id + i}"${D.ok[c.id + i] ? ' checked' : ''}><span>${txt(d)}</span></label>`).join('')}</fieldset>`).join('')}</section>
+  <div class="btns nonimp"><button class="btn plein" id="cop">Copier le texte</button><button class="btn" id="imp">Imprimer ou PDF</button><button class="btn" id="eff">Tout effacer</button></div><p id="dit" role="status"></p></div>`;
+  const pa = $('#pa', main), pm = $('#pm', main), c = (t, i, k, l, ex, plus = '') => `<label>${l}<input data-${t}="${i}" data-c="${k}" value="${at(D[t][i][k])}" placeholder="${ex}" autocomplete="off" ${plus}></label>`, note = (i, k, l) => `<label>${l}<select data-a="${i}" data-c="${k}"><option value="">?</option>${[1, 2, 3, 4].map(v => `<option${String(v) === String(D.a[i][k]) ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`;
+  const lignes = () => {
+    pa.innerHTML = D.a.map((l, i) => `<fieldset class="lg a"><legend>Ligne ${i + 1}</legend>${c('a', i, 'p', 'Pièce', i ? 'Écrou en bronze' : 'Joint racleur')}${c('a', i, 'm', 'Défaillance et cause', i ? 'Les filets s’usent sans graisse' : 'L’eau entre, lèvre coupée par le gel')}${c('a', i, 'e', 'Effet pour le client', i ? 'La tige se bloque' : 'Les roulements s’abîment')}<div class="nts">${note(i, 'g', 'Gravité')}${note(i, 'f', 'Fréquence')}${note(i, 'd', 'Non-détection')}<p class="res" id="ra${i}"></p></div>${c('a', i, 'a', 'Action', i ? 'Contrôler le jeu à chaque entretien' : 'Percer un trou de purge')}<button class="sup nonimp" data-moins="a${i}" aria-label="Supprimer la ligne ${i + 1}">Supprimer</button></fieldset>`).join('');
+    pm.innerHTML = D.m.map((l, i) => `<fieldset class="lg m"><legend>Matière ${i + 1}</legend>${c('m', i, 'p', 'Pièce', i ? 'Tube et carter' : 'Vis et tige')}<label>Matière<select data-m="${i}" data-c="m">${MAT.map((x, j) => `<option value="${j}"${+l.m === j ? ' selected' : ''}>${x[0]}</option>`).join('')}</select></label>${c('m', i, 'k', MAT[l.m][2] ? 'Surface (m²)' : 'Masse (kg)', MAT[l.m][2] ? '0,02' : i ? '2,0' : '2,9', NUM)}${+l.m === MAT.length - 1 ? c('m', i, 'x', 'Facteur (kg par kg)', '3,5', NUM) : ''}<p class="res" id="rm${i}"></p><button class="sup nonimp" data-moins="m${i}" aria-label="Supprimer la matière ${i + 1}">Supprimer</button></fieldset>`).join('');
+  };
+  const maj = () => {
+    D.a.forEach((l, i) => { const v = crit(l); $('#ra' + i, main).innerHTML = v ? `<b class="${teinte(n(l.g) === 4 ? Math.max(16, v) : v)}">${v}</b> ${agir(l) ? 'On agit' : 'On surveille'}` : ''; });
+    D.m.forEach((l, i) => { const v = co2(l); $('#rm' + i, main).innerHTML = v ? txt(`${court(n(l.k))} × ${court(fac(l))} = <b>${kg(v)} de CO2e</b>`) : ''; });
+    const b = bilan(), M = Math.max(...b.L.map(x => x[1])); $('#pb', main).innerHTML = b.tot ? `<div class="deux-b">${b.L.map(x => `<h3>${x[0]}</h3>${barre(x[1] / M * 72, `var(--${x[2]})`, kg(x[1]))}`).join('')}</div>` : ''; $('#ph', main).innerHTML = txt(phrase());
+  };
+  lignes(); maj();
+  main.oninput = e => { const t = e.target, d = t.dataset; if (d.k) D[d.k] = t.value; else if (d.a) D.a[d.a][d.c] = t.value; else if (d.m) { D.m[d.m][d.c] = t.value; if (d.c === 'm') { lignes(); $(`[data-m="${d.m}"][data-c="m"]`, pm).focus(); } } else if (d.ok) D.ok[d.ok] = t.checked; garde(); maj(); };
+  let sur = 0; main.onclick = e => {
+    const p = e.target.closest('[data-plus]'), m = e.target.closest('[data-moins]'), dit = $('#dit', main);
+    if (p) { const k = p.dataset.plus; D[k].push(k === 'a' ? ligneA() : ligneM()); garde(); lignes(); maj(); $(`[data-${k}="${D[k].length - 1}"]`, main).focus(); }
+    else if (m) { const k = m.dataset.moins[0]; D[k].splice(+m.dataset.moins.slice(1), 1); garde(); lignes(); maj(); $(`[data-plus="${k}"]`, main).focus(); }
+    else if (e.target.id === 'cop') { const ok = () => { dit.textContent = 'Copié. Colle-le dans ton rapport ou dans un message.'; }, zone = () => { dit.innerHTML = '<textarea readonly rows="10" aria-label="Texte à copier"></textarea>'; const z = $('textarea', dit); z.value = texte(); z.select(); }; if (navigator.clipboard) navigator.clipboard.writeText(texte()).then(ok, zone); else zone(); }
+    else if (e.target.id === 'imp') print();
+    else if (e.target.id === 'eff') { if (!sur) { sur = 1; e.target.textContent = 'Confirmer : tout effacer'; } else { D = vide(); garde(); projet(main); } }
+  };
+  return () => { main.oninput = main.onclick = null; };
+};
+}
