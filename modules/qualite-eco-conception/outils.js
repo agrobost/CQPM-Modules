@@ -16,8 +16,6 @@ const O = window.OUTILS = {};
 /* comparer : deux ou trois colonnes côte à côte. s = { L: [[titre, [[exemple, pourquoi, image]]]], pied: conclusion } */
 O.comparer = (b, s) => { b.innerHTML = `<div class="comp" style="--n:${s.L.length}">${s.L.map(c => `<section><h3>${txt(c[0])}</h3><ul>${c[1].map(x => `<li>${img(x[2])}<div><b>${txt(x[0])}</b><span>${txt(x[1])}</span></div></li>`).join('')}</ul></section>`).join('')}</div>${s.pied ? `<p class="pied">${txt(s.pied)}</p>` : ''}`; };
 
-/* blocs : de petits textes titrés, avec une image. s = { L: [[titre, texte, image]], fil: vrai pour les numéroter } */
-O.blocs = (b, s) => { b.innerHTML = `<ol class="blocs${s.fil ? ' fil-n' : ''}">${s.L.map(c => `<li>${img(c[2])}<div><h3>${txt(c[0])}</h3><p>${txt(c[1])}</p></div></li>`).join('')}</ol>`; };
 
 /* reecrire : une phrase maladroite, son défaut, la phrase corrigée. s = { L: [[avant, défaut, après]] } */
 O.reecrire = (b, s) => { b.innerHTML = `<ul class="cor">${s.L.map(x => `<li><div class="mv">${non}<b>${txt(x[0])}</b><span>${txt(x[1])}</span></div><div class="bn">${oui}${txt(x[2])}</div></li>`).join('')}</ul>`; };

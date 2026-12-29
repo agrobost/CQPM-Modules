@@ -10,7 +10,7 @@ const rad = Math.PI / 180, somme = (L, f) => L.reduce((a, x) => a + f(x), 0);
 const D = {
   A: 220, B: 100, D: 900, c: 60, larg: 2000, haut: 1500, temps: 20, vitesse: 18,   /* mm, s, mm/s */
   Fm: 1500, Ff: 3300, Pm: 71, U: 24,             /* effort de manœuvre, portail fermé (N) ; moteur (W, V) */
-  cyclesJour: 10, ans: 10, cout: 84, coutMax: 90 /* cycles par jour, durée visée, coût de fabrication (€) */
+  cyclesJour: 10, ans: 10, cout: 85, coutMax: 90 /* cycles par jour, durée visée, coût de fabrication (€) */
 };
 D.geo = a => { const t = a * rad, q = [D.D * Math.cos(t) - D.c * Math.sin(t), D.D * Math.sin(t) + D.c * Math.cos(t)], p = [-D.B, D.A], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return { p, q, l, bras: Math.abs(p[0] * q[1] - p[1] * q[0]) / l }; };
 D.course = D.geo(0).l - D.geo(90).l;
@@ -89,7 +89,7 @@ const PISTES = [
   { id: 'graisse', t: 'Garder la graisse « grand froid »', b: {}, eur: .6, sem: 1, oblige: 'La correction du premier hiver, déjà appliquée à l’indice B.', im: 'graisse' },
   { id: 'alu', t: 'Prendre un aluminium recyclé à 75 %', b: { alu: .75 }, eur: 1, sem: 2, im: 'lingot' },
   { id: 'carte', t: 'Redessiner la carte, plus petite', b: {}, dm2: -.005, eur: -1, sem: 2, im: 'calcul' },
-  { id: 'usure', t: 'Rendre l’écrou, les balais et le racleur remplaçables', b: { ans: 15, visites: 2 }, eur: 2, sem: 3, im: 'tournevis' },
+  { id: 'usure', t: 'Rendre l’écrou et les balais remplaçables, comme le racleur', b: { ans: 15, visites: 2 }, eur: 1, sem: 3, note: 'L’écrou est redessiné : il passe au bronze sans plomb, avant la date de 2027.', im: 'tournevis' },
   { id: 'carton', t: 'Alléger l’emballage de 200 g', b: { carton: .4 }, eur: -.1, sem: 1, im: 'carton' },
   { id: 'solaire', t: 'Ajouter un panneau solaire et une batterie', b: { solaire: 1 }, eur: 60, sem: 6, im: 'p:solaire' }
 ];
