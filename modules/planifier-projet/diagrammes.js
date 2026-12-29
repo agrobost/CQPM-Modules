@@ -24,7 +24,7 @@ const reseau = (w, o) => {
   const px = c => marge + P[c][0] * (bw + gx), py = c => haut + P[c][1] * (bh + gy), H = haut + (Math.max(...Object.values(P).map(p => p[1])) + 1) * (bh + gy) - gy + 8;
   const g = c => px(c), d = c => px(c) + bw, hh = c => py(c), b = c => py(c) + bh, mx = c => px(c) + bw / 2, my = c => py(c) + bh / 2;
   const crit = (a, z) => o.crit && X.R[a].crit && X.R[z].crit && Math.abs(X.R[a].ef - X.R[z].es) < 1e-9, k = [], sur = [];
-  const L = (a, z, pts) => { const cr = crit(a, z), pale = o.vu && !(o.vu.includes(a) && o.vu.includes(z)); (cr ? sur : k).push(lien(pts, (cr ? 'cr' : '') + (pale ? ' pale' : '') + (o.sel && o.sel === z ? ' vif' : ''), 7, cr ? 10 : 8)); };
+  const L = (a, z, pts) => { const cr = crit(a, z), pale = o.vu && !(o.vu.includes(a) && o.vu.includes(z)); (cr ? sur : k).push(lien(pts, (cr ? 'cr' : '') + (pale ? ' pale' : '') + (o.sel && o.sel === z && !cr ? ' vif' : ''), 7, cr ? 10 : 8)); };
   if (tel) {
     const bus = c => b(c) + gy / 2 - 3, gd = w - 1.5;
     L('A', 'B', [[mx('A'), b('A')], [mx('B'), hh('B')]]);
@@ -65,7 +65,7 @@ const legende = w => {
    L'axe est un vrai calendrier : les samedis, dimanches et jours fériés prennent de la place, les barres les traversent.
    o : { r: réseau à dessiner, t: tâches, base: réseau de référence à montrer dessous, jour: ligne de situation (jours ouvrés écoulés), marge, liens, tard: caler au plus tard, jalons, sel, fin: dernier jour montré, promis, codes: seulement ces tâches, compact } */
 const gantt = (w, o) => {
-  const X = o.r, cal = o.cal || E.cal, TT = (o.t || E.taches).filter(t => !o.codes || o.codes.includes(t.c)), tel = w < 700, GL = tel ? (o.gl || 30) : (o.gl || 236), DR = tel ? 4 : 12, fin = o.fin || 79, lh = o.lh || (tel ? 38 : 32), bh = o.base ? 13 : tel ? 15 : 19, tete = tel ? 46 : 52;
+  const X = o.r, cal = o.cal || E.cal, TT = (o.t || E.taches).filter(t => !o.codes || o.codes.includes(t.c)), tel = w < 700, GL = tel ? (o.gl || 30) : (o.gl || 236), DR = tel ? 4 : 12, fin = o.fin || 79, lh = o.lh || (tel ? (o.base ? 46 : 38) : 32), bh = o.base ? 13 : tel ? 15 : 19, hb = tel ? 19 : o.base ? 5 : (lh - bh) / 2, tete = tel ? 46 : 52;
   const j0 = cal.ecart(cal.date(1)), jN = cal.ecart(cal.date(Math.ceil(fin))) + 1, u = (w - GL - DR) / (jN - j0);
   const jx = q => GL + (q - j0) * u, deb = v => { const e = Math.floor(v + 1e-9); return jx(cal.ecart(cal.date(e + 1)) + (v - e)); }, bout = v => { const e = Math.ceil(v - 1e-9) || 1; return jx(cal.ecart(cal.date(e)) + 1 - (e - v)); };
   const h1 = tete + TT.length * lh, k = [], y = i => tete + i * lh, H = h1 + (o.promis ? (tel ? 40 : 30) : 8) + (o.jour !== undefined && o.jour > 0 ? 0 : 0);
@@ -83,7 +83,7 @@ const gantt = (w, o) => {
   TT.forEach((t, i) => { if (i) k.push(trait(`M${tel ? 0 : t.lot !== TT[i - 1].lot ? 0 : GL} ${y(i)}H${w}`, 'fin')); });
   const barres = [], noms = [], li = [], ix = Object.fromEntries(TT.map((t, i) => [t.c, i]));
   TT.forEach((t, i) => {
-    const r = X.R[t.c], cr = o.crit !== false && r.crit, s = o.tard ? r.ls : r.es, f = o.tard ? r.lf : r.ef, x1 = deb(s), x2 = bout(f), yb = y(i) + (o.base ? (tel ? 6 : 5) : tel ? 19 : (lh - bh) / 2), sel = o.sel === t.c, pale = o.vu && !o.vu.includes(t.c);
+    const r = X.R[t.c], cr = o.crit !== false && r.crit, s = o.tard ? r.ls : r.es, f = o.tard ? r.lf : r.ef, x1 = deb(s), x2 = bout(f), yb = y(i) + hb, sel = o.sel === t.c, pale = o.vu && !o.vu.includes(t.c);
     let g = '';
     if (o.marge && r.mt > 0) g += o.tard ? rect(deb(r.es), yb + 2.5, x1 - deb(r.es), bh - 5, 'mg', 2) : rect(x2, yb + 2.5, bout(r.lf) - x2, bh - 5, 'mg', 2);
     if (o.base) { const b = o.base.R[t.c]; g += rect(deb(b.es), yb + bh + 2, bout(b.ef) - deb(b.es), 6, 'pr', 2); }
@@ -91,15 +91,15 @@ const gantt = (w, o) => {
     if (o.jour !== undefined) { const p = Math.max(0, Math.min(1, (o.jour - s) / t.d)); if (p > 0) g += rect(x1, yb + bh / 2 - 2.5, p === 1 ? x2 - x1 : bout(s + t.d * p) - x1, 5, 'fa', 2.5); }
     if (sel) g += rect(x1 - 4, yb - 4, x2 - x1 + 8, bh + 8, 'cx', 7);
     barres.push(`<g data-t="${t.c}" class="ba${pale ? ' pale' : ''}">${rect(0, y(i), w, lh, 'hit', 0)}${g}</g>`);
-    if (tel) { /* le nom au-dessus de sa barre, ou à droite quand il y a la place */
-      const nm = o.court ? t.k : t.n, la = larg(nm, 13, 400), dd = o.marge && !o.tard && r.mt > 0 ? bout(r.lf) : x2, xp = o.promis ? bout(o.promis) - 5 : w - 2, x = Math.min(x1, xp - la);
-      noms.push(`<g class="${pale ? 'pale' : ''}">` + pastille(13, y(i) + lh / 2, t.c, cr, 11) + (o.base ? mot(dd + 6 + la < w ? dd + 6 : Math.max(GL, Math.min(deb(o.base.R[t.c].es), x1) - la - 6), yb + bh / 2 + 5, nm, 13, 'halo') : mot(x, y(i) + 14, nm, 13, 'halo')) + '</g>');
+    if (tel) { /* le nom au-dessus de sa barre ; il coupe la ligne du jour au lieu de la toucher */
+      const nm = o.court ? t.k : t.n, la = larg(nm, 13, 400), xp = o.promis ? bout(o.promis) - 5 : w - 2, x = Math.min(x1, xp - la);
+      noms.push(`<g class="${pale ? 'pale' : ''}">` + pastille(13, y(i) + lh / 2, t.c, cr, 11) + (o.jour ? rect(x - 4, y(i) + 2, la + 8, 15, 'fd', 0) : '') + mot(x, y(i) + 14, nm, 13, 'halo') + '</g>');
     } else noms.push(`<g class="${pale ? 'pale' : ''}">` + pastille(14, y(i) + lh / 2, t.c, cr, 11.5) + mot(34, y(i) + lh / 2 + 5.5, GL < 200 ? t.k : t.n, 15.5, '') + '</g>');
     /* un lien sort de la fin du premier, descend juste devant le second, et entre par sa gauche */
-    if (o.liens) t.p.forEach(p => { const q = CALCUL.lien(p); if (ix[q.t] === undefined) return; const a = X.R[q.t], v = ix[q.t], cc = cr && a.crit && Math.abs(a.ef - r.es) < 1e-9 && !q.j, ya = y(v) + (o.base ? 5 : tel ? 19 : (lh - bh) / 2) + bh / 2, xa = bout(o.tard ? a.lf : a.ef), xs = x1 - 7, yz = yb + bh / 2; li.push(lien([...(xa < xs - 2 ? [[xa, ya]] : [[xs, ya + bh / 2]]), [xs, xa < xs - 2 ? ya : ya + bh / 2 + 1], [xs, yz], [x1, yz]], cc ? 'crf' : 'fi2', 3, 6)); });
+    if (o.liens) t.p.forEach(p => { const q = CALCUL.lien(p); if (ix[q.t] === undefined) return; const a = X.R[q.t], v = ix[q.t], cc = cr && a.crit && Math.abs(a.ef - r.es) < 1e-9 && !q.j, ya = y(v) + hb + bh / 2, xa = bout(o.tard ? a.lf : a.ef), xs = x1 - 7, yz = yb + bh / 2; li.push(lien([...(xa < xs - 2 ? [[xa, ya]] : [[xs, ya + bh / 2]]), [xs, xa < xs - 2 ? ya : ya + bh / 2 + 1], [xs, yz], [x1, yz]], cc ? 'crf' : 'fi2', 3, 6)); });
   });
   /* jalons, ligne de situation, date promise */
-  const J = o.jalons ? E.jalons.filter(q => ix[q.a] !== undefined).map(q => { const x = bout(o.tard ? X.R[q.a].lf : X.R[q.a].ef), yy = y(ix[q.a]) + (o.base ? 5 : tel ? 19 : (lh - bh) / 2) + bh / 2; return losange(x + (tel ? 4 : 1), yy, tel ? 7 : 9, 'jn bo') + (tel ? '' : mot(x + 10, yy - 5, q.c, 13, 'f7 halo')); }).join('') : '';
+  const J = o.jalons ? E.jalons.filter(q => ix[q.a] !== undefined).map(q => { const x = bout(o.tard ? X.R[q.a].lf : X.R[q.a].ef), yy = y(ix[q.a]) + hb + bh / 2; return losange(x + (tel ? 4 : 1), yy, tel ? 7 : 9, 'jn bo') + (tel ? '' : mot(x + 10, yy - 5, q.c, 13, 'f7 halo')); }).join('') : '';
   let pr = '';
   if (o.promis) { const x = bout(o.promis), xf = bout(X.duree); if (x - xf > 2) pr += rect(xf, tete, x - xf, h1 - tete, 'rs', 0); pr += trait(`M${n(x)} ${tete - 5}V${h1 + 6}`, 'dp') + mot(x, h1 + 21, tel ? 'promis : ' + CALCUL.court(cal.date(o.promis)) : 'Date promise : ' + CALCUL.dit(cal.date(o.promis)), tel ? 13 : 14.5, 'f7 fi'); }
   let sit = ''; if (o.jour) { const x = bout(o.jour); sit = trait(`M${n(x)} ${tete - 5}V${h1 + 6}`, 'si') + (o.jourNom ? mot(x, h1 + 21, o.jourNom, tel ? 13 : 14.5, 'f7 md tl') : ''); }

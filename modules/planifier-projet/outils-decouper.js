@@ -31,7 +31,7 @@ O.mots = b => {
 O.triangle = b => {
   const G = E.decide(['usinage', 'transport']), g = E.j40.duree - G.duree;
   const S = {
-    delai: ['Livrer plus vite', 0, [`+ ${eu(G.eu)}`, `− ${g} jours d’essais`], `Gagner ${g} jours en cours d’étude demande un usinage en urgence et un transport express : <b>${eu(G.eu)}</b>. On peut aussi couper ${g} jours d’essais. C’est gratuit, mais plus rien ne prouve que le vérin tient dans le temps.`],
+    delai: ['Livrer plus vite', 0, [`+ ${eu(G.eu)}`, `− ${g} jours d’essais`], `Gagner ${g} jours en cours d’étude demande un usinage en urgence et un transport express : <b>${eu(G.eu)}</b>. On peut aussi couper ${g} jours d’essais. C’est gratuit, mais plus rien ne prouve que le vérin résiste à la pluie et ne blesse personne.`],
     cout: ['Dépenser moins', 1, ['+ un risque de retard', '− un prototype'], `Un seul prototype au lieu de deux économise <b>${eu(2900)}</b>. S’il casse pendant les essais, on attend de nouvelles pièces : c’est le délai qui prend le risque.`],
     qualite: ['Exiger davantage', 2, ['+ des jours d’essais', '+ un joint, un essai'], 'Le client veut aussi arrêter la poussière, pas seulement la pluie. Il faut un joint de plus, des plans à reprendre et un nouvel essai : des jours et de l’argent.']
   }; let e = 'delai';
@@ -76,7 +76,7 @@ O.grain = b => {
     const X = E.ref.R, d0 = X.F.es, u = w / (X.K.ef - d0), x = v => (v - d0) * u, k = []; let y = 6;
     const titre = (t, s, ok) => { k.push(`<path d="${ok ? 'M2 ' + (y + 9) + 'l5 5 9-11' : 'M3 ' + (y + 3) + 'l11 11M14 ' + (y + 3) + 'l-11 11'}" class="sig ${ok ? 'fl' : 'nl'}"/>` + mot(26, y + 14, t, 17, 'f7') + mot(26 + larg(t, 17, 700) + 10, y + 14, s, 15, 'mu')); y += 28; };
     titre('Trop gros', w > 460 ? 'personne ne peut dire si on est en retard' : '', 0); if (w <= 460) { k.push(mot(26, y + 6, 'personne ne peut dire si on est en retard', 15, 'mu')); y += 18; } k.push(rect(0, y, w, 38, 'bb', 6) + mot(w / 2, y + 25, 'Faire la conception : 22 jours', 16, 'md f6')); y += 72;
-    titre('Bien', w > 460 ? 'un résultat à montrer toutes les deux semaines' : '', 1); if (w <= 460) { k.push(mot(26, y + 6, 'un résultat à montrer toutes les deux semaines', 15, 'mu')); y += 18; }
+    titre('Bien', w > 460 ? 'un résultat à montrer toutes les deux semaines' : '', 1); if (w <= 460) { k.push(mot(26, y + 6, 'un résultat à montrer toutes les deux semaines', w < 330 ? 12.5 : 15, 'mu')); y += 18; }
     ['F', 'G', 'K'].forEach(c => { const a = x(X[c].es), l = x(X[c].ef) - a - 5; k.push(rect(a, y, l, 38, 'bp', 6) + mot(a + l / 2, y + 25, w > 460 ? T[c].k + ' : ' + X[c].d + ' j' : T[c].k, w > 460 ? 16 : 14, 'md f6 bl') + image(T[c].i, a + l / 2 - 21, y + 46, 42)); }); y += 124;
     titre('Trop fin', w > 460 ? 'on passe plus de temps à suivre qu’à concevoir' : '', 0); if (w <= 460) { k.push(mot(26, y + 6, 'on passe plus de temps à suivre qu’à faire', 15, 'mu')); y += 18; } const N = w > 460 ? 66 : 44; for (let i = 0; i < N; i++) k.push(rect(i * w / N, y, w / N - 1.8, 38, 'bb', 1.5)); y += 60;
     k.push(lien([[w / N * 7.5, y + 2], [w / N * 7.5, y - 17]], '', 0, 7) + mot(w / N * 7.5 - 2, y + 18, '« Dessiner le filet de la vis : 3 heures »', 15, 'mu')); y += 26;
@@ -99,7 +99,7 @@ O.carres = b => {
     const k = []; let y = 0; const nb = 10, g = 5, c = Math.min(60, (w - (nb - 1) * g) / nb);
     [['F', 'con', i => (i % 5 < 4 ? 1 : 0), 'Quatre jours sur cinq pour ce projet.'], ['N', 'ele', () => .6, 'Journées partagées avec un autre projet.'], ['L', 'ach', i => (i ? 0 : 1), 'La commande part, puis on attend le camion.']].forEach(([q, p, f, s]) => {
       const t = T[q], ch = t.q[p];
-      k.push(image(qui(p).i, 0, y, 46) + pastille(66, y + 14, q, 0, 11.5) + mot(84, y + 19.5, t.n, 17, 'f7') + mot(56, y + 41, s, 15, 'mu')); y += 58;
+      k.push(image(qui(p).i, 0, y, 46) + pastille(66, y + 14, q, 0, 11.5) + mot(84, y + 19.5, t.n, 17, 'f7') + mot(56, y + 41, s, Math.min(15, 15 * (w - 58) / larg(s, 15, 400)), 'mu')); y += 58;
       for (let i = 0; i < t.d; i++) { const x = (i % nb) * (c + g), yy = y + Math.floor(i / nb) * (c * .62 + g), h = c * .62, v = f(i); k.push(rect(x, yy, c, h, 'bb', 4)); if (v) k.push(rect(x, yy + h * (1 - v), c, h * v, 'bp', v === 1 ? 4 : 2)); if (q === 'L' && i === t.d - 1) k.push(image('camion', x + c / 2 - h * .46, yy + h * .04, h * .92)); }
       y += Math.ceil(t.d / nb) * (c * .62 + g) + 20; k.push(mot(0, y, `${nu(ch)} jour${ch > 1 ? 's' : ''} de travail`, 16, 'f7 tl') + mot(larg(`${nu(ch)} jour${ch > 1 ? 's' : ''} de travail`, 16, 700) + 8, y, `sur ${t.d} jours de durée`, 16, '')); y += 42;
     }); return { h: y - 26, k: k.join('') };

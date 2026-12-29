@@ -20,6 +20,7 @@ const losange = (x, y, r = 8, c = 'jn') => `<path d="M${n(x)} ${n(y - r)}L${n(x 
 /* un lien à angles droits arrondis, avec une pointe au bout. P = [[x, y], …] */
 const lien = (P, c = '', r = 7, pointe = 8, a = '') => {
   P = P.filter((p, i) => !i || Math.abs(p[0] - P[i - 1][0]) + Math.abs(p[1] - P[i - 1][1]) > .5);
+  if (P.length < 2) return '';
   const z = P[P.length - 1], y = P[P.length - 2], L = Math.hypot(z[0] - y[0], z[1] - y[1]) || 1, u = (z[0] - y[0]) / L, v = (z[1] - y[1]) / L, q = pointe * .52, fin = pointe ? [z[0] - u * pointe * .8, z[1] - v * pointe * .8] : z;
   let d = `M${n(P[0][0])} ${n(P[0][1])}`;
   for (let i = 1; i < P.length - 1; i++) {

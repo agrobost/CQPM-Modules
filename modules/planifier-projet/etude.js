@@ -54,7 +54,7 @@ const actions = [
   { c: 'transport', n: 'Transport express', e: 'L gagne 4 jours de route', d: { L: 32 }, eu: 180, i: 'livraison', r: 'Le colis voyage en un jour au lieu de cinq. Rien ne change dans l’étude.' },
   { c: 'chevauche', n: 'Usiner en deux lots', e: 'M commence 4 jours avant la fin de K', l: { M: [{ t: 'K', l: 'FD', j: -4 }] }, eu: 0, i: 'plan', r: 'Les plans de la vis, de l’écrou et de la tige sont figés : on les lance sans attendre ceux du corps. S’ils changent, on refait les pièces.' },
   { c: 'renfort', n: 'Un deuxième dessinateur', e: 'K passe de 6 à 4 jours', d: { K: 4 }, eu: 960, i: 'dossier', r: 'Il doit d’abord apprendre le projet, et le concepteur s’arrête pour lui expliquer.' },
-  { c: 'essais', n: 'Raccourcir les essais', e: 'S passe de 10 à 6 jours', d: { S: 6 }, eu: 0, i: 'essai', r: 'On livre sans avoir prouvé la tenue dans le temps. La qualité paie le retard.', non: 1 }
+  { c: 'essais', n: 'Raccourcir les essais', e: 'S passe de 10 à 6 jours', d: { S: 6 }, eu: 0, i: 'essai', r: 'On livre sans le rapport du laboratoire : la pluie et le choc ne sont pas essayés. La qualité paie le retard.', non: 1 }
 ];
 /* effet d'un ensemble d'actions au jour 40 */
 const decide = L => { const A = actions.filter(a => L.includes(a.c)), X = C.reseau(avec(Object.assign({}, reel40, ...A.map(a => a.d || {})), Object.assign({}, ...A.map(a => a.l || {})))); return { ...X, eu: A.reduce((s, a) => s + a.eu, 0) }; };

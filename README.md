@@ -19,6 +19,7 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | [Tolérances géométriques](https://agrobost.github.io/CQPM-Modules/modules/tolerances-geometriques/) | Cours animé et quiz | [`tolerances-geometriques`](modules/tolerances-geometriques/README.md) |
 | [Abonnements IA](https://agrobost.github.io/CQPM-Modules/modules/abonnements-ia/) | Comparatif pour étudiants | [`abonnements-ia`](modules/abonnements-ia/README.md) |
 | [Frottement](https://agrobost.github.io/CQPM-Modules/modules/frottement/) | Cours 3D en 12 chapitres, exercices et quiz | [`frottement`](modules/frottement/README.md) |
+| [Planifier son projet](https://agrobost.github.io/CQPM-Modules/modules/planifier-projet/) | Découpage, PERT, Gantt, budget, revues et suivi : cours en 11 chapitres, mémo et planning à remplir | [`planifier-projet`](modules/planifier-projet/README.md) |
 
 ## Comment c'est rangé
 

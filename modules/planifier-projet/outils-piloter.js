@@ -18,7 +18,7 @@ O.reste = b => {
 /* le Gantt du jour 40 : prévu dessous, réel dessus */
 O.gantt40 = b => {
   b.innerHTML = '<div class="vue"></div>' + lgd([['t', 'Prévision du jour 40'], ['c', 'Critique aujourd’hui'], ['p2', 'Planning de référence'], ['n', 'Déjà fait']]);
-  const D = toile($('.vue', b), 'Le Gantt au jour 40, vendredi 26 février : la mécanique a 3 jours de retard, la livraison du motoréducteur 6 jours', w => DIA.gantt(w, { r: E.j40, t: E.avec(E.reel40), base: E.ref, jour: 40, jourNom: w < 700 ? '26/02' : 'Vendredi 26 février', promis: 75, crit: 1, lh: w < 700 ? 40 : 34 })); return D.stop;
+  const D = toile($('.vue', b), 'Le Gantt au jour 40, vendredi 26 février : la mécanique a 3 jours de retard, la livraison du motoréducteur 6 jours', w => DIA.gantt(w, { r: E.j40, t: E.avec(E.reel40), base: E.ref, jour: 40, jourNom: w < 700 ? '26/02' : 'Vendredi 26 février', promis: 75, crit: 1, lh: w < 700 ? 44 : 34 })); return D.stop;
 };
 
 /* les trois courbes */
@@ -28,9 +28,9 @@ O.courbes = b => {
     const H = 300, x0 = 44, xm = 75, tel = w < 560, x = v => x0 + v / xm * (w - x0 - 2), y = v => 12 + (1 - v / 40000) * (H - 12), P = (f, a, z) => { let d = ''; for (let i = a; i <= z; i += .5) d += `${d ? 'L' : 'M'}${n(x(i))} ${n(y(f(i)))}`; return d; }, k = [];
     [0, 10000, 20000, 30000, 40000].forEach(v => k.push(trait(`M${x0} ${n(y(v))}H${w}`, v ? 'fin' : 'lg') + mot(x0 - 7, y(v) + 5, v ? v / 1000 + ' k€' : '0', 14, 'fi mu'))); [10, 20, 30, 40, 50, 60, 70].forEach(v => k.push(mot(x(v), H + 20, v, 14, 'md mu')));
     k.push(trait(`M${n(x(q))} 12V${H}`, 'si') + trait(P(E.VP, 0, 70), 'c-vp') + trait(P(E.CR, 0, 40), 'c-cr') + trait(P(E.VA, 0, 40), 'c-va'));
-    k.push(`<circle cx="${n(x(70))}" cy="${n(y(E.total))}" r="5" class="tl"/>` + mot(x(70) - 10, y(E.total) - 3, 'budget : ' + num(E.total) + ' €', 15, 'fi f6 tl halo'));
+    k.push(`<circle cx="${n(x(70))}" cy="${n(y(E.total))}" r="5" class="tl"/>` + mot(w < 420 ? w : x(70) - 10, y(E.total) - (w < 420 ? 11 : 3), 'budget : ' + num(E.total) + ' €', 15, 'fi f6 tl halo'));
     [[E.VP, 'tl'], [E.CR, 'al'], [E.VA, 'fl']].forEach(([f, c]) => k.push(`<circle cx="${n(x(q))}" cy="${n(y(f(q)))}" r="4.500" class="${c} bo"/>`));
-    k.push(mot(x(54), y(E.VP(54)) + 34, 'prévu', 16, 'f7 tl halo')); if (q > 22) k.push(mot(x(q) + 9, y(E.VA(q)) + (tel ? 40 : 36), 'acquis et dépensé', 16, 'f7 fl halo') + mot(x(q) + 9, y(E.VA(q)) + (tel ? 58 : 54), 'presque confondus', 14, 'mu halo')); return { h: H + 44, k: k.join('') + mot(w, H + 40, 'jours de l’étude', 14, 'fi mu') };
+    k.push(mot(x(54), y(E.VP(54)) + 34, 'prévu', 16, 'f7 tl halo')); if (q > 22) k.push(mot(x(q) + 9, y(E.VA(q)) + (tel ? 40 : 36), 'acquis et dépensé', w < 330 ? 14 : 16, 'f7 fl halo') + mot(x(q) + 9, y(E.VA(q)) + (tel ? 58 : 54), 'presque confondus', w < 330 ? 13 : 14, 'mu halo')); return { h: H + 44, k: k.join('') + mot(w, H + 40, 'jours de l’étude', 14, 'fi mu') };
   });
   const va = () => { $('output', b).textContent = `jour ${q}, ${ct(q)}`; $('.vals', b).innerHTML = [['Valeur prévue', E.VP(q), 'l-vp'], ['Valeur acquise', E.VA(q), 'l-va'], ['Coût réel', E.CR(q), 'l-cr']].map(z => `<div class="${z[2]}"><dt>${z[0]}</dt><dd>${eu(Math.round(z[1]))}</dd></div>`).join(''); D.refait(); };
   $('input', b).oninput = e => { q = +e.target.value; va(); }; va(); return D.stop;
@@ -74,13 +74,13 @@ O.ordrej = b => {
 
 /* le compte rendu : une page, des décisions et des actions */
 O.cr = b => {
-  const A = [['Demander le transport express', 'Acheteur', 'lun. 1er mars'], ['Envoyer les plans de la vis, de l’écrou et de la tige', 'Concepteur', 'lun. 1er mars'], ['Prévenir le client : la date tient', 'Chef de projet', 'lun. 1er mars'], ['Redessiner la platine en tôle pliée', 'Concepteur', 'ven. 5 mars'], ['Mettre à jour le planning, version 1.1', 'Chef de projet', 'lun. 1er mars']];
+  const A = [['Demander le transport express', 'Acheteur', 'lun. 1er mars'], ['Envoyer les plans de la vis, de l’écrou et de la tige', 'Concepteur', 'lun. 1er mars'], ['Confirmer au client, par écrit, la date du 19 avril', 'Chef de projet', 'lun. 1er mars'], ['Redessiner la platine en tôle pliée', 'Concepteur', 'ven. 5 mars'], ['Mettre à jour le planning, version 1.1', 'Chef de projet', 'lun. 1er mars']];
   b.innerHTML = `<article class="papier"><header>${pic('document')}<div><small>${txt('Étude du moteur de portail · revue du 26 février 2027')}</small><h3>Compte rendu</h3></div></header><p><b>Présents :</b> ${txt('client, chef de projet, concepteur, calculateur, électronicien, acheteur, technicien.')}</p><h4>Où on en est</h4><p>${txt('Fin prévue au jour 74 pour une date promise au jour 75. Coût final prévu : 39 007 € sur 40 000 €. Coût de fabrication : 93 € pour 90 € demandés.')}</p><h4>Ce qui est décidé</h4><ol><li>${txt('Le motoréducteur voyage en transport express, pour 180 €.')}</li><li>${txt('L’usinage part en deux lots : la vis, l’écrou et la tige d’abord, le corps ensuite.')}</li><li>${txt('La platine passe en tôle pliée, au lieu d’être usinée : le coût de fabrication descend à 88 €.')}</li></ol><h4>Ce qu’il faut faire</h4><table><thead><tr><th scope="col">Quoi</th><th scope="col">Qui</th><th scope="col">Pour quand</th></tr></thead><tbody>${A.map(a => `<tr><td>${txt(a[0])}</td><td>${a[1]}</td><td>${txt(a[2])}</td></tr>`).join('')}</tbody></table></article>`;
 };
 
 /* le tableau de bord : une page, cinq cases */
 O.bord = b => {
-  const Q = [['calendrier', 'Délai', 'jour 74', 'Fin prévue. La date promise est au jour 75 : il reste 1 jour de réserve sur 5.', 'att', 'À décider'], ['budget', 'Coût', eu(prevB), 'Coût final prévu, si le surcoût continue. L’enveloppe est de 40 000 €.', 'oui', 'Tenu'], ['securite', 'Qualité', '4 sur 7', 'Quatre fonctions tenues par le calcul ou la maquette, deux à prouver aux essais, une en écart.', 'non', 'Écart'], ['de', 'Risques', '1 arrivé', 'Le motoréducteur est en retard de 6 jours. Quatre risques restent ouverts.', 'att', 'À décider'], ['jalon', 'Prochain jalon', ct(E.apres.R.K.ef), 'J3, plans validés : trois jours plus tard que prévu.', 'att', 'À suivre'], ['reunion', 'Décisions', '2', 'Le retard du motoréducteur, et le coût de fabrication.', 'att', 'Aujourd’hui']], I = { oui, non, att };
+  const Q = [['calendrier', 'Délai', 'jour 74', 'Fin prévue. La date promise est au jour 75 : il reste 1 jour de réserve sur 5.', 'att', 'À décider'], ['budget', 'Coût', eu(prevB), 'Coût final prévu, si le surcoût continue. L’enveloppe est de 40 000 €.', 'oui', 'Tenu'], ['securite', 'Qualité', '4 sur 7', 'Quatre fonctions tenues par le calcul ou la maquette, deux à prouver aux essais, une en écart.', 'non', 'Écart'], ['de', 'Risques', '2 arrivés', 'La vis a été redimensionnée, le motoréducteur a 6 jours de retard. Trois risques restent ouverts.', 'att', 'À décider'], ['jalon', 'Prochain jalon', ct(E.apres.R.K.ef), 'J3, plans validés : trois jours plus tard que prévu.', 'att', 'À suivre'], ['reunion', 'Décisions', '2', 'Le retard du motoréducteur, et le coût de fabrication.', 'att', 'Aujourd’hui']], I = { oui, non, att };
   b.innerHTML = `<div class="bord"><header><b>${txt('Étude du moteur de portail')}</b><span>${txt('Tableau de bord du vendredi 26 février 2027, jour 40')}</span></header><ul>${Q.map(x => `<li class="q-${x[4]}">${img(x[0])}<div><h3>${x[1]}</h3><strong>${txt(x[2])}</strong><p>${txt(x[3])}</p><span class="etat">${I[x[4]]}${x[5]}</span></div></li>`).join('')}</ul></div>`;
 };
 
@@ -131,6 +131,6 @@ O.version = b => {
 /* le bilan : prévu, réel, et la réponse au jury */
 O.bilan = b => {
   b.innerHTML = `<dl class="vals n4"><div><dt>Livraison</dt><dd>${ct(E.fin.duree)}</dd></div><div><dt>Promise</dt><dd>${ct(75)}</dd></div><div><dt>Coût final</dt><dd>${eu(E.coutFinal)}</dd></div><div><dt>Enveloppe</dt><dd>${eu(E.enveloppe)}</dd></div></dl><div class="vue"></div>${lgd([['t', 'Réel'], ['c', 'Réel, chemin critique'], ['p2', 'Prévu, version 1.0']])}`;
-  const D = toile($('.vue', b), 'Le Gantt final : le réel au-dessus, le prévu dessous', w => DIA.gantt(w, { r: E.fin, t: E.avec({ ...E.reel40, L: 32, S: 12 }, { M: [{ t: 'K', l: 'FD', j: -4 }] }), base: E.ref, promis: 75, crit: 1, jalons: 1, lh: w < 700 ? 40 : 34 })); return D.stop;
+  const D = toile($('.vue', b), 'Le Gantt final : le réel au-dessus, le prévu dessous', w => DIA.gantt(w, { r: E.fin, t: E.avec({ ...E.reel40, L: 32, S: 12 }, { M: [{ t: 'K', l: 'FD', j: -4 }] }), base: E.ref, promis: 75, crit: 1, jalons: 1, lh: w < 700 ? 44 : 34 })); return D.stop;
 };
 }

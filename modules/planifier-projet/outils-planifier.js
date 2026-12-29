@@ -11,7 +11,7 @@ const carte = (x, y, w, h, c, cl = 'bt', nom) => rect(x, y, w, h, cl, 9) + image
 O.besoin = b => {
   let e = 'R'; b.innerHTML = seg([['E', 'E. Avant-projet'], ['K', 'K. Plans'], ['R', 'R. Montage']], e, 'La tâche étudiée') + '<div class="vue"></div><p class="note"></p>';
   const D = toile($('.vue', b), 'Ce que la tâche reçoit à gauche, ce qu’elle donne à droite', w => {
-    const p = T[e].p, s = suite(e), tel = w < 520, bw = tel ? 92 : 128, bh = 92, gy = 16, N = Math.max(p.length, s.length, 1), H = 34 + N * (bh + gy) - gy + 4, my = 34 + (H - 38) / 2, k = [], xm = w / 2, cw = tel ? 104 : 150, ch = tel ? 118 : 132;
+    const p = T[e].p, s = suite(e), tel = w < 520, bw = tel ? Math.min(92, w * .28) : 128, bh = 92, gy = 16, N = Math.max(p.length, s.length, 1), H = 34 + N * (bh + gy) - gy + 4, my = 34 + (H - 38) / 2, k = [], xm = w / 2, cw = tel ? Math.min(104, w * .29) : 150, ch = tel ? 118 : 132;
     k.push(mot(bw / 2, 16, 'Il lui faut', 15, 'md mu'), mot(xm, 16, 'La tâche', 15, 'md mu'), mot(w - bw / 2, 16, 'Elle permet', 15, 'md mu'));
     const col = (L, x, f) => L.forEach((c, i) => { const y = my - (L.length * (bh + gy) - gy) / 2 + i * (bh + gy), cy = y + bh / 2, z = my + (i - (L.length - 1) / 2) * 22; k.push(carte(x, y, bw, bh, c)); const a = x < xm ? x + bw : xm + cw / 2, d = x < xm ? xm - cw / 2 : x, m = (a + d) / 2; k.push(lien(x < xm ? [[a, cy], [m, cy], [m, z], [d, z]] : [[a, z], [m, z], [m, cy], [d, cy]])); });
     col(p, 0); col(s, w - bw);
@@ -195,7 +195,7 @@ const histo = (w, S, max, plaf, o = {}) => {
 O.plancharge = b => {
   let g = 'con'; b.innerHTML = seg([['con', 'Concepteur'], ['tec', 'Technicien'], ['ele', 'Électronicien'], ['ach', 'Acheteur']], g, 'La personne') + '<div class="vue"></div><div class="lu" aria-live="polite"></div>';
   const D = toile($('.vue', b), 'La charge de la personne, semaine par semaine', w => histo(w, chargeDe(g, E.ref), 5, qui(g).a * 5));
-  const va = () => { const S = chargeDe(g, E.ref).map(L => L.reduce((s, x) => s + x[1], 0)), tot = E.taches.reduce((s, t) => s + (t.q[g] || 0), 0), vides = S.slice(0, 14).filter(x => x < .05).length; $('.lu', b).innerHTML = `<p>${txt(`${qui(g).n} : <b>${jo(tot)}</b> de travail en tout. ` + { con: 'C’est presque tout le chemin critique : si cette personne s’arrête, l’étude s’arrête.', tec: 'Rien pendant neuf semaines, puis plus de quatre jours par semaine. Il faut réserver ces semaines longtemps à l’avance.', ele: 'Ses deux tâches ont 17 jours de marge : elles peuvent commencer plus tard s’il le faut.', ach: 'Peu de travail, mais au bon moment : la commande part le lendemain de J2.' }[g])}</p>`; D.refait(); };
+  const va = () => { const S = chargeDe(g, E.ref).map(L => L.reduce((s, x) => s + x[1], 0)), tot = E.taches.reduce((s, t) => s + (t.q[g] || 0), 0); $('.lu', b).innerHTML = `<p>${txt(`${qui(g).n} : <b>${jo(tot)}</b> de travail en tout. ` + { con: 'C’est presque tout le chemin critique : si cette personne s’arrête, l’étude s’arrête.', tec: 'Le banc d’essai d’abord, puis plus rien pendant quatre semaines. Ensuite viennent trois semaines presque pleines : on les réserve dès maintenant.', ele: 'Ses deux tâches ont 17 jours de marge : elles peuvent commencer plus tard s’il le faut.', ach: 'Peu de travail, mais au bon moment : la commande part le lendemain de J2.' }[g])}</p>`; D.refait(); };
   va(); surSeg(b, k => { g = k; va(); }); return D.stop;
 };
 
@@ -213,7 +213,9 @@ O.risques = b => {
   const L = E.risques, mx = 45; b.innerHTML = `<div class="risk"><div class="vue"></div><ol>${L.map((r, i) => `<li><i>${i + 1}</i><div><b>${txt(r[0])}</b><span>${txt(r[5])}</span><small>${txt(`${num(r[2] * 100)} % × ${jo(r[3])} = <b>${jo(r[2] * r[3])}</b>`)}</small></div></li>`).join('')}</ol></div><div class="lu ve"><p>${txt(`Somme des cinq : <b>${jo(L.reduce((s, r) => s + r[2] * r[3], 0))}</b> et <b>${eu(L.reduce((s, r) => s + r[2] * r[4], 0))}</b>. La réserve du projet vient de là : elle a une raison.`)}</p></div>`;
   const D = toile($('.vue', b), 'La carte des risques : la probabilité en hauteur, les jours perdus en largeur', w => {
     const H = Math.min(340, w * .92), x0 = 46, x = v => x0 + (v - 2) / 4 * (w - x0), y = v => 14 + (1 - v / mx) * (H - 14), k = [];
-    for (let i = 0; i < 8; i++) for (let j = 0; j < 9; j++) { const j1 = 2 + i * .5, p1 = j * 5, z = (j1 + .25) * (p1 + 2.5) / 100; k.push(rect(x(j1), y(p1 + 5), x(j1 + .5) - x(j1) + .5, y(p1) - y(p1 + 5) + .5, z < .55 ? 'z1' : z < 1.05 ? 'z2' : 'z3', 0)); }
+    /* deux courbes de même poids : probabilité × jours = 1 jour, puis 0,5 jour */
+    k.push(rect(x0, y(mx), w - x0, y(0) - y(mx), 'z3', 0));
+    [[1, 'z2', '1 jour'], [.5, 'z1', '0,5 jour']].forEach(([c, z, t]) => { let d = `M${n(x0)} ${n(y(0))}`; for (let j = 2; j <= 6.001; j += .1) d += `L${n(x(j))} ${n(y(Math.min(mx, 100 * c / j)))}`; k.push(`<path d="${d}L${n(w)} ${n(y(0))}Z" class="${z}"/>` + mot(w - 8, y(100 * c / 6) + 19, t, 14, 'fi mu')); });
     [10, 20, 30, 40].forEach(v => k.push(mot(x0 - 7, y(v) + 5, num(v) + ' %', 14, 'fi mu'))); [2, 3, 4, 5, 6].forEach(v => k.push(mot(Math.min(w - 5, Math.max(x0 + 4, x(v))), H + 20, v, 14, 'md mu'))); k.push(mot(w, H + 40, 'jours perdus', 14, 'fi mu') + mot(x0, H + 40, 'probabilité en hauteur', 14, 'mu'));
     L.forEach((r, i) => { const X = x(r[3]), Y = y(r[2] * 100); k.push(`<circle cx="${n(X)}" cy="${n(Y)}" r="16" class="jn bo"/>` + mot(X, Y + 6, i + 1, 17, 'md f7 inv')); }); return { h: H + 46, k: k.join('') };
   }); return D.stop;
