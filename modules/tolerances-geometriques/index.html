@@ -172,8 +172,8 @@ footer{margin-top:40px}
 .dial{fill:#fbfbfa;stroke:var(--edge);stroke-width:2}
 /* --- Cotation : fonction, ajustements, chaînes de cotes, états de surface, dessin complet --- */
 :root{--fn:light-dark(#b45309,#ffab5c);--fnf:light-dark(rgba(180,83,9,.13),rgba(255,171,92,.17));--aci:light-dark(#d5dbe2,#3b444f);--aci2:light-dark(#c3cbd4,#4a5561);--alu:light-dark(#f0f2f4,#242a31);--bro:light-dark(#ecd7b0,#5d4a2a);--broh:light-dark(#8a6a2f,#c9a566);--vide:light-dark(#e3e7eb,#15191e)}
-.k{stroke:var(--draw);stroke-width:1.15;stroke-linejoin:round}
-.k-l{fill:none;stroke:var(--draw);stroke-width:.75}.k-c{fill:none;stroke:#c98a4b;stroke-width:1.6}
+.k{stroke:var(--draw);stroke-width:var(--e,1.15);stroke-linejoin:round}
+.k-l{fill:none;stroke:var(--draw);stroke-width:var(--e2,.75)}.k-c{fill:none;stroke:#c98a4b;stroke-width:1.6}
 .m-acier{fill:url(#hc-a)}.m-acier2{fill:url(#hc-b)}.m-alu{fill:url(#hc-l)}.m-bronze{fill:url(#hc-z)}.m-plein{fill:url(#cyl)}.m-plein-v{fill:url(#cyv)}.m-joint{fill:light-dark(#3a4048,#0c0e11)}.m-moteur{fill:light-dark(#525a64,#30363e)}.m-vide{fill:var(--vide)}.m-axe{fill:light-dark(#8e98a3,#7a8590)}
 .m-bille{fill:url(#bil);stroke-width:.9}
 .ec{font-size:.78em}
@@ -189,7 +189,7 @@ footer{margin-top:40px}
 .vc{fill:none;stroke:var(--draw);stroke-width:1.5}.vcf{fill:var(--draw)}.vj{fill:none;stroke:var(--fn);stroke-width:1.5}.vjf{fill:var(--fn)}
 .ef{fill:var(--fn);stroke:var(--bg);stroke-width:1}
 .sf{fill:none;stroke:var(--fn);stroke-width:3.4;stroke-linecap:round}
-.large{max-width:none}.sf{pointer-events:none}
+.nb{white-space:nowrap}@media(max-width:600px){#d-qui .lab{font-size:18px}#d-qui .ft{font-size:15px}}.large{max-width:none}.sf{pointer-events:none}.loupe{display:none;--e:.62;--e2:.4}@media(max-width:600px){.loupe{display:block;margin-top:8px;border:1.5px solid var(--fn);border-radius:10px;background:var(--bg)}}
 .zn{cursor:pointer}.zn ellipse{fill:transparent;stroke:var(--fn);stroke-width:1.3;stroke-dasharray:5 4;opacity:.55}.zn.on ellipse{fill:var(--fnf);stroke-width:2;stroke-dasharray:none;opacity:1}.zn.on .bu{fill:var(--fn);stroke:var(--bg)}.zn.on .bt{fill:var(--bg)}.zn:focus-visible,.lt:focus-visible{outline:3px solid var(--zone);outline-offset:1px;border-radius:6px}
 .plein{color:var(--ink);font-size:16.5px;margin-top:12px;padding:0 4px}.plein b{white-space:normal}
 .serre{gap:12px 32px;margin-top:10px}h4{font:600 16.5px/1.3 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 2px;color:var(--fn)}
@@ -261,7 +261,7 @@ footer{margin-top:40px}
  <div class="top wrap">
   <div>
    <h1>Cotation et tolérances</h1>
-   <p class="lead">Coter, c'est dire ce qui compte pour la fonction, et de combien on a le droit de se tromper. Ajustements, chaînes de cotes, tolérances géométriques et états de surface&nbsp;: tout le cours se retrouve, à la fin, sur le dessin d'une vraie pièce.</p>
+   <p class="lead">Coter, c'est dire ce qui compte pour la fonction, et de combien on a le droit de se tromper. Ajustements, chaînes de cotes, tolérances géométriques et états de surface&nbsp;: tout le cours se retrouve, à la fin, sur un même dessin.</p>
   </div>
   <table class="cart" aria-label="Cartouche"><tbody>
    <tr><td>Normes</td><td>ISO 286, 1101, 5459, 21920</td></tr>
@@ -322,7 +322,7 @@ footer{margin-top:40px}
 
  <div class="cb">
   <h3>La question à te poser devant chaque cote</h3>
-  <p class="cp">« Si cette cote bouge d'un dixième, qu'est-ce qui change dans le mécanisme&nbsp;? » La réponse te donne l'outil, et le chapitre.</p>
+  <p class="cp">«&nbsp;Si cette cote bouge d'un dixième, qu'est-ce qui change dans le mécanisme&nbsp;?&nbsp;» La réponse te donne l'outil, et le chapitre.</p>
   <div class="plan" id="d-plan">
    <a href="#ajustements-lire"><i data-ic="aj"></i><span><b>Le jeu entre deux pièces emboîtées</b>Un ajustement&nbsp;: Ø38 H7/s6, Ø15 j6.</span></a>
    <a href="#chaines-methode"><i data-ic="ch"></i><span><b>Un jeu qui dépend de plusieurs pièces</b>Une chaîne de cotes, puis une cote tolérancée sur chaque pièce.</span></a>
@@ -370,8 +370,8 @@ footer{margin-top:40px}
   <figure class="stage"><div id="d-lire"></div></figure>
   <dl>
    <dt>Ø38, la cote nominale</dt><dd>La même pour les deux pièces. Tous les écarts se comptent à partir d'elle.</dd>
-   <dt>H7, l'alésage</dt><dd>Lettre majuscule. H veut dire que la plus petite cote permise est exactement 38,000. Le 7 donne la largeur de la zone&nbsp;: 25 µm pour ce diamètre.</dd>
-   <dt>s6, l'arbre</dt><dd>Lettre minuscule. La lettre s place la zone bien au-dessus de 38, et le 6 lui donne 16 µm de large. L'arbre est donc toujours plus gros que le trou&nbsp;: c'est la bague du vérin, montée serrée.</dd>
+   <dt>H7, l'alésage</dt><dd>Lettre majuscule. H veut dire que la plus petite cote permise est exactement 38,000. Le 7 donne la largeur de la zone&nbsp;: 25&nbsp;µm pour ce diamètre.</dd>
+   <dt>s6, l'arbre</dt><dd>Lettre minuscule. La lettre s place la zone bien au-dessus de 38, et le 6 lui donne 16&nbsp;µm de large. L'arbre est donc toujours plus gros que le trou&nbsp;: c'est la bague du vérin, montée serrée.</dd>
   </dl>
  </div>
 
@@ -380,7 +380,7 @@ footer{margin-top:40px}
   <p class="cp">La bande bleue est la zone de l'alésage H. Chaque barre est la zone d'un arbre. Une barre en dessous donne du jeu, une barre au-dessus donne du serrage. À cheval sur la bande, on ne sait pas d'avance&nbsp;: l'ajustement est incertain.</p>
   <div class="fg">
    <figure class="stage"><div id="d-lettres"></div>
-    <div class="sl"><label for="s-diam">Diamètre <output id="o-diam">30 mm</output></label><input type="range" id="s-diam" min="3" max="120" value="30"></div>
+    <div class="sl"><label for="s-diam">Diamètre <output id="o-diam">30&nbsp;mm</output></label><input type="range" id="s-diam" min="3" max="120" value="30"></div>
     <div class="ctl"><div class="seg" id="b-qual" role="group" aria-label="Qualité de l'arbre"><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button></div><span class="note" style="margin:0">qualité de l'arbre</span></div>
    </figure>
    <div>
@@ -398,9 +398,9 @@ footer{margin-top:40px}
    <p style="margin-top:12px">L'exception&nbsp;: quand l'arbre est acheté fini. On ne peut plus y toucher, alors c'est l'alésage qui prend une autre lettre. La <a href="#ajustements-guidage">tige du vérin</a> est dans ce cas.</p>
   </div>
   <div>
-   <h3>D'où sort la largeur 25 µm</h3>
+   <h3>D'où sort la largeur 25&nbsp;µm</h3>
    <p>La norme calcule une unité i pour chaque palier de diamètres, puis la multiplie&nbsp;: 10 i pour la qualité 6, 16 i pour la 7, 25 i pour la 8.</p>
-   <p class="calc">i = 0,45 × ∛D + 0,001 × D, avec D = √(30 × 50) = 38,7&nbsp;mm<br>i = 0,45 × 3,383 + 0,039 = 1,56 µm<br>IT7 = 16 × 1,56, arrondi à <b>25 µm</b></p>
+   <p class="calc">i = 0,45 × ∛D + 0,001 × D, avec D = √(30 × 50) = 38,7&nbsp;mm<br>i = 0,45 × 3,383 + 0,039 = 1,56&nbsp;µm<br>IT7 = 16 × 1,56, arrondi à <b>25&nbsp;µm</b></p>
    <p class="note">Tu n'as jamais à refaire ce calcul&nbsp;: le tableau le donne. Il montre seulement que la tolérance suit la racine cubique du diamètre. Un arbre huit fois plus gros a une tolérance environ deux fois plus large.</p>
   </div>
  </div>
@@ -412,12 +412,12 @@ footer{margin-top:40px}
  <div class="fg">
   <figure class="stage"><div id="d-calc"></div>
    <div class="ctl" id="b-cas"></div>
-   <div class="sl"><label for="c-d">Diamètre <output id="o-d">30 mm</output></label><input type="range" id="c-d" min="3" max="120" value="30"></div>
+   <div class="sl"><label for="c-d">Diamètre <output id="o-d">30&nbsp;mm</output></label><input type="range" id="c-d" min="3" max="120" value="30"></div>
    <div class="ctl choixiso"><label>Alésage <select id="c-al"></select></label><label>Arbre <select id="c-ar"></select></label></div>
   </figure>
   <div id="t-calc" aria-live="polite"></div>
  </div>
- <p class="note">Valeurs de l'ISO 286-1, pour les diamètres de 3 à 120 mm. Sur un plan de production, prends-les toujours dans la norme ou dans un tableau à jour.</p>
+ <p class="note">Valeurs de l'ISO 286-1, pour les diamètres de 3 à 120&nbsp;mm. Sur un plan de production, prends-les toujours dans la norme ou dans un tableau à jour.</p>
  <div class="memo"><h3>À retenir</h3><ul><li>Jeu maxi = alésage maxi − arbre mini. Jeu mini = alésage mini − arbre maxi.</li><li>La somme des deux IT est la dispersion du jeu&nbsp;: jeu maxi − jeu mini = IT alésage + IT arbre. Sers-t'en pour vérifier.</li><li>Un jeu mini positif&nbsp;: toujours du jeu. Un jeu maxi négatif&nbsp;: toujours du serrage. Entre les deux&nbsp;: incertain.</li></ul></div>
 </section>
 
@@ -435,7 +435,7 @@ footer{margin-top:40px}
  </div>
  <div class="cb">
   <h3>Le chiffre décide de la machine</h3>
-  <div class="two"><div><p>Passer de la qualité 9 à la qualité 6 fait gagner 39 µm sur un arbre Ø30. Mais on quitte le tour pour la rectifieuse&nbsp;: une machine, un montage et un contrôle de plus. Serre donc seulement ce que la fonction demande.</p><p class="note">Qualités obtenues couramment, sans précaution spéciale. L'alésage prend souvent un cran de plus que l'arbre (H7 avec g6, H8 avec f7)&nbsp;: un trou est plus difficile à usiner et à mesurer qu'un cylindre extérieur.</p></div>
+  <div class="two"><div><p>Passer de la qualité 9 à la qualité 6 fait gagner 39&nbsp;µm sur un arbre Ø30. Mais on quitte le tour pour la rectifieuse&nbsp;: une machine, un montage et un contrôle de plus. Serre donc seulement ce que la fonction demande.</p><p class="note">Qualités obtenues couramment, sans précaution spéciale. L'alésage prend souvent un cran de plus que l'arbre (H7 avec g6, H8 avec f7)&nbsp;: un trou est plus difficile à usiner et à mesurer qu'un cylindre extérieur.</p></div>
   <figure class="stage"><div id="d-procedes"></div></figure></div>
  </div>
 </section>
@@ -445,7 +445,7 @@ footer{margin-top:40px}
  <p>La même bague en bronze doit tenir dans le nez en aluminium et laisser coulisser la tige. Dehors comme dedans, de −20 à +60&nbsp;°C. Deux surfaces, deux ajustements opposés.</p></div>
  <div class="fg">
   <figure class="stage"><div id="d-guide"></div>
-   <div class="sl"><label for="g-t">Température <output id="o-t">20 °C</output></label><input type="range" id="g-t" min="-20" max="60" step="5" value="20"></div>
+   <div class="sl"><label for="g-t">Température <output id="o-t">20&nbsp;°C</output></label><input type="range" id="g-t" min="-20" max="60" step="5" value="20"></div>
    <div class="ctl"><div class="seg" id="b-bague" role="group" aria-label="Zone de la bague"><button type="button" data-k="p">Bague p6</button><button type="button" data-k="s">Bague s6</button></div><div class="seg" id="b-tige" role="group" aria-label="Zone de l'alésage de la bague"><button type="button" data-k="H">Alésage H8</button><button type="button" data-k="F">Alésage F8</button></div></div>
   </figure>
   <div id="t-guide" aria-live="polite"></div>
@@ -453,26 +453,26 @@ footer{margin-top:40px}
  <div class="two cb">
   <div>
    <h3>Dans le nez&nbsp;: Ø38 H7/s6</h3>
-   <p>La norme des bagues en bronze (ISO 4379) donne s6 à l'extérieur, dans un logement H7. À 20&nbsp;°C, le serrage va de 18 à 59 µm.</p>
+   <p>La norme des bagues en bronze (ISO 4379) donne s6 à l'extérieur, dans un logement H7. À 20&nbsp;°C, le serrage va de 18 à 59&nbsp;µm.</p>
    <p style="margin-top:12px">Pourquoi pas p6, qui se monte plus facilement&nbsp;? À cause du soleil. L'aluminium se dilate plus que le bronze, et le logement lâche la bague&nbsp;:</p>
-   <p class="calc">38 × (23 − 18) × 10⁻⁶ × 40 = 0,0076&nbsp;mm, soit <b>8 µm perdus</b> à 60&nbsp;°C</p>
-   <p>p6 garantit 1 µm de serrage. Il n'en reste rien, et la bague part avec la tige. s6 en garde encore 10.</p>
+   <p class="calc">38 × (23 − 18) × 10⁻⁶ × 40 = 0,0076&nbsp;mm, soit <b>8&nbsp;µm perdus</b> à 60&nbsp;°C</p>
+   <p>p6 garantit 1&nbsp;µm de serrage. Il n'en reste rien, et la bague part avec la tige. s6 en garde encore 10.</p>
   </div>
   <div>
    <h3>Sur la tige&nbsp;: Ø30 F8/f7</h3>
-   <p>La tige est une barre chromée du commerce, livrée en f7. La norme conseille e7, pour avoir 40 µm de jeu au minimum. Passer de f7 à e7, c'est enlever 20 µm au diamètre, donc 10 µm d'épaisseur sur un chrome qui n'en fait que 25&nbsp;: on ne touche pas à la barre.</p>
-   <p style="margin-top:12px">On déplace donc l'autre zone. F8 commence 20 µm plus haut que H8, et le calcul rend exactement le même jeu&nbsp;:</p>
-   <p class="calc">H8/e7&nbsp;: de 0 + 40 = 40 à 33 + 61 = <b>94 µm</b><br>F8/f7&nbsp;: de 20 + 20 = 40 à 53 + 41 = <b>94 µm</b></p>
+   <p>La tige est une barre chromée du commerce, livrée en f7. La norme conseille e7, pour avoir 40&nbsp;µm de jeu au minimum. Passer de f7 à e7, c'est enlever 20&nbsp;µm au diamètre, donc 10&nbsp;µm d'épaisseur sur un chrome qui n'en fait que 25&nbsp;: on ne touche pas à la barre.</p>
+   <p style="margin-top:12px">On déplace donc l'autre zone. F8 commence 20&nbsp;µm plus haut que H8, et le calcul rend exactement le même jeu&nbsp;:</p>
+   <p class="calc">H8/e7&nbsp;: de 0 + 40 = 40 à 33 + 61 = <b>94&nbsp;µm</b><br>F8/f7&nbsp;: de 20 + 20 = 40 à 53 + 41 = <b>94&nbsp;µm</b></p>
   </div>
  </div>
  <div class="cb"><h3>L'ordre compte&nbsp;: emmancher, puis aléser</h3>
-  <p class="cp">Une bague serrée de l'extérieur se referme un peu à l'intérieur. La norme le prévoit&nbsp;: une bague livrée en E6 finit à peu près en H8 une fois montée. Ici on veut F8. La bague est donc livrée avec une surépaisseur, emmanchée, puis alésée en place. Le dessin d'ensemble le dit en toutes lettres&nbsp;: « Ø30 F8 après emmanchement ».</p></div>
- <p class="note">Sources&nbsp;: tolérances des bagues, ISO 4379 et catalogue SKF des bagues en bronze (arbre e7 à e8, logement H7)&nbsp;; barre chromée f7, chrome 25 µm ± 5, fiche UGICHROM. Dilatations&nbsp;: aluminium 23, bronze 18, acier 12 × 10⁻⁶ par degré. Dans le pire cas, l'alésage de la bague suit l'aluminium.</p>
+  <p class="cp">Une bague serrée de l'extérieur se referme un peu à l'intérieur. La norme le prévoit&nbsp;: une bague livrée en E6 finit à peu près en H8 une fois montée. Ici on veut F8. La bague est donc livrée avec une surépaisseur, emmanchée, puis alésée en place. Le dessin d'ensemble le dit en toutes lettres&nbsp;: «&nbsp;Ø30 F8 après emmanchement&nbsp;».</p></div>
+ <p class="note">Sources&nbsp;: tolérances des bagues, ISO 4379 et catalogue SKF des bagues en bronze (arbre e7 à e8, logement H7)&nbsp;; barre chromée f7, chrome 25&nbsp;µm ± 5, fiche UGICHROM. Dilatations&nbsp;: aluminium 23, bronze 18, acier 12 × 10⁻⁶ par degré. Dans le pire cas, l'alésage de la bague suit l'aluminium.</p>
 </section>
 
 <section class="view wrap" id="ajustements-roulement" data-g="ajustements" hidden>
  <div class="sh"><h2>Un roulement arrive avec ses propres tolérances</h2>
- <p>On n'usine pas un roulement&nbsp;: on choisit la portée et le logement autour. Et ses cotes ne suivent pas l'ISO 286. Son alésage de 15 mm est toujours un peu plus petit que 15&nbsp;: de 0 à −8 µm.</p></div>
+ <p>On n'usine pas un roulement&nbsp;: on choisit la portée et le logement autour. Et ses cotes ne suivent pas l'ISO 286. Son alésage de 15&nbsp;mm est toujours un peu plus petit que 15&nbsp;: de 0 à −8&nbsp;µm.</p></div>
  <div class="fg">
   <figure class="stage"><div id="d-portee"></div><div id="d-roul"></div>
    <div class="ctl"><div class="seg" id="b-roul" role="group" aria-label="Zone de la portée"><button type="button" data-k="h">h6</button><button type="button" data-k="j">j6</button><button type="button" data-k="k">k6</button><button type="button" data-k="m">m6</button></div></div>
@@ -480,7 +480,7 @@ footer{margin-top:40px}
   <div>
    <div id="t-roul" aria-live="polite"></div>
    <p class="cp" style="margin-top:14px">Côté carter, la bague extérieure ne tourne pas. Un logement H7 lui laisse un léger jeu, et elle entre à la main.</p>
-   <p class="calc">Logement Ø35 H7 (+25/0), bague extérieure (0/−11)<br>jeu de 0 à 25 + 11 = <b>36 µm</b></p>
+   <p class="calc">Logement Ø35 H7 (+25/0), bague extérieure (0/−11)<br>jeu de 0 à 25 + 11 = <b>36&nbsp;µm</b></p>
   </div>
  </div>
  <div class="cb">
@@ -531,7 +531,7 @@ footer{margin-top:40px}
  </div>
  <div class="cb">
   <h3>Cote direct ce qui compte, sinon les tolérances s'ajoutent</h3>
-  <p class="cp">Voici la même chape, cotée de deux façons. Les cotes de droite sont plus serrées, et pourtant l'ouverture varie plus.</p>
+  <p class="cp">Voici la même chape, cotée de deux façons. La seconde a des cotes plus serrées, et pourtant son ouverture varie plus.</p>
   <div class="fig2" id="d-direct"></div>
   <p class="cp">Pour retrouver 0,25 par la seconde méthode, il faudrait tenir ±0,04 sur chacune des trois cotes. Trois cotes difficiles à la place d'une facile&nbsp;: voilà ce que coûte une cote mal placée.</p>
  </div>
@@ -568,13 +568,13 @@ footer{margin-top:40px}
  </div>
  <div class="two cb">
   <div><h3>Le choix, défendu en trois phrases</h3>
-   <p>« Les pièces du commerce prennent à elles seules 0,45 mm, donc aucune précision d'usinage ne donne 0,30. J'ai prévu une cale de réglage entre le circlip et le roulement, choisie au montage. J'ai porté L à 26,2 pour qu'il reste toujours la place de la cale la plus mince. »</p>
+   <p>«&nbsp;Les pièces du commerce prennent à elles seules 0,45&nbsp;mm, donc aucune précision d'usinage ne donne 0,30. J'ai prévu une cale de réglage entre le circlip et le roulement, choisie au montage. J'ai porté L à 26,2 pour qu'il reste toujours la place de la cale la plus mince.&nbsp;»</p>
   </div>
   <div><h3>Ce qui change sur le dessin de la vis</h3>
    <p>L devient 26,2&nbsp;(+0,1/0). C'est une cote fonctionnelle&nbsp;: elle va directement d'une face d'appui à l'autre, sans passer par le bout de la vis. Et comme ces deux faces ne sont pas l'une en face de l'autre, on l'écrira avec une <a href="#dessin-vis">localisation</a>.</p>
   </div>
  </div>
- <p class="note">Bras de levier&nbsp;: 2 000&nbsp;mm du gond au bout du vantail, 201&nbsp;mm du gond à l'axe du vérin en position fermée, soit un rapport de 9,9. Limite de 3 mm&nbsp;: donnée de l'exemple. Le jeu interne des billes s'ajoute à J&nbsp;; il est de l'ordre du centième et on le néglige ici.</p>
+ <p class="note">Bras de levier&nbsp;: 2&nbsp;000&nbsp;mm du gond au bout du vantail, 201&nbsp;mm du gond à l'axe du vérin en position fermée, soit un rapport de 9,95. Limite de 3&nbsp;mm&nbsp;: donnée de l'exemple. Le jeu interne des billes s'ajoute à J&nbsp;; il est de l'ordre du centième et on le néglige ici.</p>
 </section>
 
 <section class="view wrap" id="chaines-serie" data-g="chaines" hidden>
@@ -1601,7 +1601,7 @@ footer{margin-top:40px}
   <div>
    <p>La vis repose sur sa portée Ø15, la référence A. On la fait tourner, et le comparateur touche la face de la collerette. On recommence à plusieurs distances de l'axe&nbsp;: l'écart entre toutes les lectures est le <b>battement total axial</b>.</p>
    <p style="margin-top:12px">Quand la face penche, elle avance et recule à chaque tour. Les 3&nbsp;300&nbsp;N du vent ne passent plus que par quelques billes, toujours les mêmes. SKF le dit sans détour&nbsp;: une butée à billes ne tolère aucun défaut d'alignement.</p>
-   <p class="calc">Limite conseillée pour une face d'appui&nbsp;: IT5<br>à Ø15, IT5 = 8 µm, donc battement total <b>0,008</b></p>
+   <p class="calc">Limite conseillée pour une face d'appui&nbsp;: IT5<br>à Ø15, IT5 = 8&nbsp;µm, donc battement total <b>0,008</b></p>
    <p>Pour une face plane, cette zone est la même que celle d'une <a href="#perpendicularite">perpendicularité</a> à l'axe A&nbsp;: deux plans d'équerre avec l'axe, écartés de 0,008.</p>
   </div>
  </div>
@@ -1611,7 +1611,7 @@ footer{margin-top:40px}
    <thead><tr><th>Cadre</th><th>Élément tolérancé</th><th>Le défaut qu'il empêche</th><th>D'où vient la valeur</th></tr></thead>
    <tbody>
     <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" role="img" aria-label="Cylindricité"><use href="#s-cyl" width="24" height="24"/></svg></span><span>0,004</span></span></td><td data-l="Élément">Portée Ø15</td><td data-l="Défaut">Une portée ovale ou conique déforme la bague mince du roulement, qui prend sa forme.</td><td data-l="Valeur">SKF, roulement de classe normale&nbsp;: IT5/2 = 8/2 = 4&nbsp;µm</td></tr>
-    <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" role="img" aria-label="Battement total"><use href="#s-runt" width="24" height="24"/></svg></span><span>0,008</span><span>A</span></span></td><td data-l="Élément">Face de la collerette</td><td data-l="Défaut">Une face qui penche charge toujours les mêmes billes.</td><td data-l="Valeur">SKF, face d'appui&nbsp;: IT5 = 8 µm</td></tr>
+    <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" role="img" aria-label="Battement total"><use href="#s-runt" width="24" height="24"/></svg></span><span>0,008</span><span>A</span></span></td><td data-l="Élément">Face de la collerette</td><td data-l="Défaut">Une face qui penche charge toujours les mêmes billes.</td><td data-l="Valeur">SKF, face d'appui&nbsp;: IT5 = 8&nbsp;µm</td></tr>
     <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" role="img" aria-label="Battement simple"><use href="#s-run" width="24" height="24"/></svg></span><span>0,02</span><span>A</span></span></td><td data-l="Élément">Bout Ø12</td><td data-l="Défaut">Un bout excentré fait fouetter l'accouplement et le réducteur à chaque tour.</td><td data-l="Valeur">Donnée de l'exemple&nbsp;: à lire dans la notice de l'accouplement</td></tr>
     <tr><td data-l="Cadre"><span class="mf"><span><svg viewBox="0 0 24 24" role="img" aria-label="Localisation"><use href="#s-pos" width="24" height="24"/></svg></span><span>0,1</span><span>B</span></span></td><td data-l="Élément">Flanc de la gorge</td><td data-l="Défaut">Une gorge mal placée supprime le jeu de la vis, ou en donne trop.</td><td data-l="Valeur"><a href="#chaines-palier">Chaîne de cotes</a>&nbsp;: L = 26,2 (+0,1/0)</td></tr>
    </tbody>
@@ -1653,7 +1653,7 @@ footer{margin-top:40px}
   <figure class="stage"><div id="d-symb"></div></figure>
   <dl>
    <dt>La barre</dt><dd>Elle dit quelle norme s'applique&nbsp;: ISO 21920, méthode du profil.</dd>
-   <dt>Le paramètre et sa limite</dt><dd>Ra 0,8 veut dire 0,8 µm au maximum. Le paramètre est obligatoire&nbsp;: un nombre seul ne veut rien dire. On peut en écrire plusieurs, un par ligne.</dd>
+   <dt>Le paramètre et sa limite</dt><dd>Ra 0,8 veut dire 0,8&nbsp;µm au maximum. Le paramètre est obligatoire&nbsp;: un nombre seul ne veut rien dire. On peut en écrire plusieurs, un par ligne.</dd>
    <dt>Au-dessus de la ligne</dt><dd>Le procédé, seulement s'il est imposé par la fonction. Sinon, laisse l'atelier choisir.</dd>
   </dl>
  </div>
@@ -1711,8 +1711,8 @@ footer{margin-top:40px}
     <div class="ctl"><div class="seg" id="b-ecrase" role="group" aria-label="Avant ou après emmanchement"><button type="button" data-k="0">Avant</button><button type="button" data-k="1">Après emmanchement</button></div></div></figure>
    <div>
     <p>Au montage de la bague dans le nez, les crêtes des deux surfaces s'aplatissent. Le serrage mesuré au micromètre n'est pas celui qui tient la bague. La norme DIN 7190 retire quatre dixièmes de chaque Rz&nbsp;:</p>
-    <p class="calc">perte = 0,4 × (Rz arbre + Rz alésage)<br>perte = 0,4 × (6,3 + 6,3) = <b>5 µm</b></p>
-    <p>La bague s6 garantissait 18 µm à froid. Il en reste 13 après emmanchement, et <a href="#ajustements-guidage">8 de moins</a> en plein soleil&nbsp;: 5 µm. Elle tient toujours. Avec deux surfaces à Rz 25, elle ne tiendrait plus.</p>
+    <p class="calc">perte = 0,4 × (Rz arbre + Rz alésage)<br>perte = 0,4 × (6,3 + 6,3) = <b>5&nbsp;µm</b></p>
+    <p>La bague s6 garantissait 18&nbsp;µm à froid. Il en reste 13 après emmanchement, et <a href="#ajustements-guidage">8 de moins</a> en plein soleil&nbsp;: 5&nbsp;µm. Elle tient toujours. Avec deux surfaces à Rz 25, elle ne tiendrait plus.</p>
    </div>
   </div>
  </div>
@@ -1734,19 +1734,19 @@ footer{margin-top:40px}
  <p>Sur le dessin de la vis, Ø26 est écrit sans rien. L'atelier n'est pas libre pour autant&nbsp;: une ligne du cartouche donne d'un coup la tolérance de toutes les cotes nues. C'est la tolérance générale, celle que les machines tiennent sans effort.</p></div>
  <div class="fg">
   <figure class="stage"><div id="d-gen"></div>
-   <div class="sl"><label for="g-gen">Taille <output id="o-gen">26 mm</output></label><input type="range" id="g-gen" min="0" max="31" step="1" value="12"></div>
+   <div class="sl"><label for="g-gen">Taille <output id="o-gen">26&nbsp;mm</output></label><input type="range" id="g-gen" min="0" max="31" step="1" value="12"></div>
    <div class="ctl"><div class="seg" id="b-gen" role="group" aria-label="Choisir la classe"><button type="button" data-k="f">f</button><button type="button" data-k="m">m</button><button type="button" data-k="c">c</button><button type="button" data-k="v">v</button></div></div>
    <p class="read plein" id="t-gen" aria-live="polite"></p>
   </figure>
   <div>
-   <p>Quatre classes, de la plus fine à la plus large. En mécanique usinée, on écrit presque toujours <b>ISO 2768-m</b>.</p>
+   <p>Quatre classes, de la plus fine à la plus large. En mécanique usinée, on écrit presque toujours <b>ISO&nbsp;2768-m</b>.</p>
    <div id="d-gentab"></div>
    <p style="margin-top:12px">Compare sur la vis&nbsp;: un Ø15 nu aurait 0,4&nbsp;mm de tolérance, la portée Ø15 j6 en a 0,011. C'est 36 fois moins. Voilà pourquoi on ne cote serré que ce qui sert.</p>
   </div>
  </div>
  <div class="cb">
   <h3>Trois façons de tolérancer une surface</h3>
-  <p class="cp">Chaque surface de la vis relève d'une seule des trois. Passe de l'une à l'autre&nbsp;: à la fin, rien ne doit rester sans tolérance.</p>
+  <p class="cp">Passe de l'une à l'autre&nbsp;: à la fin, aucune surface de la vis ne doit rester sans tolérance.</p>
   <div class="fg">
    <figure class="stage"><div id="d-qui"></div>
     <div class="ctl"><div class="seg" id="b-qui" role="group" aria-label="Choisir la façon de tolérancer"><button type="button" data-k="une">Une par une</button><button type="button" data-k="taille">Tailles</button><button type="button" data-k="dist">Distances</button></div></div>
@@ -1759,15 +1759,15 @@ footer{margin-top:40px}
   <table class="tbl stack">
    <thead><tr><th>Tu lis</th><th>Cela voulait dire</th><th>Aujourd'hui</th></tr></thead>
    <tbody>
-    <tr><td data-l="Tu lis"><b>ISO 2768-m</b></td><td data-l="Sens">Classe moyenne pour toutes les cotes nues, distances comprises (édition de 1989)</td><td data-l="Aujourd'hui">Mêmes valeurs dans l'édition 2026, mais pour les tailles seulement</td></tr>
-    <tr><td data-l="Tu lis"><b>ISO 2768-mK</b></td><td data-l="Sens">m comme ci-dessus, et K pour la géométrie&nbsp;: planéité, perpendicularité, symétrie, battement</td><td data-l="Aujourd'hui">La partie 2, qui donnait K, est retirée depuis 2021. ISO 22081 la remplace, avec une valeur que tu choisis</td></tr>
-    <tr><td data-l="Tu lis"><b>Un chanfrein nu</b></td><td data-l="Sens">Un tableau de l'ISO 2768-1 lui donnait sa tolérance</td><td data-l="Aujourd'hui">Ce tableau a disparu en 2026. ISO 22081 s'en charge, ou tu le cotes</td></tr>
+    <tr><td data-l="Tu lis"><b>ISO&nbsp;2768-m</b></td><td data-l="Sens">Classe moyenne pour toutes les cotes nues, distances comprises (édition de 1989)</td><td data-l="Aujourd'hui">Mêmes valeurs dans l'édition 2026, mais pour les tailles seulement</td></tr>
+    <tr><td data-l="Tu lis"><b>ISO&nbsp;2768-mK</b></td><td data-l="Sens">m comme ci-dessus, et K pour la géométrie&nbsp;: planéité, perpendicularité, symétrie, battement</td><td data-l="Aujourd'hui">La partie 2, qui donnait K, est retirée depuis 2021. ISO&nbsp;22081 la remplace, avec une valeur que tu choisis</td></tr>
+    <tr><td data-l="Tu lis"><b>Un chanfrein nu</b></td><td data-l="Sens">Un tableau de l'ISO&nbsp;2768-1 lui donnait sa tolérance</td><td data-l="Aujourd'hui">Ce tableau a disparu en 2026. ISO&nbsp;22081 s'en charge, ou tu le cotes</td></tr>
     <tr><td data-l="Tu lis"><b>Rien du tout</b></td><td data-l="Sens">Aucune limite n'est écrite. En cas de litige, personne n'a raison</td><td data-l="Aujourd'hui">On demande au bureau d'études avant d'usiner</td></tr>
    </tbody>
   </table>
   <p class="note">Un plan se lit avec les normes de sa date. On ne change pas une vieille indication sans revoir la pièce.</p>
  </div>
- <div class="memo"><h3>À retenir</h3><ul><li>La tolérance générale n'est pas un oubli, c'est un choix&nbsp;: elle doit suffire à la fonction. Sinon, cote la surface à part.</li><li>Taille, deux surfaces face à face&nbsp;: ISO 2768. Distance, position, forme&nbsp;: ISO 22081.</li><li>Pas de ligne au cartouche, pas de tolérance.</li></ul></div>
+ <div class="memo"><h3>À retenir</h3><ul><li>La tolérance générale n'est pas un oubli, c'est un choix&nbsp;: elle doit suffire à la fonction. Sinon, cote la surface à part.</li><li>Taille, deux surfaces face à face&nbsp;: ISO&nbsp;2768. Distance, position, forme&nbsp;: ISO&nbsp;22081.</li><li>Pas de ligne au cartouche, pas de tolérance.</li></ul></div>
 </section>
 
 <section class="view wrap" id="dessin-relire" data-g="dessin" hidden>
@@ -1777,14 +1777,14 @@ footer{margin-top:40px}
  <div class="cb">
   <h3>Huit questions, dans l'ordre</h3>
   <ol class="quest">
-   <li>Chaque <a href="#fonction-surfaces">surface qui touche</a> une autre pièce a-t-elle sa cotation&nbsp;?</li>
-   <li>Les références sont-elles les surfaces qui guident la pièce dans la machine&nbsp;?</li>
+   <li>Chaque <a href="#fonction-surfaces">surface qui touche</a> une autre pièce <span class="nb">a-t-elle</span> sa cotation&nbsp;?</li>
+   <li>Les références <span class="nb">sont-elles</span> les surfaces qui guident la pièce dans la machine&nbsp;?</li>
    <li>Pour chaque <a href="#ajustements-calculer">ajustement</a>, sais-tu dire le jeu mini et le jeu maxi&nbsp;?</li>
-   <li>Chaque jeu demandé a-t-il sa <a href="#chaines-methode">chaîne</a>, et sa cote est-elle écrite directement&nbsp;?</li>
-   <li>Chaque <a href="#ex-vis">cadre géométrique</a> limite-t-il un défaut que la cote laissait passer&nbsp;?</li>
-   <li>Chaque surface de contact a-t-elle une <a href="#etats-choisir">rugosité</a> qui va avec sa qualité&nbsp;?</li>
-   <li>Gorges, logements et portées des pièces achetées viennent-ils de la fiche du fabricant&nbsp;?</li>
-   <li>Le cartouche dit-il la matière, ISO 8015, les <a href="#dessin-general">tolérances générales</a> et la rugosité générale&nbsp;?</li>
+   <li>Chaque jeu demandé <span class="nb">a-t-il</span> sa <a href="#chaines-methode">chaîne</a>, et sa cote <span class="nb">est-elle</span> écrite directement&nbsp;?</li>
+   <li>Chaque <a href="#ex-vis">cadre géométrique</a> <span class="nb">limite-t-il</span> un défaut que la cote laissait passer&nbsp;?</li>
+   <li>Chaque surface de contact <span class="nb">a-t-elle</span> une <a href="#etats-choisir">rugosité</a> qui va avec sa qualité&nbsp;?</li>
+   <li>Gorges, logements et portées des pièces achetées <span class="nb">viennent-ils</span> de la fiche du fabricant&nbsp;?</li>
+   <li>Le cartouche <span class="nb">dit-il</span> la matière, ISO&nbsp;8015, les <a href="#dessin-general">tolérances générales</a> et la rugosité générale&nbsp;?</li>
   </ol>
   <p class="cp" style="margin-top:6px">Et pour finir&nbsp;: sais-tu comment on contrôlera chaque tolérance&nbsp;? Une tolérance qu'on ne sait pas mesurer ne sert à rien.</p>
  </div>
@@ -1793,20 +1793,20 @@ footer{margin-top:40px}
   <table class="tbl stack">
    <thead><tr><th>Norme</th><th>Ce qu'elle règle</th><th>À savoir</th></tr></thead>
    <tbody>
-    <tr><td data-l="Norme"><a href="https://www.iso.org/standard/45975.html">ISO 286-1 et 286-2</a></td><td data-l="Règle">Ajustements&nbsp;: H7, j6, s6…</td><td data-l="À savoir">Éditions de 2010, en vigueur</td></tr>
-    <tr><td data-l="Norme"><a href="https://www.boutique.afnor.org/en-gb/standard/iso-1440512025/geometrical-product-specifications-gps-dimensional-tolerancing-part-1-linea/xs145506/448924">ISO 14405-1</a></td><td data-l="Règle">Ce qu'est une taille, et l'enveloppe <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg></td><td data-l="À savoir">Édition de 2025. La partie 2 explique pourquoi ± est ambigu sur une distance</td></tr>
-    <tr><td data-l="Norme">ISO 1101 et <a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-iso-5459/geometrical-product-specifications-gps-geometrical-tolerancing-datums-and-d/fa208789/426315">ISO 5459</a></td><td data-l="Règle">Cadres de tolérance, et références</td><td data-l="À savoir">Éditions de 2017 et de 2024</td></tr>
-    <tr><td data-l="Norme"><a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-iso-219201/geometrical-product-specifications-gps-surface-texture-profile-part-1-indic/fa190281/320564">ISO 21920-1</a></td><td data-l="Règle">Symbole d'état de surface</td><td data-l="À savoir">Remplace l'ISO 1302 depuis 2021</td></tr>
-    <tr><td data-l="Norme"><a href="https://www.boutique.afnor.org/fr-fr/norme/nf-en-iso-2768/specification-geometrique-des-produits-gps-tolerancement-dimensionnel-limit/fa206237/607974">ISO 2768</a></td><td data-l="Règle">Tolérances générales des tailles</td><td data-l="À savoir">Nouvelle édition en 2026&nbsp;: mêmes classes, sans les distances ni les chanfreins</td></tr>
-    <tr><td data-l="Norme"><a href="https://www.iso.org/standard/72514.html">ISO 22081</a></td><td data-l="Règle">Tolérances géométriques générales</td><td data-l="À savoir">Remplace l'ISO 2768-2 depuis 2021</td></tr>
-    <tr><td data-l="Norme">ISO 8015</td><td data-l="Règle">Indépendance&nbsp;: chaque exigence se vérifie seule</td><td data-l="À savoir">Édition de 2011, en vigueur</td></tr>
+    <tr><td data-l="Norme"><a href="https://www.iso.org/standard/45975.html">ISO&nbsp;286-1 et 286-2</a></td><td data-l="Règle">Ajustements&nbsp;: H7, j6, s6…</td><td data-l="À savoir">Éditions de 2010, en vigueur</td></tr>
+    <tr><td data-l="Norme"><a href="https://www.boutique.afnor.org/en-gb/standard/iso-1440512025/geometrical-product-specifications-gps-dimensional-tolerancing-part-1-linea/xs145506/448924">ISO&nbsp;14405-1</a></td><td data-l="Règle">Ce qu'est une taille, et l'enveloppe <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg></td><td data-l="À savoir">Édition de 2025. La partie 2 explique pourquoi ± est ambigu sur une distance</td></tr>
+    <tr><td data-l="Norme">ISO&nbsp;1101 et <a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-iso-5459/geometrical-product-specifications-gps-geometrical-tolerancing-datums-and-d/fa208789/426315">ISO&nbsp;5459</a></td><td data-l="Règle">Cadres de tolérance, et références</td><td data-l="À savoir">Éditions de 2017 et de 2024</td></tr>
+    <tr><td data-l="Norme"><a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-iso-219201/geometrical-product-specifications-gps-surface-texture-profile-part-1-indic/fa190281/320564">ISO&nbsp;21920-1</a></td><td data-l="Règle">Symbole d'état de surface</td><td data-l="À savoir">Remplace l'ISO&nbsp;1302 depuis 2021</td></tr>
+    <tr><td data-l="Norme"><a href="https://www.boutique.afnor.org/fr-fr/norme/nf-en-iso-2768/specification-geometrique-des-produits-gps-tolerancement-dimensionnel-limit/fa206237/607974">ISO&nbsp;2768</a></td><td data-l="Règle">Tolérances générales des tailles</td><td data-l="À savoir">Nouvelle édition en 2026&nbsp;: mêmes classes, sans les distances ni les chanfreins</td></tr>
+    <tr><td data-l="Norme"><a href="https://www.iso.org/standard/72514.html">ISO&nbsp;22081</a></td><td data-l="Règle">Tolérances géométriques générales</td><td data-l="À savoir">Remplace l'ISO&nbsp;2768-2 depuis 2021</td></tr>
+    <tr><td data-l="Norme">ISO&nbsp;8015</td><td data-l="Règle">Indépendance&nbsp;: chaque exigence se vérifie seule</td><td data-l="À savoir">Édition de 2011, en vigueur</td></tr>
    </tbody>
   </table>
  </div>
  <div class="cb">
   <h3>D'où viennent les valeurs</h3>
   <div class="two">
-   <div><p><b>Des fabricants.</b> Portées, logements et rugosité des roulements&nbsp;: <a href="https://web.mit.edu/course/2/2.70/Reading%20Materials/SKF-bearing-maintenance-handbook.pdf">manuel de maintenance SKF</a>. Circlip et gorge&nbsp;: <a href="https://www.seeger-orbis.com/fileadmin/assets/pdf_datenblaetter/datenblatt_seeger-ringe_471.pdf">fiche Seeger DIN 471</a>. Tige chromée&nbsp;: <a href="https://swisssteel-group.com/content-media/documents/_import/DAT-UGICHROM-fr.pdf">fiche UGICHROM</a>. Rondelles d'ajustage&nbsp;: <a href="https://fasten.it/Norms/Norm/DIN_988">DIN 988</a>. Écrasement des crêtes&nbsp;: <a href="https://www.mesys.ch/manual/surface_roughness_shaft_and_housing.html">DIN 7190, notice MESYS</a>.</p></div>
+   <div><p><b>Des fabricants.</b> Portées, logements et rugosité des roulements&nbsp;: <a href="https://web.mit.edu/course/2/2.70/Reading%20Materials/SKF-bearing-maintenance-handbook.pdf">manuel de maintenance SKF</a>. Circlip et gorge&nbsp;: <a href="https://www.seeger-orbis.com/fileadmin/assets/pdf_datenblaetter/datenblatt_seeger-ringe_471.pdf">fiche Seeger DIN&nbsp;471</a>. Tige chromée&nbsp;: <a href="https://swisssteel-group.com/content-media/documents/_import/DAT-UGICHROM-fr.pdf">fiche UGICHROM</a>. Rondelles d'ajustage&nbsp;: <a href="https://fasten.it/Norms/Norm/DIN_988">DIN&nbsp;988</a>. Écrasement des crêtes&nbsp;: <a href="https://www.mesys.ch/manual/surface_roughness_shaft_and_housing.html">DIN&nbsp;7190, notice MESYS</a>.</p></div>
    <div><p><b>De l'exemple.</b> Le vérin est un produit d'étude. Ont été choisis pour le cours&nbsp;: 3&nbsp;mm admis au bout du vantail, le jeu de 0,2 à 0,8 de la chape, l'ajustement et le battement du bout Ø12, la zone générale de 0,3 et les longueurs de la vis. Sur un vrai projet, ces valeurs viennent du cahier des charges.</p></div>
   </div>
  </div>
