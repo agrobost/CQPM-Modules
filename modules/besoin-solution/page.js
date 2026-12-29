@@ -12,20 +12,33 @@ const deplie = p => p ? `<details class="plus"><summary>${txt(p[0])}</summary><d
 /* le bandeau bleu nuit en haut d'une page : fil, titre, introduction, image */
 const bandeau = (v, titre, intro, fil = '', suite = '') => `<header class="entete"><div class="cadre">${vignette(v)}<div>${fil ? `<p class="fil">${fil}</p>` : ''}<h1 tabindex="-1">${txt(titre)}</h1><p class="intro">${txt(intro)}</p>${suite}</div></div></header>`;
 
-/* ---------- accueil : la lampe éclaire le titre ---------- */
+/* ---------- accueil : la nuit, vue de dessus. Le portail s'ouvre, et les phares de la voiture éclairent le titre ----------
+   Le texte existe deux fois : en blanc sur la nuit, et en noir dans .lit, la zone éclairée, découpée au contour de la lumière. */
 function heros(N) {
-  const D = $('.dit', N), { S } = DES, dessine = () => {
-    const w = N.clientWidth, tel = w < 900; if (!w) return; const t = D.offsetHeight, L = tel ? 190 : Math.min(400, w * .3), h = tel ? t + L + 60 : Math.max(430, Math.min(540, w * .37)), ech = L / 98, [x, y, a] = tel ? [w / 2, h + 34, 180] : [w - Math.max(40, (w - 1240) / 2 + w * .02), h * .54, 90], r = 11.8 * ech, bx = tel ? x : x - L, by = tel ? y - L : y;
-    const cone = tel ? (c, e) => `M${bx - r} ${by}L${-w * c} -20H${w * (1 + c)}L${bx + r} ${by}Z` : (c, e) => `M${bx} ${by - r}L-20 ${-h * e}V${h * (1 + e)}L${bx} ${by + r}Z`;
-    const s = S('svg', { viewBox: `0 0 ${w} ${h}`, 'aria-hidden': 'true' }); N.style.height = h + 'px';
-    s.innerHTML = `<defs><linearGradient id="fx" ${tel ? 'x1="0" x2="0" y1="1" y2="0"' : 'x1="1" x2="0" y1="0" y2="0"'}><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffeb9c"/><stop offset="1" stop-color="#ffdd6b"/></linearGradient></defs><path d="${cone(.75, .42)}" fill="#1c4b94"/><path d="${cone(.36, .12)}" fill="url(#fx)"/>`;
-    s.append(S('g', { transform: `translate(${x} ${y}) rotate(${a})` }, LampeSVG.assemblee(L))); const v = $(':scope>svg', N); v ? v.replaceWith(s) : N.prepend(s);
+  const D = $('.dit', N), lit = document.createElement('div'), G = 4040, L = 2000, fin = 82; lit.className = 'lit'; lit.inert = true; lit.setAttribute('aria-hidden', 'true'); lit.append(D.cloneNode(true));
+  N.insertAdjacentHTML('afterbegin', '<svg class="fond" aria-hidden="true"></svg>'); N.append(lit); N.insertAdjacentHTML('beforeend', '<svg class="scene" aria-hidden="true"></svg>');
+  const fond = $('.fond', N), scene = $('.scene', N); let a = K.calme() ? fin : 9, M = null, ra = 0;
+  /* position du portail dans la page : mur à droite sur ordinateur, en bas sur téléphone ; k = pixels par millimètre */
+  const place = () => {
+    const w = N.clientWidth, tel = w < 900; if (!w) return 0; const h0 = tel ? 0 : Math.max(430, Math.min(540, w * .37)), k = tel ? Math.min(.085, w / 5600) : h0 / 6600, y0 = tel ? D.offsetHeight + 26 + L * k : 0, h = tel ? y0 + 2750 * k : h0, x0 = w - Math.max(3500 * k, (w - 1240) / 2);
+    M = { w, h, k, tel, pt: (x, y) => (tel ? [w / 2 - (x - G / 2) * k, y0 - y * k] : [x0 - y * k, h / 2 + (x - G / 2) * k]), t: tel ? `translate(${w / 2} ${y0}) rotate(180) scale(${k}) translate(${-G / 2} 0)` : `translate(${x0} ${h / 2}) rotate(90) scale(${k}) translate(${-G / 2} 0)` };
+    N.style.height = h + 'px'; [fond, scene].forEach(s => s.setAttribute('viewBox', `0 0 ${w} ${h}`));
+    const mur = [0, 1].map(q => `<g${q ? ` transform="translate(${G} 0) scale(-1 1)"` : ''}>${Array.from({ length: 14 }, (_, i) => `<rect x="${-930 - i * 400}" y="-90" width="400" height="180" fill="#6f6a62" stroke="#071a3c" stroke-width="1.5"/>`).join('')}${[[-900, 330, 260], [-1330, 420, 330], [-1850, 350, 280], [-2300, 430, 340], [-2850, 360, 290], [-3300, 420, 320]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#164a63"/><circle cx="${x + r * .3}" cy="${y + r * .25}" r="${r * .55}" fill="#1d5a70"/>`).join('')}</g>`).join('');
+    fond.innerHTML = `<path class="pen" fill="#1c4b94"/><g transform="${M.t}"><rect x="-9000" y="-9000" width="22000" height="8920" fill="#071f48"/><path d="M-9000 -420H13000" stroke="#1c3f7d" stroke-width="2" vector-effect="non-scaling-stroke"/></g>`;
+    scene.innerHTML = `<g transform="${M.t}" class="pic"><g class="gros">${mur}</g><g class="vx"></g>${VERIN.auto(G / 2, -3150)}</g>`; return 1;
   };
-  const ro = new ResizeObserver(dessine); ro.observe(D); ro.observe(N.parentNode); dessine(); return () => ro.disconnect();
+  const ouvre = () => {
+    const r = a * Math.PI / 180, c = L * Math.cos(r), y = L * Math.sin(r), g = G / 2 - c, loin = 30000, cone = (m, e) => [[G / 2 - 700, -1050], [0, 0], [c, y], [G / 2 - g * e - m * (loin - y), loin], [G / 2 + g * e + m * (loin - y), loin], [G - c, y], [G, 0], [G / 2 + 700, -1050]].map(p => M.pt(...p).map(v => Math.round(v * 10) / 10)), m = 1.4 * g / (y + 1000);
+    const [x, z] = M.pt(G / 2, 0); lit.style.clipPath = `polygon(${cone(m, 1).map(p => p[0] + 'px ' + p[1] + 'px').join(',')})`; lit.style.background = `radial-gradient(circle at ${x}px ${z}px,#fffbe6,#ffec9f ${Math.round(5200 * M.k)}px,#ffdd6b ${Math.round(13000 * M.k)}px)`;
+    $('.pen', fond).setAttribute('d', 'M' + cone(m * 1.55, 1).map(p => p.join(' ')).join('L') + 'Z'); const v = VERIN.plan(a); $('.vx', scene).innerHTML = v + `<g transform="translate(${G} 0) scale(-1 1)">${v}</g>`;
+  };
+  const dessine = () => { if (place()) ouvre(); }, ro = new ResizeObserver(dessine); dessine(); ro.observe(D); ro.observe(N.parentNode);
+  if (a < fin) { let t0 = 0; const pas = t => { t0 = t0 || t; const u = Math.min(1, Math.max(0, (t - t0 - 350) / 2600)), a1 = 9 + (fin - 9) * (u < .5 ? 2 * u * u : 1 - (2 - 2 * u) ** 2 / 2); if (a1 !== a) { a = a1; if (M) ouvre(); } if (u < 1) ra = requestAnimationFrame(pas); }; ra = requestAnimationFrame(pas); }
+  return () => { ro.disconnect(); cancelAnimationFrame(ra); };
 }
 function accueil() {
   const r = CH.find(c => c.id === lu); main.className = 'accueil';
-  main.innerHTML = `<section class="nuit"><div class="dit"><h1>Du besoin<br>à la solution</h1><p>${txt('Comment passer d’un problème à un bon produit, expliqué en onze chapitres avec une simple lampe de poche.')}</p><a class="btn" href="#${r ? r.id : CH[0].id}">${r ? 'Reprendre : ' + r.t : 'Commencer le cours'}</a></div></section>
+  main.innerHTML = `<section class="nuit"><div class="dit"><h1>Du besoin<br>à la solution</h1><p>${txt('Comment passer d’un problème à un bon produit, expliqué en onze chapitres avec un seul exemple, étudié en entier : un moteur de portail.')}</p><a class="btn" href="#${r ? r.id : CH[0].id}">${r ? 'Reprendre : ' + r.t : 'Commencer le cours'}</a></div></section>
   <div class="cadre">${PARTIES.map((p, k) => { const L = CH.map((c, i) => [c, i]).filter(([c]) => c.p === k); return `<section class="partie"><header><p>${p.c}</p><h2>${p.t}</h2><p>${txt(p.r)}.</p></header><ol>${L.map(([c, i]) => `<li><a class="carte" href="#${c.id}">${vignette(c.id)}<strong><i>${i + 1}</i>${c.t}</strong><span>${txt(c.r)}</span>${L.length === 1 ? `<ul>${c.et.map(e => `<li>${txt(e.t)}</li>`).join('')}</ul>` : ''}</a></li>`).join('')}</ol></section>`; }).join('')}
   <nav class="apres" aria-label="En plus du cours"><a href="#memo">${pic('revendications')}<span><strong>Mémo</strong>L’essentiel, le lexique et l’état des normes</span></a><a href="#mon-projet">${pic('dessins')}<span><strong>Mon projet</strong>Une feuille à remplir pour ton propre dossier</span></a><a href="#exercices">${pic('calcul')}<span><strong>Exercices</strong>${EXERCICES.length} exercices facultatifs, avec leurs solutions</span></a></nav></div>`;
   arrets.push(heros($('.nuit', main)));

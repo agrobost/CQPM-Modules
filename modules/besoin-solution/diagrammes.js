@@ -1,5 +1,5 @@
-/* diagrammes.js — les trois diagrammes de la méthode, et la lampe éclatée qui les accompagne (DIA).
-   Le besoin se dessine au trait de croquis : on cherche encore. La solution se dessine au trait net, avec de vraies pièces.
+/* diagrammes.js — la bête à cornes et la pieuvre (DIA). Le FAST est dans outils-fast.js, qui a besoin de bien plus de place.
+   La bête à cornes se dessine au trait de croquis : on cherche encore. La pieuvre se dessine au trait net.
    Jaune = le produit et ses pièces ; bleu = les fonctions, et les milieux qu'elles relient ; gris = les contraintes ; vert = le but.
    Chaque fonction reçoit une boîte et renvoie de quoi changer l'état affiché : { montre(…), stop() }. */
 {
@@ -45,38 +45,6 @@ pieuvre(b, o) {
     return { h: H, k };
   }, poser);
   return { montre: e => { Object.assign(E, e); const s = b.querySelector(':scope>svg'); if (s) poser(s); }, stop: T.stop };
-},
-
-/* ---- 3. le FAST : la fonction de service, les fonctions techniques, les solutions, et la lampe éclatée au bout.
-        o = { fp, groupes: [[titre, nombre de lignes]], lignes: [[fonction, solution, pièce]] } ; montre(ligne) met une ligne et sa pièce en avant ---- */
-fast(b, o) {
-  let n = -1; const poser = s => { marque(s, 'data-i', (e, i) => e.classList.toggle('pale', n >= 0 && +i !== n)); marque(s, 'data-pc', (e, p) => e.classList.toggle('pale', n >= 0 && o.lignes[n][2] !== p)); };
-  const T = toile(b, `Diagramme FAST. ${o.fp}. ` + o.lignes.map(l => l[0] + ' : ' + l[1]).join('. ') + '.', W => {
-    const p = W < 640, N = o.lignes.length, rh = p ? 66 : 68, gv = 8, y0 = 66, gt = p ? 10 : 24, bw = p ? 36 : 48, lw = p ? Math.min(100, W * .195) : 128, gw = p ? 0 : W * .2, sw = p ? Math.max(82, W * .2) : W * .19, fw = W - bw - lw - gw - sw - gt * (p ? 3 : 4), H = N * rh + (N - 1) * gv, k = [], f = p ? 14.5 : 16.5;
-    const xf0 = bw + gt + (p ? 0 : gw + gt), xs = xf0 + fw + gt, xl = xs + sw + gt, ym = i => y0 + i * (rh + gv) + rh / 2, coude = (x, y, X, Y) => S('path', { d: `M${$f(x)} ${$f(y)}H${$f((x + X) / 2)}V${$f(Y)}H${$f(X)}`, class: 'l lien', 'stroke-width': 1.7 });
-    k.push(texte(1, 11, 200, 'Pourquoi ?', { f: p ? 15 : 17, g: 700, c: 'axe', a: 'start' }), texte(xs + sw, 11, 200, 'Comment ?', { f: p ? 15 : 17, g: 700, c: 'axe', a: 'end' }), S('path', { d: `M9 28H${$f(xs + sw - 9)}`, class: 'l fp', 'stroke-width': 2 }), S('path', { d: `M0 28l11-5.5v11zM${$f(xs + sw)} 28l-11-5.5v11z`, class: 'pil' }));
-    k.push(texte(xf0 + fw / 2, 51, fw + 10, p ? 'Fonctions techniques' : 'Sous-fonctions', { f: f - 1, c: 'q' }), texte(xs + sw / 2, 51, sw + 20, 'Solutions', { f: f - 1, c: 'q' }), p ? null : texte(bw + gt + gw / 2, 51, gw, 'Fonctions techniques', { f: f - 1, c: 'q' }));
-    k.push(S('rect', { x: 0, y: y0, width: bw, height: H, rx: 9, class: 'pil' })); { const t = S('text', { transform: `translate(${bw / 2 + 6} ${y0 + H / 2}) rotate(-90)`, 'text-anchor': 'middle', class: 't blanc', 'font-size': p ? 16.5 : 18, 'font-weight': 700 }); t.textContent = o.fp; k.push(t); }
-    if (!p) { let i = 0; o.groupes.forEach(([t, m]) => { const a = y0 + i * (rh + gv), h = m * rh + (m - 1) * gv, yc = a + h / 2; k.push(coude(bw, yc, bw + gt, yc), ...boite(bw + gt, a, gw, h, 'blu', 1.6, 12), texte(bw + gt + gw / 2, yc, gw - 24, t, { f: f + 1, g: 700 })); for (let j = 0; j < m; j++) k.push(coude(bw + gt + gw, yc, xf0, ym(i + j))); i += m; }); }
-    /* la lampe éclatée, tête en bas : chaque solution rejoint sa pièce */
-    const yl = y0 - 10, Hl = H + 46, L = LampeSVG.eclatee(lw, Hl); k.push(S('g', { transform: `translate(${$f(xl + lw / 2)} ${yl})` }, L.k));
-    o.lignes.forEach(([t, s, pc], i) => { const y = ym(i), cl = p ? 'blu' : 'gri', [px, py] = L.pt[pc], X = xl + lw / 2 + px, Y = yl + py, x = xs + sw; if (p) k.push(coude(bw, y, xf0, y));
-      k.push(S('g', { 'data-i': i, class: 'fo' }, coude(xf0 + fw, y, xs, y), boite(xf0, y - rh / 2, fw, rh, cl), texte(xf0 + fw / 2, y, fw - (p ? 14 : 24), t, { f, g: 400 }), boite(xs, y - rh / 2, sw, rh, 'amb', 1.8), texte(xs + sw / 2, y, sw - 8, s, { f, g: 600 }),
-        S('path', { d: `M${$f(x)} ${$f(y)}C${$f(x + (X - x) * .5)} ${$f(y)} ${$f(x + (X - x) * .5)} ${$f(Y)} ${$f(X)} ${$f(Y)}`, class: 'l lien', 'stroke-width': 1.7 }), S('circle', { cx: $f(X), cy: $f(Y), r: 3.4, class: 'pt' }))); });
-    return { h: yl + Hl, k };
-  }, poser);
-  return { montre: i => { n = i; const s = b.querySelector(':scope>svg'); if (s) poser(s); }, stop: T.stop };
-},
-
-/* ---- la lampe éclatée seule. o = { reperes: [[numéro, pièce]], h: hauteur } ; montre(pièces) met des pièces en avant ---- */
-lampe(b, o) {
-  let L = []; const poser = s => { marque(s, 'data-pc', (e, p) => e.classList.toggle('pale', !!L.length && !L.includes(p))); marque(s, 'data-r', (e, p) => e.classList.toggle('pale', !!L.length && !L.includes(p))); };
-  const T = toile(b, 'Lampe de poche en vue éclatée, de haut en bas : bouchon, ressort, pile, corps et bouton, LED, réflecteur, joint, vitre, bague.', W => {
-    const H = o.h(W), R = o.reperes || [], g = R.length ? 34 : 0, w = Math.min(W - g, 170), E = LampeSVG.eclatee(w, H), xc = g + (W - g) / 2, k = [S('g', { transform: `translate(${$f(xc)} 0)` }, E.k)]; let bas = -99;
-    [...R].sort((a, b) => E.pt[a[1]][1] - E.pt[b[1]][1]).forEach(([n, p]) => { const [x, y] = E.pt[p], Y = Math.max(y, bas + 30); bas = Y; k.push(S('g', { 'data-r': p, class: 'fo' }, S('path', { d: `M27 ${$f(Y)}H${$f(33 + (x + xc - 33) * .25)}L${$f(xc + x)} ${$f(y)}`, class: 'l lien', 'stroke-width': 1.5 }), S('circle', { cx: $f(xc + x), cy: $f(y), r: 3, class: 'pt' }), S('circle', { cx: 14, cy: $f(Y), r: 13, class: 'bulle' }), texte(14, Y, 30, String(n), { f: 15, g: 700 }))); });
-    return { h: H, k };
-  }, poser);
-  return { montre: l => { L = l; const s = b.querySelector(':scope>svg'); if (s) poser(s); }, stop: T.stop };
 }
 };
 }

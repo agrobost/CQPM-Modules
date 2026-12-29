@@ -2,7 +2,7 @@
    et le portail vu de dessus (VERIN.plan). Le trait et les matières viennent d'images.js ; ici s'ajoutent le bronze, le cuivre, l'aluminium et le polymère.
    Conventions du dessin technique : ce qui est coupé est hachuré ; les axes, les vis et les billes ne sont jamais coupés. */
 {
-const { f, z, t, l, c, e, b, tr } = DESSIN, n1 = x => Math.round(x * 10) / 10;
+const { f, z, t, l, c, e, b, tr, bras, buste, court } = DESSIN, n1 = x => Math.round(x * 10) / 10;
 const G = { o: ['#f7d9a0', '#d79a4a', '#8f5a1c'], u: ['#ffc7a3', '#d8743c', '#8f3f17'], a: ['#ffffff', '#dfe4ec', '#a3adbd'], i: ['#ffffff', '#b8c1cf', '#667082'] };
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(G).map(([k, q]) => ['', 'h'].map(o => `<linearGradient id="g-${k}${o}" x1="0" y1="0" x2="${o ? 1 : 0}" y2="${o ? 0 : 1}"><stop offset="0" stop-color="${q[1]}"/><stop offset=".26" stop-color="${q[0]}"/><stop offset=".55" stop-color="${q[1]}"/><stop offset="1" stop-color="${q[2]}"/></linearGradient>`).join('')).join('')}
 <linearGradient id="g-y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59626f"/><stop offset=".25" stop-color="#eef1f6"/><stop offset=".5" stop-color="#a5aebc"/><stop offset="1" stop-color="#4c5563"/></linearGradient>
@@ -19,6 +19,9 @@ const mot = (x, y, s, q = 11, m = '#fff', a = 'middle') => `<text x="${x}" y="${
 const goutte = (x, y, s = 1) => tr(`translate(${x} ${y}) scale(${s})`, '<path d="M0-7C4-1 5 1 5 4a5 5 0 0 1-10 0c0-3 1-5 5-11z" fill="#5b9bff" stroke="#1f4fae" stroke-width="1.2" class="z"/>');
 
 const P3 = {
+  rien: `<rect x="32" y="16" width="56" height="48" rx="8" fill="none" style="stroke:var(--mute)" stroke-width="2.4" stroke-dasharray="7 5" class="m1"/>` + l('M50 50L70 30', 'stroke-width="2.4" opacity=".6"'),
+  tubeUsine: b('j', 26, 20, 72, 46, 0) + e('j', 98, 43, 10, 23) + e('j', 26, 43, 11, 23) + e('var(--cav)', 26, 43, 7.500, 17.500) + e('#3a2a08', 66, 30, 7, 4) + e('#3a2a08', 88, 30, 4.500, 2.600) + b('i', 62, 1, 8, 27, 1) + t('M62 9l8-5M62 16l8-5M62 23l8-5', 'opacity=".6"') + z('#5c6675', 'M62 28h8l-4 4z'),
+  tubeProfil: f('j', 'M12 26L66 8H112L58 26Z') + f('#d68f10', 'M58 26L112 8V52L58 70Z') + t('M58 38L112 20M58 42L112 24M58 54L112 36M58 58L112 40', 'opacity=".5"') + b('#ffdf7a', 12, 26, 46, 44, 5) + c('var(--cav)', 35, 48, 15.500) + [[17.500, 31.500], [52.500, 31.500], [17.500, 64.500], [52.500, 64.500]].map(([x, y]) => c('var(--cav)', x, y, 2.800)).join(''),
   moteurCC: l('M30 32H16V14M30 48H16V66', 'stroke-width="2.6"') + mot(8, 18, '+', 13, 'var(--no)') + mot(8, 70, '−', 13, 'var(--fp)') + b('m', 86, 36, 24, 8, 1.5) + b('m', 78, 28, 9, 24, 2) + b('n', 28, 17, 52, 46, 7) + b('nh', 24, 23, 8, 34, 2) + mot(55, 45, '24 V', 14),
   moteurAC: b('m', 92, 36, 20, 8, 1.5) + b('a', 22, 18, 66, 46, 6) + t('M30 18V64M37 18V64M44 18V64M51 18V64M58 18V64M65 18V64M72 18V64M79 18V64', 'opacity=".55"') + b('m', 86, 24, 8, 34, 2) + b('n', 14, 22, 9, 38, 2) + f('m', 'M30 64h12v8H26zM68 64h12l4 8H68z') + b('n', 40, 5, 32, 17, 3) + mot(56, 17.5, '230 V', 10.5),
   epicyclo: c('m', 60, 40, 37) + `<path d="${dents(60, 40, 25.6, 28.8, 36)}" fill="var(--cav)" stroke="var(--trait)" stroke-width="1.2"/>` + [-90, 30, 150].map(a => { const x = 60 + Math.cos(a * Math.PI / 180) * 18, y = 40 + Math.sin(a * Math.PI / 180) * 18; return f('i', dents(x, y, 10.4, 7.4, 12, .5)) + c('#39434f', x, y, 3); }).join('') + f('o', dents(60, 40, 10.4, 7.4, 12)) + c('#39434f', 60, 40, 3) + [[60, 7], [92, 40], [28, 40], [60, 73]].map(([x, y]) => c('#39434f', x, y, 1.7, 'class="z"')).join(''),
@@ -69,21 +72,58 @@ const mat = s => s.replace(/url\(#g-(h[jmoa])!\)/g, 'url(#$1)').replace(/url\(#g
 window.pic3 = n => `<svg class="pic pc3" viewBox="0 0 120 80" aria-hidden="true">${mat(P3[n] || '')}</svg>`;
 window.P3 = P3; for (const k in P3) P3[k] = mat(P3[k]);
 
-/* les milieux du portail, en 64 × 64 comme les autres petites images */
+/* le portail, ses milieux, le vérin et ses concurrents, en 64 × 64 comme les autres petites images */
+const voit = f('b', 'M4 44q0-8 9-9l7-13q2-3 6-3h16q4 0 7 3l9 12q4 1 4 6v8q0 3-3 3H7q-3 0-3-3z') + z('#dcebff', 'M23 34l5-10h7v10zM38 24h4l7 10H38z') + c('n', 17, 51, 7) + c('m', 17, 51, 3) + c('n', 48, 51, 7) + c('m', 48, 51, 3) + c('#ffe27a', 60, 41, 2.6);
+const oeil = (x, y, r = 5) => c('m', x, y, r) + c('#39434f', x, y, r * .4);
+const verin = (m = 'j', k = '') => tr('rotate(-26 32 32)', b('m', 38, 29.4, 20, 5.2, 1), oeil(3, 32), b(m, 5, 24, 33, 16, 4), t('M12 24v16', 'opacity=".35"'), k, b('n', 36, 26.5, 5, 11, 1.5), oeil(61, 32));
+const flb = (d, p) => `<path d="${d}" class="m2" stroke="#4a7be0" stroke-width="3.4"/><path d="${p}" class="z" fill="#4a7be0"/>`, sol = (y = 56) => z('light-dark(#d5dbe6,#2b3850)', `M0 ${y}H64V64H0z`) + l(`M0 ${y}H64`);
+const planches = (x, y, w, h, n) => b('w', x, y, w, h, 2) + t(Array.from({ length: n }, (_, i) => `M${n1(x + w * (i + 1) / (n + 1))} ${y}V${y + h}`).join(''), 'opacity=".5"');
 Object.assign(PIC, Object.fromEntries(Object.entries({
   vent: ['M6 22H38a8 8 0 1 0-8-8', 'M6 34H50a8.500 8.500 0 1 1-8 11', 'M6 46H28a7 7 0 1 1-6 10'].map(d => `<path d="${d}" class="m2" stroke="#4a7be0" stroke-width="4.4"/>`).join(''),
-  conducteur: f('b', 'M4 44q0-8 9-9l7-13q2-3 6-3h16q4 0 7 3l9 12q4 1 4 6v8q0 3-3 3H7q-3 0-3-3z') + z('#dcebff', 'M23 34l5-10h7v10zM38 24h4l7 10H38z') + c('n', 17, 51, 7) + c('m', 17, 51, 3) + c('n', 48, 51, 7) + c('m', 48, 51, 3) + c('#ffe27a', 60, 41, 2.600),
+  conducteur: voit,
   vantail: b('m', 3, 6, 7, 54, 1.5) + b('w', 13, 12, 46, 44, 2) + t('M22 12V56M31 12V56M40 12V56M50 12V56', 'opacity=".5"') + t('M13 22H59M13 46H59', 'stroke-width="3" opacity=".55"') + b('m', 8, 18, 7, 5, 1) + b('m', 8, 44, 7, 5, 1),
   pilier: b('#dcd3c4', 16, 14, 32, 48, 1) + t('M16 24H48M16 36H48M16 48H48M32 14V24M24 24V36M40 24V36M32 36V48M24 48V62M40 48V62', 'opacity=".55"') + b('#b9ad9a', 11, 6, 42, 9, 2),
-  prise: b('x', 9, 9, 46, 46, 8) + c('#dfe5ee', 32, 32, 16) + c('#273043', 26, 34, 2.600, 'class="z"') + c('#273043', 38, 34, 2.600, 'class="z"') + b('m', 30, 21, 4, 7, 1)
+  prise: b('x', 9, 9, 46, 46, 8) + c('#dfe5ee', 32, 32, 16) + c('#273043', 26, 34, 2.600, 'class="z"') + c('#273043', 38, 34, 2.600, 'class="z"') + b('m', 30, 21, 4, 7, 1),
+  verin: verin(),
+  verinb: verin('j', b('r', 16, 23, 6, 18, 1.5)) + c('m', 46, 47, 14) + c('var(--cav)', 46, 47, 10.5) + billes([0, 60, 120, 180, 240, 300].map(a => [46 + Math.cos(a * Math.PI / 180) * 8.6, 47 + Math.sin(a * Math.PI / 180) * 8.6]), 3) + c('m', 46, 47, 5),
+  bras: b('#dcd3c4', 1, 4, 13, 58, 1) + b('j', 12, 8, 17, 24, 4) + planches(53, 2, 9, 60, 1) + bras('M21 31L31 53', '#c3cad5', 5.4) + bras('M31 53L55 38', '#c3cad5', 5.4) + c('m', 21, 30, 4) + c('m', 31, 53, 4.6) + c('m', 55, 38, 4),
+  enterre: planches(31, 4, 30, 30, 3) + b('m', 24, 2, 6, 40, 1) + z('light-dark(#cdb79a,#4a3b2a)', 'M0 38H64V64H0z') + l('M0 38H64') + b('m', 9, 41, 36, 20, 2) + b('j', 14, 44, 26, 14, 3) + b('m', 24, 36, 6, 10, 1),
+  roue: planches(22, 4, 40, 40, 4) + sol(58) + b('j', 9, 25, 17, 18, 4) + c('n', 17, 47, 11) + c('m', 17, 47, 5) + flb('M36 54H54', 'M61 54l-9-5v10z'),
+  hydrau: verin('b', l('M14 24C10 12 22 6 32 10', 'stroke-width="3"') + l('M32 24C30 14 38 10 44 12', 'stroke-width="3"') + b('m', 11, 20, 6, 5, 1) + b('m', 29, 20, 6, 5, 1)),
+  coulissant: b('m', 1, 55, 62, 4, 1) + planches(18, 10, 44, 40, 5) + c('n', 27, 52, 4) + c('n', 52, 52, 4) + flb('M34 30H14', 'M4 30l11-6v12z'),
+  contrepoids: b('m', 8, 2, 48, 4, 1) + l('M16 12V34M16 12Q16 8 20 8H40Q46 8 46 16', 'stroke-width="2.4"') + c('m', 17, 12, 6) + c('n', 17, 12, 2) + b('n', 6, 34, 20, 22, 2) + mot(16, 49, 'kg', 11) + planches(34, 16, 26, 44, 2),
+  parechocs: tr('translate(-1 13) scale(.74)', voit) + tr('rotate(14 55 34)', planches(51, 6, 8, 52, 0)) + l('M47 30l-4-3M47 37h-5M47 44l-4 3', 'style="stroke:#e25745" stroke-width="2.4"'),
+  bascule: tr('rotate(9 26 46)', b('m', 2, 47, 48, 4, 1), tr('translate(5 12) scale(.66)', voit)) + f('n', 'M20 60l7-10 7 10z') + l('M50 54V20Q50 14 54 14', 'stroke-width="2.4"') + planches(54, 6, 8, 40, 0),
+  borne: sol(48) + [[10, 14], [26, 14], [42, 14]].map(([x, y]) => b('bh', x, y, 12, 35, 4) + b('x', x, y + 7, 12, 5, 0)).join('') + e('m', 16, 50, 8, 2.6) + e('m', 32, 50, 8, 2.6) + e('m', 48, 50, 8, 2.6),
+  ajoure: b('m', 3, 6, 7, 54, 1.5) + [16, 25, 34, 43, 52].map(x => b('m', x, 14, 3.4, 40, 1)).join('') + b('m', 13, 12, 46, 4.5, 1) + b('m', 13, 50, 46, 4.5, 1),
+  entrer: f('x', 'M10 26L36 8l26 18v34H10z') + f('r', 'M5 28L36 4l28 21v6L36 10 8 32z') + b('#39434f', 18, 34, 28, 26, 1) + b('b', 50, 34, 8, 10, 1) + tr('translate(3 27) scale(.6)', voit),
+  telecommande: tr('rotate(-20 32 32)', b('n', 21, 14, 22, 44, 8), c('j', 32, 26, 5.5), c('m', 32, 41, 5.5), t('M29.500 41h5')) + ['M14 16Q20 8 30 7', 'M8 10Q16 0 28 0'].map(d => `<path d="${d}" class="m2" stroke="#4a7be0" stroke-width="3"/>`).join(''),
+  chrono: b('m', 28, 1, 8, 10, 1.5) + b('m', 24, 0, 16, 5, 2) + tr('rotate(42 32 37)', b('m', 29, 7, 6, 7, 1)) + c('m', 32, 37, 25) + c('#fff', 32, 37, 19.500) + `<path d="M32 37V20A17 17 0 0 1 46.700 45.500Z" fill="#a5e6c1" class="z"/>` + t('M32 19.500v3.500M32 51v3.500M14.500 37H18M46 37h3.500', 'style="stroke:#1b2230"') + t('M32 37L44 44', 'stroke-width="3" style="stroke:#1b2230"') + c('n', 32, 37, 2.6),
+  dynamo: b('n', 2, 18, 32, 30, 5) + b('#d9f0e2', 6, 23, 24, 13, 1.5) + `<text x="18" y="33.500" class="z" text-anchor="middle" font-size="8.6" font-weight="700" fill="#14563a">400 N</text>` + b('m', 34, 28, 9, 10, 1) + b('x', 43, 21, 5, 24, 1) + `<path d="M64 33H57" class="m2" stroke="#e25745" stroke-width="4"/><path d="M50 33l9-6v12z" class="z" fill="#e25745"/>` + t('M12 42h12', 'style="stroke:#8a95a8"'),
+  reglet: b('m', 2, 26, 60, 19, 1) + t([7, 13, 19, 25, 31, 37, 43, 49, 55].map((x, i) => `M${x} 26v${i % 5 === 2 || i % 5 === 0 ? 10 : 6}`).join('')) + l('M13 22V7M43 22V7M17 11H39', 'stroke-width="2"') + z('#4a7be0', 'M13 11l8-4v8zM43 11l-8-4v8z') + `<text x="28" y="60" class="z" text-anchor="middle" font-size="12" font-weight="700" fill="light-dark(#141c2b,#eef2f9)">10 mm</text>`,
+  plaque: b('m', 7, 13, 50, 38, 3) + [[14, 20], [50, 20], [14, 44], [50, 44]].map(([x, y]) => c('#39434f', x, y, 2.8)).join('') + c('var(--cav)', 32, 32, 9) + z('#fff', 'M18 15h9L13 40v-9z', 'opacity=".65"'),
+  rouille: b('m', 7, 9, 50, 38, 3) + z('#a8562a', 'M7 30q9-5 13 2t11 0q7-4 9 4t17 0v8q0 3-3 3H10q-3 0-3-3zM40 9h14q3 0 3 3v11q-7 2-9-4t-8-10z') + z('#7d3a18', 'M12 40q6-4 10 0t8 1q-6 4-12 3t-6-4zM49 13q4 0 5 4-4 1-5-4z') + [[14, 16], [50, 40]].map(([x, y]) => c('#39434f', x, y, 2.8)).join('') + c('var(--cav)', 32, 26, 8) + goutte(24, 56) + goutte(42, 57, .85),
+  cledyn: tr('rotate(-32 32 32)', b('n', 0, 27, 23, 10, 4), b('m', 22, 29, 28, 6, 1), t('M26 29v3M30 29v3M34 29v3M38 29v3', 'stroke-width="1.3"'), b('b', 40, 26.500, 9, 11, 1.5)) + c('m', 50.500, 20.500, 9.500) + f('n', 'M50.500 15l4.800 2.750v5.500l-4.800 2.750-4.800-2.750v-5.500z') + `<path d="M36 6A20 20 0 0 1 58 5" class="m2" stroke="#4a7be0" stroke-width="3"/><path d="M63 9l-9 .5 4-8z" class="z" fill="#4a7be0"/>`,
+  pompe: b("m", 36, 2, 12, 22, 1) + b("m", 33, 1, 18, 5, 1) + b("m", 0, 32, 14, 12, 1) + b("b", 36, 18, 12, 20, 0) + c("b", 28, 38, 18) + c("m", 28, 38, 8) + c("#39434f", 28, 38, 2.6) + b("n", 44, 29, 19, 18, 3) + t("M49 29v18M54 29v18M59 29v18", "opacity=\".5\"") + b("m", 14, 56, 48, 4, 1),
+  pied: b('m', 2, 14, 60, 9, 1) + t('M22 23v-4M28 23v-4M34 23v-4M40 23v-4M46 23v-4M52 23v-4', 'stroke-width="1.3"') + f('m', 'M4 14h9v34l-5 6-4-4z') + f('b', 'M33 10h18v17H42v21l-5 6-4-4z') + c('m', 23, 38, 9.500) + t('M17 38h12M23 32v12', 'opacity=".45"'),
+  enfant: tr('translate(5 10) scale(.84)', buste('p', court('#7a4a22'), 'r', t('M20 52h24', 'style="stroke:#fff" stroke-width="3"'))),
+  ferme: sol(58) + b('w', 13, 14, 18.5, 43, 1) + b('w', 32.5, 14, 18.5, 43, 1) + t('M19 14V57M25 14V57M39 14V57M45 14V57', 'opacity=".5"') + t('M13 23H51M13 47H51', 'stroke-width="2.6" opacity=".5"') + [[2, 0], [51, 0]].map(([x]) => b('#dcd3c4', x, 10, 11, 48, 0) + t(`M${x} 26h11M${x} 42h11`, 'opacity=".5"') + b('#b9ad9a', x - 1.5, 5, 14, 6, 1.5)).join(''),
+  ouvert: z('light-dark(#d5dbe6,#2b3850)', 'M13 58L25 34H39L51 58z') + f('x', 'M21 35V22L32 13l11 9v13z') + f('r', 'M18.500 23L32 11l13.500 12-2 2.300L32 15.200 20.500 25.300z') + b('b', 28.500, 26, 7, 9, .5) + f('w', 'M13 14l7 5v31l-7 7z') + f('w', 'M51 14l-7 5v31l7 7z') + t('M16.500 16.500V53.500M47.500 16.500V53.500', 'opacity=".5"') + sol(58) + [2, 51].map(x => b('#dcd3c4', x, 10, 11, 48, 0) + t(`M${x} 26h11M${x} 42h11`, 'opacity=".5"') + b('#b9ad9a', x - 1.5, 5, 14, 6, 1.5)).join(''),
+  marcher: ['M7 6l-3 9', 'M20 2l-3 9', 'M45 4l-3 9', 'M57 12l-3 9', 'M52 30l-3 9', 'M10 30l-3 9'].map(d => `<path d="${d}" class="m2" stroke="#4a7be0" stroke-width="2.8"/>`).join('') + bras('M31 40L23 59M34 40L43 50L43 60', '#2c3e66', 5.4) + bras('M29 26L20 37', '#e2762d', 4.4) + f('r', 'M26 23q7-4 13 1l-2 18H27z') + bras('M36 27L45 36', '#e2762d', 4.4) + c('p', 34, 14.500, 7) + z('#4a2f1f', 'M27 14c-1-10 13-11 14.500-2-4 0-7.500 0-9.500-1.500-1 2-2 3-5 3.500z') + sol(61.500),
+  poseur: buste('p', f('b', 'M18 22c0-9 6-14 14-14s14 5 14 14z') + f('b', 'M40 20.500h13l-2 4H40z'), '#4f6f3c', t('M25 45v17M39 45v17', 'style="stroke:#e9d8a6" stroke-width="3"')),
+  reparateur: buste('q', court('#241a14'), 'b', b('x', 35, 50, 9, 6, 1) + t('M22 50v10', 'opacity=".4"')) + tr('translate(41 33) scale(.42) rotate(18)', f('m', 'M20 3a15 15 0 0 0-3 24v32q0 5 6 5t6-5V27A15 15 0 0 0 26 3v13h-6z')),
+  telephone: tr('rotate(12 32 32)', b('n', 18, 5, 28, 54, 6), b('#16397a', 21, 10, 22, 41, 2, 'class="z"'), tr('translate(23.500 14) scale(.265)', b('m', 3, 6, 7, 54, 1.5), planches(13, 12, 46, 44, 3)), b('#57b37f', 24, 36, 16, 9, 4.500, 'class="z"'), t('M29 55h6', 'style="stroke:#9aa3b1"'))
 }).map(([k, v]) => [k, mat(v)])));
+
+/* une voiture vue de dessus, en mm, capot vers le bas (+y), centrée en (x, y) */
+const auto = (x, y, m = 'b') => `<g class="gros" transform="translate(${x} ${y})">${b(m, -870, -2100, 1740, 4200, 420)}${z('#dcebff', 'M-690 620Q0 900 690 620L600 60Q0 180-600 60Z')}${z('#dcebff', 'M-640-1320Q0-1500 640-1320L560-960Q0-1040-560-960Z')}${t('M-600 60V-960M600 60V-960', 'opacity=".5"')}${z('#fff6c9', 'M-780 1960q120 90 300 70v-150q-200 0-300-60zM780 1960q-120 90-300 70v-150q200 0 300-60z')}${b('n', -960, 380, 110, 230, 40)}${b('n', 850, 380, 110, 230, 40)}</g>`;
 
 /* ==================== le vérin en coupe ====================
    Axe horizontal, attache du pilier en (0, 0), sortie s de 0 à 160. Longueurs raccourcies, diamètres vrais entre eux.
    Chaque pièce porte data-pc ; pt donne le point où s'arrête son repère, côté bas (y > 0). */
 const pc = (n, ...k) => `<g class="pc" data-pc="${n}">${k.join('')}</g>`, dbl = (m, x, y0, y1, w) => b(m, x, y0, w, y1 - y0, 0) + b(m, x, -y1, w, y1 - y0, 0);
 const VERIN = window.VERIN = {
-  course: 160,
+  course: 160, auto, mat,
   pt: s => ({ chape: [478 + s, 13], tige: [456 + s * .55, 16], racleur: [450, 22], bague: [437, 19], ecrou: [250 + s, 20], vis: [s > 40 ? 232 + s * .25 : 402, 9], tube: [330, 30], palier: [214, 20], axe: [478 + s, 8], reducteur: [146, 31], moteur: [82, 28], codeur: [47, 12], presse: [58, 50], attache: [-4, 13], torique: [40, 34] }),
   coupe(s, sansCable) {
     const xn = 234 + s, xt = 478 + s;
@@ -112,10 +152,10 @@ const VERIN = window.VERIN = {
   },
   /* ==================== le portail vu de dessus, en mm : la rue en haut, la cour en bas ==================== */
   plan(a, o = {}) {
-    const D = PORTAIL.D, { p, q, l } = D.geo(a), an = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI, corps = 650, L = D.larg;
+    const D = PORTAIL.D, { p, q, l } = D.geo(a, o.A, o.B), an = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI, corps = 650, L = D.larg;
     const verin = `<g transform="translate(${n1(p[0])} ${n1(p[1])}) rotate(${n1(an)})"><g class="gros">${b('i', 560, -13, l - 560, 26, 0)}${b('j', 0, -22, 60, 44, 8)}${b('j', 40, -38, corps - 90, 76, 12)}${b('n', 590, -28, 38, 56, 6)}${c('m', 0, 0, 30)}${c('n', 0, 0, 13)}${c('m', l, 0, 30)}${c('j', l, 0, 17)}</g></g>`;
-    const vantail = `<g class="gros">${b('w', 0, -27, L, 54, 4)}${[250, 500, 750, 1000, 1250, 1500, 1750].map(x => t(`M${x}-27V27`, 'opacity=".45"')).join('')}${b('m', D.D - 70, 20, 140, 44, 4)}</g>`;
-    return mat(`${o.fantome ? `<g class="gros"><path d="M${L} 0A${L} ${L} 0 0 1 0 ${L}" fill="none" style="stroke:var(--mute);stroke-width:1.2" stroke-dasharray="6 5"/></g><g transform="rotate(${o.fantome})" opacity=".42">${vantail}</g>` : ''}<g class="gros">${b('light-dark(#ddd4c5,#8f8778)', -400, -170, 360, 340, 0)}${t('M-280-170V170M-160-170V170M-400 0H-40', 'opacity=".28"')}${b('light-dark(#ddd4c5,#8f8778)', -530, -90, 130, 180, 0)}${f('m', `M-160 170H${p[0] + 46}V${p[1] + 24}H${p[0] - 46}V200H-160Z`)}</g><g transform="rotate(${n1(a)})">${vantail}</g><g class="gros">${c('m', 0, 0, 36)}${c('n', 0, 0, 14)}</g>${verin}`);
+    const vantail = `<g class="gros">${b('w', 0, -27, L, 54, 4)}${[250, 500, 750, 1000, 1250, 1500, 1750].map(x => t(`M${x}-27V27`, 'opacity=".45"')).join('')}${o.nu ? '' : b('m', D.D - 70, 20, 140, 44, 4)}</g>`;
+    return mat(`${o.fantome ? `<g class="gros"><path d="M${L} 0A${L} ${L} 0 0 1 0 ${L}" fill="none" style="stroke:var(--mute);stroke-width:1.2" stroke-dasharray="6 5"/></g><g transform="rotate(${o.fantome})" opacity=".42">${vantail}</g>` : ''}<g class="gros">${b('light-dark(#ddd4c5,#8f8778)', -400, -170, 360, 340, 0)}${t('M-280-170V170M-160-170V170M-400 0H-40', 'opacity=".28"')}${b('light-dark(#ddd4c5,#8f8778)', -530, -90, 130, 180, 0)}${o.nu ? '' : f('m', `M-160 170H${p[0] + 46}V${p[1] + 24}H${p[0] - 46}V200H-160Z`)}</g><g transform="rotate(${n1(a)})">${vantail}</g><g class="gros">${c('m', 0, 0, 36)}${c('n', 0, 0, 14)}</g>${o.nu ? '' : verin}`);
   }
 };
 }

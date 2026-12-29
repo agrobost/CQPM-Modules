@@ -1,14 +1,8 @@
 /* outils-fast.js — les schémas du chapitre du FAST, avec le moteur de portail : portail, passage, lecture, arbre, effort, visser, suite, retenu, cinematique, amdec.
    Mêmes règles que les autres outils : ils montrent et expliquent, sans rien demander au lecteur. Les nombres viennent des calculs de portail.js. */
 {
-const { el, $, $$, txt, num, oui, non, img } = K, O = OUTILS, X = PORTAIL, D = X.D, n1 = x => Math.round(x * 10) / 10, nb = '\u00a0';
+const { el, $, $$, txt, num, oui, non, img, code, curseur, calme, n1, fle, mot } = K, O = OUTILS, X = PORTAIL, D = X.D, nb = '\u00a0';
 const { f, z, t, l, c, e, b: re, tr } = DESSIN, { S, $f, texte, toile, larg } = DES;
-const code = k => `<b class="code ${k[1] === 'P' ? 'fp' : 'fc'}">${k}</b>`, calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const INV = `<p class="tag">Exemple inventé pour le cours</p>`;
-const curseur = (id, nom, min, max, pas, v, u) => `<div class="reg"><label for="${id}">${nom}</label><output id="${id}-o" for="${id}">${u(v)}</output><input type="range" id="${id}" min="${min}" max="${max}" step="${pas}" value="${v}"></div>`;
-/* flèche pleine en pixels d'écran : de (x, y) sur (dx, dy) */
-const fle = (x, y, dx, dy, m, w = 3) => { const L = Math.hypot(dx, dy); if (L < 3) return ''; const u = dx / L, v = dy / L, h = Math.min(w * 3.2, L * .6), X2 = x + dx, Y2 = y + dy; return `<path d="M${n1(x)} ${n1(y)}L${n1(X2 - u * h * .8)} ${n1(Y2 - v * h * .8)}" fill="none" stroke="${m}" stroke-width="${w}"/><path d="M${n1(X2)} ${n1(Y2)}L${n1(X2 - u * h - v * h * .55)} ${n1(Y2 - v * h + u * h * .55)}L${n1(X2 - u * h + v * h * .55)} ${n1(Y2 - v * h - u * h * .55)}Z" fill="${m}"/>`; };
-const mot = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || 'middle'}" font-size="${o.f || 15}" font-weight="${o.g || 600}" class="mo ${o.c || ''}">${s}</text>`;
 
 /* ---------- 1. le portail vu de dessus et le vérin en coupe, sur le même curseur ---------- */
 O.portail = b => {

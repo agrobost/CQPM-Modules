@@ -1,4 +1,4 @@
-/* portail.js — le produit étudié dans le chapitre du FAST : un moteur de portail, c'est-à-dire un vérin électrique qui pousse un vantail.
+/* portail.js — le produit étudié dans tout le cours : un moteur de portail, c'est-à-dire un vérin électrique qui pousse un vantail. Ici, ses calculs et ses FAST ; ce que l'étude décide est dans exemple.js.
    INVENTÉ POUR LE COURS : le client, les niveaux demandés, l'implantation, les notes de l'AMDEC.
    PRIS DANS UNE SOURCE (voir SOURCES dans entrainement.js) : le diamètre du fond de filet, le frottement huilé et la marge au flambage (Michaud-Chailly),
    le coefficient de forme d'une plaque face au vent (NASA), l'effort de choc admis (bpa), et la notice d'un vérin du commerce, pour comparer.
@@ -13,8 +13,8 @@ const D = {
   pas: 4, mu: .10, E: 210000, L: 400, marge: 6,      /* mm, frottement huilé, MPa, longueur libre de la vis (mm), sécurité au flambage du fabricant */
   etaR: .94, nm: 3000                                /* rendement du réducteur à deux étages : 0,97 × 0,97 ; vitesse du moteur, tr/min */
 };
-/* l'implantation quand le vantail a tourné de a degrés */
-D.geo = a => { const t = a * rad, q = [D.D * Math.cos(t) - D.c * Math.sin(t), D.D * Math.sin(t) + D.c * Math.cos(t)], p = [-D.B, D.A], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return { p, q, l, bras: Math.abs(p[0] * q[1] - p[1] * q[0]) / l }; };
+/* l'implantation quand le vantail a tourné de a degrés ; A et B : place de l'attache du pilier, pour en essayer d'autres */
+D.geo = (a, A = D.A, B = D.B) => { const t = a * rad, q = [D.D * Math.cos(t) - D.c * Math.sin(t), D.D * Math.sin(t) + D.c * Math.cos(t)], p = [-B, A], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return { p, q, l, bras: Math.abs(p[0] * q[1] - p[1] * q[0]) / l }; };
 D.course = D.geo(0).l - D.geo(90).l;
 /* le vent sur le vantail fermé : pression, effort, moment au gond, effort dans le vérin */
 D.vent = v => { const p = .5 * D.rho * (v / 3.6) ** 2, F = p * D.cf * D.larg * D.haut / 1e6, M = F * D.larg / 2000, b = D.geo(0).bras / 1000; return { p, F, M, b, V: M / b }; };

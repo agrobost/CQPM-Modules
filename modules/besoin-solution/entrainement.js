@@ -4,11 +4,14 @@ window.EXERCICES = [
 { t: 'Trouver le besoin', i: 'velo', ou: 'besoin-1', h: '<p>Un atelier de vélos demande : « Il nous faut un pied avec un vérin électrique. » Quel besoin peut se cacher derrière ?</p>', sol: ['Le pied électrique est une solution. On demande pourquoi : « Pour monter le vélo à hauteur. »', 'Pourquoi ? « Pour travailler debout. » Pourquoi ? « Parce qu’on a mal au dos à force de se pencher. »', 'Le besoin : <b>réparer un vélo sans se faire mal au dos</b>. Un crochet au plafond ou un établi plus haut y répondent aussi.'] },
 { t: 'Écrire une bête à cornes', i: 'sac', ou: 'bete-a-cornes-1', h: '<p>Écris les trois réponses de la bête à cornes pour un <b>sac à dos</b>.</p>', sol: ['À qui ? À la personne qui se déplace.', 'Sur quoi ? Sur ses affaires. Pas sur les bretelles : ce sont des pièces du sac.', 'Dans quel but ? <b>Transporter ses affaires en gardant les mains libres.</b>'] },
 { t: 'Calculer un prix accepté', i: 'chariot', ou: 'criteres-2', h: '<p>Un chariot doit peser 12 kg au plus, limite 15 kg, avec un taux d’échange de 2 € par kg. Le client accepte 90 € à 12 kg. Quel prix accepte-t-il pour un chariot de 13,5 kg ?</p>', sol: ['13,5 kg reste sous la limite de 15 kg : on peut négocier.', 'Dépassement : 13,5 − 12 = 1,5 kg.', 'Baisse du prix : 1,5 × 2 = 3 €. Prix accepté : 90 − 3 = <b>87 €</b>.'] },
-{ t: 'Calculer un poids', i: 'balance', ou: 'cahier-3', h: '<p>Après un tri croisé, FP1 a 9 points, FC1 en a 5, FC2 en a 4 et FC3 en a 2. Quel est le poids de FC1 ?</p>', sol: ['Total : 9 + 5 + 4 + 2 = 20 points.', 'FC1 : 5 ÷ 20 × 100 = <b>25 %</b>.', 'Contrôle : 45 + 25 + 20 + 10 = 100 %.'] },
-{ t: 'Calculer une note', i: 'calcul', ou: 'choix-2', h: '<p>Trois critères ont pour poids 5, 3 et 2. Une solution reçoit les notes 4, 2 et 3. Quelle est sa note finale ?</p>', sol: ['Notes multipliées par les poids : 4 × 5 + 2 × 3 + 3 × 2 = 20 + 6 + 6 = 32.', 'Somme des poids : 5 + 3 + 2 = 10.', 'Note finale : 32 ÷ 10 = <b>3,2 sur 4</b>.'] }
+{ t: 'Calculer un poids', i: 'balance', ou: 'cahier-4', h: '<p>Après un tri croisé, FP1 a 9 points, FC1 en a 5, FC2 en a 4 et FC3 en a 2. Quel est le poids de FC1 ?</p>', sol: ['Total : 9 + 5 + 4 + 2 = 20 points.', 'FC1 : 5 ÷ 20 × 100 = <b>25 %</b>.', 'Contrôle : 45 + 25 + 20 + 10 = 100 %.'] },
+{ t: 'Calculer une note', i: 'calcul', ou: 'choix-3', h: '<p>Trois critères ont pour poids 5, 3 et 2. Une solution reçoit les notes 4, 2 et 3. Quelle est sa note finale ?</p>', sol: ['Notes multipliées par les poids : 4 × 5 + 2 × 3 + 3 × 2 = 20 + 6 + 6 = 32.', 'Somme des poids : 5 + 3 + 2 = 10.', 'Note finale : 32 ÷ 10 = <b>3,2 sur 4</b>.'] },
+{ t: 'Rembourser un outillage', i: 'piece', ou: 'valeur-4', h: '<p>Une poignée usinée coûte 4,50 €. Moulée, elle coûte 1,30 €, mais le moule coûte 8 000 €. À partir de combien de pièces le moule est-il remboursé ?</p>', sol: ['Économie sur chaque pièce : 4,50 − 1,30 = 3,20 €.', 'Quantité : 8 000 ÷ 3,20 = <b>2 500 pièces</b>.', 'Contrôle : 2 500 × 4,50 = 11 250 €, et 8 000 + 2 500 × 1,30 = 11 250 €. Les deux coûts sont égaux.'] },
+{ t: 'Calculer un effort près d’un gond', i: 'vantail', ou: 'fast-5', h: '<p>Le vent pousse avec 300 N au milieu d’une porte, à 0,60 m des gonds. Un vérin la retient avec un bras de levier de 0,12 m. Quel effort doit-il fournir ?</p>', sol: ['Moment du vent autour des gonds : 300 × 0,60 = 180 N·m.', 'Le vérin doit créer le même moment : effort × 0,12 = 180.', 'Effort : 180 ÷ 0,12 = <b>1 500 N</b>. Il est cinq fois plus près des gonds, donc il pousse cinq fois plus fort.'] },
+{ t: 'Trouver un jeu', i: 'pied', ou: 'avant-projet-4', h: '<p>Un axe Ø20 g6 mesure entre 19,980 et 19,993 mm. Son trou Ø20 H7 mesure entre 20,000 et 20,021 mm. L’axe peut-il toujours tourner dans le trou ?</p>', sol: ['Jeu le plus petit : le plus petit trou moins le plus gros axe. 20,000 − 19,993 = 0,007 mm.', 'Jeu le plus grand : le plus gros trou moins le plus petit axe. 20,021 − 19,980 = 0,041 mm.', 'Le jeu reste toujours positif : <b>oui, l’axe tourne</b>, et il est bien guidé.'] }
 ];
 
-/* [nom, 'vig' | 'ann' | 'mix', état affiché, de quoi elle parle, ce qu'il faut citer, citée par le référentiel pour ce module] */
+/* [nom, 'vig' | 'ann' | 'mix', état affiché, de quoi elle parle, ce qu'il faut citer, 1 si le référentiel la cite, 2 si elle concerne le moteur de portail, 0 sinon] */
 window.NORMES = [
 ['NF X50-100', 'ann', 'annulée', 'Analyse fonctionnelle, caractéristiques fondamentales. Dernière édition : novembre 2011.', 'L’AFNOR n’indique pas de remplaçante. Appuie-toi sur NF EN 12973 et NF EN 1325.', 1],
 ['NF X50-151', 'ann', 'annulée', 'Expression du besoin et cahier des charges fonctionnel. Dernière édition : septembre 2007.', 'Remplacée par <b>NF EN 16271</b> en février 2013.', 1],
@@ -19,7 +22,12 @@ window.NORMES = [
 ['NF EN 1325', 'vig', 'en vigueur', 'Management par la valeur : vocabulaire. Avril 2014.', 'Pour définir tes termes.', 0],
 ['NF EN 12973', 'vig', 'en vigueur', 'Management par la valeur. Janvier 2020.', 'Pour la démarche générale et ses outils.', 0],
 ['NF X50-152', 'vig', 'en vigueur', 'Analyse de la valeur, caractéristiques fondamentales. Septembre 2007.', 'Pour l’analyse de la valeur.', 0],
-['NF EN IEC 62430', 'vig', 'en vigueur', 'Éco-conception : principes, exigences et recommandations. Décembre 2019.', 'Pour l’éco-conception, traitée avec la compétence&nbsp;5.', 0]
+['NF EN IEC 62430', 'vig', 'en vigueur', 'Éco-conception : principes, exigences et recommandations. Décembre 2019.', 'Pour l’éco-conception, traitée avec la compétence&nbsp;5.', 0],
+['NF EN 13241+A2', 'vig', 'en vigueur', 'Portails : norme de produit. Novembre 2016.', 'Le point de départ pour un portail motorisé.', 2],
+['NF EN 12453+A1', 'vig', 'en vigueur', 'Portails motorisés : sécurité à l’utilisation. Décembre 2021.', 'Pour l’effort de choc et la détection d’obstacle.', 2],
+['NF EN 12604+A2', 'vig', 'en vigueur', 'Portails : aspects mécaniques. Novembre 2026.', 'Toute récente : les anciens dossiers citent la version d’avant.', 2],
+['NF EN 60529', 'vig', 'en vigueur', 'Degrés de protection des boîtiers, le code IP.', 'Pour IP44, face à la pluie.', 2],
+['Règlement (UE) 2023/1230', 'mix', 's’applique le 20 janvier 2027', 'Sécurité des machines. Il remplace la directive 2006/42/CE.', 'C’est une loi, pas une norme : elle est obligatoire.', 2]
 ];
 
 /* [titre, texte, section du cours] ; l'image est celle du chapitre */
@@ -29,13 +37,17 @@ window.MEMO = [
 ['Écrire une fonction', '<p><b>Verbe à l’infinitif + complément.</b></p><p>Jamais de pièce, de matière ni de cote.</p>', 'pieuvre-4'],
 ['Caractériser', '<p><b>Critère</b> : ce qu’on mesure.<br><b>Niveau</b> : la valeur attendue.<br><b>Flexibilité</b> : F0 impératif, F1 faible, F2 moyenne, F3 forte.</p><p>Limite d’acceptation, taux d’échange.</p>', 'criteres-1'],
 ['FAST', '<p>Vers la droite : <b>comment ?</b><br>Vers la gauche : <b>pourquoi ?</b><br>Vers le bas : <b>quoi d’autre en même temps ?</b></p><p>Un par fonction de service. D’abord toutes les solutions, avec <b>ET</b>, <b>OU</b>, <b>ET/OU</b>, puis une raison pour chaque solution écartée.</p>', 'fast-3'],
+['Un nombre pour trancher', '<p>Effort du vérin = effort du vent × sa distance au gond ÷ bras de levier.</p><p>Vis : elle bloque seule si l’angle de l’hélice est plus petit que l’angle de frottement. Son rendement reste alors sous 50 %.</p>', 'fast-5'],
 ['Cahier des charges', '<p>Contexte, besoin, cadre, fonctions, règles, options, validation.</p><p>Il dit <b>quoi</b>, jamais <b>comment</b>. Norme : NF EN 16271.</p>', 'cahier-1'],
-['Tri croisé', '<p>Poids = points de la fonction ÷ total des points × 100</p><p>Duel : 1 un peu, 2 nettement, 3 beaucoup.</p>', 'cahier-3'],
-['Créativité', '<p><b>Brainstorming</b> : produire, puis juger.<br><b>Tableau morphologique</b> : une solution par fonction, on multiplie.<br><b>TRIZ</b> : trouver la contradiction, essayer les 40 principes.</p>', 'idees-1'],
-['Protections', '<p>Brevet : 20 ans.<br>Certificat d’utilité : 10 ans.<br>Marque : 10 ans, renouvelable.<br>Dessin ou modèle : 5 à 25 ans.</p><p>Pas de publication avant le dépôt.</p>', 'brevets-1'],
-['Analyse de la valeur', '<p>Valeur = service rendu comparé au coût.</p><p>Chercher les fonctions peu importantes qui coûtent beaucoup.</p>', 'valeur-2'],
-['Matrice de choix', '<p>Note = somme des (note × poids) ÷ somme des poids</p><p>Éliminer d’abord ce qui rate une exigence F0.</p>', 'choix-2'],
-['Avant-projet', '<p>Architecture, nomenclature, composants, coût, risques.</p><p>Exigences en face des résultats, avec ce qui reste à prouver.</p>', 'avant-projet-1']
+['Seuil de rentabilité', '<p>Seuil = dépenses de départ ÷ marge sur un produit</p><p>Marge = prix de vente − coût de fabrication.</p>', 'cahier-3'],
+['Tri croisé', '<p>Poids = points de la fonction ÷ total des points × 100</p><p>Duel : 1 un peu, 2 nettement, 3 beaucoup. Une fonction à F0 reste hors du tri.</p>', 'cahier-4'],
+['Créativité', '<p><b>Brainstorming</b> : produire, puis juger.<br><b>Tableau morphologique</b> : une case par ligne, puis on juge l’ensemble.<br><b>TRIZ</b> : trouver la contradiction, essayer les 40 principes.</p>', 'idees-1'],
+['Protections', '<p>Brevet : 20 ans.<br>Certificat d’utilité : 10 ans.<br>Marque : 10 ans, renouvelable.<br>Dessin ou modèle : 5 à 25 ans.</p><p>Pas de publication avant le dépôt. On compare élément par élément avec les revendications.</p>', 'brevets-1'],
+['Analyse de la valeur', '<p>Valeur = service rendu ÷ coût.</p><p>Répartir le coût des pièces sur les fonctions, puis chercher les grands écarts avec leur importance.</p>', 'valeur-3'],
+['Choisir un procédé', '<p>Coût total = dépense de départ + coût d’une pièce × quantité</p><p>Égalité = dépense de départ ÷ économie par pièce.</p>', 'valeur-4'],
+['Matrice de choix', '<p>Note = somme des (note × poids) ÷ somme des poids</p><p>Éliminer d’abord ce qui rate une exigence F0 ou dépasse une limite.</p>', 'choix-3'],
+['Choisir un roulement', '<p>À l’arrêt : comparer l’effort à C0. En marche, avec des billes : durée = (C ÷ effort)³, en millions de tours.</p><p>Forte poussée dans l’axe : une butée.</p>', 'avant-projet-3'],
+['Avant-projet', '<p>Architecture, nomenclature, implantation, composants, coût, risques.</p><p>Exigences en face des résultats, avec ce qui reste à prouver.</p>', 'avant-projet-5']
 ];
 
 window.LEXIQUE = [
@@ -45,32 +57,43 @@ window.LEXIQUE = [
 ['Avant-projet', 'Étape où une ou plusieurs solutions existent en esquisses ou en maquette, avant la conception détaillée.'],
 ['Besoin', 'Ce qui manque à quelqu’un, ou ce qu’il désire. Il existe sans le produit.'],
 ['Bête à cornes', 'Schéma qui répond à trois questions : à qui le produit rend service, sur quoi il agit, dans quel but.'],
+['Bras de levier', 'Distance entre un axe de rotation et la ligne d’un effort. Plus elle est courte, plus il faut pousser fort.'],
+['Butée à billes', 'Roulement fait pour une charge dans l’axe de l’arbre.'],
 ['CdCF', 'Cahier des charges fonctionnel : le document qui exprime le besoin en fonctions.'],
+['Charge statique C0', 'Charge qu’un roulement supporte à l’arrêt. Le fabricant la donne dans son catalogue.'],
 ['Contradiction', 'Dans TRIZ, situation où améliorer un point en dégrade un autre.'],
+['Course', 'Distance parcourue par la tige d’un vérin, d’un bout à l’autre.'],
 ['Critère d’appréciation', 'Ce qu’on mesure ou observe pour juger si une fonction est remplie.'],
-['Donneur d’ordre', 'La personne ou l’entreprise qui commande et qui paie.'],
 ['Débrayage', 'Mécanisme qui sépare deux arbres, pour que l’un tourne sans l’autre.'],
+['Donneur d’ordre', 'La personne ou l’entreprise qui commande et qui paie.'],
 ['FAST', 'De l’anglais Function Analysis System Technique. Diagramme qui relie les fonctions aux solutions.'],
 ['FAST de créativité', 'FAST où l’on note toutes les solutions possibles avant d’en choisir une.'],
+['Filière', 'Outil percé à la forme voulue, à travers lequel on pousse l’aluminium pour faire un profilé. Se dit aussi d’un circuit de recyclage.'],
 ['Flambage', 'Une pièce longue et fine qu’on comprime plie d’un coup sur le côté.'],
 ['Flexibilité', 'Marge de négociation sur un niveau, de F0 (nulle) à F3 (forte).'],
 ['Fonction contrainte', 'Condition que le produit doit respecter vis-à-vis d’un milieu extérieur.'],
 ['Fonction de service', 'Action attendue du produit par l’utilisateur.'],
 ['Fonction principale', 'Fonction qui relie deux milieux à travers le produit. Sa raison d’être.'],
 ['Fonction technique', 'Action interne au produit, au service d’une fonction de service.'],
+['Implantation', 'Place des points d’attache d’un produit dans son décor.'],
+['Indice IP', 'Deux chiffres : protection contre les objets solides, puis contre l’eau. IP44 : fils de 1 mm et projections d’eau de tous les côtés.'],
 ['Interface', 'Endroit où deux pièces se touchent.'],
 ['Irréversible', 'Se dit d’une vis que l’effort sur l’écrou ne peut pas faire tourner. Elle tient sa charge sans moteur.'],
 ['Jeu', 'Petit espace laissé entre deux pièces pour qu’elles se montent ou bougent.'],
 ['Liaison', 'Façon dont deux pièces sont en contact, et mouvements qu’elles gardent : pivot, glissière, hélicoïdale…'],
 ['Limite d’acceptation', 'Valeur au-delà de laquelle le client considère le besoin non satisfait.'],
-['Matière d’œuvre', 'Ce que le produit transforme, déplace ou change : une pièce, de l’eau, une zone sombre, une information.'],
+['Marge', 'Prix de vente moins coût de fabrication.'],
+['Matière d’œuvre', 'Ce que le produit transforme, déplace ou change : une pièce, de l’eau, un vantail, une information.'],
 ['Milieu extérieur', 'Personne, objet ou règle en relation avec le produit, et qui n’en fait pas partie.'],
 ['Niveau', 'Valeur attendue pour un critère.'],
 ['Nomenclature', 'Liste des pièces d’un ensemble : repère, nom, quantité, matière.'],
 ['Pieuvre', 'Schéma qui place le produit au centre et relie les milieux extérieurs par des fonctions.'],
+['Rendement', 'Part de la puissance reçue qui ressort en travail utile. Le reste chauffe.'],
 ['Revendications', 'Partie d’un brevet qui définit exactement ce qui est protégé.'],
+['Seuil de rentabilité', 'Quantité à vendre pour rembourser les dépenses de départ.'],
 ['Taux d’échange', 'Variation de prix acceptée par le client quand un niveau change.'],
 ['TRIZ', 'Méthode d’invention russe, tirée de l’étude des brevets : contradictions et 40 principes.'],
+['Vantail', 'Partie mobile d’un portail, qui tourne sur ses gonds.'],
 ['Variante', 'Autre solution proposée pour le même besoin.']
 ];
 
@@ -90,12 +113,23 @@ window.SOURCES = [
 ['bpa, Bureau suisse de prévention des accidents', 'Portes et portails motorisés : effort de 400 N au plus, pendant 0,75 s au plus.', 'https://www.bfu.ch/sites/assets/Shop/bfu_2.005.02_Portes%20et%20portails.pdf'],
 ['Boutique AFNOR, portails motorisés', 'NF EN 12453+A1 de décembre 2021 : sécurité à l’utilisation des portes et portails motorisés. En vigueur, vérifié en décembre 2026.', 'https://www.boutique.afnor.org/fr-fr/norme/nf-en-12453-a1/portes-et-portails-industriels-commerciaux-et-residentiels-securite-dutilis/fa201845/319170'],
 ['Notice Nice Wingo WG4024', 'Un vérin du commerce, pour comparer : 1 500 N, 0,018 m/s, course de 320 mm, 85 W, IP44.', 'https://manualslib.mx/manual/162539/Nice-4024.html?page=6'],
-['Brevet EP 1503019 B1', 'Un vérin de portail où la clé sépare la vis du moteur, avec un accouplement à dents.', 'https://data.epo.org/gpi/EP1503019B1'],
+['Brevet EP 1503019 B1, version délivrée', 'Un vérin de portail où la clé sépare la vis du moteur, avec un accouplement à dents.', 'https://data.epo.org/gpi/EP1503019B1'],
+['Demande de brevet EP 1503019 A1', 'Texte, dessins et revendication 1 : déposée le 29 juillet 2003 par Rib S.r.l., publiée le 2 février 2005, France désignée.', 'https://data.epo.org/publication-server/rest/v1.2/patents/EP1503019NWA1/document.html'],
+['Classification des brevets E05F 15/622', 'Vantaux battants motorisés, avec vis et écrou.', 'https://patentclassificationexplorer.com/diff/e05f-15-622'],
+['OMPI', 'Guide du contentieux des brevets, chapitre France : contrefaçon littérale et par équivalence.', 'https://www.wipo.int/edocs/pubdocs/fr/wipo-pub-1079-chapter13-fr-france-an-international-guide-to-patent-case-management-for-judges.pdf'],
 ['Hoover Fence, axe à clé FM345', 'Un axe de chape à serrure vendu pour des vérins de portail, côté vantail.', 'https://www.hooverfence.com/gto-master-pin-lock'],
 ['INPI', 'Nouveauté d’une invention et durée du certificat d’utilité.', 'https://www.inpi.fr/node/166'],
 ['Direction générale des Entreprises', 'Durée des brevets, marques, dessins et modèles.', 'https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/la-propriete-industrielle'],
-['Energizer', 'Fiche technique de la pile alcaline AA E91 : taille et masse. L’énergie de 2 Wh est une hypothèse du cours, pas une valeur de cette fiche.', 'https://data.energizer.com/pdfs/E91_Max_NA.pdf'],
-['Wikipédia en anglais, « Flashlight »', 'Brevet américain n° 617 592 de David Misell, accordé le 10 janvier 1899.', 'https://en.wikipedia.org/wiki/Flashlight'],
-['Exemple de la lampe de poche', 'Inventé pour le cours : le client, les niveaux demandés, les votes, les notes, les masses, les cotes et les coûts. La fiche de la pile est la seule donnée réelle.', ''],
-['Exemple du moteur de portail', 'Inventé pour le cours : le client, les niveaux demandés, l’implantation et les notes de l’AMDEC. Les rendements des engrenages viennent du module Engrenages, les autres nombres des sources ci-dessus ou d’un calcul montré.', '']
+['SKF', 'Roulement 6202 : C = 8 060 N, C0 = 3 750 N.', 'https://123roulement.com/getTechnicalSheetPdf/3791'],
+['SKF, « Roulements, applications mobiles »', 'Pages 254 et 255 : charge dans l’axe d’un roulement à billes, 0,5 × C0 au plus.', 'https://cdn.skfmediahub.skf.com/api/public/0901d1968094ddb3/pdf_preview_medium/0901d1968094ddb3_pdf_preview_medium.pdf'],
+['SNR', 'Butée 51102 : Ca = 10 500 N, C0a = 16 800 N.', 'https://docs.rs-online.com/0e3e/A700000014990640.pdf'],
+['ERIKS, joints toriques', 'Écrasement de 15 à 25 % sans mouvement, et gorge de 2,40 mm pour un tore de 3 mm.', 'https://o-ring.info/fr/manual-technique/eriks%20-%20documentation%20technique.pdf'],
+['Michaud-Chailly, indices IP', 'Sens des deux chiffres, d’après la NF EN 60529.', 'https://www.michaud-chailly.fr/custom/images/rtf/classification-degre-protection-ip-mc_classification_des_degres_de_protection_ip-lmod1.pdf'],
+['Boutique AFNOR, NF EN 60529', 'Code IP, octobre 1992. En vigueur, vérifié en décembre 2026.', 'https://www.boutique.afnor.org/en-gb/standard/nf-en-60529/degrees-of-protection-provided-by-enclosures-ip-code/fa020892/4123'],
+['Boutique AFNOR, NF EN 13241+A2', 'Portails, norme de produit, novembre 2016. En vigueur, vérifié en décembre 2026.', 'https://www.boutique.afnor.org/fr-fr/norme/nf-en-13241-a2/portes-et-portails-industriels-commerciaux-et-de-garage-norme-de-produit-car/fa186542/57990'],
+['Boutique AFNOR, NF EN 12604+A2', 'Portails, aspects mécaniques, novembre 2026. En vigueur, vérifié en décembre 2026.', 'https://www.boutique.afnor.org/fr-fr/norme/nf-en-12604-a2/portes-et-portails-industriels-commerciaux-et-residentiels-aspects-mecaniqu/fa302017/608037'],
+['Règlement (UE) 2023/1230', 'Il remplace la directive machines 2006/42/CE le 20 janvier 2027.', 'https://www.ibf-solutions.com/fr/articles-techniques/nouveau-reglement-machines'],
+['Ecosystem', 'Un moteur de portail et son boîtier se recyclent avec les appareils électriques.', 'https://www.ecosystem.eco/document/119'],
+['Spareka', 'Vérin, bras articulé ou moteur enterré : quel portail et quel pilier pour chacun.', 'https://www.spareka.fr/comment-reparer/motorisation-de-portail/portail-battant/comment-choisir-sa-motorisation-de-portail-battant'],
+['Exemple du moteur de portail', 'Inventé pour le cours : le client, le relevé des gestes, les niveaux demandés, l’implantation, les votes, les notes, les coûts, les quantités et les notes de l’AMDEC. Les rendements des engrenages viennent du module Engrenages, les autres nombres des sources ci-dessus ou d’un calcul montré.', '']
 ];
