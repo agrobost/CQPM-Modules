@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les torseurs en mécanique</title>
-<meta name="claude:search" content="Cours interactif en français sur les torseurs en mécanique, pour réviser un CQPM de dessinateur-projeteur. Douze chapitres courts en cinq parties, avec un sommaire, des boutons précédent et suivant et une progression mémorisée ; des scènes 3D à faire tourner (clé, liaisons normalisées, poutre, arbre, roue, poutre coupée) et des calculs pas à pas. Un espace séparé pour approfondir, une fiche mémo, des pièges, un quiz et un glossaire, sur fond blanc et bleu plan.">
+<title>Torseurs et liaisons</title>
+<meta name="claude:search" content="Cours interactif en français sur les torseurs, les liaisons et les schémas cinématiques, pour réviser un CQPM de dessinateur-projeteur. Vingt et un chapitres courts en six parties, avec un sommaire, des boutons précédent et suivant et une progression mémorisée ; des scènes 3D à faire tourner (clé, liaisons normalisées, moteur de portail et son schéma en calque, poutre, arbre, roue, poutre coupée) et des calculs pas à pas. Un espace séparé pour approfondir, une fiche mémo, des pièges, un quiz et un glossaire, sur fond blanc et bleu plan.">
 <script>document.documentElement.classList.add('js');(function(){var h=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(h))h='accueil';var s=document.createElement('style');s.id='boot';s.textContent='.js #'+h+'.view{display:block}';document.head.appendChild(s)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,9 +137,9 @@ svg text{font-family:Barlow,sans-serif}
 <header class="bar">
 <a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="side"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>Sommaire</button>
-<a class="brand" href="#accueil">Les torseurs</a>
+<a class="brand" href="#accueil">Torseurs et liaisons</a>
 <span class="where" id="where"></span>
-<span class="pg" title="Chapitres marqués comme compris"><span><i id="pgb"></i></span><b id="pgt">0/12</b></span>
+<span class="pg" title="Chapitres marqués comme compris"><span><i id="pgb"></i></span><b id="pgt">0/21</b></span>
 </header>
 
 <div class="shell">
@@ -163,6 +163,7 @@ svg text{font-family:Barlow,sans-serif}
 .homebar{display:flex;align-items:center;gap:12px;margin:8px 0 20px;font-weight:600;color:var(--mute)}
 .homebar span{flex:1;max-width:340px;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.homebar i{display:block;height:100%;width:0;background:var(--V)}
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#parts .part:nth-child(3),#parts .part:nth-child(4){grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:14px}#parts .part:nth-child(3) h3,#parts .part:nth-child(4) h3{grid-column:1/-1}
 .part{background:var(--soft);border-radius:16px;padding:16px 16px 10px}
 .part h3{margin:0 0 6px;font-size:22px}
 .part a{display:flex;gap:11px;align-items:flex-start;padding:8px;border-radius:10px;text-decoration:none}
@@ -175,8 +176,8 @@ svg text{font-family:Barlow,sans-serif}
 <div class="hero band">
 <div class="wrap hero-grid">
 <div>
-<h1>Les torseurs, enfin clairs</h1>
-<p class="lead">Un torseur, c'est la fiche d'identité complète d'une action mécanique&nbsp;: ce qu'elle <b>pousse</b> (la résultante $\vR$) et ce qu'elle <b>fait tourner</b> autour d'un point (le moment $\cM{\vec M_A}$). Deux vecteurs et un point. Tout le reste en découle.</p>
+<h1>Torseurs et liaisons, enfin clairs</h1>
+<p class="lead">Un torseur, c'est la fiche d'identité complète d'une action mécanique&nbsp;: ce qu'elle <b>pousse</b> (la résultante $\vR$) et ce qu'elle <b>fait tourner</b> autour d'un point (le moment $\cM{\vec M_A}$). Deux vecteurs et un point. Avec lui, tu décris une liaison, tu lis un schéma cinématique, tu calcules un effort ou une vitesse.</p>
 $$\{\T\}=\Tc{\vR\\ \cM{\vec M_A}}_A$$
 <div class="cta"><a class="btn" id="go" href="#bases">Commencer le cours</a><a class="btn ghost" href="#memo">Fiche mémo</a></div>
 <p class="code" aria-label="Code couleur du cours"><span class="cF">force, résultante</span><span class="cM">moment</span><span style="color:#9ff0e2">vitesse</span><span style="color:#ffc2de">vitesse de rotation</span></p>
@@ -190,7 +191,7 @@ $$\{\T\}=\Tc{\vR\\ \cM{\vec M_A}}_A$$
 <div class="band">
 <div class="wrap">
 <h2 style="margin-top:0">Ton parcours</h2>
-<p>Douze chapitres courts, rangés en cinq parties. Chacun se termine par l'essentiel à retenir&nbsp;; le bouton en bas de page mène au suivant. Le sommaire reste accessible en haut à gauche, et ta progression est gardée sur cet appareil.</p>
+<p>Vingt et un chapitres courts, rangés en six parties. Chacun se termine par l'essentiel à retenir&nbsp;; le bouton en bas de page mène au suivant. Le sommaire reste accessible en haut à gauche, et ta progression est gardée sur cet appareil.</p>
 <div class="homebar"><span><i id="hb"></i></span><b id="hbt"></b></div>
 <div class="parts" id="parts"></div>
 <h2>Réviser et aller plus loin</h2>
@@ -577,7 +578,7 @@ $$\cM{\vec M_B}=\cM{\vec M_A}+\vect{BA}\wedge\vR$$
 </div>
 </div>
 <h2>Le tableau de référence des 11 liaisons</h2>
-<p>Les symboles de ces liaisons pour le schéma cinématique sont normalisés (NF EN ISO 3952). Les torseurs sont écrits dans la base $(\vec x,\vec y,\vec z)$ associée à chaque liaison, <b>au point indiqué</b>&nbsp;: c'est seulement là que la forme simplifiée est valable.</p>
+<p>Les symboles de ces liaisons pour le schéma cinématique sont normalisés (NF EN ISO 3952)&nbsp;: ils ont leur chapitre, <a href="#symboles">Les symboles des liaisons</a>. Les torseurs sont écrits dans la base $(\vec x,\vec y,\vec z)$ associée à chaque liaison, <b>au point indiqué</b>&nbsp;: c'est seulement là que la forme simplifiée est valable.</p>
 <div class="tbl"><table id="li-tab"><thead><tr><th>Liaison</th><th>ddl</th><th>Torseur cinématique</th><th>Torseur statique</th><th>Forme valable</th></tr></thead><tbody></tbody></table></div>
 <h2>Les problèmes plans</h2>
 <p>Quand le mécanisme admet un plan de symétrie (géométrie et efforts), on travaille dans ce plan, par exemple $(O,\vec x,\vec y)$. Il ne reste que trois composantes utiles&nbsp;: $X$, $Y$ et $N$. Les autres sont notées «&nbsp;–&nbsp;» (ou 0).</p>
@@ -599,6 +600,276 @@ $$\{\T\}=\Tc{X & \nd\\ Y & \nd\\ \nd & N}_A$$
 <div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
 </section>
 
+<!-- ======================= LE SCHÉMA CINÉMATIQUE : styles communs aux chapitres de la partie 4 et aux chapitres du vérin ======================= -->
+<style>
+/* une couleur par groupe de pièces : 0 pilier, 1 corps, 2 vis, 3 tige, 4 vantail. --c = trait, --p = fond clair, --s = volume en 3D */
+:root{--c0:light-dark(#55657f,#a3b1c8);--c1:light-dark(#1f63c8,#7fb0ff);--c2:light-dark(#b57900,#f0b93c);--c3:light-dark(#4b8b1d,#9bd05f);--c4:light-dark(#8a4f2a,#dca67c);--p0:light-dark(#d9dfe8,#2c394f);--p1:light-dark(#d3e1f8,#1d3a68);--p2:light-dark(#f4e4c2,#4d3b12);--p3:light-dark(#dcebcf,#2b4614);--p4:light-dark(#ecdcd1,#4b3322);--s0:light-dark(#4f5e78,#5b6b89);--s1:light-dark(#1b58b4,#2a62b8);--s2:light-dark(#a66e00,#a87408);--s3:light-dark(#437d1a,#4b8420);--s4:light-dark(#7c4524,#885031);--x3:light-dark(#e3e8ef,#3a465c);--calque:light-dark(#f6f9fd,#111a2b);--surk:light-dark(#fff,#0a1120)}
+.tr{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.tr.fin{stroke-width:1.5}.tr.moyen{stroke-width:2}
+.tr.c0{stroke:var(--c0)}.tr.c1{stroke:var(--c1)}.tr.c2{stroke:var(--c2)}.tr.c3{stroke:var(--c3)}.tr.c4{stroke:var(--c4)}.tr.ink{stroke:var(--ink)}.tr.pl{fill:var(--fd,var(--bg))}
+.plein.c0{fill:var(--c0)}.plein.c1{fill:var(--c1)}.plein.c2{fill:var(--c2)}.plein.c3{fill:var(--c3)}.plein.c4{fill:var(--c4)}.inkf{fill:var(--ink)}
+.tr.pl.vol.c0{fill:var(--p0)}.tr.pl.vol.c1{fill:var(--p1)}.tr.pl.vol.c2{fill:var(--p2)}.tr.pl.vol.c3{fill:var(--p3)}.tr.pl.vol.c4{fill:var(--p4)}
+.fh{fill:none;stroke-linecap:butt}.fF .fh{stroke:var(--F)}.fF .fp{fill:var(--F)}.fM .fh{stroke:var(--M)}.fM .fp{fill:var(--M)}.fV .fh{stroke:var(--V)}.fV .fp{fill:var(--V)}.fW .fh{stroke:var(--W)}.fW .fp{fill:var(--W)}.fK .fh{stroke:var(--ink)}.fK .fp{fill:var(--ink)}
+.lb{fill:var(--ink);font-size:14px;font-weight:600}.lb.pt{font-size:15px;font-weight:700}.lb.halo{paint-order:stroke;stroke:var(--soft);stroke-width:5px;stroke-linejoin:round}.lb.cF{fill:var(--F)}.lb.cM{fill:var(--M)}.lb.cV{fill:var(--V)}.lb.cW{fill:var(--W)}.lb.mu{fill:var(--mute);font-weight:500}.vecu{color:var(--ink)}.vecu.cF{color:var(--F)}.vecu.cV{color:var(--V)}.vecu.cW{color:var(--W)}.vecu.cM{color:var(--M)}
+.nu text{fill:var(--surk);font-weight:700}.mixte{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:14 4 3 4}.ptf{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}.rappel{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 5}
+.fant rect,.fant path,.fant circle{stroke-width:3;stroke:color-mix(in srgb,var(--mute) 45%,var(--bg));fill:color-mix(in srgb,var(--mute) 9%,var(--bg))}
+.eqs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 1.6em;margin:1em 0}.eqs .katex-display{margin:.4em 0;max-width:100%}.vp#v-sch .hint{left:auto;right:12px;background:light-dark(#ffffffc0,#0b1220b0);border-radius:7px;padding:1px 8px;color:var(--ink)}.sch{margin:20px 0}.sch svg,.zo{display:block;max-width:100%}.sch>svg{overflow:visible}
+.coupe .s,.coupe .v{fill:var(--mf);stroke:var(--ms);stroke-width:1;stroke-linejoin:round}.coupe .v{fill:var(--mv)}.coupe .v.f{fill:var(--mf)}.coupe .l{fill:none;stroke:var(--ms);stroke-width:.8;opacity:.55}.coupe .l.fil{stroke-width:1.1;opacity:.6}.coupe .h{opacity:.5;pointer-events:none}.pom{stroke:var(--ink);stroke-width:.9;fill:none}
+.coupe .cav{fill:light-dark(#e4eaf3,#16213a)}.coupe .mix{fill:none;stroke:var(--mute);stroke-width:.9;stroke-dasharray:12 3 2 3;pointer-events:none}.coupe .trou{fill:light-dark(#0b1a33,#05080f)}.coupe .rep{stroke:var(--ink);stroke-width:1.1;fill:none}.coupe .rep.pt{fill:var(--ink)}
+.coupe .pc{--ms:light-dark(#33425e,#0b1220);transition:opacity .25s}.coupe .pale{opacity:.16}
+.m-acier{--mf:light-dark(#c3ccd8,#8f9db3);--mv:light-dark(#dbe1ea,#a7b4c8)}.m-alu{--mf:light-dark(#dfe5ee,#b8c4d6);--mv:light-dark(#eaeff6,#cbd5e4)}.m-bronze{--mf:light-dark(#e0b35a,#d3a44a);--mv:light-dark(#ecc987,#e2bd77)}.m-noir{--mf:light-dark(#4a566c,#55637c);--mv:light-dark(#4a566c,#55637c)}.m-moteur{--mf:light-dark(#9aa8bd,#6d7d97);--mv:light-dark(#d89a63,#c78950)}.m-bois{--mf:light-dark(#d9b98c,#a98457);--mv:light-dark(#e3c79f,#b08c60)}.m-pierre{--mf:light-dark(#ddd4c5,#8f8778);--mv:light-dark(#e2dacd,#8f8778)}.m-cle{--mf:light-dark(#f1c84b,#e2b93c);--mv:light-dark(#f1c84b,#e2b93c)}
+.col .pc[data-k="0"]{--k:var(--c0)}.col .pc[data-k="1"]{--k:var(--c1)}.col .pc[data-k="2"]{--k:var(--c2)}.col .pc[data-k="3"]{--k:var(--c3)}.col .pc[data-k="4"]{--k:var(--c4)}
+.col .pc{--mf:color-mix(in oklab,var(--k) 60%,var(--bg));--mv:color-mix(in oklab,var(--k) 38%,var(--bg));--ms:color-mix(in oklab,var(--k) 86%,var(--ink))}.col .pc[data-k="x"]{--mf:var(--bg);--mv:var(--bg);--ms:var(--mute)}
+.nk{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;color:var(--surk);font:700 14px/1 Barlow,sans-serif}.nk.k0{background:var(--c0)}.nk.k1{background:var(--c1)}.nk.k2{background:var(--c2)}.nk.k3{background:var(--c3)}.nk.k4{background:var(--c4)}.nk.kx{background:var(--bg);border:2px dashed var(--mute)}
+.lbl.nk{padding:0;color:var(--surk);display:grid}.lbl.nompc{font-weight:600}
+.etapes{gap:6px}.etapes .seg{padding:8px 12px}
+.lgr{list-style:none;padding:0;margin:10px 0;display:grid;gap:7px}.lgr li{display:flex;gap:10px;line-height:1.35}.lgr b{display:block}.lgr span span,.lgr li>span:last-child{font-size:15.5px}
+.pt{font-size:15px;color:var(--mute)}.alt{font-weight:600;font-size:.75em;color:var(--mute)}
+.ou{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-weight:600}.ou i{font-style:normal;color:var(--mute);font-weight:500;margin:0 2px}
+.cartes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.cartes.trois{grid-template-columns:repeat(3,minmax(0,1fr))}@container (max-width:900px){.cartes{grid-template-columns:repeat(2,minmax(0,1fr))}}@container (max-width:780px){.cartes.trois{grid-template-columns:minmax(0,1fr)}}@container (max-width:560px){.cartes{grid-template-columns:minmax(0,1fr)}}.cartes .card,.paire{background:var(--soft);--fd:var(--soft);border-radius:14px;padding:16px 18px}.cartes h3{margin:10px 0 4px;font-size:20px}.cartes p,.paire p{margin:.3em 0 0;font-size:16px;line-height:1.5}
+.cartes .zo,.panel .zo{width:100%;height:auto;background:var(--bg);border-radius:10px;padding:6px;margin:6px 0}.cartes .zo{max-height:190px}@container (max-width:640px){.coupe .rp .nu{transform:scale(1.7);transform-box:fill-box;transform-origin:50% 40%}}#classes .coupe:not(.zo){overflow:visible}
+.sch figcaption,.note{font-size:15px;color:var(--mute);margin-top:8px;max-width:72ch}
+</style>
+
+<!-- ======================= DU MÉCANISME AU SCHÉMA ======================= -->
+<section class="view" id="schema" data-kind="chap" data-group="Partie 4 · Le schéma cinématique" data-title="Du mécanisme au schéma" data-desc="Un moteur de portail en 3D devient un schéma.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Du mécanisme au schéma</h1><p class="goal">Objectif&nbsp;: comprendre ce qu'un schéma cinématique montre, ce qu'il laisse de côté, et à quoi il sert.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Un plan d'ensemble montre tout&nbsp;: les formes, les vis, les joints. Pour savoir comment une machine <b>bouge</b>, c'est trop. Le <b>schéma cinématique</b> ne garde que deux choses&nbsp;: des <b>groupes de pièces</b> qui bougent ensemble, et les <b>liaisons</b> entre ces groupes.</p>
+<p>L'exemple de cette partie est un moteur de portail. Suis les quatre étapes, et fais bouger le vantail à chacune.</p>
+<div class="lab">
+<div>
+<div class="vp" id="v-sch" role="img" aria-label="Moteur de portail en 3D : un pilier, un vantail, et entre les deux un vérin électrique coupé en deux. Au fil des étapes, les pièces se colorent par groupe, puis un schéma se pose par-dessus."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="ctl" style="margin-top:10px"><label for="sch-r">Ouverture du vantail <output id="sch-o"></output></label><input type="range" id="sch-r" min="0" max="90" step="1" value="28"></div>
+<div class="btns"><button type="button" class="seg" id="sch-p"></button></div>
+</div>
+<div class="panel"><div class="btns etapes" id="sch-b" role="group" aria-label="Étapes"></div><div id="sch-t" aria-live="polite"></div></div>
+</div>
+<p class="note">Vérin légèrement grossi et filet agrandi, pour rester visibles. L'exemple et ses dimensions sont inventés pour le cours. Ce sont les mêmes que dans <a href="../besoin-solution/index.html">Du besoin à la solution</a>, où l'on choisit ce vérin, et dans <a href="../tolerances-geometriques/index.html">Cotation et tolérances</a>, où l'on cote ses pièces.</p>
+
+<h2>Le même vérin, deux dessins</h2>
+<p>En haut, la coupe. En dessous, le schéma. Descends le long des pointillés&nbsp;: à chaque liaison du vérin répond un symbole, <b>sur le même axe</b>.</p>
+<figure class="sch"><div id="sch-2"></div><figcaption>A&nbsp;: attache du pilier. B&nbsp;: palier de la vis. C&nbsp;: écrou. D&nbsp;: bague de guidage. E&nbsp;: chape du vantail.</figcaption></figure>
+<div class="two">
+<div class="box def"><b>Ce qu'on garde</b><ul><li>Les groupes de pièces, numérotés.</li><li>La <b>nature</b> de chaque liaison&nbsp;: ce qu'elle laisse bouger.</li><li>La <b>place</b> et la <b>direction</b> des axes.</li><li>Le bâti, la pièce qui ne bouge pas.</li></ul></div>
+<div class="box ex"><b>Ce qu'on enlève</b><ul><li>Les formes et les épaisseurs.</li><li>Les matières.</li><li>Les vis, les joints, les circlips, les ressorts.</li><li>L'échelle&nbsp;: tu peux allonger un trait pour que le dessin respire, si les axes restent bien placés les uns par rapport aux autres.</li></ul></div>
+</div>
+
+<h2>À quoi il sert</h2>
+<div class="cartes">
+<div class="card"><h3>Comprendre</h3><p>Lire en quelques secondes comment une machine transforme un mouvement, sans ouvrir la maquette numérique.</p></div>
+<div class="card"><h3>Calculer des efforts</h3><p>Chaque symbole donne un torseur, chaque groupe un solide à isoler. C'est le point de départ de la statique&nbsp;: <a href="#efforts-verin">les efforts dans le vérin</a>.</p></div>
+<div class="card"><h3>Calculer des vitesses</h3><p>On suit le mouvement de groupe en groupe, de l'entrée à la sortie&nbsp;: <a href="#vitesses-verin">du moteur au vantail</a>.</p></div>
+<div class="card"><h3>Chercher une solution</h3><p>Au début d'un projet, on dessine le schéma <b>avant</b> les pièces&nbsp;: on compare des principes en quelques traits.</p></div>
+</div>
+
+<h2>Le chemin à suivre</h2>
+<ol class="meth">
+<li><div><b>Regrouper les pièces</b>Chercher celles qui bougent ensemble. <a href="#classes">Regrouper les pièces.</a></div></li>
+<li><div><b>Faire le graphe des liaisons</b>Noter quel groupe touche quel groupe, et ce que ce contact laisse bouger. <a href="#graphe">Le graphe.</a></div></li>
+<li><div><b>Tracer le schéma</b>Placer les axes, poser les symboles, relier. <a href="#tracer">Le tracé en cinq étapes.</a></div></li>
+<li><div><b>Faire bouger dans sa tête</b>Vérifier que le schéma bouge comme la machine. <a href="#lire">Lire un schéma.</a></div></li>
+</ol>
+<div class="box def"><b>Trois mots à connaître</b><ul>
+<li><b>Schéma cinématique</b>&nbsp;: une seule liaison entre deux groupes, la liaison <b>équivalente</b>. Il sert à étudier le mouvement. On ajoute parfois «&nbsp;minimal&nbsp;».</li>
+<li><b>Schéma d'architecture</b>&nbsp;: tous les contacts sont dessinés, un par un. Deux roulements donnent deux symboles. Il sert à répartir les efforts.</li>
+<li><b>Bâti</b>&nbsp;: le groupe fixe, hachuré, noté 0.</li></ul></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Un schéma cinématique montre des groupes de pièces et leurs liaisons, pas des formes.</li>
+<li>La place et la direction des axes sont justes. Les longueurs des traits sont libres.</li>
+<li>Il se construit dans l'ordre&nbsp;: groupes, graphe, schéma.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= LES SYMBOLES ======================= -->
+<style>
+.vigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.vig{display:grid;justify-items:center;gap:2px;padding:6px 4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 14px/1.2 Barlow,sans-serif;cursor:pointer}.vig[aria-pressed=true]{border-color:var(--plan)}:root .vig[aria-pressed=true]{border-color:light-dark(var(--plan),#7fb0ff)}
+.sy{display:block;max-width:100%;height:auto;overflow:visible}
+.planche{display:grid;gap:0;margin:20px 0;border-top:1px solid var(--line)}
+.lig{display:grid;grid-template-columns:minmax(150px,1.2fr) repeat(3,minmax(0,1fr)) minmax(120px,1fr);gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.lig h3{margin:0;font-size:20px}.lig small{display:block;font:500 15px/1.3 Barlow,sans-serif;color:var(--mute)}.lig figure{margin:0;display:grid;justify-items:center}.lig figcaption{font-size:13px;color:var(--mute);margin-top:-6px}.lig p{margin:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.lig .chip{min-width:36px;min-height:30px;padding:3px 7px;font-size:14px;cursor:default}
+@container (max-width:680px){.lig{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0}.lig h3{grid-column:1/-1}.lig p{grid-column:1/-1}}
+.paires{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin:20px 0}.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo figure{margin:0;display:grid;justify-items:center}.duo figcaption{font-weight:600;font-size:15px;text-align:center}
+</style>
+<section class="view" id="symboles" data-kind="chap" data-group="Partie 4 · Le schéma cinématique" data-title="Les symboles des liaisons" data-desc="Les 11 symboles normalisés, dans trois vues.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Les symboles des liaisons</h1><p class="goal">Objectif&nbsp;: reconnaître et dessiner le symbole de chaque liaison, dans la bonne vue et dans le bon sens.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Un symbole n'est pas un code secret&nbsp;: c'est un <b>dessin simplifié du contact</b>. Il a toujours deux moitiés, une par groupe de pièces. L'une entoure ou porte, l'autre est dedans ou posée dessus.</p>
+<p>Choisis une liaison, puis fais glisser le calque&nbsp;: le symbole apparaît sur le vrai contact. Change ensuite de vue.</p>
+<div class="pick" id="sy-pick" role="group" aria-label="Choix de la liaison"></div>
+<div class="lab">
+<div>
+<div class="vp" id="v-sy" role="img" aria-label="Modèle 3D de la liaison choisie, avec son symbole normalisé dessiné par-dessus."><span class="hint">Glisse pour tourner la vue</span></div>
+<div class="ctl" style="margin-top:10px"><label for="sy-c">Calque <output id="sy-co"></output></label><input type="range" id="sy-c" min="0" max="100" value="78"></div>
+</div>
+<div class="panel"><h3 style="margin-top:0" id="sy-nom"></h3><div id="sy-t" aria-live="polite"></div><div class="vigs" id="sy-vues" role="group" aria-label="Choix de la vue"></div><p class="pt">Gris&nbsp;: la pièce fixe. Bleu&nbsp;: la pièce mobile.</p></div>
+</div>
+<div class="box def"><b>Face ou bout&nbsp;: la règle pour choisir</b><p>Regarde où se trouve l'<b>axe</b> de la liaison par rapport à ta feuille. L'axe est <b>dans la feuille</b>&nbsp;: dessine la vue de face, avec le rectangle. L'axe <b>sort de la feuille</b>, droit vers toi&nbsp;: dessine la vue en bout, avec le cercle ou le carré.</p></div>
+<h2>La planche des 11 symboles</h2>
+<div class="planche" id="sy-tab"></div>
+<p class="note">Les étiquettes rappellent les mouvements possibles, avec l'axe suivant $\vec x$ et la normale suivant $\vec z$, comme dans <a href="#liaisons">Les liaisons et leurs torseurs</a>.</p>
+<h2>Les symboles qui se ressemblent</h2>
+<div class="paires" id="sy-pa"></div>
+<h2>D'où viennent ces symboles</h2>
+<p>De la norme <b>NF EN ISO 3952-1</b>, <i>Schémas cinématiques, symboles graphiques</i>. La version française date de mai 1995, avec un amendement de juillet 2004. L'ISO a relu et confirmé sa norme en 2024&nbsp;: elle est toujours en vigueur. Les engrenages, les courroies et les freins sont dans les parties 2 à 4.</p>
+<div class="box warn"><b>Sur un ancien plan</b><p>Avant 1995, la France utilisait la norme NF&nbsp;E&nbsp;04-015, et ses noms sont restés&nbsp;: rotule, linéaire annulaire, linéaire rectiligne, ponctuelle. Les documents récents disent plutôt sphérique, sphère-cylindre, cylindre-plan, sphère-plan. Ce sont les mêmes liaisons. Ce cours garde les noms de l'atelier et donne l'autre à côté.</p></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Un symbole a deux moitiés, une par groupe. Chacune prend la couleur de son groupe.</li>
+<li>Axe dans la feuille&nbsp;: rectangle. Axe qui sort de la feuille&nbsp;: cercle.</li>
+<li>Des barres d'arrêt&nbsp;: pivot. Pas de barres&nbsp;: pivot glissant. Une croix&nbsp;: glissière.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= LES GROUPES DE PIÈCES ======================= -->
+<style>
+.gk{display:inline-flex;align-items:center;gap:8px;padding-left:9px}.gk .nk{width:26px;height:26px}
+#cl-d svg{width:100%;height:auto;display:block}#cl-d .pc{cursor:pointer}#cl-d .vif .s,#cl-d .vif .v{stroke-width:2.4}
+.coupe-l{background:var(--soft);border-radius:16px;padding:14px 16px 16px;margin:20px 0}.coupe-l .cav{fill:light-dark(#f7f9fc,#16213a)}
+.pcs{padding-left:1.1em;margin:.4em 0;display:grid;gap:5px;font-size:16px}.pcs li{max-width:none}
+.bas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(14px,2.4vw,28px);margin-top:12px;align-items:start}@container (max-width:760px){.bas{grid-template-columns:minmax(0,1fr)}}.bas h3{margin:0 0 6px}
+</style>
+<section class="view" id="classes" data-kind="chap" data-group="Partie 4 · Le schéma cinématique" data-title="Regrouper les pièces" data-desc="Les classes d'équivalence, en couleur sur la coupe.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Regrouper les pièces</h1><p class="goal">Objectif&nbsp;: trouver, sur un plan, les pièces qui bougent ensemble et leur donner un numéro.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Deux pièces vont dans le même groupe si elles n'ont <b>aucun mouvement l'une par rapport à l'autre</b> quand la machine marche. Peu importe comment elles tiennent&nbsp;: vissées, collées, soudées ou serrées. Le nom exact de ce groupe est <b>classe d'équivalence cinématique</b>. On dit aussi sous-ensemble cinématique.</p>
+<div class="coupe-l">
+<div class="btns" id="cl-m" role="group" aria-label="Couleurs du dessin"><button type="button" class="seg" data-m="1" aria-pressed="true">Une couleur par groupe</button><button type="button" class="seg" data-m="0" aria-pressed="false">Les vraies matières</button></div>
+<div id="cl-d"></div>
+<div class="bas"><div><div class="ctl"><label for="cl-r">Sortie de la tige <output id="cl-o">40&nbsp;mm</output></label><input type="range" id="cl-r" min="0" max="125" value="40"></div><div class="btns" id="cl-b" role="group" aria-label="Choix du groupe" style="margin:0"></div></div><div id="cl-t" aria-live="polite"></div></div>
+</div>
+<p class="note">Coupe vue de dessus. Les longueurs sont raccourcies, les diamètres sont vrais entre eux.</p>
+<h2>La méthode</h2>
+<ol class="meth">
+<li><div><b>Prendre le bâti</b>La pièce qui ne bouge pas&nbsp;: ici, le pilier. Tout ce qui est fixé dessus prend le numéro 0.</div></li>
+<li><div><b>Prendre une pièce qui bouge</b>Colorie-la, puis colorie tout ce qui est serré, vissé, collé ou soudé avec elle. C'est le groupe 1.</div></li>
+<li><div><b>Recommencer</b>Prends une pièce encore blanche, avec une nouvelle couleur, jusqu'à ce qu'il n'en reste plus.</div></li>
+<li><div><b>Contrôler</b>Chaque pièce rigide a une couleur, et une seule. Les pièces qui se déforment restent blanches.</div></li>
+</ol>
+<div class="box ex"><b>Le même vérin, un autre numéro</b><p>Dans <a href="../besoin-solution/index.html">Du besoin à la solution</a>, on étudie le vérin seul&nbsp;: son corps est le bâti, noté 0. Ici, on ajoute le pilier et le vantail. Le corps pivote sur le pilier&nbsp;: il n'est plus fixe, il devient le groupe 1. <b>Le bâti dépend de ce qu'on étudie.</b></p></div>
+<h2>Quatre pièces qui trompent</h2>
+<div class="cartes" id="cl-cas"></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Un groupe&nbsp;: des pièces sans mouvement entre elles, quand la machine marche.</li>
+<li>Un roulement se partage en deux&nbsp;; ses billes disparaissent.</li>
+<li>Joints, ressorts et courroies se déforment&nbsp;: ils n'entrent dans aucun groupe.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= LE GRAPHE ======================= -->
+<style>
+.grf .lia{fill:none;stroke:var(--mute);stroke-width:2.6}.grf .hit{fill:none;stroke:transparent;stroke-width:34}.grf .ar[role]{cursor:pointer}.grf .ar rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.grf .ar.on .lia{stroke:light-dark(var(--plan),#7fb0ff);stroke-width:5}.grf .ar.on rect{fill:var(--plan);stroke:var(--plan)}.grf .ar.on .lb{fill:#fff}.grf .ar:focus-visible{outline:none}.grf .ar:focus-visible rect{stroke:var(--F);stroke-width:3}.grf .ar[role]:hover rect{stroke:light-dark(var(--plan),#7fb0ff)}
+.lb.gl{font-size:16px;font-weight:700}.lb.gn{font-size:14px}
+.ts{background:var(--bg);border-radius:10px;padding:4px 8px;text-align:center}
+.eqv{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);--fd:var(--soft);border-radius:14px;padding:16px 18px;margin:18px 0}.eqv>b{font-size:34px;color:var(--mute)}.eqv p{margin:0;font-weight:600;text-align:center;font-size:16px}@container (max-width:620px){.eqv{grid-template-columns:minmax(0,1fr);justify-items:stretch}.eqv>b{justify-self:center;line-height:.6}}
+</style>
+<section class="view" id="graphe" data-kind="chap" data-group="Partie 4 · Le schéma cinématique" data-title="Le graphe des liaisons" data-desc="Qui touche qui, et ce que chaque contact laisse bouger.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le graphe des liaisons</h1><p class="goal">Objectif&nbsp;: passer des contacts réels aux liaisons, et les ranger dans un graphe.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Le graphe des liaisons est un plan de métro&nbsp;: une station par groupe, une ligne par liaison. Il ne montre ni les axes ni les distances. Il répond à une seule question&nbsp;: <b>qui est relié à qui, et comment&nbsp;?</b></p>
+<p>Touche une liaison pour voir le contact réel, agrandi sur la coupe, et le torseur qu'elle peut transmettre.</p>
+<div class="lab">
+<div id="gr-d" class="sch grf" style="margin:0"></div>
+<div class="panel" id="gr-t" aria-live="polite"></div>
+</div>
+<p>Le graphe a deux <b>boucles</b>. La petite, 1-2-3, est l'intérieur du vérin. La grande, 0-1-3-4, est le tour du portail. Une boucle fermée oblige les pièces à s'accorder&nbsp;: c'est elle qui transforme la rotation de la vis en rotation du vantail. Ces deux boucles reviendront au chapitre <a href="#mobilite">Mobilité et hyperstatisme</a>.</p>
+<h2>Trouver la liaison à partir du contact</h2>
+<p>Pose-toi trois questions, dans cet ordre.</p>
+<ol class="meth">
+<li><div><b>Quelles surfaces se touchent&nbsp;?</b>Deux plans, deux cylindres, une sphère et un cylindre, deux filets&hellip;</div></li>
+<li><div><b>Quels mouvements restent possibles&nbsp;?</b>Essaie les trois translations, puis les trois rotations.</div></li>
+<li><div><b>Quelle liaison a ces mouvements-là&nbsp;?</b>Le tableau des 11 liaisons donne son nom, et son torseur.</div></li>
+</ol>
+<div class="tbl"><table class="stack"><thead><tr><th>Surfaces en contact</th><th>Ce qui reste libre</th><th>Liaison</th><th>Dans le portail</th></tr></thead><tbody>
+<tr><td>Cylindre dans un trou, long par rapport à son diamètre</td><td>$T_x$ et $R_x$</td><td>Pivot glissant</td><td>La tige, guidée en deux endroits éloignés</td></tr>
+<tr><td>Cylindre dans un trou, plus deux épaulements</td><td>$R_x$</td><td>Pivot</td><td>L'axe d'attache et ses deux joues</td></tr>
+<tr><td>Cylindre dans un trou, très court</td><td>$T_x,\ R_x,\ R_y,\ R_z$</td><td>Linéaire annulaire</td><td>La bague du nez, prise seule</td></tr>
+<tr><td>Deux plans</td><td>$T_x,\ T_y,\ R_z$</td><td>Appui plan</td><td>Une joue contre l'œil, prise seule</td></tr>
+<tr><td>Deux filets</td><td>$R_x$ et $T_x$, liés</td><td>Hélicoïdale</td><td>La vis et l'écrou</td></tr>
+</tbody></table></div>
+<p class="note">Un guidage est «&nbsp;long&nbsp;» ou «&nbsp;court&nbsp;» par rapport à son diamètre et au jeu. La limite dépend des auteurs. Le bon réflexe&nbsp;: demande-toi si la pièce peut basculer dans son logement. Si oui, le guidage est court.</p>
+<h2>Deux contacts, une seule liaison</h2>
+<p>Un arbre tient presque toujours par deux paliers. Entre l'arbre et le bâti, il y a alors deux liaisons <b>en parallèle</b>. On les remplace par une seule&nbsp;: la <b>liaison équivalente</b>. Pour la trouver, on additionne les deux torseurs statiques <b>au même point</b>.</p>
+<div class="eqv"><div><div id="eq-1" class="sch" style="margin:0" role="img" aria-label="Un arbre tenu par une rotule en A et une linéaire annulaire en B."></div><p>Rotule en A et linéaire annulaire en B</p></div><b aria-hidden="true">=</b><div><div id="eq-2" class="sch" style="margin:0" role="img" aria-label="Le même arbre tenu par un seul pivot."></div><p>Pivot</p></div></div>
+<p>C'est le montage de l'arbre de treuil du chapitre <a href="#exercice">Exercice corrigé</a>. Avec $\vect{AB}=d\,\vec x$, le torseur en B se transporte en A, et la somme donne&nbsp;:</p>
+<div class="eqs">$$\Tc{X_A & 0\\ Y_A & 0\\ Z_A & 0}_A+\Tc{0 & 0\\ Y_B & -d\,Z_B\\ Z_B & d\,Y_B}_A$$$$=\Tc{X_A & 0\\ Y_A+Y_B & -d\,Z_B\\ Z_A+Z_B & d\,Y_B}_A$$</div>
+<p>Il reste cinq inconnues, et un seul zéro&nbsp;: le moment autour de $\vec x$. C'est la signature du <b>pivot</b>. Avec le même calcul, deux guidages courts et éloignés donnent un pivot glissant&nbsp;: c'est le cas de la tige, tenue par la bague du nez et par l'anneau de l'écrou.</p>
+<div class="box ex"><b>Le palier de la vis, de près</b><p>Il contient deux roulements, donc deux contacts&nbsp;: un roulement à billes et une butée. Dans le graphe, une seule liaison suffit&nbsp;: pivot. Pour choisir ces roulements, on revient au détail&nbsp;: la butée encaisse la poussée, le roulement centre la vis et la retient dans l'autre sens. Entre les deux, il faut un petit jeu, de 0,03 à 0,68&nbsp;mm, calculé dans <a href="../tolerances-geometriques/index.html">Cotation et tolérances</a>.</p></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Un groupe donne un rond, une liaison donne un trait. Deux ronds ne sont reliés que par <b>un</b> trait.</li>
+<li>Contact, mouvements restants, nom de la liaison&nbsp;: toujours dans cet ordre.</li>
+<li>Liaisons en parallèle&nbsp;: on additionne les torseurs statiques au même point.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= TRACER ======================= -->
+<style>
+.fj{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fj figure{margin:0;border-radius:10px;background:var(--bg);--fd:var(--bg);border:2px solid var(--line);padding:4px 4px 6px}.fj svg{display:block;width:100%;height:auto;overflow:visible}.fj figcaption{text-align:center;font-weight:600;font-size:14px}.fj .faux{border-color:var(--F)}.fj .bon{border-color:var(--V)}.fj .faux figcaption::before{content:"✗ ";color:var(--F)}.fj .bon figcaption::before{content:"✓ ";color:var(--V)}
+.trace{display:grid;gap:10px;margin:22px 0}.trace #tr-t{min-height:4.8em}.trace #tr-t p{margin:0;font-size:18px}
+</style>
+<section class="view" id="tracer" data-kind="chap" data-group="Partie 4 · Le schéma cinématique" data-title="Tracer le schéma" data-desc="Du graphe au dessin, en cinq étapes.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Tracer le schéma</h1><p class="goal">Objectif&nbsp;: dessiner un schéma cinématique propre à partir du graphe des liaisons.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Le graphe dit <b>quelles</b> liaisons relient les groupes. Il manque l'essentiel pour le mouvement&nbsp;: <b>où</b> sont les axes, et dans quelle direction. C'est ce que le schéma ajoute.</p>
+<div class="trace">
+<div class="btns etapes" id="tr-b" role="group" aria-label="Étapes du tracé" style="margin:0"></div>
+<div id="tr-t" aria-live="polite"></div>
+<div id="tr-d" class="sch" style="margin:0"></div>
+<div id="tr-m" hidden><div class="ctl" style="max-width:760px"><label for="tr-r">Ouverture du vantail <output id="tr-o"></output></label><input type="range" id="tr-r" min="0" max="90" step="1" value="0"></div></div>
+<div class="btns" style="margin:0"><button type="button" class="seg" id="tr-n">Étape suivante</button><button type="button" class="seg" id="tr-p"></button></div>
+</div>
+<p class="note">La tige est creuse&nbsp;: quand elle rentre, elle recouvre la vis. Le schéma ne dessine que la partie visible de la vis. Pour garder de la place entre les symboles, B, C et D ont été décalés le long de l'axe du vérin&nbsp;: sur un axe de rotation ou de glissement, la place exacte ne change pas le mouvement.</p>
+<h2>Le même mécanisme, vu de côté</h2>
+<p>Change de point de vue&nbsp;: les liaisons restent les mêmes, mais leurs symboles tournent.</p>
+<figure class="sch"><div id="tr-c"></div><figcaption>B, C et D ont leur axe dans la feuille dans les deux vues&nbsp;: leurs symboles ne changent pas. A, E et O étaient vus en bout, leurs axes sont maintenant dans la feuille&nbsp;: les cercles deviennent des rectangles.</figcaption></figure>
+<div class="box def"><b>Quelle vue choisir&nbsp;?</b><p>Celle qui montre le <b>mouvement utile</b>. Ici, la vue de dessus&nbsp;: on y voit le vantail tourner. Si une seule vue ne suffit pas, dessines-en deux, ou passe à la perspective.</p></div>
+<h2>Trois erreurs courantes</h2>
+<div class="cartes trois" id="tr-e"></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Dans l'ordre&nbsp;: la vue, les axes, les symboles, les traits, le bâti et les numéros.</li>
+<li>Autant de symboles que de traits dans le graphe, autant de couleurs que de ronds.</li>
+<li>Un bon schéma peut bouger dans ta tête.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= LIRE UN SCHÉMA ======================= -->
+<style>
+.paire2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}@container (max-width:640px){.paire2{grid-template-columns:minmax(0,1fr)}}.paire2 figure{margin:0;background:var(--soft);--fd:var(--soft);border-radius:14px;padding:10px 14px 12px}.paire2 svg{display:block;width:100%;height:auto;max-height:380px}.paire2 figcaption{font-weight:600;font-size:16px;text-align:center}.paire2 .cav{fill:light-dark(#fff,#16213a)}
+.verre .v{fill:light-dark(#dcecfb,#1c3352);stroke:light-dark(#8fb0d3,#46688f)}
+.fiche{display:grid;gap:0;margin:16px 0;border-top:1px solid var(--line)}.fiche>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.fiche dt{font-weight:700}.fiche dd{margin:0;max-width:72ch}.fiche .ph{background:var(--soft);border-radius:0 0 12px 12px;padding:12px 14px;border:0}@container (max-width:520px){.fiche>div{grid-template-columns:minmax(0,1fr);gap:0}}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);--fd:var(--bg);border-radius:10px;padding:8px}.os svg{display:block;width:100%;height:auto}.crr{fill:none;stroke:light-dark(#4a566c,#7d8ca6);stroke-width:5;stroke-linejoin:round}
+.nu.int circle{fill:var(--bg);stroke:var(--ink);stroke-width:2}.nu.int text{fill:var(--ink);font-size:13px}
+</style>
+<section class="view" id="lire" data-kind="chap" data-group="Partie 4 · Le schéma cinématique" data-title="Lire un schéma" data-desc="Trois machines, les engrenages, un réducteur ouvert.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Lire un schéma</h1><p class="goal">Objectif&nbsp;: comprendre une machine inconnue à partir de son schéma cinématique.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Lire un schéma, c'est le chemin inverse&nbsp;: partir des traits et retrouver le mouvement. Cherche toujours dans cet ordre&nbsp;: le <b>bâti</b>, l'<b>entrée</b>, la <b>sortie</b>, puis les <b>liaisons</b> une par une. Termine par une phrase&nbsp;: «&nbsp;quand ceci bouge, alors cela&hellip;&nbsp;».</p>
+<h2>Trois machines que tu connais</h2>
+<div class="btns" id="le-b" role="group" aria-label="Choix de la machine"></div>
+<div class="paire2" id="le-d"><figure><div id="le-1"></div><figcaption>La machine</figcaption></figure><figure><div id="le-2"></div><figcaption>Son schéma</figcaption></figure></div>
+<div class="ctl" style="max-width:640px"><label for="le-r" id="le-l">Angle <output id="le-o"></output></label><input type="range" id="le-r" min="0" max="360" step="1" value="0"></div>
+<div class="btns"><button type="button" class="seg" id="le-p"></button></div>
+<dl class="fiche" id="le-t" aria-live="polite"></dl>
+<h2>Les symboles des transmissions</h2>
+<p>Une roue vue de face est un cercle&nbsp;: son <b>diamètre primitif</b>. Vue de côté, elle devient un trait en travers de son axe, avec une petite barre à chaque bout. Quand deux petites barres se touchent, les roues engrènent.</p>
+<div class="cartes trois" id="le-tr"></div>
+<p class="note">Engrenages&nbsp;: NF EN ISO 3952-2. Courroies&nbsp;: NF EN ISO 3952-4. Les calculs de ces transmissions sont dans <a href="../engrenages/index.html">Engrenages</a> et <a href="../courroies-chaines/index.html">Courroies et chaînes</a>.</p>
+<h2>Le motoréducteur, enfin ouvert</h2>
+<p>Dans le vérin, il restait blanc&nbsp;: acheté tout fait. Voici ce que son fabricant dessinerait. Seule la moitié du haut est tracée&nbsp;: chaque étage a trois satellites identiques, un seul suffit au schéma.</p>
+<figure class="sch"><div id="le-ep"></div><figcaption>5&nbsp;: arbre du moteur et premier pignon solaire. 6&nbsp;: satellites. 7&nbsp;: porte-satellites et second solaire. 8&nbsp;: satellites. 2&nbsp;: porte-satellites de sortie, solidaire de la vis. Les couronnes et le boîtier sont fixés au corps 1.</figcaption></figure>
+<p>Suis le mouvement de gauche à droite. Le solaire 5 fait tourner les satellites 6. Ils <b>roulent dans la couronne fixe</b> et entraînent leur porte-satellites 7, plus lentement. Puis tout recommence au second étage. Le moteur tourne à 3&nbsp;000&nbsp;tr/min et la vis à 270&nbsp;tr/min&nbsp;: les deux étages divisent la vitesse par $3\,000/270\approx11{,}1$, soit environ 3,33 chacun s'ils sont identiques.</p>
+<div class="box key"><b>À retenir</b><ul>
+<li>Bâti, entrée, sortie, liaisons, puis une phrase qui raconte le mouvement.</li>
+<li>Une roue dentée de côté&nbsp;: un trait et deux petites barres. De face&nbsp;: un cercle.</li>
+<li>Des pièces identiques qui font le même travail ne se dessinent qu'une fois.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+
 <!-- ======================= 9. PFS ======================= -->
 <style>
 .meth{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px;counter-reset:m}
@@ -607,7 +878,7 @@ $$\{\T\}=\Tc{X & \nd\\ Y & \nd\\ \nd & N}_A$$
 .meth b{display:block}
 .eq .katex-display{margin:.35em 0}
 </style>
-<section class="view" id="pfs" data-kind="chap" data-group="Partie 4 · Calculer et dimensionner" data-title="Le PFS et sa méthode" data-desc="Calculer des efforts inconnus, en 7 étapes.">
+<section class="view" id="pfs" data-kind="chap" data-group="Partie 5 · Calculer et dimensionner" data-title="Le PFS et sa méthode" data-desc="Calculer des efforts inconnus, en 7 étapes.">
 <header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le principe fondamental de la statique</h1><p class="goal">Objectif&nbsp;: calculer les efforts inconnus dans les liaisons d'un mécanisme à l'équilibre.</p></div></header>
 <div class="band"><div class="wrap">
 <div class="box key"><b>Énoncé</b>
@@ -654,7 +925,7 @@ $$\sum\{\T_{\bar S\to S}\}=\{0\}$$
 </section>
 
 <!-- ======================= 10. EXERCICE ======================= -->
-<section class="view" id="exercice" data-kind="chap" data-group="Partie 4 · Calculer et dimensionner" data-title="Exercice corrigé : l'arbre de treuil" data-desc="Un arbre sur deux paliers, en 3D.">
+<section class="view" id="exercice" data-kind="chap" data-group="Partie 5 · Calculer et dimensionner" data-title="Exercice corrigé : l'arbre de treuil" data-desc="Un arbre sur deux paliers, en 3D.">
 <header class="vh band"><div class="wrap"><p class="kick"></p><h1>Exercice corrigé&nbsp;: l'arbre de treuil</h1><p class="goal">Objectif&nbsp;: appliquer la méthode du PFS à un vrai problème en 3D. Cherche d'abord, puis ouvre les étapes une à une.</p></div></header>
 <div class="band"><div class="wrap">
 <p>Un arbre 1 d'axe $(A,\vec x)$ est guidé par une <b>rotule</b> de centre A et une <b>linéaire annulaire</b> de centre B et d'axe $(B,\vec x)$. Un câble enroulé sur un tambour solidaire de l'arbre soutient une charge&nbsp;: il tire en D, sur le bord du tambour, avec $\vF=-1\,500\,\vec z$ (N). Un moteur exerce le couple $C_m\,\vec x$. On donne, en mm&nbsp;: $\vect{AB}=200\,\vec x$ et $\vect{AD}=80\,\vec x+40\,\vec y$. On néglige le poids et on suppose l'arbre en équilibre. Calcule $C_m$ et les actions en A et B.</p>
@@ -699,6 +970,43 @@ $$\{\T_A\}=\Tc{0 & 0\\ 0 & 0\\ 900 & 0}_A\qquad\{\T_B\}=\Tc{0 & 0\\ 0 & 0\\ 600 
 <div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
 </section>
 
+<!-- ======================= LES EFFORTS DANS LE VÉRIN ======================= -->
+<style>
+.vals{margin:12px 0;display:grid;gap:0;border-top:1px solid var(--line)}.vals>div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}.vals dt{font-size:16px}.vals dd{margin:0;font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cle{font-weight:600}#ef-m[hidden]{display:none}.cotb{fill:none;stroke:var(--ink);stroke-width:1.8}.rien{fill:none;stroke:none}
+.lab.large{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}@container (max-width:860px){.lab.large{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="efforts-verin" data-kind="chap" data-group="Partie 5 · Calculer et dimensionner" data-title="Les efforts dans le vérin" data-desc="Le schéma cinématique guide le calcul.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Les efforts dans le vérin</h1><p class="goal">Objectif&nbsp;: se servir du graphe et du schéma pour choisir quoi isoler, puis calculer les efforts du portail fermé.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Le portail est fermé, moteur arrêté, et le vent souffle. Quel effort passe dans le vérin&nbsp;? Et dans les gonds&nbsp;? Les chapitres précédents ont donné la <a href="#pfs">méthode du PFS</a>. Le <b>graphe des liaisons</b> aide pour le choix le plus important&nbsp;: <b>quoi isoler, et dans quel ordre</b>.</p>
+<p>Tous les efforts étudiés sont dans le plan vu de dessus, $(O,\vec x,\vec y)$. Le poids du vantail est vertical&nbsp;: les gonds le portent, il n'entre pas dans ce calcul.</p>
+<div class="btns etapes" id="ef-b" role="group" aria-label="Solide isolé"></div>
+<div class="lab large" style="margin-top:6px">
+<div><div id="ef-d" class="sch" style="margin:0"></div>
+<div class="ctl" id="ef-m" style="max-width:760px" hidden><label for="ef-r">Vitesse du vent <output id="ef-o"></output></label><input type="range" id="ef-r" min="0" max="70" step="1" value="60"></div></div>
+<div class="panel" id="ef-t" aria-live="polite"></div>
+</div>
+<h2>Les torseurs, écrits proprement</h2>
+<p>Dans le plan, il ne reste que $X$, $Y$ et $N$. Le vantail 4 reçoit trois actions. Au vent de 60&nbsp;km/h&nbsp;:</p>
+<div class="eqs">$$\{\T_{vent\to4}\}=\Tc{0 & \nd\\ \cF{W} & \nd\\ \nd & 0}_G$$$$\{\T_{3\to4}\}=\Tc{0{,}987\,\cF{F} & \nd\\ -0{,}158\,\cF{F} & \nd\\ \nd & 0}_E$$$$\{\T_{0\to4}\}=\Tc{\cF{X_O} & \nd\\ \cF{Y_O} & \nd\\ \nd & 0}_O$$</div>
+<div class="two">
+<div class="box ex"><b>Le vent</b><p>Pression à 60&nbsp;km/h, soit 16,7&nbsp;m/s, avec une masse volumique de l'air de 1,225&nbsp;kg/m³&nbsp;:</p>$$q=\tfrac12\times1{,}225\times16{,}7^2\approx170\ \text{Pa}$$<p>Vantail plein de 2&nbsp;m × 1,5&nbsp;m, coefficient de forme 1,28&nbsp;:</p>$$W=170\times1{,}28\times3\approx653\ \text{N}$$</div>
+<div class="box ex"><b>Le bras de levier</b><p>$b$ est la distance de O à la droite (AE), mesurée perpendiculairement. Avec A(−100&nbsp;; 220) et E(900&nbsp;; 60), en mm, et AE = 1&nbsp;012,7&nbsp;mm&nbsp;:</p>$$b=\frac{|(-100)\times60-220\times900|}{1\,012{,}7}\approx201$$<p>C'est cinq fois plus court que le bras du vent, 1&nbsp;000&nbsp;mm&nbsp;: l'effort dans le vérin est <b>cinq fois plus grand</b> que celui du vent.</p></div>
+</div>
+<p>Le vérin sera donc dimensionné pour 3&nbsp;300&nbsp;N portail fermé à 60&nbsp;km/h, et pour 1&nbsp;500&nbsp;N en manœuvre à 40&nbsp;km/h&nbsp;: les valeurs calculées, arrondies au-dessus. Ce sont celles du choix de la vis dans <a href="../besoin-solution/index.html">Du besoin à la solution</a>.</p>
+<div class="box def"><b>Ce que le schéma t'a donné</b><ul>
+<li>Le <b>graphe</b>&nbsp;: isole d'abord le vérin entier, il n'a que deux liaisons avec l'extérieur.</li>
+<li>Les <b>symboles</b>&nbsp;: un pivot en A, un pivot en E, donc deux forces et pas de moment dans le plan.</li>
+<li>Les <b>axes</b>&nbsp;: la droite (AE), donc la direction de l'effort et le bras $b$.</li></ul></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Un ensemble tenu par deux pivots, sans autre action, travaille le long de la droite qui les joint.</li>
+<li>On isole d'abord ce qui a le moins d'inconnues, puis la pièce voisine.</li>
+<li>Une liaison parfaite ignore le frottement. Dans une vis, il ne faut pas l'oublier.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
 <!-- ======================= 11. COHESION ======================= -->
 <style>
 .diag{display:grid;gap:4px;margin-top:10px}
@@ -706,7 +1014,7 @@ $$\{\T_A\}=\Tc{0 & 0\\ 0 & 0\\ 900 & 0}_A\qquad\{\T_B\}=\Tc{0 & 0\\ 0 & 0\\ 600 
 .diag text{font-size:13px}
 .solls .katex-display{margin:.3em 0}
 </style>
-<section class="view" id="cohesion" data-kind="chap" data-group="Partie 4 · Calculer et dimensionner" data-title="Le torseur de cohésion" data-desc="Vers la RDM : les efforts dans la matière.">
+<section class="view" id="cohesion" data-kind="chap" data-group="Partie 5 · Calculer et dimensionner" data-title="Le torseur de cohésion" data-desc="Vers la RDM : les efforts dans la matière.">
 <header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le torseur de cohésion</h1><p class="goal">Objectif&nbsp;: trouver les efforts à l'intérieur d'une poutre, puis reconnaître la sollicitation pour la dimensionner.</p></div></header>
 <div class="band"><div class="wrap">
 <div class="box def"><b>Définition</b>
@@ -764,7 +1072,7 @@ $$\{\T_{coh}\}=-\{\T_{ext\to I}\}_G=\{\T_{ext\to II}\}_G$$</div>
 </section>
 
 <!-- ======================= 12. CINEMATIQUE ======================= -->
-<section class="view" id="cinematique" data-kind="chap" data-group="Partie 5 · Les mouvements" data-title="Le torseur cinématique" data-desc="Les vitesses, avec le même outil.">
+<section class="view" id="cinematique" data-kind="chap" data-group="Partie 6 · Les mouvements" data-title="Le torseur cinématique" data-desc="Les vitesses, avec le même outil.">
 <header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le torseur cinématique</h1><p class="goal">Objectif&nbsp;: décrire le mouvement d'une pièce et calculer la vitesse de n'importe lequel de ses points.</p></div></header>
 <div class="band"><div class="wrap">
 <p>Le même outil décrit aussi les mouvements. À la place de «&nbsp;force et moment&nbsp;», on a «&nbsp;vitesse de rotation et vitesse d'un point&nbsp;». Et la formule de transport est… la même.</p>
@@ -807,6 +1115,98 @@ $$\omega=\frac{2\pi N}{60}=\frac{\pi N}{30}\qquad(\omega\ \text{en rad/s},\ N\ \
 <div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
 </section>
 
+<!-- ======================= DU MOTEUR AU VANTAIL ======================= -->
+<style>
+.chaine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:20px 0}@container (max-width:620px){.chaine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mail{position:relative;background:var(--soft);border-radius:14px;padding:8px 10px 12px;text-align:center}.mail .zo{width:100%;height:auto;background:var(--bg);border-radius:10px;padding:4px}.mail b{display:block;margin-top:6px}.mail span{font-weight:700;font-size:19px}.mail+.mail::before{content:"";position:absolute;left:-19px;top:calc(50% - 7px);border:7px solid transparent;border-left:10px solid var(--mute);border-right:0}@container (max-width:620px){.mail:nth-child(3)::before{display:none}}
+.f2 .fh{stroke-dasharray:6 4}.f3{opacity:.75}
+.gri{stroke:var(--line);stroke-width:1;fill:none}.crb{fill:none;stroke:var(--W);stroke-width:3;stroke-linejoin:round}.crp{fill:var(--W);stroke:var(--bg);stroke-width:2.5}
+</style>
+<section class="view" id="vitesses-verin" data-kind="chap" data-group="Partie 6 · Les mouvements" data-title="Du moteur au vantail" data-desc="Suivre la vitesse, de liaison en liaison.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Du moteur au vantail</h1><p class="goal">Objectif&nbsp;: suivre le mouvement de groupe en groupe, et trouver la vitesse de sortie d'un mécanisme.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Un schéma cinématique se lit comme une chaîne&nbsp;: chaque liaison transmet le mouvement à la suivante. Pour le portail, il y a quatre maillons.</p>
+<div class="chaine" id="vi-c"></div>
+<h2>De la vis à la tige</h2>
+<p>La liaison hélicoïdale fait le lien entre rotation et translation. Un tour de vis déplace l'écrou d'un <b>pas</b>, 4&nbsp;mm. La vis fait 270&nbsp;tr/min, soit 4,5 tours par seconde&nbsp;:</p>
+$$\cV{V}=p\times N=4\times4{,}5=18\ \text{mm/s}$$<p>Ou, avec la vitesse de rotation $\cW{\omega}$ en rad/s&nbsp;:</p>
+$$\cV{V}=\frac{p}{2\pi}\,\cW{\omega}=\frac{4}{2\pi}\times28{,}3\approx18\ \text{mm/s}$$
+<p>Avec les torseurs, chaque maillon s'écrit sur l'axe du vérin. La vis tourne dans le corps, la tige glisse dans le corps&nbsp;:</p>
+<div class="eqs">$$\{\Vc_{2/1}\}=\Tc{\cW{\omega_{2/1}} & 0\\ 0 & 0\\ 0 & 0}_B$$$$\{\Vc_{3/1}\}=\Tc{0 & \cV{V_{3/1}}\\ 0 & 0\\ 0 & 0}_D$$</div>
+<p>Leur différence est le torseur de la liaison hélicoïdale entre la vis et la tige. C'est la <b>composition des mouvements</b>&nbsp;: $\{\Vc_{3/2}\}=\{\Vc_{3/1}\}-\{\Vc_{2/1}\}$.</p>
+<h2>De la tige au vantail</h2>
+<p>En E, la tige et le vantail ont la même vitesse. On la voit de deux façons&nbsp;: le vantail tourne autour de O, et la tige <b>rentre</b> pendant que le vérin entier <b>pivote</b> autour de A. Ouvre le vantail et regarde les flèches.</p>
+<div class="lab large">
+<div><div id="vi-d" class="sch" style="margin:0"></div>
+<div class="ctl" style="max-width:720px"><label for="vi-r">Ouverture du vantail <output id="vi-o"></output></label><input type="range" id="vi-r" min="0" max="90" step="1" value="40"></div>
+<div class="btns"><button type="button" class="seg" id="vi-p"></button></div></div>
+<div class="panel"><h3 style="margin-top:0">Au point E</h3>
+<ul class="lgv"><li><b class="cV">V</b>, trait épais&nbsp;: vitesse du vantail, perpendiculaire à OE.</li><li>Trait court, le long du vérin&nbsp;: la tige rentre à 18&nbsp;mm/s.</li><li>Pointillés&nbsp;: le vérin pivote autour de A.</li></ul>
+<dl class="vals" id="vi-t"></dl></div>
+</div>
+<p>Le long de la droite (AE), seule compte la vitesse de rentrée de la tige. Et la part de la vitesse de E portée par cette droite vaut $\omega\times b$, avec le même bras $b$ que pour les efforts. Donc&nbsp;:</p>
+$$\cW{\omega}=\frac{\cV{V}}{b}$$
+<p>Portail fermé, $b=201$&nbsp;mm&nbsp;: $\cW{\omega}=18/201\approx0{,}089$&nbsp;rad/s, soit 5,1&nbsp;°/s. La même distance $b$ sert deux fois&nbsp;: un grand bras donne un vérin <b>fort et lent</b>, un petit bras un vérin <b>faible et rapide</b>.</p>
+<figure class="sch"><div id="vi-g"></div><figcaption>La vis tourne à vitesse constante, mais pas le vantail. Il ralentit un peu jusqu'à 36°, puis il accélère. À 90°, son bout file à 0,32&nbsp;m/s, presque deux fois plus vite qu'au départ&nbsp;: la carte de commande doit ralentir le moteur avant la fin.</figcaption></figure>
+<div class="box ex"><b>La durée d'ouverture</b><p>Entre 0 et 90°, la distance AE passe de 1&nbsp;012,7 à 681,2&nbsp;mm&nbsp;: la tige rentre de 331,5&nbsp;mm. À 18&nbsp;mm/s, il faut $331{,}5/18\approx18{,}4$&nbsp;s. Le client demandait 20&nbsp;s au plus. Il reste 1,6&nbsp;s pour démarrer et ralentir en douceur.</p></div>
+<a class="more" href="#equiprojectivite"><span><b>Pour approfondir&nbsp;: l'équiprojectivité</b><span>La propriété utilisée ici&nbsp;: deux points d'un même solide ont la même vitesse le long de la droite qui les joint. Facultatif.</span></span></a>
+<div class="box key"><b>À retenir</b><ul>
+<li>On suit la chaîne du schéma, une liaison à la fois, de l'entrée à la sortie.</li>
+<li>Vis et écrou&nbsp;: $V=p\times N$.</li>
+<li>Vérin qui fait tourner une pièce&nbsp;: $\omega=V/b$. Le bras change pendant le mouvement, la vitesse aussi.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<!-- ======================= MOBILITÉ ET HYPERSTATISME ======================= -->
+<style>
+.tab{margin:0;background:var(--soft);border-radius:14px;padding:12px 16px 14px;text-align:center}.tab svg{display:block;width:100%;max-width:340px;margin:0 auto}.tab figcaption{font-size:16px}.tab .bo{fill:light-dark(#e3c79c,#8a6a3e);stroke:light-dark(#7a5a2b,#e3c79c);stroke-width:1.6;stroke-linejoin:round}.tab .bf{fill:light-dark(#cda56c,#6d5230)}.tab .so{fill:light-dark(#dbe1ea,#2c374b);stroke:var(--mute);stroke-width:1.6;stroke-linejoin:round}.tab .cou{fill:none;stroke:var(--mute);stroke-width:1;opacity:.55}.tab .om{fill:light-dark(#0b1a3322,#0006)}.tab .ko{fill:none;stroke:var(--F);stroke-width:2.6}.tab .ok{fill:var(--V)}
+.lgv{padding-left:1.1em;margin:.4em 0;font-size:16px;display:grid;gap:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}.trio div{background:var(--bg);border-radius:12px;padding:8px 6px 10px;text-align:center}.trio i{font-style:normal}.trio b{display:block;font:700 38px/1.1 "Barlow Condensed",Barlow,sans-serif}.trio span{font-size:15px;color:var(--mute)}
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}@container (max-width:700px){.choix{grid-template-columns:minmax(0,1fr)}}.choix p{margin:0 0 6px;font-weight:600}
+#mo-c .plus{display:inline-block;background:var(--plan);color:#fff;font:700 16px/1.5 Barlow,sans-serif;border-radius:99px;padding:0 9px;vertical-align:2px}
+</style>
+<section class="view" id="mobilite" data-kind="chap" data-group="Partie 6 · Les mouvements" data-title="Mobilité et hyperstatisme" data-desc="Compter les liaisons pour juger un montage.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Mobilité et hyperstatisme</h1><p class="goal">Objectif&nbsp;: savoir, à partir du graphe, si un mécanisme bouge comme prévu et s'il sera difficile à monter.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Pose un tabouret à trois pieds sur un sol bosselé&nbsp;: il tient toujours. Un tabouret à quatre pieds boite, sauf si le sol est bien plat. Le quatrième pied est <b>en trop</b> pour tenir debout, mais il rend l'assise plus stable. Un mécanisme avec des liaisons en trop est dit <b>hyperstatique</b>.</p>
+<div class="two" id="mo-s" style="margin-top:14px"></div>
+<div class="two">
+<div class="box def"><b>La mobilité $m$</b><p>Le nombre de mouvements indépendants qui restent quand tout est monté. <b>Mobilité utile</b>&nbsp;: le mouvement voulu. <b>Mobilité interne</b>&nbsp;: une pièce qui peut bouger seule, sans effet sur la sortie.</p></div>
+<div class="box def"><b>Le degré d'hyperstatisme $h$</b><p>Le nombre de conditions de géométrie que les pièces doivent respecter pour que tout se monte sans forcer. $h=0$&nbsp;: montage <b>isostatique</b>, aucune condition.</p></div>
+</div>
+<h2>Compter sur le graphe</h2>
+$$h=m+I_s-6\,(n-1)$$
+<p>$I_s$ est la somme des inconnues statiques de toutes les liaisons, $n$ le nombre de groupes, bâti compris. Chaque groupe mobile donne six équations.</p>
+<div class="lab"><div id="mo-g" class="sch grf" style="margin:0"></div>
+<div class="panel"><h3 style="margin-top:0">Le compte du portail</h3>
+<dl class="vals"><div><dt>$I_s=5+5+5+4+5+5$</dt><dd>29</dd></div><div><dt>Équations, $6\times(5-1)$</dt><dd>24</dd></div><div><dt>Mobilité $m$</dt><dd>1</dd></div><div><dt>$h=1+29-24$</dt><dd>6</dd></div></dl>
+<p>Un seul mouvement possible&nbsp;: la vis tourne et le vantail suit. En C, six efforts passent, mais le pas lie l'effort et le couple&nbsp;: cela fait cinq inconnues.</p></div></div>
+<h2>Et si on changeait les attaches&nbsp;?</h2>
+<p>Remplace les pivots A et E par des rotules, et regarde ce que le vérin gagne, ou perd.</p>
+<div class="choix"><div><p id="mo-la">Attache du pilier, en A</p><div class="btns" id="mo-A" role="group" aria-labelledby="mo-la"></div></div><div><p id="mo-le">Chape du vantail, en E</p><div class="btns" id="mo-E" role="group" aria-labelledby="mo-le"></div></div></div>
+<div class="lab large" style="margin-top:4px"><div id="mo-d" class="sch" style="margin:0"></div>
+<div class="panel"><div class="trio" id="mo-n"></div><div id="mo-f"></div><p id="mo-t" aria-live="polite"></p></div></div>
+<p class="note">Rotule à doigt&nbsp;: ici, le doigt bloque la rotation autour de l'axe du vérin. Les nombres sont calculés en direct, à partir des équations d'équilibre des quatre groupes mobiles.</p>
+<h2>Ce que veulent dire les six conditions</h2>
+<p>Chaque unité de $h$ correspond à un défaut que le montage n'accepte pas. Les dessins sont exagérés.</p>
+<div class="cartes" id="mo-c"></div>
+<p>Les quatre premières conditions viennent de la petite boucle, à l'intérieur du vérin. Les deux dernières viennent de la grande boucle, autour du portail. Le concepteur ne cherche pas à les supprimer toutes&nbsp;: il donne du <b>jeu</b> là où il faut, et il <b>cote</b> les surfaces importantes. C'est le sujet de <a href="../tolerances-geometriques/index.html">Cotation et tolérances</a>.</p>
+<h2>Isostatique ou hyperstatique&nbsp;?</h2>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>Isostatique, h&nbsp;=&nbsp;0</th><th>Hyperstatique, h&nbsp;&gt;&nbsp;0</th></tr></thead><tbody>
+<tr><td><b>Montage</b></td><td>Facile, même avec des pièces peu précises</td><td>Demande des pièces précises, du jeu ou un réglage</td></tr>
+<tr><td><b>Rigidité</b></td><td>Moins rigide</td><td>Plus rigide, les efforts se partagent</td></tr>
+<tr><td><b>Calcul</b></td><td>Le PFS suffit</td><td>Le PFS ne suffit pas, il faut tenir compte des déformations</td></tr>
+<tr><td><b>Exemples</b></td><td>Tabouret à trois pieds, arbre sur rotule et linéaire annulaire</td><td>Table à quatre pieds, porte sur trois gonds, vérin du portail</td></tr></tbody></table></div>
+<div class="box ex"><b>Alors, comment a-t-on pu calculer les efforts&nbsp;?</b><p>Dans le <b>plan</b>, on ne compte que trois équations par groupe. Prends le vérin comme une seule glissière entre 1 et 3&nbsp;: il reste quatre groupes, trois pivots et une glissière, à deux inconnues chacun. Donc $h=1+8-3\times(4-1)=0$. Dans le plan, le portail est isostatique&nbsp;: le PFS suffit. Les six conditions sont toutes hors de ce plan ou à l'intérieur du vérin.</p></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>$h=m+I_s-6\,(n-1)$ dans l'espace, avec 3 au lieu de 6 dans le plan.</li>
+<li>$h$ compte les conditions de géométrie à respecter, pas les défauts du mécanisme.</li>
+<li>Rotule en trop&nbsp;: attention à la mobilité cachée qui empêche la machine de marcher.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
 <!-- ======================= REVISIONS ======================= -->
 <style>
 .memo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
@@ -826,8 +1226,11 @@ $$\omega=\frac{2\pi N}{60}=\frac{\pi N}{30}\qquad(\omega\ \text{en rad/s},\ N\ \
 <div><b>Glisseur et couple</b><p>Glisseur&nbsp;: une force, moment nul sur sa droite d'action. Couple&nbsp;: $\vR=\vec 0$, moment identique partout, $C=F\times d$.</p></div>
 <div><b>PFS</b>$$\sum\{\T_{\bar S\to S}\}=\{0\}$$<p>Au même point, même base. 6 équations (3 en plan).</p></div>
 <div><b>Liaisons</b><p>Mouvement libre ⇒ effort nul dans ce sens. Inconnues statiques = 6 − ddl. Forme simplifiée valable seulement au point indiqué.</p></div>
+<div><b>Schéma cinématique</b><p>Groupes de pièces, puis graphe des liaisons, puis schéma. Axe dans la feuille&nbsp;: rectangle. Axe qui sort de la feuille&nbsp;: cercle. Bâti hachuré, noté 0.</p></div>
 <div><b>Cohésion</b>$$\{\T_{coh}\}=-\{\T_{ext\to I}\}_G=\{\T_{ext\to II}\}_G$$<p>$N,\ T_y,\ T_z,\ M_t,\ M_{fy},\ M_{fz}$.</p></div>
 <div><b>Cinématique</b>$$\cV{\vec V_B}=\cV{\vec V_A}+\vect{BA}\wedge\cW{\vec\Omega}\qquad\omega=\frac{\pi N}{30}$$</div>
+<div><b>Vis et écrou</b>$$V=p\,N\qquad C=\frac{p}{2\pi}\,F\ \text{(parfaite)}$$<p>$N$ en tours par seconde. Un vrai filet frotte&nbsp;: compte plus de couple.</p></div>
+<div><b>Hyperstatisme</b>$$h=m+I_s-6\,(n-1)$$<p>3 au lieu de 6 dans le plan. $n$&nbsp;: groupes, bâti compris.</p></div>
 <div><b>Unités</b><p>Force en N, moment en N·m (1 N·m = 1 000 N·mm), ω en rad/s, V en m/s, contrainte en MPa (1 MPa = 1 N/mm²), 1 bar = 0,1 MPa.</p></div>
 </div>
 </div></div>
@@ -890,17 +1293,24 @@ $$\omega=\frac{2\pi N}{60}=\frac{\pi N}{30}\qquad(\omega\ \text{en rad/s},\ N\ \
 <div><dt>Automoment <span class="adv">· <a href="#equiprojectivite">approfondir</a></span></dt><dd>Produit scalaire $\vR\cdot\vec M_A$. Même valeur en tout point.</dd></div>
 <div><dt>Axe central <span class="adv">· <a href="#axe-central">approfondir</a></span></dt><dd>Droite parallèle à $\vR$ où le moment est parallèle à $\vR$ et minimal.</dd></div>
 <div><dt>BAME</dt><dd>Bilan des actions mécaniques extérieures appliquées au système isolé.</dd></div>
+<div><dt>Bâti</dt><dd>Groupe de pièces fixe, qui sert de référence. Hachuré et noté 0 sur un schéma.</dd></div>
 <div><dt>Bras de levier</dt><dd>Distance entre le point considéré et la droite d'action de la force, mesurée perpendiculairement.</dd></div>
+<div><dt>Classe d'équivalence cinématique</dt><dd>Groupe de pièces sans mouvement entre elles quand la machine marche. On dit aussi sous-ensemble cinématique.</dd></div>
 <div><dt>Comoment <span class="adv">· <a href="#comoment">approfondir</a></span></dt><dd>Produit de deux torseurs écrits au même point&nbsp;: $\vec R_1\cdot\vec M_{2A}+\vec R_2\cdot\vec M_{1A}$. Entre torseur statique et cinématique, il donne une puissance.</dd></div>
+<div><dt>Composition des mouvements</dt><dd>$\{\Vc_{3/1}\}=\{\Vc_{3/2}\}+\{\Vc_{2/1}\}$, au même point&nbsp;: les mouvements relatifs s'additionnent.</dd></div>
 <div><dt>Couple (torseur couple)</dt><dd>Torseur de résultante nulle&nbsp;; son moment est le même en tout point.</dd></div>
+<div><dt>Degré d'hyperstatisme</dt><dd>$h=m+I_s-6\,(n-1)$&nbsp;: nombre de conditions de géométrie que le montage impose.</dd></div>
 <div><dt>Degré de liberté (ddl)</dt><dd>Mouvement élémentaire possible entre deux pièces&nbsp;: translation $T$ ou rotation $R$ suivant un axe. 6 au maximum.</dd></div>
 <div><dt>Éléments de réduction</dt><dd>Le couple de vecteurs $(\vR\,;\,\vec M_A)$ qui définit le torseur au point A.</dd></div>
 <div><dt>Équiprojectivité <span class="adv">· <a href="#equiprojectivite">approfondir</a></span></dt><dd>$\vec M_A\cdot\vect{AB}=\vec M_B\cdot\vect{AB}$&nbsp;: les moments en A et en B ont la même projection sur (AB).</dd></div>
 <div><dt>Glisseur</dt><dd>Torseur de résultante non nulle dont le moment est nul en au moins un point (donc sur tout son axe). Modèle d'une force seule.</dd></div>
+<div><dt>Graphe des liaisons</dt><dd>Dessin où chaque groupe de pièces est un rond et chaque liaison un trait.</dd></div>
 <div><dt>Hyperstatique</dt><dd>Montage avec plus d'inconnues de liaison que d'équations utiles&nbsp;: la statique seule ne suffit pas.</dd></div>
 <div><dt>Isoler</dt><dd>Choisir le système étudié et le séparer par la pensée du reste du mécanisme.</dd></div>
 <div><dt>Isostatique</dt><dd>Montage dont toutes les inconnues de liaison se calculent avec la statique.</dd></div>
+<div><dt>Liaison équivalente</dt><dd>Liaison unique qui remplace plusieurs liaisons entre les deux mêmes groupes. En parallèle, on additionne les torseurs statiques.</dd></div>
 <div><dt>Liaison parfaite</dt><dd>Liaison sans jeu, sans frottement, à surfaces géométriquement parfaites.</dd></div>
+<div><dt>Mobilité</dt><dd>Nombre de mouvements indépendants d'un mécanisme monté. Utile si c'est le mouvement voulu, interne si une pièce bouge seule sans effet.</dd></div>
 <div><dt>Moment</dt><dd>Effet de rotation d'une action autour d'un point&nbsp;: $\vec M_O(\vF)=\vect{OA}\wedge\vF$, en N·m.</dd></div>
 <div><dt>Pas (p)</dt><dd>Avance d'une vis par tour, en mm. Lie rotation et translation dans une liaison hélicoïdale.</dd></div>
 <div><dt>PFS</dt><dd>Principe fondamental de la statique&nbsp;: la somme des torseurs des actions extérieures sur un système en équilibre est nulle.</dd></div>
@@ -908,11 +1318,33 @@ $$\omega=\frac{2\pi N}{60}=\frac{\pi N}{30}\qquad(\omega\ \text{en rad/s},\ N\ \
 <div><dt>Produit vectoriel</dt><dd>$\vec u\wedge\vec v$&nbsp;: vecteur perpendiculaire à $\vec u$ et $\vec v$, de norme $\|\vec u\|\|\vec v\||\sin\theta|$, de sens donné par la main droite.</dd></div>
 <div><dt>Repère orthonormé direct</dt><dd>Origine et trois vecteurs unitaires perpendiculaires, orientés selon la règle de la main droite.</dd></div>
 <div><dt>Résultante</dt><dd>Somme des forces d'un torseur. Elle ne dépend pas du point.</dd></div>
+<div><dt>Schéma cinématique</dt><dd>Dessin d'un mécanisme avec un trait par groupe de pièces et un symbole normalisé par liaison. Il montre les mouvements possibles.</dd></div>
+<div><dt>Schéma d'architecture</dt><dd>Schéma où tous les contacts sont dessinés, sans les remplacer par une liaison équivalente. Il sert à répartir les efforts.</dd></div>
 <div><dt>Torseur</dt><dd>Objet formé d'une résultante et d'un moment, liés par $\vec M_B=\vec M_A+\vect{BA}\wedge\vR$.</dd></div>
 <div><dt>Torseur cinématique</dt><dd>$\{\Vc_{2/1}\}=\{\vec\Omega_{2/1}\,;\,\vec V_{A\in2/1}\}_A$&nbsp;: décrit le mouvement de 2 par rapport à 1.</dd></div>
 <div><dt>Torseur de cohésion</dt><dd>Action de la partie droite d'une poutre sur la partie gauche, en G&nbsp;: $N,T_y,T_z,M_t,M_{fy},M_{fz}$.</dd></div>
 <div><dt>Torseur statique</dt><dd>Torseur des actions mécaniques transmissibles par une liaison, ou d'une action extérieure.</dd></div>
 </dl>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
+</section>
+
+<!-- ======================= SOURCES ======================= -->
+<section class="view" id="sources" data-kind="rev" data-group="Révisions" data-title="Sources et normes" data-desc="D'où viennent les symboles, les formules et les données.">
+<header class="vh band"><div class="wrap"><h1>Sources et normes</h1><p class="goal">D'où viennent les symboles, les formules et les données des chapitres sur le schéma cinématique.</p></div></header>
+<div class="band"><div class="wrap">
+<h2 style="margin-top:0">Les normes</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Norme</th><th>Ce qu'elle contient</th><th>État vérifié en décembre 2026</th></tr></thead><tbody>
+<tr><td><b>NF EN ISO 3952-1</b>, mai 1995, et amendement A1, juillet 2004</td><td>Mouvements, liaisons, pièces et leurs assemblages</td><td>En vigueur. Remplace NF&nbsp;E&nbsp;04-015 de 1984, annulée. Norme ISO confirmée en 2024.</td></tr>
+<tr><td><b>NF EN ISO 3952-2</b></td><td>Mécanismes à friction et à denture, cames</td><td>En vigueur</td></tr>
+<tr><td><b>NF EN ISO 3952-3</b></td><td>Croix de Malte, encliquetages, accouplements, embrayages, freins</td><td>En vigueur</td></tr>
+<tr><td><b>NF EN ISO 3952-4</b>, février 1998</td><td>Mécanismes divers et leurs composants&nbsp;: courroies, volants, paliers</td><td>En vigueur</td></tr></tbody></table></div>
+<p>L'état des normes vient des fiches de la <a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-iso-39521/kinematic-diagrams-graphical-symbols-part-1/fa036838/6745" rel="noopener">boutique AFNOR</a> et du <a href="https://www.iso.org/standard/9603.html" rel="noopener">site de l'ISO</a>. Le texte des normes est payant&nbsp;: les symboles sont redessinés d'après trois planches de cours, et ne remplacent pas la norme&nbsp;: la <a href="https://christopherchamand.github.io/STI2D/I2D/Seq5/cinematique/autres/liaisons/fiche_synthese.pdf" rel="noopener">fiche de synthèse des liaisons</a> d'un lycée en STI2D, le chapitre <a href="https://fac.umc.edu.dz/ista/pdf/cours/Ch%203%20liaisons%20m%C3%A9caniques%202022.pdf" rel="noopener">Liaisons mécaniques</a> de l'université de Constantine, et la fiche <a href="https://moutamadris.ma/wp-content/uploads/2022/05/Transmettre-avec-modification-de-la-vitesse-Engrenages.pdf" rel="noopener">Engrenages</a> pour les transmissions.</p>
+<h2>Les formules</h2>
+<ul><li><b>Degré d'hyperstatisme</b>&nbsp;: méthode de calcul du cours de l'<a href="https://materiaux.ecam.fr/wp-content/uploads/2024/06/15-Statique-Degre-dhyperstatisme-Methode-de-calcul.pdf" rel="noopener">ECAM Lyon</a>, avec six équations par groupe, bâti exclu, et trois dans le plan. La valeur $h=6$ du portail a été contrôlée en calculant le rang des équations d'équilibre.</li>
+<li><b>Vis et écrou</b>&nbsp;: calcul classique du filet trapézoïdal à 30°, au diamètre moyen de 18&nbsp;mm, avec un frottement de 0,10. Détail dans <a href="../besoin-solution/index.html">Du besoin à la solution</a>.</li></ul>
+<h2>Les données du portail</h2>
+<p>Le moteur de portail est <b>inventé pour le cours</b>. Implantation&nbsp;: attache du pilier à 220&nbsp;mm du vantail vers la cour et à 100&nbsp;mm du gond, attache du vantail à 900&nbsp;mm du gond et à 60&nbsp;mm du vantail. Vantail de 2&nbsp;m × 1,5&nbsp;m, plein. Vis Tr&nbsp;20×4, pas à droite. Ces valeurs sont les mêmes dans tous les modules du site qui étudient ce portail. La vitesse du moteur, 3&nbsp;000&nbsp;tr/min, est ajoutée pour ce module. Les efforts, les vitesses et les durées sont calculés à partir d'elles.</p>
 </div></div>
 <div class="band end"><div class="wrap"><nav class="pn" aria-label="Page précédente et suivante"></nav></div></div>
 </section>
@@ -1017,6 +1449,12 @@ $$\frac{dT_y}{dx}=-p(x)\qquad\qquad\frac{dM_{fz}}{dx}=-T_y$$
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <script src="kit.js"></script>
 <script src="scenes.js"></script>
+<script src="dessin.js"></script>
+<script src="portail.js"></script>
+<script src="portail3d.js"></script>
+<script src="cinematique.js"></script>
+<script src="lecture.js"></script>
+<script src="calculs.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

@@ -496,6 +496,7 @@ function liModels() {
   return { B, MV };
 }
 
+S.liModels = liModels;
 S.li = el => {
   const T = THREE;
   const v = new K.View(el, { up: 'z', target: [.25, 0, .05], az: -1.05, elev: .42, dist: 9.6, aspect: 1.35, anim: true });
