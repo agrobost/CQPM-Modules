@@ -1,0 +1,32 @@
+/* comparer.js — « Comparer » : deux procédés côte à côte (#comparer/<a>/<b>), puis des plages de valeurs sur une même échelle.
+   Les plages viennent des fiches ; src = clé de sources.js. */
+{
+const { $, $$, PP, PID, FA, GE, MO, fr, carte, lien, lecteur, niveaux, LQ, dec, li, sourceDe, qtes } = window.PF;
+const DUOS = [['laser', 'jet-eau'], ['tournage', 'fraisage'], ['sable', 'sous-pression'], ['injection', 'rotomoulage'], ['edm-fil', 'edm-enfoncage'], ['mig-mag', 'tig'], ['frittage', 'fusion-laser'], ['cementation', 'nitruration'], ['galvanisation', 'electrolytique']];
+/* les graphiques : [procédé, de, à, source, précision éventuelle] */
+const G = {
+  ra: { t: 'Rugosité', h: 'Plus la barre est à gauche, plus la surface est lisse', u: 'µm', e: [.03, 50], g: [.1, 1, 10], L: PP.filter(p => p.ra).map(p => [p.id, ...p.ra]).sort((a, b) => a[1] * a[2] - b[1] * b[2]), s: 'etb', n: 'Rugosité Ra habituelle. Une surface plus lisse coûte plus cher : ne la demande que là où elle sert.' },
+  qt: { t: 'Quantité', h: 'À partir de combien de pièces ça devient intéressant', u: 'pièces', e: [1, 1e5], g: [1, 10, 100, 1e3, 1e4, 1e5], n: 'Un trait qui sort à droite veut dire « et au-delà ». Ce sont des ordres de grandeur : la taille et la forme de la pièce les déplacent.',
+    L: [['sable', 1, 1e5], ['centrifuge', 10, 1e4], ['carapace', 100, 1e5], ['coquille', 1e3, 1e5], ['sous-pression', 1e4, 1e5], ['rotomoulage', 200, 5e3], ['injection', 500, 1e5], ['extrusion', 1e3, 1e5], ['extrusion-soufflage', 5e3, 1e5], ['rtm', 100, 1e4], ['smc', 1e4, 1e5], ['decoupage-fin', 1e3, 2e4], ['estampage', 500, 1e5]] },
+  ep: { t: 'Épaisseur coupée', h: 'Ce que chaque découpe sait traverser', u: 'mm', e: [.01, 1000], g: [.01, .1, 1, 10, 100, 1000], n: 'Le laser coupe plus épais que 10 mm, mais c’est entre 0,5 et 10 mm qu’il est le meilleur.', L: [['gravure-chimique', .01, 2.5], ['laser', .5, 10], ['plasma', .5, 150], ['oxycoupage', 3, 300], ['jet-eau', .5, 600]] },
+  pa: { t: 'Paroi la plus mince', h: 'En dessous, la matière fige avant d’avoir rempli le moule, ou la paroi casse', u: 'mm', e: [.3, 12], g: [.5, 1, 2, 5, 10], pt: 1, n: 'Valeurs pour une petite pièce. Plus la paroi est longue, plus elle doit être épaisse.', L: [['mim', .4], ['sous-pression', .5], ['coulee-sous-vide', .75], ['fraisage', .8], ['cire-perdue', 1], ['carapace', 2], ['coquille', 2], ['fil-arc', 2], ['centrifuge', 2.5], ['mousse-perdue', 2.5], ['sable', 3], ['rotomoulage', 3.2]] }
+};
+const graphe = k => { const g = G[k], [a, b] = g.e.map(Math.log10), x = v => (Math.log10(v) - a) / (b - a) * 100, num = v => fr(dec(v >= 1000 ? String(v).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') : v));
+  const SRC = [...new Set(g.L.flatMap(([id]) => PID[id].src.split(' ')).filter(s => window.SOURCES[s]))];
+  return `<h3>${g.h}</h3><div class="gra" role="table" aria-label="${g.t}"><div class="ech" aria-hidden="true"><span></span><div>${g.g.map(v => `<i style="left:${x(v)}%">${num(v)}</i>`).join('')}</div><span class="un">${g.u}</span></div>${g.L.map(([id, p, q]) => `<div class="lg" role="row"><a href="#${id}" role="cell">${PID[id].n}</a><div class="ax" aria-hidden="true">${g.g.map(v => `<i style="left:${x(v)}%"></i>`).join('')}${g.pt ? `<b class="pt" style="left:${x(p)}%"></b>` : `<b style="left:${x(p)}%;width:${x(Math.min(q, g.e[1])) - x(p)}%"${q >= g.e[1] ? ' class="ouv"' : ''}></b>`}</div><span role="cell">${g.pt ? num(p) : q >= g.e[1] ? 'dès ' + num(p) : `${num(p)} à ${num(q)}`}</span></div>`).join('')}</div><p class="mu" style="margin-top:.8em">${fr(g.n)}</p>`; };
+const page = (r, x) => {
+  let [a, b] = [PID[x[0]] ? x[0] : 'laser', PID[x[1]] ? x[1] : PID[x[0]]?.cf?.[0]?.[0] || 'jet-eau'];
+  const sel = (n, v) => `<select aria-label="${n}">${GE.map(g => g.f.map(f => `<optgroup label="${FA[f].n}">${PP.filter(p => p.f === f).map(p => `<option value="${p.id}"${p.id === v ? ' selected' : ''}>${p.n}</option>`).join('')}</optgroup>`).join('')).join('')}</select>`;
+  r.innerHTML = `<div class="cadre"><h1 tabindex="-1" style="margin-top:26px">Comparer deux procédés</h1>
+<div class="face"><section>${sel('Premier procédé', a)}<div class="lect"></div></section><section>${sel('Deuxième procédé', b)}<div class="lect"></div></section></div><div id="tab"></div><p class="exs"><b>Souvent confondus</b> ${DUOS.map(([p, q]) => `<a href="#comparer/${p}/${q}">${PID[p].n} et ${PID[q].n}</a>`).join('')}</p>
+<h2 style="margin:44px 0 .3em">Tous sur la même échelle</h2><p>Chaque graduation multiplie la précédente : on peut montrer sur le même trait une petite et une énorme valeur.</p><div class="seg" role="group" aria-label="Que comparer">${Object.keys(G).map((k, i) => `<button class="bt${i ? '' : ' on'}" data-g="${k}" aria-pressed="${!i}">${G[k].t}</button>`).join('')}</div><div id="gra">${graphe('ra')}</div></div>`;
+  const S = $$('select', r), B = $$('.face .lect', r);
+  const vue = () => { const P = [PID[a], PID[b]]; B.forEach((e, i) => lecteur(e, P[i].id, { court: 1 }));
+    const com = (t, f) => `<tr><th scope="row">${t}</th>${P.map(p => `<td>${f(p)}</td>`).join('')}</tr>`, set = k => P[0][k].split(' ').filter(z => P[1][k].split(' ').includes(z)), mots = (p, k) => p[k].split(' ').map(z => set(k).includes(z) ? MO[k][z] : `<b>${MO[k][z]}</b>`).join(k === 'fo' ? ' ; ' : ', ');
+    const forme = P.every(p => !['assemblage', 'thermique', 'surfaces'].includes(p.f));
+    $('#tab', r).innerHTML = `<table class="cmp"><thead><tr><td></td>${P.map(p => `<th scope="col"><a href="#${p.id}">${p.n}</a></th>`).join('')}</tr></thead><tbody>${com('Le principe', p => p.q)}${com('Matières', p => mots(p, 'm'))}${forme ? com('Formes', p => mots(p, 'fo')) : ''}${com('Quantité', p => niveaux(4, i => p.qt.includes(LQ[i])) + qtes(p.qt))}${forme ? com('Précision', p => niveaux(4, i => i < p.px) + fr(MO.px[p.px].join(' : '))) : ''}${com('Outillage', p => MO.ou[p.ou])}${P.some(p => p.ra) ? com('Rugosité Ra', p => p.ra ? `${dec(p.ra[0])} à ${dec(p.ra[1])}\u00a0µm` : 'pas de valeur sourcée') : ''}${com('Atouts', p => li(p.oui, 'o'))}${com('Limites', p => li(p.non, 'n'))}</tbody></table><p class="mu">En gras : ce que l’autre ne fait pas.</p>`; };
+  S.forEach((s, i) => s.onchange = () => { i ? b = s.value : a = s.value; location.hash = `comparer/${a}/${b}`; }); vue();
+  $$('[data-g]', r).forEach(q => q.onclick = () => { $$('[data-g]', r).forEach(z => { z.classList.toggle('on', z === q); z.setAttribute('aria-pressed', z === q); }); $('#gra', r).innerHTML = graphe(q.dataset.g); });
+};
+window.PAGES.comparer = { n: 'Comparer', f: page };
+}
