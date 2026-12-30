@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choisir son imprimante 3D</title>
-<meta name="claude:search" content="Guide interactif en français pour choisir une imprimante 3D à filament en partant de zéro. Schémas animés, tableau filtrable des Bambu Lab séries P, X et H face à neuf rivales, questionnaire, visite d'un slicer et logiciels comparés par marque, fiches de dix filaments, motifs de remplissage animés, coût d'un objet, recyclage du fil. Page à onglets jaune et graphite. Autres noms : comparatif imprimantes 3D, guide des filaments et des slicers.">
+<meta name="claude:search" content="Guide interactif en français pour choisir une imprimante 3D à filament en partant de zéro. Imprimante en 3D qu'on fait tourner, tableau filtrable des Bambu Lab séries P, X et H face à neuf rivales, questionnaire, visite d'un slicer et logiciels comparés par marque, fiches de dix filaments, formats de fichier, dix motifs de remplissage en 3D couche par couche, coût d'un objet, recyclage du fil. Page à onglets jaune et graphite. Autres noms : comparatif imprimantes 3D, guide des filaments et des slicers.">
 <style>
 /* Polices hébergées avec le module, dans polices/ */
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(polices/atkinson-hyperlegible-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -94,9 +94,11 @@ nav{display:flex;align-items:center;gap:8px;padding-inline:calc(max(0px,(100% - 
 <section id="comprendre">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"t f" "c f";grid-template-rows:auto 1fr;gap:18px clamp(24px,4vw,60px);padding-block:clamp(24px,3.4vw,48px)}
-.hero>header{grid-area:t}.hero>figure{grid-area:f;margin:0;align-self:start}#imp{max-height:max(430px,calc(100vh - 128px))}.hero>.ctl{grid-area:c}
+.hero>header{grid-area:t}.hero>figure{grid-area:f;margin:0;align-self:start}#imp{max-height:max(430px,calc(100vh - 128px))}#imp3{position:relative;overflow:hidden;border-radius:16px;height:max(430px,calc(100vh - 190px));max-height:720px}.hero>.ctl{grid-area:c}
 .hero header p{font-size:18.5px;margin-bottom:0}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "c"}#imp{max-height:62vh}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "c"}#imp{max-height:62vh}#imp3{height:clamp(400px,62vh,560px)}}
+.etiq{position:absolute;inset:0;overflow:hidden;pointer-events:none}.etiq span{position:absolute;left:0;top:0;padding:2px 9px;border-radius:13px;background:#1f1f25;box-shadow:0 0 0 1.5px #fff9;color:#fff;font-size:14.5px;font-weight:700;line-height:22px;white-space:nowrap}
+.etiq span:not(.nu)::after{content:"";position:absolute;top:var(--t);left:var(--x);width:var(--l);height:var(--h);background:#1f1f25;outline:1px solid #fff9}
 svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink)}
 #imp text{fill:#fff;font-size:16px}
 @media(max-width:600px){#imp text{font-size:19px}}
@@ -137,7 +139,8 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <rect x="84" y="466" width="150" height="24" rx="7" fill="var(--m3)"/><rect x="92" y="474" width="134" height="8" rx="4" fill="#fff" opacity=".22"/><rect id="jau" x="92" y="474" width="50" height="8" rx="4" fill="#ffc730"/><circle cx="424" cy="478" r="6" fill="#ffc730"/>
 <rect x="100" y="4" width="320" height="118" rx="20" fill="var(--m1)"/><rect x="112" y="13" width="296" height="80" rx="14" fill="var(--m3)"/>
 <g id="bob"></g><text x="260" y="113" text-anchor="middle">bobines de filament</text>
-</svg></figure>
+</svg><div id="imp3" hidden></div>
+<div class="chips" id="vimp" role="group" aria-label="Point de vue" hidden style="justify-content:center;margin-top:10px"><button class="chip" type="button" data-v="machine" aria-pressed="true">Machine entière</button><button class="chip" type="button" data-v="buse" aria-pressed="false">Près de la buse</button><button class="chip" type="button" data-n aria-pressed="true">Noms des pièces</button></div></figure>
 <div class="ctl">
 <div class="play"><button class="btn" id="play" type="button">Pause</button><input type="range" id="av" min="0" max="1000" value="330" aria-label="Avancement de l'impression"></div>
 <fieldset class="seg" id="lh"><legend>Épaisseur de couche</legend>
@@ -720,6 +723,15 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 .labo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(22px,3vw,44px);align-items:start;margin-top:24px}
 @media(max-width:900px){.labo{grid-template-columns:minmax(0,1fr)}}
 .cv{border-radius:16px;overflow:hidden;background:light-dark(#fffaf0,#2a2620)}.cv canvas{display:block;width:100%}
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 62px;border-radius:16px;overflow:hidden;background:light-dark(#fffaf0,#2a2620)}
+#cv3,#cvbox,#cv{height:clamp(330px,52vw,560px)}
+.vert{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;padding:12px 0;font-weight:700;line-height:1.2;text-align:center;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.vert output{font:800 24px/1.1 "M PLUS Rounded 1c",system-ui,sans-serif}.vert small{display:block}
+.rail{position:relative;width:44px;height:100%;container-type:size}.rail input{touch-action:none;position:absolute;inset:0 auto auto 0;width:100cqh;transform-origin:0 0;transform:translateY(100cqh) rotate(-90deg)}
+.pied{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:12px}
+.zm{display:flex;gap:8px}.zm .chip{min-width:46px;justify-content:center}
+#types{display:grid;gap:2px}#types label{display:grid;grid-template-columns:26px 26px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:40px;font-weight:700;cursor:pointer}
+#types input{width:22px;height:22px;margin:0;accent-color:var(--ink)}#types i{height:16px;border-radius:8px;border:2px solid var(--ink)}#types output{font-weight:400}
 .ctl2{display:grid;gap:14px}
 .rng{display:grid;grid-template-columns:5em minmax(0,1fr) 3.6em;align-items:center;gap:12px;font-weight:700}.rng output{text-align:end}
 #pinfo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:10px clamp(22px,3vw,44px);align-items:center}
@@ -728,12 +740,17 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 </style>
 <div class="sun"><div class="wrap">
 <h1 style="max-width:20ch">Le remplissage décide du temps, du poids et de la solidité</h1>
-<p style="font-size:18.5px">Vue de dessus d'une pièce percée : deux parois, puis le remplissage tracé par la buse. Les motifs 2D se répètent à chaque couche, les motifs 3D se transforment en montant.</p>
-<div class="labo"><div class="cv" id="cvbox"><canvas id="cv" role="img" aria-label="Motif de remplissage vu de dessus, tracé par la buse"></canvas></div>
+<p id="rintro" style="font-size:18.5px">Un slicer te montre la pièce comme ça avant d'imprimer : chaque trait est un passage de la buse. Tourne-la, monte de couche en couche, et enlève les parois pour voir ce qu'il y a dedans.</p>
+<div class="labo"><div>
+<div class="scene" id="scene"><div class="cv" id="cvbox"><canvas id="cv" role="img" aria-label="Motif de remplissage vu de dessus, tracé par la buse"></canvas></div><div id="cv3" hidden></div>
+<div class="vert"><label for="layer"><small>couche</small><output id="layV" for="layer">44</output></label><div class="rail"><input type="range" id="layer" min="1" max="80" step="1" value="44"></div><small id="layN">sur 80</small></div></div>
+<div class="pied"><div class="chips"><button class="btn" id="iplay" type="button">Lecture</button><button class="chip" id="replay" type="button">Suivre la buse</button></div>
+<div class="chips" id="vues" role="group" aria-label="Point de vue" hidden><button class="chip" type="button" data-v="biais" aria-pressed="true">De biais</button><button class="chip" type="button" data-v="dessus" aria-pressed="false">De dessus</button><button class="chip" type="button" data-v="cote" aria-pressed="false">De côté</button><button class="chip" type="button" data-z="1.3" aria-label="Zoomer">+</button><button class="chip" type="button" data-z=".77" aria-label="Dézoomer">−</button></div></div>
+</div>
 <div class="ctl2"><div class="chips" id="pats" role="group" aria-label="Motif de remplissage"></div>
-<div class="rng"><label for="dens">Densité</label><input type="range" id="dens" min="5" max="100" step="5" value="15"><output id="densV" for="dens">15 %</output></div>
-<div class="rng"><label for="layer">Couche</label><input type="range" id="layer" min="1" max="200" step="1" value="100"><output id="layV" for="layer">100</output></div>
-<div class="chips"><button class="btn" id="iplay" type="button">Pause</button><button class="chip" id="replay" type="button">Rejouer le tracé</button></div>
+<div class="rng"><label for="dens">Densité</label><input type="range" id="dens" min="5" max="100" step="5" value="15"><output id="densV" for="dens">15 %</output></div>
+<div id="types" role="group" aria-label="Lignes affichées"></div>
+<p id="poids" style="margin:0"></p>
 </div><div id="pinfo" aria-live="polite"></div></div></div></div>
 <div class="wrap g2">
 <div><h2>Quelle densité ?</h2><p class="note">Le trait suit le réglage choisi plus haut.</p><div class="bars" id="dz" style="--bn:6.500em;--bv:8.500em"></div><p id="dzt"></p>
@@ -898,6 +915,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <div class="next"><div class="wrap"><p>Tu as tout. Retour aux machines ?</p><a class="btn" href="#comparatif">Revoir le comparatif</a></div></div>
 </section>
 </main>
+<script src="motifs.js"></script>
 <script>
 /* ===== Outils communs ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -909,6 +927,9 @@ const eur=(n,d=0)=>nf(n,d)+NB+'€';
 const heures=h=>{const m=Math.round(h*60);if(m<60)return m+NB+'min';const H=Math.floor(m/60),r=m%60;return H+NB+'h'+(r&&H<20?NB+String(r).padStart(2,'0'):'')};
 const mix=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
 const remplir=i=>{const p=(i.value-i.min)/(i.max-i.min);i.style.setProperty('--p',`calc(14px + ${p}*(100% - 28px))`)};
+// la 3D se charge à la demande, depuis ce dossier. Sans WebGL, la page garde ses dessins à plat
+const script=src=>new Promise((ok,non)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=non;document.head.append(s)});
+let v3=null;const charger3D=()=>v3||(v3=(async()=>{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw Error('pas de WebGL');await script('three.min.js');await script('vue3d.js')})());
 
 /* ===== Les 18 machines =====
    ps : prix sans chargeur ; pm : prix avec chargeur ou changeur ; pl : pack laser le moins cher.
@@ -1032,21 +1053,22 @@ const coupe=h=>{
   bras(.44,.6,.8,74,50,-1);bras(.52,.665,.87,70,48,1);
   o.push([l,r,'c']);return o.sort((a,b)=>a[0]-b[0]);
 };
-let lh=20,N,pas,ev,T,vu,t=0,marche=!CALME,der=0,visible=true,lab='',capt='';
+let lh=20,N,pas,ev,T,vu,t=0,marche=!CALME,der=0,visible=true,lab='',capt='',i3=null,rythme=22;
 const batir=()=>{
   N={12:72,20:48,28:34}[lh];pas=H/N;ev=[];vu=[];let avant='p',html='';
   for(let j=0;j<N;j++){
     const s=coupe((j+.5)/N),y=Y0-(j+.5)*pas,c=s[0][2],q=pas/2;
     if(c!==avant){ev.push({ch:1,j,de:avant,c,d:2});avant=c}
-    ev.push({ch:0,j,c,d:22/N,a:s[0][0],b:s[s.length-1][1]});
+    ev.push({ch:0,j,c,d:rythme/N,a:s[0][0],b:s[s.length-1][1]});
     const tr=dy=>s.map(([a,b])=>`M${(CX+a+q).toFixed(1)} ${(y+dy).toFixed(2)}H${Math.max(CX+a+q+.1,CX+b-q).toFixed(1)}`).join('');
     html+=`<g display="none"><path d="${tr(0)}" stroke="${COL[c]}"/><path d="${tr(pas*.33)}" stroke="#000" stroke-opacity=".18" stroke-width="${(pas*.3).toFixed(2)}"/></g>`;
   }
-  obj.setAttribute('stroke-width',(pas*1.06).toFixed(2));obj.innerHTML=html;T=ev.reduce((s,e)=>s+e.d,0);
+  obj.setAttribute('stroke-width',(pas*1.06).toFixed(2));obj.innerHTML=html;T=ev.reduce((s,e)=>s+e.d,0);if(i3)i3.batir(N,coupe);
 };
 const dessiner=()=>{
   let i=0,s=t;while(i<ev.length-1&&s>=ev[i].d)s-=ev[i++].d;
-  const e=ev[i],f=Math.min(1,s/e.d),fini=t>=T-1e-6,k=obj.children;
+  const e=ev[i],f=Math.min(1,s/e.d),fini=t>=T-1e-6,k=obj.children,purges=[];
+  if(!i3){
   for(let j=0;j<N;j++){const m=j<e.j||fini?2:j===e.j&&!e.ch?1:0;if(vu[j]!==m){vu[j]=m;k[j].setAttribute('display',m?'inline':'none');m===1?k[j].setAttribute('clip-path','url(#cl)'):k[j].removeAttribute('clip-path')}}
   const deb=x=>x.j%2?x.b:x.a,fin=x=>x.j%2?x.a:x.b;let x;
   if(e.ch)x=f<.22?mix(fin(ev[i-1]),132,f/.22):f<.8?132:mix(132,deb(ev[i+1]),(f-.8)/.2);
@@ -1059,7 +1081,9 @@ const dessiner=()=>{
   $$('#bob [data-k]').forEach(g=>{if(g.dataset.k===act)g.setAttribute('transform',`rotate(${(t*70%360).toFixed(0)})`)});
   let n=0;ev.forEach((c,ix)=>{if(!c.ch)return;const b=blobs[n],g=ix<i?1:ix===i?(f-.5)/.24:-1;if(b){b.setAttribute('display',g<0?'none':'inline');b.setAttribute('cx',397+n*15);b.setAttribute('cy',mix(238,443,Math.max(0,Math.min(1,g))**2))}n++});
   $('#jau').setAttribute('width',Math.max(4,134*t/T));
+  }
   const tot=Math.round(MM*100/lh),cur=fini?tot:Math.max(1,Math.round((e.j+(e.ch?0:f))/N*tot));
+  if(i3){ev.forEach((c,ix)=>{if(c.ch)purges.push(ix<i?1:ix===i&&f>.5?Math.min(1,(f-.5)/.24):-1)});i3.etat({j:e.j,f,ch:!!e.ch,de:e.de,c:e.c,fini,t,g:purges,p:t/T,cur,tot})}
   $('#rc').textContent=cur+' sur '+tot;$('#rh').textContent=nf(cur*lh/100,1)+NB+'mm';
   const h=e.j/N,txt=fini?"Terminé. On laisse refroidir, on plie la plaque et l'objet se décolle.":e.ch?(e.de==='p'?"Changement de couleur : la machine retire le fil rose, charge le vert et crache un peu de plastique mélangé. C'est la purge.":"Nouvelle purge pour passer au jaune."):h<.05?"La première couche s'accroche au plateau chaud. Si elle tient bien, le reste suit.":h<.33?"La buse pose le contour puis l'intérieur. À chaque couche, le plateau descend d'un cran.":h<.44?"Le vert arrive : le chargeur de bobines a changé le fil tout seul.":h<.68?"Les bras partent en pente douce : chaque couche repose sur celle d'en dessous, pas besoin de support.":h<.92?"La tête va et vient plusieurs centaines de fois. C'est lent, mais tu peux faire autre chose.":"Dernières couches, les plus petites.";
   if(txt!==capt)cap.textContent=fr(capt=txt);
@@ -1071,8 +1095,17 @@ const partir=()=>{marche=true;bouton();der=performance.now();requestAnimationFra
 play.addEventListener('click',()=>{if(marche){marche=false;bouton()}else{if(t>=T-1e-6)t=0;partir()}});
 av.addEventListener('input',()=>{marche=false;t=av.value/1000*T;dessiner();bouton()});
 $$('input[name=lh]').forEach(r=>r.addEventListener('change',()=>{const q=t/T;lh=+r.value;batir();t=q*T;$('#rd').textContent={12:'5 h 50',20:'3 h 30',28:'2 h 30'}[lh].replace(/ /g,NB);dessiner()}));
-const oeil=new IntersectionObserver(([x])=>visible=x.isIntersecting);oeil.observe($('#imp'));
+const oeil=new IntersectionObserver(([x])=>visible=x.isIntersecting);oeil.observe($('#imp').parentNode);
 batir();t=T*(CALME?.62:.33);dessiner();bouton();if(marche)partir();
+// la machine en 3D remplace le dessin dès qu'elle est prête
+let demande=false;
+const vue3=async()=>{if(vueActive!=='comprendre'||demande)return;demande=true;
+  try{await charger3D();await script('imprimante3d.js');const b=$('#imp3'),nv=$('#vimp');b.hidden=false;
+    const v=IMPRIMANTE3D.creer(b),presser=n=>nv.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===n));
+    nv.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.v){v.V.aller(x.dataset.v);presser(x.dataset.v)}else{const o=x.getAttribute('aria-pressed')!=='true';x.setAttribute('aria-pressed',o);v.noms(o)}});
+    v.V.onTourne=()=>presser('');const q=t/T;rythme=44;i3=v;batir();t=q*T;$('#imp').style.display='none';nv.hidden=false;dessiner();
+  }catch(e){console.warn('Vue 3D indisponible :',e&&e.message||e);$('#imp3').hidden=true}};
+document.addEventListener('vue',()=>setTimeout(vue3,60));
 }
 
 /* ===== Comprendre : remplissage et supports ===== */
@@ -1422,7 +1455,7 @@ const mem={get(k,d){try{const v=localStorage.getItem("fil."+k);return v===null?d
 const idx=L=>Object.fromEntries(L.map(x=>[x.id,x])),FB=idx(FIL),CB=idx(CR),UB=idx(USA),MB=idx(MO);
 let uid=0,cm=mem.get("m","pla"),cc=mem.get("c","fac"),cs=mem.get("s","proto"),crk=mem.get("r","xy");
 if(!FB[cm])cm="pla";if(!CB[cc])cc="fac";if(!UB[cs])cs="proto";if(!RK.some(r=>r.id===crk))crk="xy";
-const st={p:mem.get("p","gyroid"),d:Math.min(100,Math.max(5,Math.round((+mem.get("d",15)||15)/5)*5)),z:100,play:!CALME};
+const st={p:mem.get("p","gyroid"),d:Math.min(100,Math.max(5,Math.round((+mem.get("d",15)||15)/5)*5)),z:44,play:false};
 if(!MB[st.p])st.p="gyroid";
 
 const hex=c=>{const n=parseInt(c.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
@@ -1489,7 +1522,7 @@ function conseil(){
 const mot=(k,v)=>k==="sp"?(v>=5?"très rapide":v>=4.5?"rapide":v>=4?"assez rapide":v>=3?"moyenne":v>=2?"lente":"très lente"):k==="ec"?(v>=5?"très économe":v>=4?"économe":v>=3?"normale":v>=2.5?"moyenne":"gourmand"):["","très faible","faible","moyenne","bonne","élevée"][Math.round(v)];
 function infoMotif(){
   const p=MB[st.p];for(const b of I("pats").children)b.setAttribute("aria-pressed",b.dataset.p===st.p);
-  I("pinfo").innerHTML=`<div>`+fr(`<h3>${p.n}</h3><p class="note">${p.t==="2D"?"Motif 2D, identique à chaque couche":"Motif 3D, change à chaque couche"}. « ${p.e} » dans Bambu Studio.</p><p>${p.d}</p><p><strong>Idéal pour :</strong> ${p.b}.</p>`)+`</div><div class="bars" style="--bv:7em">${RK.map(r=>barre(r.n,plein(p[r.id]*20),mot(r.id,p[r.id]))).join("")}</div>`;
+  I("pinfo").innerHTML=`<div>`+fr(`<h3>${p.n}</h3><p class="note">${p.t==="2D"?"Motif 2D, identique à chaque couche":"Motif 3D, change à chaque couche"}. « ${p.e} » dans Bambu Studio.</p><p>${p.d}</p>${st.d>99&&!["rect","conc"].includes(p.id)?"<p><strong>À 100 %, ce motif disparaît :</strong> le slicer le remplace par des lignes droites serrées, croisées d'une couche à l'autre.</p>":""}<p><strong>Idéal pour :</strong> ${p.b}.</p>`)+`</div><div class="bars" style="--bv:7em">${RK.map(r=>barre(r.n,plein(p[r.id]*20),mot(r.id,p[r.id]))).join("")}</div>`;
 }
 function classer(){
   for(const b of I("rkC").children)b.setAttribute("aria-pressed",b.dataset.r===crk);
@@ -1501,8 +1534,8 @@ function densite(){
   I("dzt").innerHTML=fr(`<strong>${DZ[i][2]} :</strong> ${DZ[i][3]}`);
 }
 const dens=I("dens"),layer=I("layer");
-function jouer(v){st.play=v;I("iplay").textContent=v?"Pause":"Lecture";if(v)relance()}
-function motif(id,d){if(!MB[id])return;st.p=id;mem.set("p",id);if(d){st.d=d;dens.value=d;remplir(dens);mem.set("d",d)}infoMotif();densite();classer();rejouer()}
+function jouer(v,but=pc.NC,vit=pc.NC/10){st.play=v;I("iplay").textContent=v?"Pause":"Lecture";if(v){rev=1;fin=but;vite=vit;if(st.z>=but){poser(1)}zf=st.z;relance()}}
+function motif(id,d){if(!MB[id])return;st.p=id;mem.set("p",id);if(d){st.d=d;dens.value=d;remplir(dens);mem.set("d",d)}infoMotif();densite();classer();piece();jouer(false);rejouer()}
 
 I("spools").innerHTML=FIL.map(m=>`<button type="button" class="sp" id="sp-${m.id}" data-m="${m.id}" aria-pressed="false" tabindex="-1">${bobine(m)}<span>${m.n}</span></button>`).join("");
 const puces=(id,L,k)=>I(id).innerHTML=L.map(x=>`<button type="button" class="chip" data-${k}="${x.id}" aria-pressed="false">${x.n}</button>`).join("");
@@ -1522,114 +1555,32 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-mat]");if(a){prendre(a.dataset.mat);I("spools").scrollIntoView({block:"start",behavior:CALME?"auto":"smooth"});return}
   const p=e.target.closest("[data-pat]");if(p){motif(p.dataset.pat,+p.dataset.d||0);location.hash="remplissage"}
 });
-dens.addEventListener("input",()=>{st.d=+dens.value;mem.set("d",st.d);densite();rev=1;tracer()});
-layer.addEventListener("input",()=>{st.z=+layer.value;zf=st.z;I("layV").textContent=st.z;jouer(false);tracer()});
-I("iplay").addEventListener("click",()=>jouer(!st.play));I("replay").addEventListener("click",()=>rejouer());
+dens.addEventListener("input",()=>{st.d=+dens.value;mem.set("d",st.d);densite();infoMotif();rev=1;tracer()});
+layer.addEventListener("input",()=>{jouer(false);rev=1;poser(+layer.value);tracer()});
+I("iplay").addEventListener("click",()=>jouer(!st.play));I("replay").addEventListener("click",()=>{jouer(false);rejouer(7)});
 
 /* — le laboratoire de motifs, sur canvas — */
 const cv=I("cv"),cx=cv.getContext("2d"),box=I("cvbox"),pal=I("pal"),C={},cache=new Map();
-let W=0,H=0,dpr=1,lw=3,G=null,on=false,raf=0,rev=CALME?1:0,t0=0,lastT=0,zf=100,cur={runs:null,len:[],tot:0};
+let W=0,H=0,dpr=1,lw=3,G=null,on=false,raf=0,rev=1,duree=2.5,lastT=0,zf=1,fin=80,vite=8,intro=!CALME,r3=null,plat=false,vu=true,cur={runs:null,len:[],tot:0};
+const pieces={},P=e=>pieces[e]||(pieces[e]=MOTIFS.creer(e));let pc=P(1);
+// le cubique adaptatif se montre sur une pièce plus grande : dans une petite, il se confond avec le cubique
+function piece(){const n=P(st.p==="adaptive"?2.5:1);if(n===pc)return;const q=st.z/pc.NC;pc=n;G=null;layer.max=pc.NC;I("layN").textContent="sur "+pc.NC;poser(Math.max(1,Math.round(q*pc.NC)))}
+function poser(z){st.z=z;layer.value=z;remplir(layer);I("layV").textContent=z}
 function cols(){pal.hidden=false;[...pal.children].forEach((e,i)=>C[["plate","dot","wall","acc","noz","ink","mute"][i]]=getComputedStyle(e).color);pal.hidden=true}
 const cvs=document.createElement("canvas").getContext("2d",{willReadFrequently:true});
 function rgba(c,a){cvs.fillStyle="#000";cvs.fillStyle=c;const h=cvs.fillStyle;if(h[0]==="#"){const n=hex(h);return`rgba(${n[0]},${n[1]},${n[2]},${a})`}const n=h.match(/[\d.]+/g)||[0,0,0];return`rgba(${n[0]},${n[1]},${n[2]},${a})`}
 function taille(){
-  const w=Math.round(box.clientWidth);if(!w)return false;if(w===W&&G)return true;
-  W=w;H=Math.round(w*.64);dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px";
-  lw=Math.max(2.2,W/210);const m=Math.max(36,W*.06),x0=m,y0=m,x1=W-m,y1=H-m,mn=Math.min(W,H);
-  G={x0,y0,x1,y1,r:mn*.12,hx:x0+(x1-x0)*.72,hy:(y0+y1)/2,hr:mn*.11,E:lw*2.4};cache.clear();cur={runs:null,len:[],tot:0};return true;
-}
-function sdr(x,y){const g=G,hw=(g.x1-g.x0)/2-g.r,hh=(g.y1-g.y0)/2-g.r,dx=Math.abs(x-(g.x0+g.x1)/2)-hw,dy=Math.abs(y-(g.y0+g.y1)/2)-hh;return Math.hypot(Math.max(dx,0),Math.max(dy,0))+Math.min(Math.max(dx,dy),0)-g.r}
-function edge(x,y){return Math.max(sdr(x,y),G.hr-Math.hypot(x-G.hx,y-G.hy))}
-function inR(x,y){return edge(x,y)<-G.E}
-function pl(o,P,ok){
-  const t=ok?(x,y)=>inR(x,y)&&ok(x,y):inR;let run=null,p=null,pi=false;
-  const keep=r=>{let l=0;for(let i=1;i<r.length;i++)l+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);if(l>lw*2)o.push(r)};
-  const cut=(a,b)=>{let i=a,u=b;for(let k=0;k<7;k++){const q=[(i[0]+u[0])/2,(i[1]+u[1])/2];if(t(q[0],q[1]))i=q;else u=q}return i};
-  const stp=q=>{const qi=t(q[0],q[1]);
-    if(!p){if(qi)run=[q]}else if(qi&&pi)run.push(q);else if(qi)run=[cut(q,p),q];else if(pi){run.push(cut(p,q));keep(run);run=null}
-    p=q;pi=qi};
-  for(let i=0;i<P.length;i++){
-    if(!i){stp(P[0]);continue}
-    const a=P[i-1],b=P[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6));
-    for(let j=1;j<=n;j++)stp([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);
-  }
-  if(run)keep(run);
-}
-function fam(o,deg,sp,off,ok){
-  const a=deg*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),nx=-dy,ny=dx,D=Math.hypot(W,H)/2+sp,ux=W/2,uy=H/2,c0=nx*ux+ny*uy;
-  const k0=Math.floor((c0-D-off)/sp),k1=Math.ceil((c0+D-off)/sp);
-  for(let k=k0;k<=k1;k++){const s=off+k*sp-c0,px=ux+nx*s,py=uy+ny*s;let A=[px-dx*D,py-dy*D],B=[px+dx*D,py+dy*D];if(k&1)[A,B]=[B,A];pl(o,[A,B],ok)}
-}
-function honey(o,a){
-  const w=Math.sqrt(3)*a,h=1.5*a,V=[150,210,270,330].map(d=>[Math.cos(d*Math.PI/180)*a,Math.sin(d*Math.PI/180)*a]);
-  for(let j=-1;j*h<H+2*a;j++)for(let i=-1;i*w<W+2*a;i++){const x=i*w+(j&1?w/2:0),y=j*h;pl(o,V.map(v=>[x+v[0],y+v[1]]))}
-}
-function gyroid(o,P,z){
-  const Z=z*6*Math.PI,sZ=Math.sin(Z),cZ=Math.cos(Z),k=2*Math.PI/P,hor=Math.abs(sZ)<=Math.abs(cZ),U=hor?W:H,V=hor?H:W,n=Math.ceil(U/4);
-  for(let q=-1;q<=Math.ceil(V/P)+1;q++)for(const sg of[1,-1]){
-    const pts=[];
-    for(let i=0;i<=n;i++){
-      const u=i*U/n,X=u*k;let A,B,C0;
-      if(hor){A=Math.sin(X);B=cZ;C0=-sZ*Math.cos(X)}else{A=sZ;B=Math.cos(X);C0=-cZ*Math.sin(X)}
-      const R=Math.hypot(A,B);let ph=Math.atan2(B,A);if(!hor&&A<0&&ph<0)ph+=2*Math.PI;
-      const v=(ph+sg*Math.acos(Math.max(-1,Math.min(1,R?C0/R:0)))+2*Math.PI*q)/k;pts.push(hor?[u,v]:[v,u]);
-    }
-    if(q&1)pts.reverse();pl(o,pts);
-  }
-}
-function rnd(a){return()=>{let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-function tree(f){
-  const R=rnd(97+Math.round(f*100)),n=3+Math.round(f*14),out=[],base=Math.min(W,H)*.22,e=1.5,roots=[];
-  for(let k=0;k<6000&&roots.length<n;k++){const x=G.x0+R()*(G.x1-G.x0),y=G.y0+R()*(G.y1-G.y0),d=edge(x,y);if(d<-G.E-1&&d>-G.E-lw*2)roots.push([x,y])}
-  const grow=(x,y,a,g,len)=>{
-    const pts=[[x,y]],steps=Math.max(2,Math.round(len/6));
-    for(let i=0;i<steps;i++){a+=(R()-.5)*.3;const nx=x+Math.cos(a)*6,ny=y+Math.sin(a)*6;if(!inR(nx,ny))break;x=nx;y=ny;pts.push([x,y])}
-    if(pts.length>1)out.push({g,pts});
-    if(g<5&&pts.length>steps*.6){const s=.32+R()*.3;grow(x,y,a-s,g+1,len*.7);grow(x,y,a+s,g+1,len*.7)}
-  };
-  for(const[x,y]of roots){const gx=edge(x+e,y)-edge(x-e,y),gy=edge(x,y+e)-edge(x,y-e);grow(x,y,Math.atan2(-gy,-gx),0,base*(.8+R()*.5))}
-  return out;
-}
-function chain(S,P,o){
-  const adj=new Map();S.forEach((s,i)=>{for(const k of s){const l=adj.get(k);if(l)l.push(i);else adj.set(k,[i])}});
-  const used=new Uint8Array(S.length);
-  for(let i=0;i<S.length;i++){if(used[i])continue;used[i]=1;const line=[S[i][0],S[i][1]];
-    for(const back of[0,1]){let k=back?line[0]:line[line.length-1];
-      for(;;){const l=adj.get(k);let nx=-1;for(const s of l)if(!used[s]){nx=s;break}if(nx<0)break;used[nx]=1;const s=S[nx],k2=s[0]===k?s[1]:s[0];if(back)line.unshift(k2);else line.push(k2);k=k2}}
-    if(line.length>2)o.push(line.map(k=>P.get(k)))}
-}
-function conc(o,sp){
-  const g=4,nx=Math.ceil(W/g),ny=Math.ceil(H/g),N=nx+1,F=new Float32Array(N*(ny+1));let mn=0;
-  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const v=edge(i*g,j*g);F[j*N+i]=v;if(v<mn)mn=v}
-  for(let lv=G.E;lv<-mn;lv+=sp){
-    const S=[],P=new Map();
-    const pt=(i,j,h)=>{const k=(j*N+i)*2+h;if(!P.has(k)){const a=F[j*N+i]+lv,b=(h?F[(j+1)*N+i]:F[j*N+i+1])+lv,t=a/(a-b);P.set(k,h?[i*g,(j+t)*g]:[(i+t)*g,j*g])}return k};
-    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-      const q=(F[j*N+i]+lv<0?8:0)|(F[j*N+i+1]+lv<0?4:0)|(F[(j+1)*N+i+1]+lv<0?2:0)|(F[(j+1)*N+i]+lv<0?1:0);
-      if(!q||q===15)continue;
-      const T=()=>pt(i,j,0),Rt=()=>pt(i+1,j,1),B=()=>pt(i,j+1,0),Lf=()=>pt(i,j,1);
-      switch(q){case 1:case 14:S.push([Lf(),B()]);break;case 2:case 13:S.push([B(),Rt()]);break;case 3:case 12:S.push([Lf(),Rt()]);break;case 4:case 11:S.push([T(),Rt()]);break;case 5:S.push([Lf(),T()],[B(),Rt()]);break;case 6:case 9:S.push([T(),B()]);break;case 7:case 8:S.push([Lf(),T()]);break;case 10:S.push([T(),Rt()],[Lf(),B()]);break}
-    }
-    chain(S,P,o);
-  }
+  const w=Math.round(box.clientWidth),h=Math.round(box.clientHeight);if(!w)return false;if(w===W&&h===H&&G)return true;
+  W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const m=Math.max(34,W*.05),k=Math.min((W-2*m)/pc.LX,(H-2*m)/pc.LY),a=pc.LX*k/2,b=pc.LY*k/2;lw=MOTIFS.W*k;
+  G={k,x0:W/2-a,y0:H/2-b,x1:W/2+a,y1:H/2+b,r:pc.RC*k,hx:W/2+pc.TX*k,hy:H/2-pc.TY*k,hr:pc.TR*k};cache.clear();cur={runs:null,len:[],tot:0};return true;
 }
 function gen(){
-  const p=st.p,f=st.d/100,L=lw,z=st.z/200;
-  if(p==="lightning"){const tk="T"+st.d;let T=cache.get(tk);if(!T){T=tree(f);cache.set(tk,T)}const gm=Math.round(1+z*4),key="L"+st.d+"|"+gm;let o=cache.get(key);if(!o){o=T.filter(b=>b.g<=gm).map(b=>b.pts);cache.set(key,o)}return o}
-  const dyn=p==="cubic"||p==="adaptive"||p==="gyroid",key=p+"|"+st.d+"|"+(p==="rect"?st.z&1:dyn?st.z:"");
-  let o=cache.get(key);if(o)return o;o=[];
-  if(p==="grid"){const s=2*L/f;fam(o,45,s,0);fam(o,135,s,0)}
-  else if(p==="rect")fam(o,st.z&1?135:45,L/f,0);
-  else if(p==="triangles"){const s=3*L/f;for(const a of[0,60,120])fam(o,a,s,0)}
-  else if(p==="trihex"){const s=3*L/f;fam(o,0,s,0);fam(o,60,s,0);fam(o,120,s,s/2)}
-  else if(p==="honey")honey(o,2*L/(Math.sqrt(3)*f));
-  else if(p==="cubic"){const s=3*L/f,t=z*s*4;for(const a of[0,60,120])fam(o,a,s,t)}
-  else if(p==="adaptive"){const s=3*L/f,t=z*s*4,band=Math.min(W,H)*.15,nb=(x,y)=>edge(x,y)>-(G.E+band);for(const a of[0,60,120])fam(o,a,2*s,t);for(const a of[0,60,120])fam(o,a,2*s,t+s,nb)}
-  else if(p==="gyroid")gyroid(o,2*L/f,z);
-  else if(p==="conc")conc(o,L/f);
-  if(cache.size>80)cache.clear();cache.set(key,o);return o;
+  const k=st.z-1,cle=st.p+"|"+pc.cle(st.p,st.d,k);let o=cache.get(cle);
+  if(!o){o=pc.interieur(st.p,st.d,k).map(r=>r.map(([x,y])=>[W/2+x*G.k,H/2-y*G.k]));if(cache.size>80)cache.clear();cache.set(cle,o)}
+  return o;
 }
-function mesurer(runs){const len=runs.map(r=>{let s=0;for(let i=1;i<r.length;i++)s+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);return s});return{runs,len,tot:len.reduce((a,b)=>a+b,0)}}
+function mesurer(runs){const len=runs.map(r=>MOTIFS.longueur([r]));return{runs,len,tot:len.reduce((a,b)=>a+b,0)}}
 function rr(c,o){const x0=G.x0+o,y0=G.y0+o,x1=G.x1-o,y1=G.y1-o,r=Math.max(0,G.r-o);c.moveTo(x0+r,y0);c.arcTo(x1,y0,x1,y1,r);c.arcTo(x1,y1,x0,y1,r);c.arcTo(x0,y1,x0,y0,r);c.arcTo(x0,y0,x1,y0,r);c.closePath()}
 function hole(c,o){c.moveTo(G.hx+G.hr+o,G.hy);c.arc(G.hx,G.hy,G.hr+o,0,Math.PI*2)}
 function rendu(prog){
@@ -1644,30 +1595,50 @@ function rendu(prog){
     for(let j=1;j<r.length;j++){const a=r[j-1],b=r[j],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=rem){const t=d?rem/d:0;tip=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];c.lineTo(tip[0],tip[1]);break}c.lineTo(b[0],b[1]);rem-=d}
     break}
   c.stroke();c.restore();
-  c.lineWidth=lw*.9;c.strokeStyle=C.wall;c.beginPath();for(const i of[0,1]){rr(c,(i+.5)*lw);hole(c,(i+.5)*lw)}c.stroke();
+  c.lineWidth=lw*.9;for(const i of[0,1]){c.strokeStyle=i?"#e0a100":"#f07a22";c.beginPath();rr(c,(i+.5)*lw);hole(c,(i+.5)*lw);c.stroke()}
   const ly=G.y0-12,fn='"Atkinson Hyperlegible",Verdana,sans-serif';
   c.font="700 14px "+fn;c.textBaseline="alphabetic";c.fillStyle=C.ink;c.textAlign="left";c.fillText(MB[st.p].n+", "+st.d+NB+"%",G.x0,ly);
   c.textAlign="center";c.fillText("trou",G.hx,G.hy+5);
-  c.fillStyle=C.mute;c.textAlign="left";c.fillText("deux parois",G.x0,G.y1+24);c.textAlign="right";c.fillText("couche "+st.z+" sur 200",G.x1,G.y1+24);
+  c.fillStyle=C.mute;c.textAlign="left";c.fillText("deux parois",G.x0,G.y1+24);c.textAlign="right";c.fillText("couche "+st.z+" sur "+pc.NC,G.x1,G.y1+24);
   if(tip&&prog<1){const[x,y]=tip;c.fillStyle=rgba(C.acc,.3);c.beginPath();c.arc(x,y,14,0,Math.PI*2);c.fill();
     c.fillStyle=C.noz;c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6;c.lineTo(x+Math.cos(a)*8,y+Math.sin(a)*8)}c.closePath();c.fill();
     c.fillStyle=C.acc;c.beginPath();c.arc(x,y,2.6,0,Math.PI*2);c.fill()}
 }
-function tracer(){if(!on||!G)return;const r=gen();if(r!==cur.runs)cur=mesurer(r);rendu(rev)}
+function tracer(){if(!on)return;if(r3){r3.etat({p:st.p,d:st.d,z:st.z,prog:rev});return}if(!plat||!taille())return;const r=gen();if(r!==cur.runs)cur=mesurer(r);rendu(rev)}
 function image(t){
-  raf=0;if(!on)return;let need=false;
-  if(rev<1){rev=Math.min(1,(t-t0)/1800);need=true}
-  else if(st.play){zf+=Math.min(.1,(t-lastT)/1000)*(st.p==="rect"?1.5:6);if(zf>=201)zf=1;const z=Math.floor(zf);if(z!==st.z){st.z=z;layer.value=z;remplir(layer);I("layV").textContent=z;need=true}}
-  lastT=t;if(need)tracer();if(rev<1||st.play)raf=requestAnimationFrame(image);
+  raf=0;if(!on)return;const dt=Math.min(.1,(t-lastT)/1000);lastT=t;let need=false;
+  if(vu&&(r3||plat)){
+    if(rev<1){rev=Math.min(1,rev+dt/duree);need=true}
+    else if(st.play){zf=Math.min(fin,zf+dt*vite);const z=Math.floor(zf);if(z!==st.z){poser(z);need=true}if(zf>=fin){jouer(false);if(intro){intro=false;rejouer(4)}}}
+  }
+  if(need)tracer();if(rev<1||st.play)raf=requestAnimationFrame(image);
 }
 function relance(){if(on&&!raf){lastT=performance.now();raf=requestAnimationFrame(image)}}
-function rejouer(){rev=CALME?1:0;t0=performance.now();tracer();relance()}
-document.addEventListener("vue",e=>{on=e.detail==="remplissage";if(!on){if(raf){cancelAnimationFrame(raf);raf=0}return}if(!taille())return;cols();if(rev<1)t0=performance.now();tracer();relance()});
-const ro=new ResizeObserver(()=>{if(!on)return;const w=W;taille();if(W!==w)tracer()});ro.observe(box);
+function rejouer(d=2.5){duree=d;rev=CALME?1:0;tracer();relance()}
+const demarrer=()=>{if(intro){poser(1);jouer(true,Math.round(pc.NC*.55),pc.NC*.3)}tracer();relance()};
+// la vue 3D prend la place du dessin à plat dès qu'elle est prête
+const TY=[["pe","Paroi extérieure"],["pi","Paroi intérieure"],["re","Remplissage"],["pl","Couches pleines, dessus et dessous"]];
+let demande=false;
+const vue3=async()=>{
+  if(demande)return;demande=true;const secours=setTimeout(()=>{if(!r3){plat=true;cols();demarrer()}},1500);
+  try{await charger3D();await script("remplissage3d.js");I("cv3").hidden=false;
+    const v=REMPLISSAGE3D.creer(I("cv3"),m=>{for(const[k]of TY){const o=I("types").querySelector(`[data-t="${k}"]`).closest("label").querySelector("output");o.textContent=m?nf(m[k],1)+NB+"g":"…"}if(!m)return;
+      I("poids").innerHTML=fr(`En tout, <strong>${nf(m.pe+m.pi+m.re+m.pl,1)} g</strong> de PLA. La même pièce pleine pèserait ${nf(m.plein,1)} g.`+(m.ech>1?" Cette pièce est 2,5 fois plus grande : dans une petite, ce motif se confond avec le cubique.":""))});
+    I("types").innerHTML=TY.map(([k,n])=>`<label><input type="checkbox" checked data-t="${k}"><i style="background:${REMPLISSAGE3D.TYPES[k]}"></i>${n}<output></output></label>`).join("");
+    I("types").addEventListener("change",e=>{if(e.target.dataset.t)v.montrer(e.target.dataset.t,e.target.checked)});
+    const nv=I("vues");nv.hidden=false;const presser=n=>{for(const b of nv.querySelectorAll("[data-v]"))b.setAttribute("aria-pressed",b.dataset.v===n)};
+    nv.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.z)v.V.zoomer(+b.dataset.z);else{v.V.aller(b.dataset.v);presser(b.dataset.v)}});v.V.onTourne=()=>presser("");
+    box.hidden=true;r3=v;if(plat)tracer();else demarrer();
+  }catch(e){console.warn("Vue 3D indisponible :",e&&e.message||e);I("cv3").hidden=true;I("rintro").textContent=fr("Vue de dessus d'une pièce percée : deux parois, puis le remplissage tracé par la buse. Les motifs 2D se répètent à chaque couche, les motifs 3D se transforment en montant.");if(!plat){plat=true;cols();demarrer()}}
+  clearTimeout(secours);
+};
+document.addEventListener("vue",e=>{on=e.detail==="remplissage";if(!on){if(raf){cancelAnimationFrame(raf);raf=0}return}if(!demande)vue3();else{tracer();relance()}});
+new IntersectionObserver(([x])=>vu=x.isIntersecting).observe(I("scene"));
+const ro=new ResizeObserver(()=>{if(on&&plat&&!r3)tracer()});ro.observe(box);
 const mo=new MutationObserver(()=>{cols();tracer()});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{cols();tracer()});
 
-dens.value=st.d;prendre(cm);conseil();infoMotif();densite();classer();jouer(st.play);
+dens.value=st.d;prendre(cm);conseil();infoMotif();densite();classer();piece();
 document.addEventListener("restaure",()=>{st.d=+dens.value;densite()});
 if(document.fonts)document.fonts.ready.then(()=>tracer());
 }
