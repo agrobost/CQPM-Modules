@@ -30,6 +30,17 @@ SC.schema = () => {
     const k = W / 706, H = Math.max(8, 13 * k), R = Math.max(8, 12 * k), y1 = 48 * k + 4, y2 = y1 + 100 * k + Math.max(64, 74 * k), x0 = 84 * k, s = 40, X = [['A', 0], ['B', 218], ['C', 288], ['D', 437], ['E', 518]];
     return { h: y2 + H + 34, a: 'En haut, la coupe du vérin. En dessous, son schéma, avec les mêmes axes aux mêmes places : attache A, palier B, écrou C, bague D et chape E.', s: X.map(([l, x]) => '<path class="rappel" d="M' + n(x0 + x * k) + ' ' + n(y1) + 'V' + n(y2 - H - 4) + '"/>').join('') + '<g class="coupe col" transform="translate(' + n(x0) + ' ' + n(y1) + ') scale(' + n(k * 1000) / 1000 + ')">' + PO.coupe(s) + '</g>' + g(x0, y2, 0, PO.ligneCoupe(s, k, H, R, H + 14)) + X.map(([l, x]) => t(x0 + x * k, y2 + Math.max(H, R) + 19, l, { c: 'pt' })).join('') };
   });
+  /* l'exemple « Vis-écrou » de schema-cinematique.com : pivot A, hélicoïdale B, glissière C */
+  D2.toile($('sch-3'), W => {
+    const k = Math.min(1.5, W / 330), x0 = W / 2 - 165 * k, X = x => x0 + x * k, Y = y => y * k, o = { L: 24 * k, H: 12 * k }, r = Math.max(10, 10 * k);
+    return { h: Y(214), a: 'Schéma d’une vis et de son écrou. La vis 1 tourne dans le bâti 0 par le pivot A. L’écrou 2 est relié à la vis par l’hélicoïdale B et au bâti par la glissière C, qui l’empêche de tourner.',
+      s: p('M' + n(X(176)) + ' ' + n(Y(120)) + 'V' + n(Y(62)) + 'H' + n(X(234)), 'c2')
+        + sym('piv', X(82), Y(132), 0, 'c0', 'c1', 1, { ...o, tige: 40 * k, q: 7 * k, bras: [60 * k, 70 * k] }) + D2.sol(X(82), Y(184), 58 * k)
+        + sym('hel', X(176), Y(132), 0, 'c2', 'c1', 1, { ...o, tige: 0, bras: [70 * k, 100 * k] })
+        + sym('gli', X(258), Y(62), 180, 'c0', 'c2', 1, { ...o, tige: 28 * k, bras: [50 * k, 24 * k] }) + D2.sol(X(258), Y(22), 58 * k, 'c0', -1)
+        + t(X(82), Y(110), 'A', { c: 'pt' }) + t(X(176), Y(164), 'B', { c: 'pt' }) + t(X(258), Y(94), 'C', { c: 'pt' })
+        + num(X(110), Y(168), 0, r) + num(X(129), Y(132), 1, r) + num(X(204), Y(62), 2, r) };
+  });
 };
 
 /* ======================= les symboles ======================= */

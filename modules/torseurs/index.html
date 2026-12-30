@@ -669,6 +669,20 @@ $$\{\T\}=\Tc{X & \nd\\ Y & \nd\\ \nd & N}_A$$
 <li><div><b>Tracer le schéma</b>Placer les axes, poser les symboles, relier. <a href="#tracer">Le tracé en cinq étapes.</a></div></li>
 <li><div><b>Faire bouger dans sa tête</b>Vérifier que le schéma bouge comme la machine. <a href="#lire">Lire un schéma.</a></div></li>
 </ol>
+
+<h2>Le dessiner sur ordinateur</h2>
+<p>Fais d'abord les groupes et le graphe au crayon&nbsp;: aucun logiciel ne choisit les liaisons à ta place. Ensuite, pour un dessin propre, va sur <a href="https://schema-cinematique.com/" rel="noopener"><b>schema-cinematique.com</b></a>. C'est un site en français, très pratique, qui s'ouvre dans le navigateur, sans rien installer ni créer de compte.</p>
+<div class="lab">
+<figure class="sch" style="margin:0"><div id="sch-3"></div><figcaption>L'exemple «&nbsp;Vis-écrou&nbsp;» du site, redessiné ici. 0&nbsp;: bâti. 1&nbsp;: vis. 2&nbsp;: écrou. Le pivot A laisse tourner la vis, l'hélicoïdale B fait avancer l'écrou, la glissière C l'empêche de tourner. C'est le principe de notre vérin.</figcaption></figure>
+<div class="panel"><h3 style="margin-top:0">Ce qu'il sait faire</h3>
+<p><b>Dessiner.</b> Tu glisses les symboles sur une grille et tu les relies par des traits. Les 11 liaisons sont là, avec les mêmes noms qu'ici, à plat ou en 3D.</p>
+<p><b>Analyser.</b> Il trace le graphe des liaisons et compte les mouvements possibles. Le chapitre <a href="#mobilite">Mobilité et hyperstatisme</a> explique ce calcul.</p>
+<p><b>Simuler.</b> Tu ajoutes un moteur ou une manivelle, et le mécanisme bouge.</p>
+<p><b>Exporter.</b> Tu récupères une image PNG pour ton dossier.</p></div>
+</div>
+<a class="more" href="https://schema-cinematique.com/" rel="noopener"><span><b>Ouvrir schema-cinematique.com</b><span>À l'ouverture, choisis «&nbsp;Schéma Cinématique&nbsp;». Clique ensuite sur l'exemple «&nbsp;Vis-écrou&nbsp;», puis sur «&nbsp;Simuler&nbsp;».</span></span></a>
+<p class="note">Essayé en décembre 2026&nbsp;: tout ce qui est décrit ici est gratuit. La cotation, l'export vers la CAO et les calculs détaillés demandent un abonnement. Ce site est indépendant du cours.</p>
+
 <div class="box def"><b>Trois mots à connaître</b><ul>
 <li><b>Schéma cinématique</b>&nbsp;: une seule liaison entre deux groupes, la liaison <b>équivalente</b>. Il sert à étudier le mouvement. On ajoute parfois «&nbsp;minimal&nbsp;».</li>
 <li><b>Schéma d'architecture</b>&nbsp;: tous les contacts sont dessinés, un par un. Deux roulements donnent deux symboles. Il sert à répartir les efforts.</li>
@@ -827,6 +841,7 @@ $$\{\T\}=\Tc{X & \nd\\ Y & \nd\\ \nd & N}_A$$
 <div class="box def"><b>Quelle vue choisir&nbsp;?</b><p>Celle qui montre le <b>mouvement utile</b>. Ici, la vue de dessus&nbsp;: on y voit le vantail tourner. Si une seule vue ne suffit pas, dessines-en deux, ou passe à la perspective.</p></div>
 <h2>Trois erreurs courantes</h2>
 <div class="cartes trois" id="tr-e"></div>
+<a class="more" href="https://schema-cinematique.com/" rel="noopener"><span><b>À toi de tracer, sur schema-cinematique.com</b><span>Pose les symboles, relie-les, puis lance la simulation. Si le schéma ne bouge pas comme la machine, une liaison ou un axe est à revoir.</span></span></a>
 <div class="box key"><b>À retenir</b><ul>
 <li>Dans l'ordre&nbsp;: la vue, les axes, les symboles, les traits, le bâti et les numéros.</li>
 <li>Autant de symboles que de traits dans le graphe, autant de couleurs que de ronds.</li>
@@ -1192,6 +1207,7 @@ $$h=m+I_s-6\,(n-1)$$
 <p>Chaque unité de $h$ correspond à un défaut que le montage n'accepte pas. Les dessins sont exagérés.</p>
 <div class="cartes" id="mo-c"></div>
 <p>Les quatre premières conditions viennent de la petite boucle, à l'intérieur du vérin. Les deux dernières viennent de la grande boucle, autour du portail. Le concepteur ne cherche pas à les supprimer toutes&nbsp;: il donne du <b>jeu</b> là où il faut, et il <b>cote</b> les surfaces importantes. C'est le sujet de <a href="../tolerances-geometriques/index.html">Cotation et tolérances</a>.</p>
+<div class="box ex"><b>Contrôler son compte avec un outil</b><p>Sur <a href="https://schema-cinematique.com/" rel="noopener">schema-cinematique.com</a>, ouvre l'exemple «&nbsp;Vis-écrou&nbsp;», puis «&nbsp;Analyser&nbsp;». Il a trois groupes, un pivot, une hélicoïdale et une glissière, à cinq inconnues chacun, et un seul mouvement. À la main&nbsp;: $h=1+15-{6\times(3-1)}=4$. L'outil affiche aussi $m=1$ et $h=4$. Fais toujours le compte toi-même avant de regarder.</p></div>
 <h2>Isostatique ou hyperstatique&nbsp;?</h2>
 <div class="tbl"><table class="stack"><thead><tr><th></th><th>Isostatique, h&nbsp;=&nbsp;0</th><th>Hyperstatique, h&nbsp;&gt;&nbsp;0</th></tr></thead><tbody>
 <tr><td><b>Montage</b></td><td>Facile, même avec des pièces peu précises</td><td>Demande des pièces précises, du jeu ou un réglage</td></tr>
@@ -1343,6 +1359,8 @@ $$h=m+I_s-6\,(n-1)$$
 <h2>Les formules</h2>
 <ul><li><b>Degré d'hyperstatisme</b>&nbsp;: méthode de calcul du cours de l'<a href="https://materiaux.ecam.fr/wp-content/uploads/2024/06/15-Statique-Degre-dhyperstatisme-Methode-de-calcul.pdf" rel="noopener">ECAM Lyon</a>, avec six équations par groupe, bâti exclu, et trois dans le plan. La valeur $h=6$ du portail a été contrôlée en calculant le rang des équations d'équilibre.</li>
 <li><b>Vis et écrou</b>&nbsp;: calcul classique du filet trapézoïdal à 30°, au diamètre moyen de 18&nbsp;mm, avec un frottement de 0,10. Détail dans <a href="../besoin-solution/index.html">Du besoin à la solution</a>.</li></ul>
+<h2>L'outil de dessin</h2>
+<p><a href="https://schema-cinematique.com/" rel="noopener">schema-cinematique.com</a>, essayé le 30 décembre 2026 dans sa version gratuite, sans compte&nbsp;: dessin, vue 3D, analyse, simulation et export PNG. Ses menus et ses prix peuvent changer.</p>
 <h2>Les données du portail</h2>
 <p>Le moteur de portail est <b>inventé pour le cours</b>. Implantation&nbsp;: attache du pilier à 220&nbsp;mm du vantail vers la cour et à 100&nbsp;mm du gond, attache du vantail à 900&nbsp;mm du gond et à 60&nbsp;mm du vantail. Vantail de 2&nbsp;m × 1,5&nbsp;m, plein. Vis Tr&nbsp;20×4, pas à droite. Ces valeurs sont les mêmes dans tous les modules du site qui étudient ce portail. La vitesse du moteur, 3&nbsp;000&nbsp;tr/min, est ajoutée pour ce module. Les efforts, les vitesses et les durées sont calculés à partir d'elles.</p>
 </div></div>
