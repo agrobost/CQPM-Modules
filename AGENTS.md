@@ -25,7 +25,7 @@ Un site de cours de mécanique, en français, pour préparer un CQPM de technici
 ## Où se trouve quoi
 
 ```
-index.html              accueil : plan d'ensemble animé et une icône par module
+index.html              accueil : les six compétences du CQPM, plan d'ensemble animé et une icône par module
 icone/                  icône du site : icone.svg (le dessin) et ses deux copies PNG, à refaire si le dessin change
 AGENTS.md               ce fichier ; CLAUDE.md et GEMINI.md y renvoient
 README.md               présentation pour les humains
@@ -52,7 +52,6 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` |
 | `filaments` | tu | vert, orange, rouge = imprimable, avec réserves, impossible ; prix datés |
 | `tolerances-geometriques` | tu | page « Cotation et tolérances » ; orange = condition fonctionnelle (jeu, serrage, effort), bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
-| `abonnements-ia` | vous | comparatif neutre ; chaque donnée est datée et sourcée |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
 | `besoin-solution` | tu | jaune = produit et solution, bleu = fonction principale FP, gris = contrainte FC, vert = besoin et but ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple du moteur de portail, données inventées et calculs sourcés |
 | `planifier-projet` | tu | bleu = tâche, corail = chemin critique, hachures = marge, vert = fait ou date promise, ocre = argent, losange noir = jalon ; jours ouvrés écoulés ; un cours sans QCM ni score ; dates calculées dans `calcul.js` |
@@ -60,12 +59,27 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 
 Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ressorts, le cône de frottement dans Frottement. L'entraxe s'écrit a dans Engrenages et E dans Courroies. Les deux sont justes.
 
+## L'accueil suit le référentiel
+
+L'accueil range les modules selon les six compétences du CQPM Concepteur modélisateur (MQ 1989 0056). Tout module a sa place dans une compétence : pas de rubrique « divers » ou « hors plan ».
+
+| Compétence | Sur l'accueil | Modules |
+|---|---|---|
+| C1, C2, C3 | Analyse fonctionnelle, Cahier des charges, Solutions techniques | `besoin-solution` ; les trois titres ouvrent ses chapitres `#besoin`, `#cahier` et `#idees` |
+| C4 Conception détaillée | Transmettre le mouvement | `engrenages`, `courroies-chaines`, `mecanismes` |
+| | Calculer les efforts | `torseurs`, `frottement`, `ressorts` |
+| | Définir la pièce | `materiaux`, `tolerances-geometriques` ; et les procédés de fabrication, le jour venu |
+| | Modéliser et prototyper | `filaments`, `reducteur-cycloidal` ; et la CAO, le jour venu |
+| C5 et C6 | Pendant toute l'étude | `qualite-eco-conception` (C5), `planifier-projet` (C6) |
+
+Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièce du plan (4). C1 à C4 sont les étages d'un arbre, de plus en plus gros ; C5 et C6 sont sous une cote, car elles couvrent toute l'étude. Un module sur le rapport et l'oral formera une dernière étape, sous C5 et C6. N'annonce sur l'accueil aucun module qui n'existe pas encore.
+
 ## Conventions communes
 
 - **Public** : des personnes en formation. Français simple, phrases courtes, un exemple par idée, et le terme exact du métier.
 - **Nombres** : virgule décimale, espace insécable avant l'unité, unités du bureau d'études (mm, N, MPa, N·m, tr/min).
 - **Apparence** : dans la plupart des modules, un commentaire en tête du premier `<style>` résume l'intention graphique (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT). Lis-le avant de toucher à l'apparence.
-- **Clair et sombre** : les couleurs passent par des variables CSS avec `light-dark()`. Toute nouvelle couleur doit être lisible dans les deux. Trois pages font exception : l'accueil reste bleu, le réducteur et les abonnements IA restent sombres.
+- **Clair et sombre** : les couleurs passent par des variables CSS avec `light-dark()`. Toute nouvelle couleur doit être lisible dans les deux. Deux pages font exception : l'accueil reste bleu, le réducteur reste sombre.
 - **Téléphone et ordinateur** : tout doit tenir à 390 px de large, sans défilement horizontal de la page.
 - **Accessibilité** : une animation respecte `prefers-reduced-motion`, un réglage s'utilise aussi au clavier, un dessin a un `aria-label`, une couleur n'est jamais seule à porter une information.
 - **Bouton de retour** : chaque module porte le même bouton « Retour à l'accueil » (`#retour-accueil`), volontairement discret : une petite maison au trait, sans fond, dans la couleur du texte de la barre, au début du menu ou à gauche du titre. Il n'ajoute pas de barre et ne change pas le menu. Le bouton et son style sont copiés dans chaque page. Seule la partie « Sa place ici » est propre au module ; le reste change dans tous les modules à la fois, ou pas du tout. C'est la seule exception à la règle 1.
@@ -100,7 +114,7 @@ Si tu ne peux pas lancer un navigateur, dis-le dans la pull request au lieu d'é
 1. Crée `modules/<nom>/`, en français, en minuscules, sans accent, avec des tirets (`roulements`, `cotation-iso`).
 2. Mets-y `index.html` et tous ses fichiers. Reprends l'en-tête d'un module existant : `lang="fr"`, `viewport`, `<title>`, thème clair et sombre. Reprends aussi son bouton de retour, du commentaire « Retour à l'accueil » jusqu'au lien `#retour-accueil`, et adapte « Sa place ici ». Pour un module de méthode, pars de `modules/besoin-solution` : c'est un cours qui explique et montre, sans QCM ni score, avec un vrai produit mécanique étudié en entier comme exemple. La fin de sa fiche dit quoi garder et quoi réécrire.
 3. Écris `modules/<nom>/README.md` sur le plan des autres fiches.
-4. Dans `index.html` à la racine, copie un `<li>` existant dans le thème qui convient : `data-m` = nom du dossier, `--c` = couleur de la pièce désignée, `href="modules/<nom>/index.html"`, le numéro de repère suivant dans `rep`, une icône SVG de 120 × 120 qui montre le sujet, le nom en `<b>`, et dans `<small>` ce que la page contient vraiment. Les `id` d'un SVG doivent être uniques dans la page. Si une pièce du plan d'ensemble illustre le module, ajoute-lui un repère (groupe `bl`) avec le même `data-m` ; sinon, ajoute la classe `hors` à `rep`.
+4. Dans `index.html` à la racine, copie un `<li>` existant dans la compétence qui convient (voir « L'accueil suit le référentiel ») : `data-m` = nom du dossier, `--c` = couleur de la pièce désignée, `href="modules/<nom>/index.html"`, une icône SVG de 120 × 120 qui montre le sujet, le nom en `<b>`, et dans `<small>` ce que la page contient vraiment. Les `id` d'un SVG doivent être uniques dans la page. En C4, chaque module désigne une pièce du plan d'ensemble : ajoute-lui un repère (groupe `bl`) avec le même `data-m`, et le même numéro dans le `rep` de sa ligne. Les numéros suivent l'ordre des lignes.
 5. Dans la même page, mets à jour le nombre de modules et la date du cartouche `<dl>`, et le résumé `claude:search`.
 6. Ajoute une ligne au tableau de `README.md` et à celui de ce fichier.
 

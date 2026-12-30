@@ -17,7 +17,6 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | [Matériaux](https://agrobost.github.io/CQPM-Modules/modules/materiaux/) | 55 leçons, 99 fiches, RDM, examen blanc | [`materiaux`](modules/materiaux/README.md) |
 | [Filaments et remplissage](https://agrobost.github.io/CQPM-Modules/modules/filaments/) | Guide d'impression 3D | [`filaments`](modules/filaments/README.md) |
 | [Cotation et tolérances](https://agrobost.github.io/CQPM-Modules/modules/tolerances-geometriques/) | Ajustements, chaînes de cotes, tolérances géométriques, états de surface, dessin complet et quiz | [`tolerances-geometriques`](modules/tolerances-geometriques/README.md) |
-| [Abonnements IA](https://agrobost.github.io/CQPM-Modules/modules/abonnements-ia/) | Comparatif pour étudiants | [`abonnements-ia`](modules/abonnements-ia/README.md) |
 | [Frottement](https://agrobost.github.io/CQPM-Modules/modules/frottement/) | Cours 3D en 12 chapitres, exercices et quiz | [`frottement`](modules/frottement/README.md) |
 | [Du besoin à la solution](https://agrobost.github.io/CQPM-Modules/modules/besoin-solution/) | Analyse fonctionnelle, cahier des charges et choix d'une solution : cours en 11 chapitres, mémo et fiche de projet | [`besoin-solution`](modules/besoin-solution/README.md) |
 | [Planifier son projet](https://agrobost.github.io/CQPM-Modules/modules/planifier-projet/) | Découpage, PERT, Gantt, budget, revues et suivi : cours en 11 chapitres, mémo et planning à remplir | [`planifier-projet`](modules/planifier-projet/README.md) |
@@ -25,7 +24,7 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 
 ## Comment c'est rangé
 
-- `index.html` : la page d'accueil avec les icônes.
+- `index.html` : la page d'accueil. Elle range les modules selon les six compétences du CQPM Concepteur modélisateur (MQ 1989 0056), de C1 à C6.
 - `modules/<nom>/` : un dossier par module, avec tous ses fichiers et sa fiche `README.md`. Rien n'est partagé entre deux modules : chacun peut avancer sur le sien sans gêner les autres.
 - `AGENTS.md` : le contexte et les règles à donner aux IA.
 
