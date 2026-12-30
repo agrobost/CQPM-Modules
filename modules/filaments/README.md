@@ -29,7 +29,7 @@ La 3D se charge quand on ouvre l'onglet. Sans WebGL, la page garde l'imprimante 
 - Jaune (`--sun`) et graphite (`--m1` à `--m3`) : le décor de la page et le châssis des machines. Dans le face-à-face, le fond jaune marque la meilleure valeur de la ligne.
 - Vert, orange, framboise sous « Sur quelles Bambu Lab » : oui, avec réserves, non. Le mot est toujours écrit.
 - Dans la pièce d'essai, une couleur par type de ligne, comme dans l'aperçu d'un slicer : orange = paroi extérieure, jaune = paroi intérieure, framboise = remplissage, violet = couches pleines.
-- Dans « ce que contient chaque fichier », le bleu montre une pièce encore modifiable et le framboise la pièce imprimée. Le 3MF est en deux couleurs, parce qu'il les garde.
+- Dans « ce que contient chaque fichier », le bleu montre une pièce encore modifiable et le framboise la pièce imprimée. Le 3MF est en deux couleurs, parce qu'il les garde. Dessous, la même bague ouverte dans deux fenêtres de slicer montre ce que l'on reçoit en STL puis en 3MF : un cadre en pointillé est une information absente du fichier.
 - Chaque filament a sa couleur de bobine (`c`) : elle l'identifie dans toute la page.
 
 ## Données, dans les deux scripts

@@ -428,6 +428,9 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 .fmt .qd{margin:0;padding:12px 14px;border-radius:12px;background:var(--bg)}.fmt .qd b{display:block}
 @media(max-width:1000px){.fmt{grid-template-columns:repeat(2,minmax(0,1fr))}.fmt li:nth-child(n+3){margin-top:36px}}
 @media(max-width:560px){.fmt{grid-template-columns:minmax(0,1fr)}.fmt li+li{margin-top:36px}}
+.envoi{margin-top:48px}.envoi>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,4vw,52px);margin:20px 0}
+.envoi figure{margin:0;display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}.envoi .sl{grid-template-rows:auto 1fr}.envoi figcaption{margin-top:12px}.envoi .vue{min-height:0;align-items:center}.sl .cote .vide{padding:8px 9px;border:2px dashed #85868f;background:none}
+@media(max-width:760px){.envoi>div{grid-template-columns:minmax(0,1fr);row-gap:0}.envoi figure+figure{margin-top:30px}}@media(max-width:560px){.envoi .sl{font-size:14px}.envoi .cote{padding:7px}.envoi .cote div{padding:8px}}
 .maille{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px clamp(24px,4vw,52px);align-items:center;margin-top:52px}
 .maille>svg{border-radius:16px;background:light-dark(#fffaf0,#ffeab8)}.maille svg text,.fmt svg text{fill:#1f1f25}
 .maille .read{margin:10px 0}.maille .read dd{font-size:clamp(19px,2.400vw,24px)}#mai-t{min-height:3.2em}
@@ -461,11 +464,27 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <div class="sun2"><div class="wrap"><h2 id="formats">STEP, STL, 3MF, G-code : ce que contient chaque fichier</h2>
 <p>La même bague à collerette, enregistrée de quatre façons. Le nom du fichier change, et surtout ce qu'il garde de ta pièce.</p>
 <ol class="fmt">
-<li><svg id="fmt-step" viewBox="0 0 260 200" role="img" aria-label="La bague en STEP : surfaces lisses, avec son diamètre exact de 60 millimètres"></svg><h3>STEP</h3><p>Le dessin exact, venu de la CAO : ce rond est un vrai cylindre.</p><dl><div><dt>Forme</dt><dd>exacte</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>selon le logiciel</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu as dessiné la pièce sous SolidWorks, Fusion ou Onshape.</p></li>
-<li><svg id="fmt-stl" viewBox="0 0 260 200" role="img" aria-label="La bague en STL : toute la surface est découpée en triangles"></svg><h3>STL</h3><p>Une peau de triangles, rien d'autre. Presque tous les logiciels le lisent.</p><dl><div><dt>Forme</dt><dd>en triangles</dd></div><div><dt>Unités</dt><dd>non</dd></div><div><dt>Couleurs</dt><dd>non</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> on ne te propose rien de mieux.</p></li>
-<li><svg id="fmt-3mf" viewBox="0 0 260 200" role="img" aria-label="La bague en 3MF : une boîte qui contient la pièce en deux couleurs, son unité, ses bobines et ses réglages"></svg><h3>3MF</h3><p>Une boîte complète : les triangles, plus tout ce qui va avec.</p><dl><div><dt>Forme</dt><dd>en triangles</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>oui</dd></div><div><dt>Réglages</dt><dd>oui, si un slicer l'a enregistré</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu télécharges un modèle, ou tu gardes ton projet.</p></li>
-<li><svg id="fmt-gcode" viewBox="0 0 260 200" role="img" aria-label="La bague en G-code : la buse dépose les couches une à une, avec les ordres de déplacement affichés"></svg><h3>G-code</h3><p>La liste des gestes de la machine, écrite par le slicer.</p><dl><div><dt>Forme</dt><dd>trajets de la buse</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>changements de fil</dd></div><div><dt>Réglages</dt><dd>figés</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu lances l'impression. Le slicer s'en occupe, tu n'as pas à l'ouvrir.</p></li>
+<li><svg id="fmt-step" viewBox="0 0 260 200" role="img" aria-label="La bague en STEP : surfaces lisses, avec son diamètre exact de 60 millimètres"></svg><h3>STEP</h3><p>La forme exacte, venue de la CAO : ce rond est un vrai cylindre. Un autre logiciel de CAO peut l'ouvrir et la modifier.</p><dl><div><dt>Forme</dt><dd>exacte</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>selon le logiciel</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu as dessiné la pièce sous SolidWorks, Fusion ou Onshape.</p></li>
+<li><svg id="fmt-stl" viewBox="0 0 260 200" role="img" aria-label="La bague en STL : toute la surface est découpée en triangles"></svg><h3>STL</h3><p>Seulement la surface, découpée en triangles. Presque tous les logiciels le lisent, mais les couleurs et les réglages sont à refaire.</p><dl><div><dt>Forme</dt><dd>en triangles</dd></div><div><dt>Unités</dt><dd>non</dd></div><div><dt>Couleurs</dt><dd>non</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> on ne te donne ni 3MF ni STEP.</p></li>
+<li><svg id="fmt-3mf" viewBox="0 0 260 200" role="img" aria-label="La bague en 3MF : une boîte qui contient la pièce en deux couleurs, son unité, ses bobines et ses réglages"></svg><h3>3MF</h3><p>Les mêmes triangles qu'un STL, plus les infos pour imprimer : la taille, les couleurs et les réglages.</p><dl><div><dt>Forme</dt><dd>en triangles</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>oui</dd></div><div><dt>Réglages</dt><dd>oui, si un slicer l'a enregistré</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu télécharges un modèle, ou tu veux réimprimer plus tard. Un projet enregistré dans Bambu Studio est un 3MF.</p></li>
+<li><svg id="fmt-gcode" viewBox="0 0 260 200" role="img" aria-label="La bague en G-code : la buse dépose les couches une à une, avec les ordres de déplacement affichés"></svg><h3>G-code</h3><p>Les ordres pour la machine : où aller, à quelle vitesse, combien de fil pousser. Le slicer l'écrit quand tu cliques sur Découper.</p><dl><div><dt>Forme</dt><dd>trajets de la buse</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>changements de fil</dd></div><div><dt>Réglages</dt><dd>figés</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu lances l'impression. Le slicer s'en occupe, tu n'as pas à l'ouvrir.</p></li>
 </ol>
+
+<div class="envoi"><h3 style="font-size:24px">STL ou 3MF : ce que l'autre reçoit</h3>
+<p>Ta bague a une base framboise et un haut jaune. Tu envoies le fichier à un ami, qui l'ouvre dans le même slicer que toi.</p>
+<div>
+<figure><div class="sl" role="img" aria-label="Le STL ouvert dans le slicer : une bague d'une seule couleur, une taille sans unité, des couleurs et des réglages à refaire">
+<div class="haut"><i></i><i></i><i></i><span>bague.stl</span></div>
+<div class="cote"><div class="vide"><small>Taille</small><strong>60, mais 60&nbsp;quoi&nbsp;?</strong></div><div class="vide"><small>Couleurs</small><strong>à refaire</strong></div><div class="vide"><small>Réglages</small><strong>à refaire</strong></div></div>
+<div class="vue"><svg id="env-stl" viewBox="0 0 380 270" aria-hidden="true"></svg></div></div>
+<figcaption><b>Avec un STL,</b> il reçoit la forme, et c'est tout. Il doit deviner si 60 veut dire millimètres ou pouces, puis refaire les couleurs et les réglages.</figcaption></figure>
+<figure><div class="sl" role="img" aria-label="Le 3MF ouvert dans le slicer : la même bague en deux couleurs, avec sa taille de 60 millimètres et ses réglages">
+<div class="haut"><i></i><i></i><i></i><span>bague.3mf</span></div>
+<div class="cote"><div><small>Taille</small><strong>60&nbsp;mm</strong></div><div><small>Couleurs</small><span class="pts"><i style="background:#d3185c"></i><i style="background:#f5a800"></i></span></div><div><small>Réglages</small><strong>0,20&nbsp;mm, normal</strong><span>Remplissage 15&nbsp;%</span></div></div>
+<div class="vue"><svg id="env-3mf" viewBox="0 0 380 270" aria-hidden="true"></svg></div></div>
+<figcaption><b>Avec un 3MF,</b> il reçoit la même forme, avec sa taille et ses couleurs. Si tu l'as enregistré depuis ton slicer, ton remplissage, tes supports et la place sur le plateau y sont aussi.</figcaption></figure>
+</div>
+<p>Un 3MF est en fait un zip de plusieurs fichiers : renomme « bague.3mf » en « bague.zip », et tu peux l'ouvrir pour les voir. Sa forme reste en triangles. Pour changer une cote en CAO, garde aussi le STEP.</p></div>
 
 <div class="maille"><svg id="mai" viewBox="0 0 560 330" role="img" aria-label="La bague vue en maillage, et une loupe sur son bord : la corde du triangle passe à l'intérieur du vrai rond"></svg>
 <div><h3 style="font-size:24px">Un STL ne connaît pas les ronds</h3>
@@ -478,7 +497,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <dl class="defs" style="margin-top:44px">
 <div><dt>Le STEP devient un maillage quand même</dt><dd>Le slicer ne sait découper que des triangles. Il convertit le STEP à l'ouverture, avec une finesse que tu peux régler. Tu n'exportes plus rien à la main, et l'original reste exact.</dd></div>
 <div><dt>Pièce minuscule à l'ouverture ?</dt><dd>Un STL ne dit pas s'il compte en millimètres ou en pouces, et le slicer lit des millimètres. Un cube d'un pouce arrive alors à 1 mm au lieu de 25,4 mm : agrandis-le à 2 540 %.</dd></div>
-<div><dt>Un 3MF peut cacher des réglages</dt><dd>Celui d'un autre contient parfois sa machine, son filament et ses réglages. Vérifie que ce sont les tiens avant de découper.</dd></div>
+<div><dt>Un 3MF peut cacher des réglages</dt><dd>Celui d'un autre contient parfois sa machine, son filament et ses réglages. Vérifie que ce sont les tiens avant de découper. Et si vous n'avez pas le même slicer, ces réglages passent mal, ou pas du tout.</dd></div>
 <div><dt>Un G-code ne se partage pas</dt><dd>Il est calculé pour une machine, une buse et un filament. Donne plutôt le 3MF ou le STEP. Chez Bambu Lab, il voyage dans un fichier « .gcode.3mf » : malgré son nom, ce n'est plus un modèle à modifier.</dd></div>
 <div><dt>OBJ, AMF, SVG</dt><dd>L'OBJ est un maillage qui peut porter des couleurs : Bambu Studio les reprend, PrusaSlicer les ignore. Pour l'AMF, PrusaSlicer conseille le 3MF à la place. Le SVG est un dessin à plat, qu'OrcaSlicer met en relief.</dd></div>
 <div><dt>Qui ouvre quoi</dt><dd>Bambu Studio, OrcaSlicer et PrusaSlicer ouvrent tous les trois le STEP, le STL, le 3MF, l'OBJ et l'AMF.</dd></div>
@@ -846,7 +865,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 </style>
 <div class="sun"><div class="wrap"><h1>Lexique</h1>
 <dl class="lex">
-<div><dt>3MF, STL, STEP</dt><dd>Les fichiers d'objets 3D. Le 3MF garde couleurs et réglages, le STEP vient des logiciels de CAO. <a href="#formats">Voir les formats</a></dd></div>
+<div><dt>3MF, STL, STEP</dt><dd>Les fichiers d'objets 3D. Le STL ne garde que la forme. Le 3MF y ajoute la taille, les couleurs et les réglages. Le STEP vient des logiciels de CAO. <a href="#formats">Voir les formats</a></dd></div>
 <div><dt>AMS</dt><dd>Le chargeur de bobines de Bambu Lab. L'AMS 2 Pro tient quatre bobines et les sèche. L'AMS HT en sèche une seule, plus chaud.</dd></div>
 <div><dt>Bordure</dt><dd>Un anneau d'une couche autour de la pièce, pour mieux la tenir au plateau. On l'arrache après.</dd></div>
 <div><dt>Carbure de tungstène</dt><dd>Matière de buse très dure, faite pour durer avec les fils chargés en fibres.</dd></div>
@@ -906,7 +925,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <li>Ce que les slicers ouvrent : <a href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">Bambu Studio</a>, <a href="https://www.orcaslicer.com/wiki/general_settings/import_export.html">OrcaSlicer</a>, <a href="https://help.prusa3d.com/fr/article/formats-de-fichiers-pris-en-charge_1772">PrusaSlicer</a>, relevé du 30 décembre</li>
 <li>Bambu Lab Wiki : <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">ouvrir un STEP</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/import_obj">OBJ en couleurs</a></li>
 <li>Bibliothèque du Congrès : <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">STL</a>, <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000448.shtml">STEP (ISO 10303-21)</a></li>
-<li><a href="https://3mf.io/">Consortium 3MF</a>, norme ISO/IEC 25422:2025</li>
+<li><a href="https://3mf.io/">Consortium 3MF</a>, norme ISO/IEC 25422:2025. Prusa : <a href="https://blog.prusa3d.com/3mf-file-format-and-why-its-great_30986/">ce que garde un 3MF, face au STL</a></li>
 </ul>
 <h3 style="margin-top:22px">Recyclage</h3><ul>
 <li><a href="https://eu.store.bambulab.com/fr/products/pla-basic-filament?id=42911327977691">Bambu Lab, PLA Basic et prix en gros</a></li>
@@ -1242,6 +1261,10 @@ $('#fmt-stl').innerHTML=bague(16,130,134,2.9,{fil:1.3});
 // 3MF : la boîte et son contenu
 $('#fmt-3mf').innerHTML='<path d="M30 92l30-22h140l30 22z" fill="#b98a4e"/><path d="M30 92h200v84a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#8f6733"/>'+bague(16,130,106,2,{fil:.8,bas:'#d3185c',haut:'#f5a800'})+'<path d="M30 122h200v54a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#d8a865"/><path d="M30 122h200v6H30z" fill="#fff" opacity=".3"/><path d="M30 92L6 112l24 10zM230 92l24 20-24 10z" fill="#c79452"/>'
  +'<rect x="44" y="136" width="46" height="34" rx="6" fill="#fffaf0"/><text x="67" y="159" text-anchor="middle">mm</text><rect x="98" y="136" width="58" height="34" rx="6" fill="#fffaf0"/><circle cx="114" cy="153" r="10" fill="#d3185c"/><circle cx="140" cy="153" r="10" fill="#f5a800"/><circle cx="114" cy="153" r="3.500" fill="#fffaf0"/><circle cx="140" cy="153" r="3.500" fill="#fffaf0"/><rect x="164" y="136" width="52" height="34" rx="6" fill="#fffaf0"/><path d="M172 146h36M172 160h36" stroke="#a6a8b3" stroke-width="4" stroke-linecap="round"/><circle cx="198" cy="146" r="6" fill="#1f1f25"/><circle cx="182" cy="160" r="6" fill="#1f1f25"/>';
+// la même bague ouverte dans le slicer, venue d'un STL puis d'un 3MF
+{const plateau='<path d="M10 258L78 118H302L370 258Z" fill="#dba02c"/><path d="M58 159H322M35 206H345M134 118L100 258M190 118V258M246 118L280 258" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>';
+ $('#env-stl').innerHTML=plateau+bague(16,190,196,3.1,{fil:1.1});
+ $('#env-3mf').innerHTML=plateau+bague(16,190,196,3.1,{fil:1.1,bas:'#d3185c',haut:'#f5a800'})}
 // G-code : des couches déposées, et la buse sur sa trajectoire
 {const s=2.5,cx=118,cy=150,ep=2;let o=`<ellipse cx="${cx}" cy="${cy+4}" rx="${s*33}" ry="${s*33*sv}" fill="#1f1f25" opacity=".12"/>`;
  const N=10,rond=(r,z,c,w)=>`<ellipse cx="${cx}" cy="${(cy-s*z*cv).toFixed(1)}" rx="${(s*r).toFixed(1)}" ry="${(s*r*sv).toFixed(1)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
