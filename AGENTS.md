@@ -50,7 +50,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `torseurs` | tu | page « Torseurs et liaisons » ; orange-rouge = force, violet = moment, bleu-vert = vitesse, rose = rotation ; {T 1→2} = action de 1 sur 2 ; dans le schéma cinématique, une couleur par groupe de pièces, 0 = bâti ; données dans `portail.js` |
 | `ressorts` | vous | orange = effort, vert = flèche, violet = couple ; formules écrites à deux endroits |
 | `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` |
-| `filaments` | tu | vert, orange, rouge = imprimable, avec réserves, impossible ; prix datés |
+| `filaments` | tu | page « Choisir son imprimante 3D » ; framboise = fil imprimé et Bambu Lab, bleu = autres marques ; sous les fiches de filaments, vert, orange, framboise = oui, avec réserves, non ; un seul tableau `MACH` pour les 18 machines ; prix datés |
 | `tolerances-geometriques` | tu | page « Cotation et tolérances » ; orange = condition fonctionnelle (jeu, serrage, effort), bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
 | `besoin-solution` | tu | jaune = produit et solution, bleu = fonction principale FP, gris = contrainte FC, vert = besoin et but ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple du moteur de portail, données inventées et calculs sourcés |
