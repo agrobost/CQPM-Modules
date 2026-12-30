@@ -12,7 +12,7 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | [Mécanismes de génie](https://agrobost.github.io/CQPM-Modules/modules/mecanismes/) | 10 mécanismes animés | [`mecanismes`](modules/mecanismes/README.md) |
 | [Courroies et chaînes](https://agrobost.github.io/CQPM-Modules/modules/courroies-chaines/) | Cours et quiz | [`courroies-chaines`](modules/courroies-chaines/README.md) |
 | [Réducteur cycloïdal](https://agrobost.github.io/CQPM-Modules/modules/reducteur-cycloidal/) | Maquette 3D animée | [`reducteur-cycloidal`](modules/reducteur-cycloidal/README.md) |
-| [Torseurs](https://agrobost.github.io/CQPM-Modules/modules/torseurs/) | Cours en 12 chapitres | [`torseurs`](modules/torseurs/README.md) |
+| [Torseurs et liaisons](https://agrobost.github.io/CQPM-Modules/modules/torseurs/) | Cours en 21 chapitres, dont le schéma cinématique | [`torseurs`](modules/torseurs/README.md) |
 | [Ressorts](https://agrobost.github.io/CQPM-Modules/modules/ressorts/) | Cours 3D et 17 exercices | [`ressorts`](modules/ressorts/README.md) |
 | [Matériaux](https://agrobost.github.io/CQPM-Modules/modules/materiaux/) | 55 leçons, 99 fiches, RDM, examen blanc | [`materiaux`](modules/materiaux/README.md) |
 | [Filaments et remplissage](https://agrobost.github.io/CQPM-Modules/modules/filaments/) | Guide d'impression 3D | [`filaments`](modules/filaments/README.md) |

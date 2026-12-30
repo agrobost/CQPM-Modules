@@ -47,7 +47,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `mecanismes` | tu | orange = entrée, bleu = sortie, hachures = pièce fixe ; numéros de la nomenclature |
 | `courroies-chaines` | vous | corail = efforts et résultats ; entraxe E ; r = n2/n1 et i = n1/n2 ; angle de gorge α |
 | `reducteur-cycloidal` | tu | rapport 11:1, 11 lobes, 12 colonnes ; page toujours sombre |
-| `torseurs` | tu | orange-rouge = force, violet = moment, bleu-vert = vitesse, rose = rotation ; {T 1→2} = action de 1 sur 2 |
+| `torseurs` | tu | page « Torseurs et liaisons » ; orange-rouge = force, violet = moment, bleu-vert = vitesse, rose = rotation ; {T 1→2} = action de 1 sur 2 ; dans le schéma cinématique, une couleur par groupe de pièces, 0 = bâti ; données dans `portail.js` |
 | `ressorts` | vous | orange = effort, vert = flèche, violet = couple ; formules écrites à deux endroits |
 | `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` |
 | `filaments` | tu | vert, orange, rouge = imprimable, avec réserves, impossible ; prix datés |
