@@ -65,6 +65,7 @@ Dans les chapitres du schéma cinématique, une couleur par groupe de pièces, t
 - Le réducteur du moteur est un ensemble acheté : il reste blanc sur la coupe.
 - L'identifiant de chaque section de classe `view` : c'est à la fois l'adresse `#…` et la progression enregistrée.
 - Les attributs `data-kind`, `data-group`, `data-title`, `data-desc` : ils construisent le menu et le numéro de chapitre.
+- Le lien vers https://schema-cinematique.com/ dans `schema`, `tracer`, `mobilite` et `sources`. Ce que le cours en dit a été essayé le 30/12/2026, version gratuite : si le site change, refais l'essai avant de changer le texte.
 - Les clés du navigateur `torseurs-progression`, `torseurs-pv`, `torseurs-tr`.
 
 ## Pour modifier
