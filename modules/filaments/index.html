@@ -149,7 +149,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 
 <div class="wrap"><h2>Du fichier à l'objet, quatre étapes</h2>
 <ol class="steps">
-<li><svg viewBox="0 0 240 160" aria-hidden="true"><rect width="240" height="160" fill="var(--sun2)"/><rect x="42" y="22" width="156" height="104" rx="9" fill="var(--m1)"/><rect x="50" y="30" width="140" height="88" rx="4" fill="#fff"/><path d="M26 134h188l-9 9H35z" fill="var(--m2)"/><g fill="none" stroke="#1f1f25" stroke-width="2.5" stroke-linejoin="round"><path d="M104 112l-5-22h42l-5 22z M96 82h48v8H96z M111 82V50a9 9 0 0 1 18 0v32 M111 72h-8q-6 0-6-6v-9 M129 64h8q6 0 6-6v-9"/></g></svg><h3>1. Trouver ou dessiner un modèle</h3><p>MakerWorld, Printables et Thingiverse proposent une foule de fichiers gratuits. Pour dessiner toi-même, commence par Tinkercad, gratuit et dans le navigateur.</p></li>
+<li><svg viewBox="0 0 240 160" aria-hidden="true"><rect width="240" height="160" fill="var(--sun2)"/><rect x="42" y="22" width="156" height="104" rx="9" fill="var(--m1)"/><rect x="50" y="30" width="140" height="88" rx="4" fill="#fff"/><path d="M26 134h188l-9 9H35z" fill="var(--m2)"/><g fill="none" stroke="#1f1f25" stroke-width="2.5" stroke-linejoin="round"><path d="M104 112l-5-22h42l-5 22z M96 82h48v8H96z M111 82V50a9 9 0 0 1 18 0v32 M111 72h-8q-6 0-6-6v-9 M129 64h8q6 0 6-6v-9"/></g></svg><h3>1. Trouver ou dessiner un modèle</h3><p>MakerWorld, Printables et Thingiverse proposent une foule de fichiers gratuits. Pour dessiner toi-même, commence par Tinkercad, gratuit et dans le navigateur. <a href="#formats">STL, 3MF ou STEP ?</a></p></li>
 <li><svg viewBox="0 0 240 160" aria-hidden="true"><rect width="240" height="160" fill="var(--sun2)"/><rect x="42" y="16" width="156" height="128" rx="9" fill="#fff" stroke="var(--m1)" stroke-width="6"/><g stroke-width="5.4" stroke-linecap="round"><path stroke="#17915a" d="M112 41h12M108 48h20M108 55h20M108 62h20M90 62h3M108 69h20M143 55h3M143 62h3M90 69h38M143 69h3M92 76h54M97 83h44M108 90h20"/><path stroke="#d3185c" d="M92 98h52M92 105h52M98 112h40M99 119h38M101 126h34"/></g><path d="M176 38v88" stroke="#c9c5b8" stroke-width="6" stroke-linecap="round"/><path d="M176 84v42" stroke="#d3185c" stroke-width="6" stroke-linecap="round"/><circle cx="176" cy="84" r="8" fill="#1f1f25"/></svg><h3>2. Le trancher</h3><p>Un logiciel gratuit, le slicer (Bambu Studio, OrcaSlicer, PrusaSlicer), coupe le modèle en couches et calcule le trajet de la buse. C'est là que tu règles qualité, solidité et couleurs.</p></li>
 <li><svg viewBox="0 0 240 160" aria-hidden="true"><rect width="240" height="160" fill="var(--sun2)"/><rect x="50" y="136" width="140" height="8" rx="3" fill="var(--gold)"/><g stroke-width="5.4" stroke-linecap="round"><path stroke="#d3185c" d="M92 104h52M92 111h52M98 118h40M99 125h38M101 132h34"/><path stroke="#17915a" d="M108 96h20M108 89h32"/></g><path d="M140 20v14" stroke="#17915a" stroke-width="6"/><rect x="112" y="32" width="56" height="36" rx="8" fill="var(--m1)"/><path d="M130 68h20v6l-7 10h-6l-7-10z" fill="var(--brass)"/></svg><h3>3. Imprimer</h3><p>Le fichier part en Wi-Fi ou sur clé USB. La machine chauffe, se règle seule et travaille : une demi-heure pour un porte-clés, plus d'une journée pour un casque.</p></li>
 <li><svg viewBox="0 0 240 160" aria-hidden="true"><rect width="240" height="160" fill="var(--sun2)"/><path d="M34 118q86 44 172 0" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round"/><g transform="rotate(-9 120 90)"><rect x="110" y="26" width="20" height="56" rx="10" fill="#17915a"/><path d="M112 70h-9q-8 0-8-8V50M128 62h9q8 0 8-8V42" fill="none" stroke="#17915a" stroke-width="9" stroke-linecap="round"/><circle cx="120" cy="25" r="6" fill="#f5a800"/><path d="M103 120l-6-28h46l-6 28z" fill="#d3185c"/><rect x="92" y="80" width="56" height="13" rx="3" fill="#d3185c"/></g></svg><h3>4. Décoller et finir</h3><p>On laisse refroidir, on plie la plaque souple et l'objet se détache. S'il y a des supports, on les casse à la main.</p></li>
@@ -417,6 +417,19 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 .etp [aria-pressed=true]{background:var(--ink);color:var(--bg)}.etp [aria-pressed=true]:hover{background:var(--ink)}
 .etp [aria-pressed=true]>b{background:var(--sun);color:var(--ink);border-color:var(--sun)}
 .etp strong{display:block;font-size:18px}
+.fmt{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 26px}
+.fmt li{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}.fmt svg{border-radius:14px;background:light-dark(#fffaf0,#ffeab8)}
+.fmt h3{margin-top:14px;font-size:24px}.fmt p{margin:.35em 0 .9em}
+.fmt dl{margin:0 0 14px;font-size:16px;line-height:1.4}.fmt dl div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;padding:7px 0;border-top:2px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.fmt dt{color:var(--mute)}.fmt dd{margin:0;font-weight:700}
+.fmt .qd{margin:0;padding:12px 14px;border-radius:12px;background:var(--bg)}.fmt .qd b{display:block}
+@media(max-width:1000px){.fmt{grid-template-columns:repeat(2,minmax(0,1fr))}.fmt li:nth-child(n+3){margin-top:36px}}
+@media(max-width:560px){.fmt{grid-template-columns:minmax(0,1fr)}.fmt li+li{margin-top:36px}}
+.maille{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px clamp(24px,4vw,52px);align-items:center;margin-top:52px}
+.maille>svg{border-radius:16px;background:light-dark(#fffaf0,#ffeab8)}.maille svg text,.fmt svg text{fill:#1f1f25}
+.maille .read{margin:10px 0}.maille .read dd{font-size:clamp(19px,2.400vw,24px)}#mai-t{min-height:3.2em}
+@media(max-width:860px){.maille{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.maille svg text{font-size:21px}}
 .note5{display:grid;grid-template-columns:repeat(5,16px);gap:4px;margin-top:7px}.note5 i{height:12px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent)}.note5 .p{background:var(--hot)}.note5.o .p{background:var(--blue)}
 #marq th:first-child{width:150px}#marq th:nth-child(2){width:128px}#marq td{line-height:1.45}
 @media(max-width:760px){#marq th:first-child,#marq th:nth-child(2){width:auto}}
@@ -441,6 +454,32 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <li><button type="button" data-e="4" aria-pressed="false"><b>4</b><span><strong>Découper</strong>Tu vois la durée, le poids, et chaque couche pour repérer une partie dans le vide.</span></button></li>
 <li><button type="button" data-e="5" aria-pressed="false"><b>5</b><span><strong>Imprimer</strong>Le fichier part en Wi-Fi. La caméra te montre l'avancée, même sur le téléphone.</span></button></li>
 </ol></div></div></div>
+
+<div class="sun2"><div class="wrap"><h2 id="formats">STEP, STL, 3MF, G-code : ce que contient chaque fichier</h2>
+<p>La même bague à collerette, enregistrée de quatre façons. Le nom du fichier change, et surtout ce qu'il garde de ta pièce.</p>
+<ol class="fmt">
+<li><svg id="fmt-step" viewBox="0 0 260 200" role="img" aria-label="La bague en STEP : surfaces lisses, avec son diamètre exact de 60 millimètres"></svg><h3>STEP</h3><p>Le dessin exact, venu de la CAO : ce rond est un vrai cylindre.</p><dl><div><dt>Forme</dt><dd>exacte</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>selon le logiciel</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu as dessiné la pièce sous SolidWorks, Fusion ou Onshape.</p></li>
+<li><svg id="fmt-stl" viewBox="0 0 260 200" role="img" aria-label="La bague en STL : toute la surface est découpée en triangles"></svg><h3>STL</h3><p>Une peau de triangles, rien d'autre. Presque tous les logiciels le lisent.</p><dl><div><dt>Forme</dt><dd>en triangles</dd></div><div><dt>Unités</dt><dd>non</dd></div><div><dt>Couleurs</dt><dd>non</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> on ne te propose rien de mieux.</p></li>
+<li><svg id="fmt-3mf" viewBox="0 0 260 200" role="img" aria-label="La bague en 3MF : une boîte qui contient la pièce en deux couleurs, son unité, ses bobines et ses réglages"></svg><h3>3MF</h3><p>Une boîte complète : les triangles, plus tout ce qui va avec.</p><dl><div><dt>Forme</dt><dd>en triangles</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>oui</dd></div><div><dt>Réglages</dt><dd>oui, si un slicer l'a enregistré</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu télécharges un modèle, ou tu gardes ton projet.</p></li>
+<li><svg id="fmt-gcode" viewBox="0 0 260 200" role="img" aria-label="La bague en G-code : la buse dépose les couches une à une, avec les ordres de déplacement affichés"></svg><h3>G-code</h3><p>La liste des gestes de la machine, écrite par le slicer.</p><dl><div><dt>Forme</dt><dd>trajets de la buse</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>changements de fil</dd></div><div><dt>Réglages</dt><dd>figés</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu lances l'impression. Le slicer s'en occupe, tu n'as pas à l'ouvrir.</p></li>
+</ol>
+
+<div class="maille"><svg id="mai" viewBox="0 0 560 330" role="img" aria-label="La bague vue en maillage, et une loupe sur son bord : la corde du triangle passe à l'intérieur du vrai rond"></svg>
+<div><h3 style="font-size:24px">Un STL ne connaît pas les ronds</h3>
+<p>Il remplace chaque arrondi par des facettes. Peu de triangles, et la pièce devient anguleuse. Beaucoup de triangles, et le fichier grossit. Règle la finesse :</p>
+<div class="lab"><label for="mai-n">Facettes autour de la collerette</label><output id="mai-o" for="mai-n">24</output></div><input type="range" id="mai-n" min="6" max="96" step="2" value="24">
+<dl class="read"><dt>Écart avec le vrai rond</dt><dd class="num" id="mai-e">0,26 mm</dd><dt>Triangles</dt><dd class="num" id="mai-k">288</dd><dt>Fichier STL</dt><dd class="num" id="mai-p">14 ko</dd></dl>
+<p id="mai-t"></p>
+<p class="note">Collerette de 60 mm. Écart = 30 × (1 − cos(180° / facettes)). Un STL binaire pèse 84 octets, plus 50 par triangle.</p></div></div>
+
+<dl class="defs" style="margin-top:44px">
+<div><dt>Le STEP devient un maillage quand même</dt><dd>Le slicer ne sait découper que des triangles. Il convertit le STEP à l'ouverture, avec une finesse que tu peux régler. Tu n'exportes plus rien à la main, et l'original reste exact.</dd></div>
+<div><dt>Pièce minuscule à l'ouverture ?</dt><dd>Un STL ne dit pas s'il compte en millimètres ou en pouces, et le slicer lit des millimètres. Un cube d'un pouce arrive alors à 1 mm au lieu de 25,4 mm : agrandis-le à 2 540 %.</dd></div>
+<div><dt>Un 3MF peut cacher des réglages</dt><dd>Celui d'un autre contient parfois sa machine, son filament et ses réglages. Vérifie que ce sont les tiens avant de découper.</dd></div>
+<div><dt>Un G-code ne se partage pas</dt><dd>Il est calculé pour une machine, une buse et un filament. Donne plutôt le 3MF ou le STEP. Chez Bambu Lab, il voyage dans un fichier « .gcode.3mf » : malgré son nom, ce n'est plus un modèle à modifier.</dd></div>
+<div><dt>OBJ, AMF, SVG</dt><dd>L'OBJ est un maillage qui peut porter des couleurs : Bambu Studio les reprend, PrusaSlicer les ignore. Pour l'AMF, PrusaSlicer conseille le 3MF à la place. Le SVG est un dessin à plat, qu'OrcaSlicer met en relief.</dd></div>
+<div><dt>Qui ouvre quoi</dt><dd>Bambu Studio, OrcaSlicer et PrusaSlicer ouvrent tous les trois le STEP, le STL, le 3MF, l'OBJ et l'AMF.</dd></div>
+</dl></div></div>
 
 <div class="wrap"><h2>Marque par marque, du plus simple au plus capricieux</h2>
 <table class="stack" id="marq" style="margin-top:16px"><thead><tr><th>Marque</th><th>Facilité</th><th>Sur l'ordinateur</th><th>Sur le téléphone</th><th>Le revers</th></tr></thead><tbody>
@@ -781,7 +820,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 </style>
 <div class="sun"><div class="wrap"><h1>Lexique</h1>
 <dl class="lex">
-<div><dt>3MF, STL, STEP</dt><dd>Les fichiers d'objets 3D. Le 3MF garde couleurs et réglages, le STEP vient des logiciels de CAO.</dd></div>
+<div><dt>3MF, STL, STEP</dt><dd>Les fichiers d'objets 3D. Le 3MF garde couleurs et réglages, le STEP vient des logiciels de CAO. <a href="#formats">Voir les formats</a></dd></div>
 <div><dt>AMS</dt><dd>Le chargeur de bobines de Bambu Lab. L'AMS 2 Pro tient quatre bobines et les sèche. L'AMS HT en sèche une seule, plus chaud.</dd></div>
 <div><dt>Bordure</dt><dd>Un anneau d'une couche autour de la pièce, pour mieux la tenir au plateau. On l'arrache après.</dd></div>
 <div><dt>Carbure de tungstène</dt><dd>Matière de buse très dure, faite pour durer avec les fils chargés en fibres.</dd></div>
@@ -836,6 +875,12 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <li>Prusa : <a href="https://www.tomshardware.com/3d-printing/prusa-core-one-l-plus-review">Tom's Hardware</a>, <a href="https://www.3dprinterworld.com/prusa-easyprint-review/">3D Printer World</a>, <a href="https://www.fauxhammer.com/reviews/prusa-core-one-review-brilliant-branding-smart-workflow-and-a-printer-that-knows-exactly-who-its-for/">FauxHammer</a></li>
 <li>Snapmaker : <a href="https://www.voxelmatters.com/voxelmatters-review-of-the-snapmaker-u1-simply-the-best-4-color-3d-printer/">VoxelMatters</a>, <a href="https://3dbite.com/snapmaker-u1-tool-changer-3d-printer/">3DBite</a></li>
 <li>Qidi : <a href="https://www.3dtechvalley.com/qidi-q2-3d-printer-review/">3DTechValley</a>. Flashforge : <a href="https://mizumakes.com/posts/creator-5-pro-vs-bambu-x2d/">Mizu Makes</a>, <a href="https://www.antonmansson.com/3d-printing-blog/flashforge-creator-5-breakdown">Anton Månsson</a>. Elegoo : <a href="https://www.notebookcheck.net/Elegoo-Centauri-Carbon-2-3D-printer-review-Lot-of-features-for-not-a-lot-of-money.1239803.0.html">Notebookcheck</a></li>
+</ul>
+<h3 style="margin-top:22px">Formats de fichier</h3><ul>
+<li>Ce que les slicers ouvrent : <a href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">Bambu Studio</a>, <a href="https://www.orcaslicer.com/wiki/general_settings/import_export.html">OrcaSlicer</a>, <a href="https://help.prusa3d.com/fr/article/formats-de-fichiers-pris-en-charge_1772">PrusaSlicer</a>, relevé du 30 décembre</li>
+<li>Bambu Lab Wiki : <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">ouvrir un STEP</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/import_obj">OBJ en couleurs</a></li>
+<li>Bibliothèque du Congrès : <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">STL</a>, <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000448.shtml">STEP (ISO 10303-21)</a></li>
+<li><a href="https://3mf.io/">Consortium 3MF</a>, norme ISO/IEC 25422:2025</li>
 </ul>
 <h3 style="margin-top:22px">Recyclage</h3><ul>
 <li><a href="https://eu.store.bambulab.com/fr/products/pla-basic-filament?id=42911327977691">Bambu Lab, PLA Basic et prix en gros</a></li>
@@ -1125,6 +1170,56 @@ const voir=e=>{pas.forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e));
   const coupe=e>='4';$('#mod1').setAttribute('display',coupe?'none':'inline');$('#mod2').setAttribute('display',coupe?'inline':'none');
   $('#sl-p').hidden=!coupe;$('#sl-t').hidden=e!=='5'};
 pas.forEach(b=>b.addEventListener('click',()=>voir(b.dataset.e)));voir('1');
+}
+
+/* ===== Logiciels : les formats de fichier, sur la même bague à collerette ===== */
+{
+// cotes en mm : collerette Ø 60 × 8, corps Ø 40 jusqu'à 30, alésage Ø 24
+const R1=30,R2=20,R3=12,Z1=8,Z2=30,LUM=[-.5,.2,.84],VUE=35*Math.PI/180,sv=Math.sin(VUE),cv=Math.cos(VUE);
+const projeter=(cx,cy,s)=>(x,y,z)=>[cx+s*x,cy-s*(z*cv-y*sv)];           // y vers le spectateur
+const teinte=(c,nx,ny,nz)=>{const l=Math.max(0,nx*LUM[0]+ny*LUM[1]+nz*LUM[2]),k=.62+.55*l,h=parseInt(c.slice(1),16);return'rgb('+[h>>16&255,h>>8&255,h&255].map(v=>Math.round(k<1?v*k:v+(255-v)*(k-1)*1.6)).join()+')'};
+let nb=0;
+const bague=(n,cx,cy,s,{fil=0,bas='#2b62e0',haut='#2b62e0'}={})=>{
+  const P=projeter(cx,cy,s),A=[...Array(n+1)].map((_,i)=>{const a=(i+.5)*2*Math.PI/n;return[Math.cos(a),Math.sin(a)]}),q=p=>p.map(v=>v.toFixed(1)).join(' ');
+  const face=(L,c)=>`<path d="M${L.map(q).join('L')}Z" fill="${c}" stroke="${c}" stroke-width=".6"/>`,o=[],T=[];
+  const quad=(a,b,c,d,col)=>{o.push(face([a,b,c,d],col));if(fil)T.push(`M${q(a)}L${q(b)}L${q(c)}L${q(d)}ZM${q(a)}L${q(c)}`)};
+  const vider=()=>{if(T.length)o.push(`<path d="${T.join('')}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="${fil}" stroke-linejoin="round"/>`);T.length=0};
+  const lisse=(r,z0,z1,c,sens)=>{const w=s*r,h=w*sv,y0=cy-s*z0*cv,y1=cy-s*z1*cv,g='al'+nb++,b=sens>0?0:1;o.push(`<linearGradient id="${g}">${[...Array(17)].map((_,i)=>{const t=Math.PI*(1-i/16);return`<stop offset="${((1+Math.cos(t))/2).toFixed(3)}" stop-color="${teinte(c,sens*Math.cos(t),Math.sin(t),0)}"/>`}).join('')}</linearGradient><path d="M${cx-w} ${y1}V${y0}A${w} ${h} 0 0 ${b} ${cx+w} ${y0}V${y1}A${w} ${h} 0 0 ${1-b} ${cx-w} ${y1}Z" fill="url(#${g})"/>`)};
+  const arete=(r,z,entier)=>{if(fil)return;const w=s*r,h=w*sv,y=cy-s*z*cv;o.push(`<path d="M${cx-w} ${y}A${w} ${h} 0 0 0 ${cx+w} ${y}${entier?`A${w} ${h} 0 0 0 ${cx-w} ${y}`:''}" fill="none" stroke="#10235c" stroke-width="1.6" stroke-opacity=".7"/>`)};
+  const tour=(r,z0,z1,c,sens)=>{if(!fil)return lisse(r,z0,z1,c,sens);for(let i=0;i<n;i++){const[a,b]=[A[i],A[i+1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,l=Math.hypot(mx,my);if(my*sens<=0)continue;quad(P(r*a[0],r*a[1],z0),P(r*b[0],r*b[1],z0),P(r*b[0],r*b[1],z1),P(r*a[0],r*a[1],z1),teinte(c,sens*mx/l,sens*my/l,0))}vider()};
+  const anneau=(r0,r1,z,c)=>{for(let i=0;i<n;i++){const[a,b]=[A[i],A[i+1]];quad(P(r0*a[0],r0*a[1],z),P(r0*b[0],r0*b[1],z),P(r1*b[0],r1*b[1],z),P(r1*a[0],r1*a[1],z),teinte(c,0,0,1))}vider()};
+  const id='al'+nb++;
+  o.push(`<ellipse cx="${cx}" cy="${cy+3}" rx="${s*(R1+3)}" ry="${s*(R1+3)*sv}" fill="#1f1f25" opacity=".12"/>`);
+  tour(R1,0,Z1,bas,1);arete(R1,0);anneau(R2,R1,Z1,bas);arete(R1,Z1,1);tour(R2,Z1,Z2,haut,1);arete(R2,Z1);anneau(R3,R2,Z2,haut);arete(R2,Z2,1);
+  o.push(`<clipPath id="${id}"><path d="M${A.map(a=>q(P(R3*a[0],R3*a[1],Z2))).join('L')}Z"/></clipPath><g clip-path="url(#${id})">`,face(A.map(a=>P(R3*a[0],R3*a[1],Z2)),'#16171b'));tour(R3,0,Z2,haut,-1);o.push('</g>');
+  arete(R3,Z2,1);
+  return o.join('')};
+// STEP : surfaces lisses et cote exacte
+$('#fmt-step').innerHTML=bague(120,130,116,2.7)+'<path d="M49 122V194M211 122V194" stroke="#1f1f25" stroke-width="1.4"/><path d="M50 185h54M156 185h54" stroke="#1f1f25" stroke-width="1.8"/><path d="M50 185l11-4v8zM210 185l-11-4v8z" fill="#1f1f25"/><text x="130" y="190" text-anchor="middle">Ø 60</text>';
+$('#fmt-stl').innerHTML=bague(16,130,134,2.9,{fil:1.3});
+// 3MF : la boîte et son contenu
+$('#fmt-3mf').innerHTML='<path d="M30 92l30-22h140l30 22z" fill="#b98a4e"/><path d="M30 92h200v84a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#8f6733"/>'+bague(16,130,106,2,{fil:.8,bas:'#d3185c',haut:'#f5a800'})+'<path d="M30 122h200v54a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#d8a865"/><path d="M30 122h200v6H30z" fill="#fff" opacity=".3"/><path d="M30 92L6 112l24 10zM230 92l24 20-24 10z" fill="#c79452"/>'
+ +'<rect x="44" y="136" width="46" height="34" rx="6" fill="#fffaf0"/><text x="67" y="159" text-anchor="middle">mm</text><rect x="98" y="136" width="58" height="34" rx="6" fill="#fffaf0"/><circle cx="114" cy="153" r="10" fill="#d3185c"/><circle cx="140" cy="153" r="10" fill="#f5a800"/><circle cx="114" cy="153" r="3.500" fill="#fffaf0"/><circle cx="140" cy="153" r="3.500" fill="#fffaf0"/><rect x="164" y="136" width="52" height="34" rx="6" fill="#fffaf0"/><path d="M172 146h36M172 160h36" stroke="#a6a8b3" stroke-width="4" stroke-linecap="round"/><circle cx="198" cy="146" r="6" fill="#1f1f25"/><circle cx="182" cy="160" r="6" fill="#1f1f25"/>';
+// G-code : des couches déposées, et la buse sur sa trajectoire
+{const s=2.5,cx=118,cy=150,ep=2;let o=`<ellipse cx="${cx}" cy="${cy+4}" rx="${s*33}" ry="${s*33*sv}" fill="#1f1f25" opacity=".12"/>`;
+ const N=10,rond=(r,z,c,w)=>`<ellipse cx="${cx}" cy="${(cy-s*z*cv).toFixed(1)}" rx="${(s*r).toFixed(1)}" ry="${(s*r*sv).toFixed(1)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+ for(let k=0;k<N;k++){const z=k*ep,R=z<Z1?R1:R2;for(let r=R3;r<=R;r+=2)o+=rond(r,z,r>R-2?'#8f0d3c':'#b01249',5.6);for(let r=R3;r<=R;r+=2)o+=rond(r,z+.35,k%2?'#d3185c':'#dd2a6b',3.6)}
+ const z=(N-1)*ep+1.6,x=cx+s*R2*Math.cos(.35),y=cy-s*(z*cv-R2*Math.sin(.35)*sv);
+ o+=`<path d="M${cx-s*R2} ${(cy-s*z*cv).toFixed(1)}A${s*R2} ${s*R2*sv} 0 0 0 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="#ff8db2" stroke-width="5" stroke-linecap="round"/><g transform="translate(${x.toFixed(1)} ${(y-2).toFixed(1)})"><path d="M-10-26h20v11l-7 14h-6l-7-14z" fill="#c98716"/><rect x="-22" y="-62" width="44" height="38" rx="8" fill="#4b4d59"/><rect x="-22" y="-62" width="44" height="8" rx="4" fill="#fff" opacity=".2"/></g>`;
+ o+=['G1 Z18.2','G1 X81 Y64 E.9','G1 X79 Y70 E.9'].map((l,i)=>`<text x="14" y="${26+17*i}" style="font:700 13px ui-monospace,Menlo,Consolas,monospace${i>1?';opacity:.5':''}">${l}</text>`).join('');
+ $('#fmt-gcode').innerHTML=o}
+// la finesse du maillage
+const ni=$('#mai-n');
+const maj=()=>{const n=+ni.value,e=R1*(1-Math.cos(Math.PI/n)),k=12*n,oc=84+50*k;
+  // loupe : 26 px par mm, bord droit de la collerette vu de dessus ; l'arc est tracé au vrai rayon
+  const g=26,X=446,Y=150,r=92,a=Math.PI/n,O=X+e*g/2-R1*g,px=170+4.6*R1,py=206-4.6*(Z1-3)*cv;
+  let poly='';for(let i=-3;i<=3;i++){if(n<8&&Math.abs(i)>1)continue;const s=j=>`${(O+R1*g*Math.cos(j*a)).toFixed(1)} ${(Y+R1*g*Math.sin(j*a)).toFixed(1)}`;poly+=(poly?'':'M'+s(2*i-1))+'L'+s(2*i+1)}
+  const v=Math.atan2(Y-py,X-px),L=Math.hypot(X-px,Y-py),u=Math.acos((r-13)/L),bout=(cx,cy,q,k)=>`${(cx-q*Math.cos(v+k*u)).toFixed(1)} ${(cy-q*Math.sin(v+k*u)).toFixed(1)}`;
+  $('#mai').innerHTML=bague(n,170,206,4.6,{fil:n>60?.6:1.2})+`<path d="M${bout(px,py,13,1)}L${bout(X,Y,r,1)}M${bout(px,py,13,-1)}L${bout(X,Y,r,-1)}" stroke="#1f1f25" stroke-width="2"/><circle cx="${px}" cy="${py}" r="13" fill="none" stroke="#1f1f25" stroke-width="3"/><clipPath id="lou"><circle cx="${X}" cy="${Y}" r="${r}"/></clipPath><circle cx="${X}" cy="${Y}" r="${r}" fill="#fff"/><g clip-path="url(#lou)"><path d="${poly}H${X-200}V${Y-300}Z" fill="#2b62e0"/><path d="${poly}" fill="none" stroke="#10235c" stroke-width="3.5"/><path d="M${O+R1*g*Math.cos(1)} ${Y-R1*g*Math.sin(1)}A${R1*g} ${R1*g} 0 0 1 ${O+R1*g*Math.cos(1)} ${Y+R1*g*Math.sin(1)}" fill="none" stroke="#1f1f25" stroke-width="3" stroke-dasharray="8 6"/>${e*g>13?`<path d="M${O+R1*g-e*g+2} ${Y}H${O+R1*g-2}" stroke="#d3185c" stroke-width="5"/>`:''}</g><circle cx="${X}" cy="${Y}" r="${r}" fill="none" stroke="#1f1f25" stroke-width="6"/><text x="${X}" y="36" text-anchor="middle">vu de dessus</text><text x="${X}" y="${Y+r+34}" text-anchor="middle">pointillé : le vrai rond</text><text x="${X}" y="${Y+r+60}" text-anchor="middle">bleu : le STL</text>`;
+  $('#mai-o').textContent=n;$('#mai-e').textContent=nf(e,e<.1?3:2)+NB+'mm';$('#mai-k').textContent=nf(k);$('#mai-p').textContent=nf(oc/1000)+NB+'ko';
+  $('#mai-t').textContent=fr(e>.2?"L'écart dépasse l'épaisseur d'une couche normale, 0,20 mm : les facettes se voient sur la pièce.":e>.05?"L'écart passe sous l'épaisseur d'une couche, 0,20 mm. Les facettes se devinent encore.":"L'écart devient minuscule face à une couche de 0,20 mm. Un maillage plus fin alourdit le fichier sans rien changer à la pièce.");
+  ni.setAttribute('aria-valuetext',n+' facettes, écart '+nf(e,2)+' mm')};
+ni.addEventListener('input',maj);document.addEventListener('restaure',maj);maj();
 }
 
 /* ===== Comparatif ===== */
