@@ -14,7 +14,7 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | [Torseurs et liaisons](https://agrobost.github.io/CQPM-Modules/modules/torseurs/) | Cours en 21 chapitres, dont le schéma cinématique | [`torseurs`](modules/torseurs/README.md) |
 | [Ressorts](https://agrobost.github.io/CQPM-Modules/modules/ressorts/) | Cours 3D et 17 exercices | [`ressorts`](modules/ressorts/README.md) |
 | [Matériaux](https://agrobost.github.io/CQPM-Modules/modules/materiaux/) | 55 leçons, 99 fiches, RDM, examen blanc | [`materiaux`](modules/materiaux/README.md) |
-| [Filaments et remplissage](https://agrobost.github.io/CQPM-Modules/modules/filaments/) | Guide d'impression 3D | [`filaments`](modules/filaments/README.md) |
+| [Choisir son imprimante 3D](https://agrobost.github.io/CQPM-Modules/modules/filaments/) | Guide d'impression 3D : 18 machines comparées, logiciels, filaments, remplissage et recyclage | [`filaments`](modules/filaments/README.md) |
 | [Cotation et tolérances](https://agrobost.github.io/CQPM-Modules/modules/tolerances-geometriques/) | Ajustements, chaînes de cotes, tolérances géométriques, états de surface, dessin complet et quiz | [`tolerances-geometriques`](modules/tolerances-geometriques/README.md) |
 | [Frottement](https://agrobost.github.io/CQPM-Modules/modules/frottement/) | Cours 3D en 12 chapitres, exercices et quiz | [`frottement`](modules/frottement/README.md) |
 | [Du besoin à la solution](https://agrobost.github.io/CQPM-Modules/modules/besoin-solution/) | Analyse fonctionnelle, cahier des charges et choix d'une solution : cours en 11 chapitres, mémo et fiche de projet | [`besoin-solution`](modules/besoin-solution/README.md) |
