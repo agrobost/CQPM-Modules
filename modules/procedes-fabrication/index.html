@@ -114,7 +114,7 @@ input[type=range]{accent-color:var(--v);width:100%;height:32px;margin:0}
 .eta button::before{counter-increment:e;content:counter(e);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#33433d;color:#dfeae4;font:700 16px/1 var(--ti)}
 .eta button:hover{color:#fff}.eta button:focus-visible{outline:3px solid #fff;outline-offset:-3px}.eta [aria-current]{color:#fff;background:#2a3935}.eta [aria-current]::before{background:#8ad3ac;color:#12201a}
 @media(min-width:980px){.lect{grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);grid-template-rows:auto 1fr}.lect .vue{grid-column:1}.lect .com{grid-column:1}.lect .eta{grid-column:2;grid-row:1/3;padding:16px 14px}}
-.vue{position:relative}.vue canvas{display:block;width:100%;touch-action:pan-y}.mode{position:absolute;right:10px;top:10px;display:flex;gap:0;z-index:2}.mode button{min-height:40px;padding:4px 14px;border:1.5px solid #8ad3ac;background:#1c2624d9;color:#d7efe1;font-weight:600}.mode button:first-child{border-radius:7px 0 0 7px}.mode button:last-child{border-radius:0 7px 7px 0;border-left:0}.mode [aria-pressed=true]{background:#8ad3ac;color:#12201a}
+.vue{position:relative}.vue canvas{display:block;width:100%;touch-action:pan-y}.vue canvas{border-radius:inherit}.vue canvas:focus-visible{outline:3px solid #8ad3ac;outline-offset:-4px}.tr{display:inline-block;margin-right:8px;padding:0 6px;border-radius:4px;background:var(--v);color:var(--bg);font-size:14px;line-height:20px}@media(max-width:640px){.vue{display:flex;flex-direction:column}.vue .mode{position:static;order:9;padding:8px 10px 0}.vue .mode button{flex:1}.vue .aide3{bottom:auto;top:6px;left:10px;font-size:14px}}.mots3{position:absolute;left:0;top:0;width:100%;pointer-events:none;font:600 15px "Source Sans 3",sans-serif}.mots3 text{fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#1c2624;stroke-width:3.5px;stroke-linejoin:round}.mots3 path{stroke:#fff;stroke-width:1;opacity:.75}.mots3 circle{fill:#fff}.aide3{position:absolute;left:14px;bottom:8px;margin:0;font-size:15px;color:#b9cfc4;pointer-events:none}.rate3{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 14px;background:#1c2624e6;color:#fff}.mode [aria-busy]{opacity:.6}.mode{position:absolute;right:10px;top:10px;display:flex;gap:0;z-index:2}.mode button{min-height:40px;padding:4px 14px;border:1.5px solid #8ad3ac;background:#1c2624d9;color:#d7efe1;font-weight:600}.mode button:first-child{border-radius:7px 0 0 7px}.mode button:last-child{border-radius:0 7px 7px 0;border-left:0}.mode [aria-pressed=true]{background:#8ad3ac;color:#12201a}
 .corps{display:grid;gap:30px 48px;padding-block:32px 10px}
 @media(min-width:900px){.corps{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)}}
 .corps h2{font-size:26px;margin-bottom:.45em}.corps section+section{margin-top:30px}
@@ -179,7 +179,7 @@ input[type=range]{accent-color:var(--v);width:100%;height:32px;margin:0}
 <script src="f-thermique.js"></script><script src="f-surfaces.js"></script><script src="f-voisins.js"></script>
 <script src="familles.js"></script><script src="sources.js"></script>
 <script>window.PAGES = {};</script>
-<script src="page.js"></script>
+<script src="page.js"></script><script src="vue3d.js"></script>
 <script src="choisir.js"></script><script src="comparer.js"></script><script src="couts.js"></script><script src="dessiner.js"></script><script src="exemple.js"></script><script src="lexique.js"></script>
 </body>
 </html>

@@ -51,6 +51,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` |
 | `filaments` | tu | page « Choisir son imprimante 3D » ; framboise = fil imprimé et Bambu Lab, bleu = autres marques ; sous les fiches de filaments, vert, orange, framboise = oui, avec réserves, non ; un seul tableau `MACH` pour les 18 machines ; prix datés |
 | `tolerances-geometriques` | tu | page « Cotation et tolérances » ; orange = condition fonctionnelle (jeu, serrage, effort), bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
+| `procedes-fabrication` | tu | bleu = la pièce, orange = chaud, fondu ou énergie, gris = outil, moule ou machine, rose = matière ajoutée, bleu clair = eau, air ou gaz, blanc = mouvement ; une fiche par procédé dans les fichiers `f-*.js` ; un cours sans QCM ni score ; chaque chiffre porte sa source |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
 | `besoin-solution` | tu | jaune = produit et solution, bleu = fonction principale FP, gris = contrainte FC, vert = besoin et but ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple du moteur de portail, données inventées et calculs sourcés |
 | `planifier-projet` | tu | bleu = tâche, corail = chemin critique, hachures = marge, vert = fait ou date promise, ocre = argent, losange noir = jalon ; jours ouvrés écoulés ; un cours sans QCM ni score ; dates calculées dans `calcul.js` |
@@ -67,7 +68,7 @@ L'accueil range les modules selon les six compétences du CQPM Concepteur modél
 | C1, C2, C3 | Analyse fonctionnelle, Cahier des charges, Solutions techniques | `besoin-solution` ; les trois titres ouvrent ses chapitres `#besoin`, `#cahier` et `#idees` |
 | C4 Conception détaillée | Transmettre le mouvement | `engrenages`, `courroies-chaines`, `mecanismes` |
 | | Calculer les efforts | `torseurs`, `frottement`, `ressorts` |
-| | Définir la pièce | `materiaux`, `tolerances-geometriques` ; et les procédés de fabrication, le jour venu |
+| | Définir la pièce | `materiaux`, `tolerances-geometriques`, `procedes-fabrication` |
 | | Modéliser et prototyper | `filaments` ; et la CAO, le jour venu |
 | C5 et C6 | Pendant toute l'étude | `qualite-eco-conception` (C5), `planifier-projet` (C6) |
 
@@ -82,7 +83,7 @@ Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièc
 - **Téléphone et ordinateur** : tout doit tenir à 390 px de large, sans défilement horizontal de la page.
 - **Accessibilité** : une animation respecte `prefers-reduced-motion`, un réglage s'utilise aussi au clavier, un dessin a un `aria-label`, une couleur n'est jamais seule à porter une information.
 - **Bouton de retour** : chaque module porte le même bouton « Retour à l'accueil » (`#retour-accueil`), volontairement discret : une petite maison au trait, sans fond, dans la couleur du texte de la barre, au début du menu ou à gauche du titre. Il n'ajoute pas de barre et ne change pas le menu. Le bouton et son style sont copiés dans chaque page. Seule la partie « Sa place ici » est propre au module ; le reste change dans tous les modules à la fois, ou pas du tout. C'est la seule exception à la règle 1.
-- **Bibliothèques** : three.js et KaTeX viennent de cdnjs ou jsDelivr, à une version figée. Ne la change pas : les versions récentes de three.js ont supprimé des fonctions utilisées ici. Dans `filaments`, three.js est rangé dans le dossier du module. Si la 3D ne charge pas, un message ou un dessin à plat prend sa place, et le cours reste lisible.
+- **Bibliothèques** : three.js et KaTeX viennent de cdnjs ou jsDelivr, à une version figée. Ne la change pas : les versions récentes de three.js ont supprimé des fonctions utilisées ici. Dans `filaments` et `procedes-fabrication`, three.js est rangé dans le dossier du module. Si la 3D ne charge pas, un message ou un dessin à plat prend sa place, et le cours reste lisible.
 - **Mémoire du navigateur** : tous les modules partagent le même `localStorage`. Une nouvelle clé commence par le nom du module.
 - **Restes de claude.ai** : la balise `claude:search` et le code `window.claude` ne font rien ici. Laisse-les.
 - **Fichier généré** : `materiaux/courbes.json` contient des données calculées. Ne le modifie pas à la main.
