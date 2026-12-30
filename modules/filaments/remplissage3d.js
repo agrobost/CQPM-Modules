@@ -3,6 +3,7 @@
 const REMPLISSAGE3D=(()=>{
 const{T,Vue,matiere,cordons,cordon,buseA,buse,lumieres,rond}=VUE3D,{H,W,PAS,BAS,HAUT}=MOTIFS;
 const TYPES={pe:'#f07a22',pi:'#ffc21f',re:'#dd1f63',pl:'#8a5bd0'};      // paroi extérieure, paroi intérieure, remplissage, couches pleines
+const LOURDS=['gyroid','honey','honey3','hatch','adaptive','support','hilbert','archi'];
 const LOURD=1500,PLEIN=45;                 // segments par couche : au-delà, on allège sous le dessus. Densité : au-delà, le fond est un bloc
 
 function creer(boite,suivi){
@@ -31,7 +32,7 @@ function creer(boite,suivi){
   // les trajets d'une couche, calculés une seule fois pour toutes les couches identiques
   function trajets(k){
     const cle=pc.cle(etat.p,etat.d,k);let c=geos.get(cle);
-    if(!c){const L=pc.interieur(etat.p,etat.d,k);let n=0;for(const r of L)n+=r.length-1;c=cordons(L,n>LOURD?(x,y)=>pc.bord(x,y)>-3.4*pc.ech:null);geos.set(cle,c)}
+    if(!c){const L=pc.interieur(etat.p,etat.d,k);let n=0;for(const r of L)n+=r.length-1;c=cordons(L,n>LOURD?(x,y)=>pc.bord(x,y)>-3.4*pc.ech:null);c.lien=MOTIFS.longueur(L.filter(r=>r.lien));geos.set(cle,c)}
     return c;
   }
   function vider(){for(const c of geos.values())jeter(c);geos.clear();for(const c of couches)if(c.r)groupe.remove(c.r);couches.forEach(c=>c.r=null)}
@@ -52,7 +53,7 @@ function creer(boite,suivi){
   const reCouche=(k,g)=>{const c=couches[k];if(!c.r){c.r=cordon(g.plein,M[c.plein?'pl':'re']);c.r.position.y=c.y;groupe.add(c.r)}c.g=g;return c};
 
   // combien de couches de remplissage dessiner en entier sous la couche du dessus
-  const serre=()=>etat.d>PLEIN&&['gyroid','honey','adaptive'].includes(etat.p)&&etat.d<100;
+  const serre=()=>etat.d>PLEIN&&LOURDS.includes(etat.p)&&pc.vrai(etat.p,etat.d)!=='plein';
   function visibilite(){
     const z=etat.z-1,s=serre(),N=s?Math.max(8,Math.round(700/etat.d)):Math.max(14,Math.round(900/etat.d));
     const sansMur=!montre.pe&&!montre.pi;
@@ -83,7 +84,8 @@ function creer(boite,suivi){
   function peser(){
     // grammes : longueur de tous les cordons × section × masse volumique du PLA
     const n=pc.NC,g=MOTIFS.masse,pe=G.pe.longueur*n,pi=G.pi.longueur*n;let re=0,nr=0,pl=0;
-    for(const c of couches)if(c.g){if(c.plein)pl+=c.g.longueur;else{re+=c.g.longueur;nr++}}
+    // les raccords des zigzags ne comptent pas : dans un slicer les autres motifs en ont aussi, et ici on ne les dessine pas
+    for(const c of couches)if(c.g){if(c.plein)pl+=c.g.longueur;else{re+=c.g.longueur-c.g.lien;nr++}}
     if(nr)re*=(n-BAS-HAUT)/nr;
     suivi({pe:g(pe),pi:g(pi),re:g(re),pl:g(pl),plein:g(pe+pi+couches[0].g.longueur*n),ech:pc.ech});
   }
@@ -93,10 +95,10 @@ function creer(boite,suivi){
   }
   const api={
     V,TYPES,
-    nc:p=>P(p==='adaptive'?2.5:1).NC,
+    nc:p=>P(MOTIFS.echelle(p)).NC,
     // p : motif, d : densité, z : couche (1 = la première), prog : part de la couche déjà posée
     etat(n){
-      const e=n.p==='adaptive'?2.5:1,neuf=!pc||pc.ech!==e||n.p!==etat.p||n.d!==etat.d,av=etat.z;etat={...n};
+      const e=MOTIFS.echelle(n.p),neuf=!pc||pc.ech!==e||n.p!==etat.p||n.d!==etat.d,av=etat.z;etat={...n};
       if(!pc||pc.ech!==e)monterPiece(e);etat.z=Math.max(1,Math.min(pc.NC,etat.z));
       if(neuf)refaire();
       else if(serre()&&av!==etat.z){const K=Math.max(8,Math.round(700/etat.d));for(let i=etat.z-1;i>=Math.max(0,etat.z-1-K);i--)if(!couches[i].r&&!file.includes(i))file.push(i)}
