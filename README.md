@@ -11,7 +11,6 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | [Types d'engrenages](https://agrobost.github.io/CQPM-Modules/modules/engrenages/) | Cours animé, formules et exercices | [`engrenages`](modules/engrenages/README.md) |
 | [Mécanismes de génie](https://agrobost.github.io/CQPM-Modules/modules/mecanismes/) | 10 mécanismes animés | [`mecanismes`](modules/mecanismes/README.md) |
 | [Courroies et chaînes](https://agrobost.github.io/CQPM-Modules/modules/courroies-chaines/) | Cours et quiz | [`courroies-chaines`](modules/courroies-chaines/README.md) |
-| [Réducteur cycloïdal](https://agrobost.github.io/CQPM-Modules/modules/reducteur-cycloidal/) | Maquette 3D animée | [`reducteur-cycloidal`](modules/reducteur-cycloidal/README.md) |
 | [Torseurs et liaisons](https://agrobost.github.io/CQPM-Modules/modules/torseurs/) | Cours en 21 chapitres, dont le schéma cinématique | [`torseurs`](modules/torseurs/README.md) |
 | [Ressorts](https://agrobost.github.io/CQPM-Modules/modules/ressorts/) | Cours 3D et 17 exercices | [`ressorts`](modules/ressorts/README.md) |
 | [Matériaux](https://agrobost.github.io/CQPM-Modules/modules/materiaux/) | 55 leçons, 99 fiches, RDM, examen blanc | [`materiaux`](modules/materiaux/README.md) |
@@ -32,7 +31,7 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 
 1. Lis la fiche du module : elle dit ce que veulent dire ses couleurs et ses notations, et ce qui ne doit pas bouger.
 2. Crée une branche à partir de `main`, par exemple `ressorts/exercice-raideur`.
-3. Modifie les fichiers du module, puis regarde le résultat sur ton ordinateur : lance `python3 -m http.server 8000` à la racine (sous Windows : `py -m http.server 8000`) et ouvre http://localhost:8000/. Un double-clic sur `index.html` suffit aussi, sauf pour la maquette du réducteur et les courbes des matériaux.
+3. Modifie les fichiers du module, puis regarde le résultat sur ton ordinateur : lance `python3 -m http.server 8000` à la racine (sous Windows : `py -m http.server 8000`) et ouvre http://localhost:8000/. Un double-clic sur `index.html` suffit aussi, sauf pour les courbes des matériaux.
 4. Ouvre une pull request. Une fois fusionnée dans `main`, le site se met à jour tout seul en quelques minutes.
 
 Pour ajouter un module, suis la liste d'[AGENTS.md](AGENTS.md#ajouter-un-module).

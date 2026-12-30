@@ -46,7 +46,6 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `engrenages` | vous | orange = roue menante, acier = roue menée, jaune = efforts ; entraxe a ; i = z2/z1 |
 | `mecanismes` | tu | orange = entrée, bleu = sortie, hachures = pièce fixe ; numéros de la nomenclature |
 | `courroies-chaines` | vous | corail = efforts et résultats ; entraxe E ; r = n2/n1 et i = n1/n2 ; angle de gorge α |
-| `reducteur-cycloidal` | tu | rapport 11:1, 11 lobes, 12 colonnes ; page toujours sombre |
 | `torseurs` | tu | page « Torseurs et liaisons » ; orange-rouge = force, violet = moment, bleu-vert = vitesse, rose = rotation ; {T 1→2} = action de 1 sur 2 ; dans le schéma cinématique, une couleur par groupe de pièces, 0 = bâti ; données dans `portail.js` |
 | `ressorts` | vous | orange = effort, vert = flèche, violet = couple ; formules écrites à deux endroits |
 | `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` |
@@ -69,7 +68,7 @@ L'accueil range les modules selon les six compétences du CQPM Concepteur modél
 | C4 Conception détaillée | Transmettre le mouvement | `engrenages`, `courroies-chaines`, `mecanismes` |
 | | Calculer les efforts | `torseurs`, `frottement`, `ressorts` |
 | | Définir la pièce | `materiaux`, `tolerances-geometriques` ; et les procédés de fabrication, le jour venu |
-| | Modéliser et prototyper | `filaments`, `reducteur-cycloidal` ; et la CAO, le jour venu |
+| | Modéliser et prototyper | `filaments` ; et la CAO, le jour venu |
 | C5 et C6 | Pendant toute l'étude | `qualite-eco-conception` (C5), `planifier-projet` (C6) |
 
 Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièce du plan (4). C1 à C4 sont les étages d'un arbre, de plus en plus gros ; C5 et C6 sont sous une cote, car elles couvrent toute l'étude. Un module sur le rapport et l'oral formera une dernière étape, sous C5 et C6. N'annonce sur l'accueil aucun module qui n'existe pas encore.
@@ -79,14 +78,14 @@ Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièc
 - **Public** : des personnes en formation. Français simple, phrases courtes, un exemple par idée, et le terme exact du métier.
 - **Nombres** : virgule décimale, espace insécable avant l'unité, unités du bureau d'études (mm, N, MPa, N·m, tr/min).
 - **Apparence** : dans la plupart des modules, un commentaire en tête du premier `<style>` résume l'intention graphique (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT). Lis-le avant de toucher à l'apparence.
-- **Clair et sombre** : les couleurs passent par des variables CSS avec `light-dark()`. Toute nouvelle couleur doit être lisible dans les deux. Deux pages font exception : l'accueil reste bleu, le réducteur reste sombre.
+- **Clair et sombre** : les couleurs passent par des variables CSS avec `light-dark()`. Toute nouvelle couleur doit être lisible dans les deux. Une page fait exception : l'accueil reste bleu.
 - **Téléphone et ordinateur** : tout doit tenir à 390 px de large, sans défilement horizontal de la page.
 - **Accessibilité** : une animation respecte `prefers-reduced-motion`, un réglage s'utilise aussi au clavier, un dessin a un `aria-label`, une couleur n'est jamais seule à porter une information.
 - **Bouton de retour** : chaque module porte le même bouton « Retour à l'accueil » (`#retour-accueil`), volontairement discret : une petite maison au trait, sans fond, dans la couleur du texte de la barre, au début du menu ou à gauche du titre. Il n'ajoute pas de barre et ne change pas le menu. Le bouton et son style sont copiés dans chaque page. Seule la partie « Sa place ici » est propre au module ; le reste change dans tous les modules à la fois, ou pas du tout. C'est la seule exception à la règle 1.
 - **Bibliothèques** : three.js et KaTeX viennent de cdnjs ou jsDelivr, à une version figée. Ne la change pas : les versions récentes de three.js ont supprimé des fonctions utilisées ici. Si la 3D ne charge pas, un message s'affiche et le cours reste lisible.
 - **Mémoire du navigateur** : tous les modules partagent le même `localStorage`. Une nouvelle clé commence par le nom du module.
 - **Restes de claude.ai** : la balise `claude:search` et le code `window.claude` ne font rien ici. Laisse-les.
-- **Fichiers générés** : `reducteur-cycloidal/parts.json` et `materiaux/courbes.json` contiennent des données calculées. Ne les modifie pas à la main.
+- **Fichier généré** : `materiaux/courbes.json` contient des données calculées. Ne le modifie pas à la main.
 
 ## Un beau site
 
