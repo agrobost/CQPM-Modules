@@ -1,6 +1,6 @@
 # Choisir son imprimante 3D
 
-Guide d'impression 3D pour débutant, en dix onglets : comment une imprimante travaille, dix familles de filaments, les critères qui font le prix, les logiciels marque par marque, dix-huit machines comparées, un questionnaire, le budget et les premiers essais, dix motifs de remplissage tracés couche par couche, le recyclage du fil, un lexique et les sources.
+Guide d'impression 3D pour débutant, en dix onglets : comment une imprimante travaille, dix familles de filaments, les critères qui font le prix, les logiciels marque par marque et les formats de fichier, dix-huit machines comparées, un questionnaire, le budget et les premiers essais, dix motifs de remplissage en 3D, couche par couche, le recyclage du fil, un lexique et les sources.
 
 - **En ligne** : https://agrobost.github.io/CQPM-Modules/modules/filaments/
 - **Ton** : tutoiement, conseils directs
@@ -10,10 +10,17 @@ Guide d'impression 3D pour débutant, en dix onglets : comment une imprimante tr
 
 | Fichier | Contenu |
 |---|---|
-| `index.html` | toute la page : textes, dessins SVG, tracés en canvas 2D, données et calculs |
+| `index.html` | toute la page : textes, dessins SVG, données et calculs, réglages des deux vues 3D |
+| `motifs.js` | les trajets de la buse pour les dix motifs, en millimètres. Aucun affichage |
+| `vue3d.js` | les outils communs aux deux vues 3D : caméra, gestes, cordons de plastique |
+| `remplissage3d.js` | la pièce d'essai de l'onglet Remplissage |
+| `imprimante3d.js` | l'imprimante de l'onglet Comprendre |
+| `three.min.js` | la bibliothèque 3D, version 0.149.0 figée, et sa licence MIT dans `three-licence.txt` |
 | `polices/` | les deux polices, hébergées ici, et leurs licences (SIL Open Font License) |
 
 La page ne charge rien depuis un autre site. Seuls les liens vers les sources en sortent.
+
+La 3D se charge quand on ouvre l'onglet. Sans WebGL, la page garde l'imprimante en SVG (`#imp`) et le motif vu de dessus (`#cv`) : ces deux dessins servent aussi pendant le chargement, ne les supprime pas.
 
 ## Couleurs
 
@@ -21,6 +28,8 @@ La page ne charge rien depuis un autre site. Seuls les liens vers les sources en
 - Bleu (`--blue`) : les autres marques.
 - Jaune (`--sun`) et graphite (`--m1` à `--m3`) : le décor de la page et le châssis des machines. Dans le face-à-face, le fond jaune marque la meilleure valeur de la ligne.
 - Vert, orange, framboise sous « Sur quelles Bambu Lab » : oui, avec réserves, non. Le mot est toujours écrit.
+- Dans la pièce d'essai, une couleur par type de ligne, comme dans l'aperçu d'un slicer : orange = paroi extérieure, jaune = paroi intérieure, framboise = remplissage, violet = couches pleines.
+- Dans « ce que contient chaque fichier », le bleu montre une pièce encore modifiable et le framboise la pièce imprimée. Le 3MF est en deux couleurs, parce qu'il les garde.
 - Chaque filament a sa couleur de bobine (`c`) : elle l'identifie dans toute la page.
 
 ## Données, dans les deux scripts
@@ -39,6 +48,7 @@ Le questionnaire classe les machines avec la fonction `choisir`. Les coûts et l
 ## À garder tel quel
 
 - Les adresses des dix onglets : `comprendre`, `materiaux`, `criteres`, `logiciels`, `comparatif`, `choisir`, `demarrer`, `remplissage`, `recycler`, `lexique`.
+- L'ancre `formats` : la partie sur les formats de fichier, dans l'onglet Logiciels.
 - Les ancres `comparer` et `imprimante` : ce sont des adresses de l'ancienne page. Elles ouvrent le comparateur de filaments et la fiche de la X2D. L'ancien `choisir` parlait du filament, le nouveau parle de la machine.
 - Les identifiants `id` des machines, des filaments et des motifs : les autres tableaux les citent.
 - Les clés du navigateur : `filaments.reglages` et celles qui commencent par `fil.`
@@ -49,5 +59,12 @@ Le questionnaire classe les machines avec la fonction `choisir`. Les coûts et l
 - Les prix sont aussi écrits en toutes lettres dans « L'avis du guide, cas par cas » et dans « Avant de payer » : relis ces textes quand `MACH` change.
 - « Avant de payer » cite des stocks et des promotions qui expirent dès le 31 décembre 2026 : c'est le premier passage à relire.
 - Les titres du comparateur de filaments sont des conclusions (« Le PLA reste le plus facile ») : relis-les quand une note change.
+- Ce que chaque logiciel ouvre a été relevé le 30 décembre 2026 : les liens sont dans l'onglet Lexique, sous « Formats de fichier ».
+- La bague des formats est calculée par `bague` : cotes en mm au début du bloc. L'écart affiché est la flèche de la corde, 30 × (1 − cos(180° / facettes)), et la pièce compte 12 triangles par facette.
+- **La pièce d'essai** mesure 50 × 34 × 16 mm, percée d'un trou de 12 mm : couches de 0,2 mm, lignes de 0,45 mm, deux parois, trois couches pleines dessous et cinq dessus. Le poids affiché vient de la longueur des cordons, avec du PLA à 1,24 g/cm³.
+- **Les motifs** suivent la définition des slicers : la densité est la part du volume remplie. Une famille de lignes est espacée de e/d, deux familles de 2e/d, trois familles de 3e/d, avec e = 0,45 − 0,2 × (1 − π/4) = 0,407 mm. La période de la gyroïde (2,43 e/d) est réglée pour retrouver cette densité.
+- **Trois motifs à ne pas « simplifier »** : le cubique glisse de z/√2 par couche, avec le même sens pour ses trois familles à 120° (sinon ce ne sont plus des cubes) ; le cubique adaptatif garde les seuls cubes que traverse la surface, et se montre sur une pièce 2,5 fois plus grande, sans quoi il se confond avec le cubique ; l'éclair part du dessous du toit et recule de 0,2 × tan 40° par couche en descendant.
+- À 100 %, tous les motifs sauf le concentrique deviennent des lignes droites serrées : c'est ce que font les slicers.
+- **L'imprimante 3D** est une machine de principe, pas la copie d'un modèle. Un trait y vaut une dizaine de couches réelles.
 - Les notes de motifs viennent du wiki OrcaSlicer, sauf la gyroïde, qui est une estimation signalée comme telle.
 - Une machine de plus ou de moins : le nombre 18 et « neuf rivales » sont écrits dans les textes et dans le script.
