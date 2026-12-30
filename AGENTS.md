@@ -50,6 +50,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `ressorts` | vous | orange = effort, vert = flèche, violet = couple ; formules écrites à deux endroits |
 | `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` |
 | `filaments` | tu | page « Choisir son imprimante 3D » ; framboise = fil imprimé et Bambu Lab, bleu = autres marques ; sous les fiches de filaments, vert, orange, framboise = oui, avec réserves, non ; un seul tableau `MACH` pour les 18 machines ; prix datés |
+| `cao-simulation-pdm` | tu | bleu = libre ou en travail, ambre = en cours, vert = fixé ou validé, rouge = problème, violet = effort ; du bleu au rouge en 9 bandes = contrainte ; version 1, 2, 3 = pas de travail, révision A, B = validée ; une seule pièce, la patte MP-014 ; `patte3d.js` est généré ; un cours sans QCM ni score |
 | `tolerances-geometriques` | tu | page « Cotation et tolérances » ; orange = condition fonctionnelle (jeu, serrage, effort), bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
 | `procedes-fabrication` | tu | bleu = la pièce, orange = chaud, fondu ou énergie, gris = outil, moule ou machine, rose = matière ajoutée, bleu clair = eau, air ou gaz, blanc = mouvement ; une fiche par procédé dans les fichiers `f-*.js` ; un cours sans QCM ni score ; chaque chiffre porte sa source |
 | `frottement` | tu | une couleur par force ; formules dans `calculs.js` ; angle de gorge β |
@@ -69,7 +70,7 @@ L'accueil range les modules selon les six compétences du CQPM Concepteur modél
 | C4 Conception détaillée | Transmettre le mouvement | `engrenages`, `courroies-chaines`, `mecanismes` |
 | | Calculer les efforts | `torseurs`, `frottement`, `ressorts` |
 | | Définir la pièce | `materiaux`, `tolerances-geometriques`, `procedes-fabrication` |
-| | Modéliser et prototyper | `filaments` ; et la CAO, le jour venu |
+| | Modéliser et prototyper | `filaments`, `cao-simulation-pdm` |
 | C5 et C6 | Pendant toute l'étude | `qualite-eco-conception` (C5), `planifier-projet` (C6) |
 
 Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièce du plan (4). C1 à C4 sont les étages d'un arbre, de plus en plus gros ; C5 et C6 sont sous une cote, car elles couvrent toute l'étude. Un module sur le rapport et l'oral formera une dernière étape, sous C5 et C6. N'annonce sur l'accueil aucun module qui n'existe pas encore.
@@ -83,10 +84,10 @@ Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièc
 - **Téléphone et ordinateur** : tout doit tenir à 390 px de large, sans défilement horizontal de la page.
 - **Accessibilité** : une animation respecte `prefers-reduced-motion`, un réglage s'utilise aussi au clavier, un dessin a un `aria-label`, une couleur n'est jamais seule à porter une information.
 - **Bouton de retour** : chaque module porte le même bouton « Retour à l'accueil » (`#retour-accueil`), volontairement discret : une petite maison au trait, sans fond, dans la couleur du texte de la barre, au début du menu ou à gauche du titre. Il n'ajoute pas de barre et ne change pas le menu. Le bouton et son style sont copiés dans chaque page. Seule la partie « Sa place ici » est propre au module ; le reste change dans tous les modules à la fois, ou pas du tout. C'est la seule exception à la règle 1.
-- **Bibliothèques** : three.js et KaTeX viennent de cdnjs ou jsDelivr, à une version figée. Ne la change pas : les versions récentes de three.js ont supprimé des fonctions utilisées ici. Dans `filaments` et `procedes-fabrication`, three.js est rangé dans le dossier du module. Si la 3D ne charge pas, un message ou un dessin à plat prend sa place, et le cours reste lisible.
+- **Bibliothèques** : three.js et KaTeX viennent de cdnjs ou jsDelivr, à une version figée. Ne la change pas : les versions récentes de three.js ont supprimé des fonctions utilisées ici. Dans `filaments`, `procedes-fabrication` et `cao-simulation-pdm`, three.js est rangé dans le dossier du module. Si la 3D ne charge pas, un message ou un dessin à plat prend sa place, et le cours reste lisible.
 - **Mémoire du navigateur** : tous les modules partagent le même `localStorage`. Une nouvelle clé commence par le nom du module.
 - **Restes de claude.ai** : la balise `claude:search` et le code `window.claude` ne font rien ici. Laisse-les.
-- **Fichier généré** : `materiaux/courbes.json` contient des données calculées. Ne le modifie pas à la main.
+- **Fichier généré** : `materiaux/courbes.json` et `cao-simulation-pdm/patte3d.js` contiennent des données calculées. Ne les modifie pas à la main.
 
 ## Un beau site
 
