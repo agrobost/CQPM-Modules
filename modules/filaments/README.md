@@ -1,6 +1,6 @@
 # Choisir son imprimante 3D
 
-Guide d'impression 3D pour débutant, en dix onglets : comment une imprimante travaille, dix familles de filaments, les critères qui font le prix, les logiciels marque par marque et les formats de fichier, dix-huit machines comparées, un questionnaire, le budget et les premiers essais, dix motifs de remplissage en 3D, couche par couche, le recyclage du fil, un lexique et les sources.
+Guide d'impression 3D pour débutant, en dix onglets : comment une imprimante travaille, dix familles de filaments, les critères qui font le prix, les logiciels marque par marque et les formats de fichier, dix-huit machines comparées, un questionnaire, le budget et les premiers essais, les 22 motifs de remplissage de Bambu Studio en 3D, couche par couche, le recyclage du fil, un lexique et les sources.
 
 - **En ligne** : https://agrobost.github.io/CQPM-Modules/modules/filaments/
 - **Ton** : tutoiement, conseils directs
@@ -11,7 +11,7 @@ Guide d'impression 3D pour débutant, en dix onglets : comment une imprimante tr
 | Fichier | Contenu |
 |---|---|
 | `index.html` | toute la page : textes, dessins SVG, données et calculs, réglages des deux vues 3D |
-| `motifs.js` | les trajets de la buse pour les dix motifs, en millimètres. Aucun affichage |
+| `motifs.js` | les trajets de la buse pour les 22 motifs, en millimètres. Aucun affichage |
 | `vue3d.js` | les outils communs aux deux vues 3D : caméra, gestes, cordons de plastique |
 | `remplissage3d.js` | la pièce d'essai de l'onglet Remplissage |
 | `imprimante3d.js` | l'imprimante de l'onglet Comprendre |
@@ -41,7 +41,7 @@ La 3D se charge quand on ouvre l'onglet. Sans WebGL, la page garde l'imprimante 
 | `FIL` | les filaments : prix, température, notes de 1 à 5, compatibilité série P, X2D et série H (`k3`) |
 | `CR` | les critères du comparateur de filaments |
 | `USA` | les usages (« Ta pièce doit… ») et le filament conseillé |
-| `MO` | les motifs de remplissage et leurs notes |
+| `GR`, `MO` | les quatre usages, puis les motifs de remplissage : usage (`g`), nom anglais du slicer (`e`), notes de 1 à 5. L'ordre du tableau est celui de l'affichage, les plus utiles en premier |
 
 Le questionnaire classe les machines avec la fonction `choisir`. Les coûts et les durées sont calculés dans le bloc de leur onglet.
 
@@ -63,8 +63,13 @@ Le questionnaire classe les machines avec la fonction `choisir`. Les coûts et l
 - La bague des formats est calculée par `bague` : cotes en mm au début du bloc. L'écart affiché est la flèche de la corde, 30 × (1 − cos(180° / facettes)), et la pièce compte 12 triangles par facette.
 - **La pièce d'essai** mesure 50 × 34 × 16 mm, percée d'un trou de 12 mm : couches de 0,2 mm, lignes de 0,45 mm, deux parois, trois couches pleines dessous et cinq dessus. Le poids affiché vient de la longueur des cordons, avec du PLA à 1,24 g/cm³.
 - **Les motifs** suivent la définition des slicers : la densité est la part du volume remplie. Une famille de lignes est espacée de e/d, deux familles de 2e/d, trois familles de 3e/d, avec e = 0,45 − 0,2 × (1 − π/4) = 0,407 mm. La période de la gyroïde (2,43 e/d) est réglée pour retrouver cette densité.
-- **Trois motifs à ne pas « simplifier »** : le cubique glisse de z/√2 par couche, avec le même sens pour ses trois familles à 120° (sinon ce ne sont plus des cubes) ; le cubique adaptatif garde les seuls cubes que traverse la surface, et se montre sur une pièce 2,5 fois plus grande, sans quoi il se confond avec le cubique ; l'éclair part du dessous du toit et recule de 0,2 × tan 40° par couche en descendant.
-- À 100 %, tous les motifs sauf le concentrique deviennent des lignes droites serrées : c'est ce que font les slicers.
+- **La liste des motifs** est celle de Bambu Studio, relevée sur son wiki le 30 décembre 2026. Les vignettes du choix sont dessinées par la page avec les mêmes trajets : le cadrage de chacune est dans `VUES`.
+- **Motifs à ne pas « simplifier »** : le cubique glisse de z/√2 par couche, avec le même sens pour ses trois familles à 120° (sinon ce ne sont plus des cubes) ; le cubique adaptatif garde les seuls cubes que traverse la surface, et se montre sur une pièce 2,5 fois plus grande, sans quoi il se confond avec le cubique ; l'éclair part du dessous du toit et recule de 0,2 × tan 40° par couche en descendant.
+- **Nid d'abeille 3D et hachures croisées** partagent les mêmes lignes ondulées en trapèze (`vagues`). Leurs traits obliques tombent aux mêmes endroits dans les deux sens : c'est ce qui permet de passer de l'un à l'autre sans rien poser dans le vide. Leur pas est de 1,104 e/d, parce qu'une ligne ondulée est en moyenne 10,4 % plus longue qu'une ligne droite.
+- **Le cubique de soutien** est un cubique adaptatif qui ne regarde que le dessous du toit. Il se montre lui aussi sur la pièce 2,5 fois plus grande.
+- **Réglages choisis ici**, que le slicer laisse libres : zigzag tourné de 5° par couche, zigzag décalé de 0,4 mm par couche, peau de 3 mm et recouvrement de 1,5 mm pour le zigzag verrouillé, treillis 2D penché à 45°, hachures droites puis ondulées sur une même hauteur.
+- Les raccords des trois zigzags le long des parois sont dessinés mais pas pesés : dans un slicer les autres motifs en ont aussi, et la page ne les dessine pas.
+- À 100 %, six motifs existent encore, d'après le wiki Bambu Lab : concentrique, rectiligne, rectiligne aligné, Hilbert, Archimède et octagramme (`PLEINS`). Les autres deviennent des lignes droites serrées.
 - **L'imprimante 3D** est une machine de principe, pas la copie d'un modèle. Un trait y vaut une dizaine de couches réelles.
-- Les notes de motifs viennent du wiki OrcaSlicer, sauf la gyroïde, qui est une estimation signalée comme telle.
+- Les notes de motifs viennent du wiki OrcaSlicer. Solidité : Low 1, Normal-Low 2, Normal 3, Normal-High 4, High 5. Vitesse, d'après le temps : Extra-Low 5, Low 4,5, Normal-Low 4, Normal 3, Normal-High 2,5, High 2, Extra-High 1,5, Ultra-High 1. Économie, d'après la matière : Ultra-Low 5, Low 4, Normal-Low 3,5, Normal 3, Normal-High 2,5, High 2, Ultra-High 1.
 - Une machine de plus ou de moins : le nombre 18 et « neuf rivales » sont écrits dans les textes et dans le script.

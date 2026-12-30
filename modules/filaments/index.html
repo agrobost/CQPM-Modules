@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choisir son imprimante 3D</title>
-<meta name="claude:search" content="Guide interactif en français pour choisir une imprimante 3D à filament en partant de zéro. Imprimante en 3D qu'on fait tourner, tableau filtrable des Bambu Lab séries P, X et H face à neuf rivales, questionnaire, visite d'un slicer et logiciels comparés par marque, fiches de dix filaments, formats de fichier, dix motifs de remplissage en 3D couche par couche, coût d'un objet, recyclage du fil. Page à onglets jaune et graphite. Autres noms : comparatif imprimantes 3D, guide des filaments et des slicers.">
+<meta name="claude:search" content="Guide interactif en français pour choisir une imprimante 3D à filament en partant de zéro. Imprimante en 3D qu'on fait tourner, tableau filtrable des Bambu Lab séries P, X et H face à neuf rivales, questionnaire, visite d'un slicer et logiciels comparés par marque, fiches de dix filaments, formats de fichier, 22 motifs de remplissage en 3D couche par couche, coût d'un objet, recyclage du fil. Page à onglets jaune et graphite. Autres noms : comparatif imprimantes 3D, guide des filaments et des slicers.">
 <style>
 /* Polices hébergées avec le module, dans polices/ */
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(polices/atkinson-hyperlegible-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -174,7 +174,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <svg viewBox="0 0 440 230" role="img" aria-label="Coupe d'une pièce : deux parois pleines et un quadrillage dont la densité suit le curseur"><defs><pattern id="pt" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path id="ptp" d="M0 0H200M0 0V200" stroke="#d3185c" stroke-width="5" opacity=".75"/></pattern></defs><rect x="46" y="28" width="348" height="174" rx="34" fill="#fff"/><rect x="58" y="40" width="324" height="150" rx="24" fill="url(#pt)"/><rect x="50" y="32" width="340" height="166" rx="32" fill="none" stroke="#d3185c" stroke-width="6"/><rect x="58" y="40" width="324" height="150" rx="24" fill="none" stroke="#a70f46" stroke-width="6"/></svg>
 <div class="lab"><label for="inf">Remplissage</label><output id="info" for="inf">15 %</output></div><input type="range" id="inf" min="0" max="100" step="5" value="15">
 <p id="inft">Environ 60 g et 2 h pour une boîte de 10 cm. Parfait pour presque tout.</p>
-<p>Le logiciel dessine une coque pleine et un quadrillage dedans. Entre 10 et 20 %, un objet du quotidien est déjà solide. Pour renforcer une pièce, ajoute des parois avant d'ajouter du remplissage. <a href="#remplissage">Voir les dix motifs à l'œuvre</a></p></div>
+<p>Le logiciel dessine une coque pleine et un quadrillage dedans. Entre 10 et 20 %, un objet du quotidien est déjà solide. Pour renforcer une pièce, ajoute des parois avant d'ajouter du remplissage. <a href="#remplissage">Voir les 22 motifs à l'œuvre</a></p></div>
 <div class="fig"><h3>On n'imprime pas dans le vide</h3>
 <svg id="yht" viewBox="0 0 440 230" role="img" aria-label="Trois lettres imprimées debout : le Y tient seul, la barre du H fait un pont, les bras du T reposent sur des supports"></svg>
 <p><strong>Y</strong> : la pente est douce, chaque couche tient sur la précédente. <strong>H</strong> : la barre fait un pont entre deux appuis, ça passe presque toujours. <strong>T</strong> : les bras n'ont rien dessous, il faut des supports, des béquilles que l'on casse après.</p>
@@ -715,7 +715,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <li><label><input type="checkbox" id="k-port"><span><strong>J'ai comparé le prix livré,</strong> pas le prix affiché, et la garantie. Boutique Bambu Lab : deux ans, retour sous 30 jours.</span></label></li>
 <li><label><input type="checkbox" id="k-carton"><span><strong>Je garde le carton.</strong> Sans lui, renvoyer une machine de 15 à 40 kg devient un casse-tête.</span></label></li>
 </ul></div></div>
-<div class="next"><div class="wrap"><p>Le réglage qui joue le plus sur le temps, le poids et la solidité : le remplissage.</p><a class="btn" href="#remplissage">Voir les dix motifs</a></div></div>
+<div class="next"><div class="wrap"><p>Le réglage qui joue le plus sur le temps, le poids et la solidité : le remplissage.</p><a class="btn" href="#remplissage">Voir les 22 motifs</a></div></div>
 </section>
 <!-- ============ REMPLISSAGE ============ -->
 <section id="remplissage">
@@ -732,22 +732,29 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 .zm{display:flex;gap:8px}.zm .chip{min-width:46px;justify-content:center}
 #types{display:grid;gap:2px}#types label{display:grid;grid-template-columns:26px 26px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:40px;font-weight:700;cursor:pointer}
 #types input{width:22px;height:22px;margin:0;accent-color:var(--ink)}#types i{height:16px;border-radius:8px;border:2px solid var(--ink)}#types output{font-weight:400}
-.ctl2{display:grid;gap:14px}
+.ctl2{display:grid;gap:14px;align-content:start}#grp{gap:6px}#grd{margin:0;line-height:1.4}#grp .chip{padding:8px 13px;font-size:16px}
+#pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:6px;align-content:start}
+@media(min-width:901px){#choix{min-height:368px}}
+.tu{display:grid;align-content:start;gap:5px;padding:5px 5px 7px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;font-size:14.5px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer}
+.tu canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;background:#35265c}
+.tu:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}.tu[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .rng{display:grid;grid-template-columns:5em minmax(0,1fr) 3.6em;align-items:center;gap:12px;font-weight:700}.rng output{text-align:end}
 #pinfo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:10px clamp(22px,3vw,44px);align-items:center}
 @media(max-width:900px){#pinfo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.labo>div:first-child,.labo>div>.ctl2{min-width:0}.labo>div:first-child,.labo>.ctl2{display:contents}.pied{order:1;margin-top:0}.labo .rng,#types,#poids,#pinfo{order:2}}
 #pinfo h3{font-size:26px;margin:2px 0 4px}#pinfo p{margin:.4em 0}
 </style>
 <div class="sun"><div class="wrap">
 <h1 style="max-width:20ch">Le remplissage décide du temps, du poids et de la solidité</h1>
-<p id="rintro" style="font-size:18.5px">Un slicer te montre la pièce comme ça avant d'imprimer : chaque trait est un passage de la buse. Tourne-la, monte de couche en couche, et enlève les parois pour voir ce qu'il y a dedans.</p>
+<p id="rintro" style="font-size:18.5px">Un slicer te montre la pièce comme ça avant d'imprimer : chaque trait est un passage de la buse. Tourne-la, monte de couche en couche, et enlève les parois pour voir ce qu'il y a dedans. Les 22 motifs de Bambu Studio sont là, rangés par usage.</p>
 <div class="labo"><div>
 <div class="scene" id="scene"><div class="cv" id="cvbox"><canvas id="cv" role="img" aria-label="Motif de remplissage vu de dessus, tracé par la buse"></canvas></div><div id="cv3" hidden></div>
 <div class="vert"><label for="layer"><small>couche</small><output id="layV" for="layer">44</output></label><div class="rail"><input type="range" id="layer" min="1" max="80" step="1" value="44"></div><small id="layN">sur 80</small></div></div>
 <div class="pied"><div class="chips"><button class="btn" id="iplay" type="button">Lecture</button><button class="chip" id="replay" type="button">Suivre la buse</button></div>
 <div class="chips" id="vues" role="group" aria-label="Point de vue" hidden><button class="chip" type="button" data-v="biais" aria-pressed="true">De biais</button><button class="chip" type="button" data-v="dessus" aria-pressed="false">De dessus</button><button class="chip" type="button" data-v="cote" aria-pressed="false">De côté</button><button class="chip" type="button" data-z="1.3" aria-label="Zoomer">+</button><button class="chip" type="button" data-z=".77" aria-label="Dézoomer">−</button></div></div>
 </div>
-<div class="ctl2"><div class="chips" id="pats" role="group" aria-label="Motif de remplissage"></div>
+<div class="ctl2"><div class="ctl2" id="choix"><div class="chips" id="grp" role="group" aria-label="Pour quel usage ?"></div><p id="grd"></p>
+<div id="pats" role="group" aria-label="Motif de remplissage"></div></div>
 <div class="rng"><label for="dens">Densité</label><input type="range" id="dens" min="5" max="100" step="5" value="15"><output id="densV" for="dens">15 %</output></div>
 <div id="types" role="group" aria-label="Lignes affichées"></div>
 <p id="poids" style="margin:0"></p>
@@ -755,9 +762,11 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <div class="wrap g2">
 <div><h2>Quelle densité ?</h2><p class="note">Le trait suit le réglage choisi plus haut.</p><div class="bars" id="dz" style="--bn:6.500em;--bv:8.500em"></div><p id="dzt"></p>
 <p>Passer de 2 à 4 parois renforce souvent plus qu'ajouter 20 % de remplissage : la solidité vient d'abord des parois et des couches pleines.</p>
-<h3 style="margin-top:28px">Pour tes prototypes</h3><p>Une maquette à regarder : motif Éclair à 10 %, deux parois. C'est le plus rapide et le plus léger. Une pièce à tester en vrai : cubique à 25 %, trois parois.</p></div>
+<h3 style="margin-top:28px">Pour tes prototypes</h3><p>Une maquette à regarder : motif Éclair à 10 %, deux parois. C'est le plus rapide et le plus léger. Une pièce à tester en vrai : cubique à 25 %, trois parois.</p>
+<h3 style="margin-top:28px">Dans OrcaSlicer, il y en a d'autres</h3><p>Les 22 motifs plus haut sont ceux de Bambu Studio. OrcaSlicer en ajoute quelques-uns. Deux à connaître : Quarter Cubic, noté aussi solide et aussi rapide que le cubique, et TPMS-D, une surface ondulée proche de la gyroïde.</p></div>
 <div><h2>Classement des motifs</h2><div class="chips" id="rkC" role="group" aria-label="Critère de classement" style="margin-top:14px"></div><div class="bars" id="rk" style="--bv:8em"></div>
-<p class="note">Notes du wiki OrcaSlicer. Gyroïde : estimation, ce wiki ne le note pas. Nid d'abeille : environ 25 % de matière en plus selon le wiki Bambu Lab.</p></div>
+<button type="button" class="chip" id="rkT" style="margin-top:10px" aria-expanded="false" aria-controls="rk"></button>
+<p class="note">Notes du wiki OrcaSlicer. Nid d'abeille : environ 25 % de matière en plus selon le wiki Bambu Lab.</p></div>
 </div>
 <div id="pal" hidden><i style="color:light-dark(#fffaf0,#2a2620)"></i><i style="color:light-dark(#e6d6ac,#4a4334)"></i><i style="color:light-dark(#2c2d36,#f4f0e6)"></i><i style="color:light-dark(#d3185c,#e8437f)"></i><i style="color:light-dark(#4b4d59,#c9c4d3)"></i><i style="color:var(--ink)"></i><i style="color:var(--mute)"></i></div>
 <div class="next"><div class="wrap"><p>Imprimer plus léger, c'est déjà racheter moins de fil. On peut aller plus loin.</p><a class="btn" href="#recycler">Moins racheter de bobines</a></div></div>
@@ -1436,17 +1445,31 @@ const USA=[
 {id:"stiff",n:"Être très rigide",m:["cf"],why:"Les fibres de carbone ou de verre rendent la pièce plus rigide et plus stable. Prévois une buse en acier trempé.",inf:["triangles",20],w:"3"},
 {id:"water",n:"Toucher l'eau",m:["petg"],why:"Le PETG résiste à l'eau et à la plupart des produits ménagers. Pour l'étanchéité, les parois comptent plus que le remplissage.",inf:["gyroid",20],w:"4"}
 ];
+// les 22 motifs de Bambu Studio, rangés par usage (g), les plus utiles en premier
+const GR=[{id:"base",n:"Pour commencer",d:"Ces quatre-là couvrent presque tout : cubique pour une pièce qui sert, gyroïde pour une pièce souple, grille pour aller vite, éclair pour un objet qu'on regarde."},{id:"solide",n:"Pièce solide",d:"Des cloisons qui se croisent dans plusieurs directions."},{id:"leger",n:"Pièce peu chargée",d:"Simples ou légers, mais la plupart tiennent moins bien."},{id:"decor",n:"Décor et texture",d:"Choisis pour leur dessin, pas pour leur solidité."}];
 const MO=[
-{id:"grid",n:"Grille",e:"Grid",t:"2D",xy:5,z:5,sp:4,ec:3,d:"Deux familles de lignes croisées à 90° dans chaque couche. Solide et rapide, mais la buse repasse sur chaque croisement, où un peu de matière s'accumule.",b:"pièces courantes à imprimer vite"},
-{id:"rect",n:"Rectiligne",e:"Rectilinear",t:"2D",xy:2,z:1,sp:4,ec:3,d:"Une seule famille de lignes, qui tourne de 90° à chaque couche. Aucun croisement dans la couche, mais chacune ne tient que dans un sens.",b:"remplissage plein et pièces plates"},
-{id:"triangles",n:"Triangles",e:"Triangles",t:"2D",xy:5,z:3,sp:4,ec:3,d:"Trois familles de lignes qui se croisent en triangles. Très rigide dans le plan de la couche.",b:"pièces rigides, chargées à plat"},
-{id:"trihex",n:"Tri-hexagonal",e:"Tri-hexagon",t:"2D",xy:5,z:4,sp:4.5,ec:3,d:"Trois familles décalées qui dessinent triangles et hexagones. Moins de croisements que la grille, solide et rapide.",b:"bon compromis solidité et vitesse"},
-{id:"honey",n:"Nid d'abeille",e:"Honeycomb",t:"2D",xy:5,z:5,sp:1,ec:2.5,d:"Des hexagones réguliers. Très solide dans tous les sens, mais lent, avec environ 25 % de matière en plus.",b:"pièces très sollicitées, si le temps compte peu"},
-{id:"cubic",n:"Cubique",e:"Cubic",t:"3D",xy:5,z:5,sp:4,ec:3,d:"Des cubes posés sur une pointe : les lignes glissent d'une couche à l'autre. Solide dans les trois directions et rapide.",b:"pièces fonctionnelles, le bon réflexe"},
-{id:"adaptive",n:"Cubique adaptatif",e:"Adaptive Cubic",t:"3D",xy:4,z:4,sp:4.5,ec:4,d:"Comme le cubique, mais serré près des parois et lâche au cœur de la pièce. Économise du temps et de la matière.",b:"grosses pièces"},
-{id:"gyroid",n:"Gyroïde",e:"Gyroid",t:"3D",xy:5,z:5,sp:2,ec:3,d:"Une surface ondulée continue qui se transforme à chaque couche, sans aucun croisement. Résistance égale dans toutes les directions, avec un peu de souplesse.",b:"pièces en TPU et pièces fonctionnelles"},
-{id:"lightning",n:"Éclair",e:"Lightning",t:"3D",xy:1,z:1,sp:5,ec:5,d:"Des branches qui ne servent qu'à soutenir le dessus de la pièce : elles se multiplient en approchant du haut. Ultra rapide et économe, sans aucune solidité.",b:"déco, figurines, prototypes visuels"},
-{id:"conc",n:"Concentrique",e:"Concentric",t:"2D",xy:1,z:3,sp:3,ec:2,d:"Des boucles qui suivent le contour de la pièce. Peu solide, mais régulier et souple.",b:"pièces souples et objets fins"}
+{id:"cubic",g:"base",n:"Cubique",e:"Cubic",t:"3D",xy:5,z:5,sp:4,ec:3,d:"Des cubes posés sur une pointe : les lignes glissent d'une couche à l'autre. Solide dans les trois directions et rapide.",b:"pièces fonctionnelles, le bon réflexe"},
+{id:"gyroid",g:"base",n:"Gyroïde",e:"Gyroid",t:"3D",xy:5,z:5,sp:1.5,ec:3.5,d:"Une surface ondulée continue qui se transforme à chaque couche, sans aucun croisement. Résistance égale dans toutes les directions, avec un peu de souplesse.",b:"pièces en TPU et pièces fonctionnelles"},
+{id:"grid",g:"base",n:"Grille",e:"Grid",t:"2D",xy:5,z:5,sp:4,ec:3,d:"Deux familles de lignes croisées à 90° dans chaque couche. Solide et rapide, mais la buse repasse sur chaque croisement, où un peu de matière s'accumule.",b:"pièces courantes à imprimer vite"},
+{id:"lightning",g:"base",n:"Éclair",e:"Lightning",t:"3D",xy:1,z:1,sp:5,ec:5,d:"Des branches qui ne servent qu'à soutenir le dessus de la pièce : elles se multiplient en approchant du haut. Ultra rapide et économe, sans aucune solidité.",b:"déco, figurines, prototypes visuels"},
+{id:"trihex",g:"solide",n:"Tri-hexagonal",e:"Tri-hexagon",t:"2D",xy:5,z:4,sp:4.5,ec:3,d:"Trois familles décalées qui dessinent triangles et hexagones. Moins de croisements que la grille, solide et rapide.",b:"bon compromis solidité et vitesse"},
+{id:"triangles",g:"solide",n:"Triangles",e:"Triangles",t:"2D",xy:5,z:3,sp:4,ec:3,d:"Trois familles de lignes qui se croisent en triangles. Très rigide dans le plan de la couche.",b:"pièces rigides, chargées à plat"},
+{id:"honey",g:"solide",n:"Nid d'abeille",e:"Honeycomb",t:"2D",xy:5,z:5,sp:1,ec:2.5,d:"Des hexagones réguliers. Très solide dans tous les sens, mais lent, avec environ 25 % de matière en plus.",b:"pièces très sollicitées, si le temps compte peu"},
+{id:"honey3",g:"solide",n:"Nid d'abeille 3D",e:"3D Honeycomb",t:"3D",xy:4,z:4,sp:1,ec:3.5,d:"Des cellules à facettes empilées : le nid d'abeille, dans les trois directions. Les lignes ondulent en montant, puis changent de sens. Moins de matière que le nid d'abeille, mais tout aussi lent.",b:"pièces sollicitées, si le temps compte peu"},
+{id:"adaptive",g:"solide",n:"Cubique adaptatif",e:"Adaptive Cubic",t:"3D",xy:4,z:4,sp:4.5,ec:4,d:"Comme le cubique, mais serré près des parois et lâche au cœur de la pièce. Économise du temps et de la matière.",b:"grosses pièces"},
+{id:"rect",g:"leger",n:"Rectiligne",e:"Rectilinear",t:"2D",xy:2,z:1,sp:4,ec:3,d:"Une seule famille de lignes, qui tourne de 90° à chaque couche. Aucun croisement dans la couche, mais chacune ne tient que dans un sens.",b:"remplissage plein et pièces plates"},
+{id:"hatch",g:"leger",n:"Hachures croisées",e:"Cross Hatch",t:"3D",xy:4,z:4,sp:2.5,ec:3,d:"Des lignes droites qui gardent le même sens sur plusieurs couches, puis ondulent pour tourner de 90°. Bambu Lab le conseille pour imprimer vite, OrcaSlicer le note plutôt lent.",b:"pièces courantes, peu chargées"},
+{id:"support",g:"leger",n:"Cubique de soutien",e:"Support Cubic",t:"3D",xy:1,z:1,sp:4.5,ec:4,d:"Un cubique qui se resserre en montant : de grands cubes en bas, des petits sous le dessus, là où il faut le porter. Plus solide que l'éclair, avec un peu plus de matière.",b:"grandes pièces peu chargées, avec un beau dessus"},
+{id:"lattice",g:"leger",n:"Treillis 2D",e:"2D Lattice",t:"3D",xy:2,z:1,sp:4,ec:3,d:"Deux familles de cloisons penchées, croisées en X. Leur inclinaison se règle, ici 45° : plus droites, elles portent mieux une charge posée dessus ; plus couchées, elles résistent mieux sur les côtés.",b:"régler la pièce selon le sens de l'effort"},
+{id:"zigzag",g:"leger",n:"Zigzag",e:"Zig Zag",t:"2D",v:"Motif 2D, qui tourne à chaque couche",xy:2,z:1,sp:4,ec:3,d:"Un long trait continu : au bout d'une ligne, la buse longe la paroi et repart dans l'autre sens. Un réglage fait tourner le motif d'une couche à l'autre, ici de 5°. À 0°, il ressemble au rectiligne.",b:"pièces peu chargées, à finir vite"},
+{id:"line",g:"leger",n:"Ligne",e:"Line",t:"2D",v:"Motif 2D, qui tourne de 90° à chaque couche",xy:1,z:1,sp:4,ec:3,d:"Comme le rectiligne, mais une ligne sur deux part un peu de biais : au bout, la buse est déjà presque sur la suivante. Rapide et peu solide.",b:"pièces peu chargées, à finir vite"},
+{id:"align",g:"leger",n:"Rectiligne aligné",e:"Aligned Rectilinear",t:"2D",xy:2,z:3,sp:4,ec:3,d:"Toutes les lignes dans le même sens, à chaque couche : elles s'empilent en cloisons. Rapide, mais le dessus peut s'affaisser si ses lignes vont dans ce même sens.",b:"pièces simples, et remplissage à 100 % d'un seul sens"},
+{id:"conc",g:"decor",n:"Concentrique",e:"Concentric",t:"2D",xy:1,z:3,sp:3,ec:2,d:"Des boucles qui suivent le contour de la pièce. Peu solide, mais régulier et souple.",b:"pièces souples et objets fins"},
+{id:"archi",g:"decor",n:"Spirale d'Archimède",e:"Archimedean Chords",t:"2D",xy:1,z:3,sp:4,ec:3,d:"Une spirale unique, qui s'écarte du même pas à chaque tour. Aucun croisement, et des vides qui communiquent : on peut y couler de la résine.",b:"pièces à remplir de résine, dessus décoratif"},
+{id:"hilbert",g:"decor",n:"Courbe de Hilbert",e:"Hilbert Curve",t:"2D",xy:1,z:3,sp:1.5,ec:3,d:"Un seul trait plein d'angles droits, qui passe partout sans jamais se croiser. Très lent et peu solide.",b:"l'effet décoratif, surtout sur le dessus"},
+{id:"octa",g:"decor",n:"Spirale octagramme",e:"Octagram Spiral",t:"2D",xy:1,z:3,sp:3,ec:3,d:"Une spirale en étoile à huit pointes, avec de grands vides. Jolie, mais peu solide : les couches tiennent mal entre elles.",b:"l'effet décoratif"},
+{id:"crosszag",g:"decor",n:"Zigzag décalé",e:"Cross Zag",t:"2D",v:"Motif 2D, qui se décale à chaque couche",xy:3,z:1,sp:4,ec:3,d:"Le zigzag, poussé un peu plus loin à chaque couche, ici de 0,4 mm : les lignes montent en escalier et dessinent une texture. Sans décalage, il ressemble au rectiligne.",b:"une texture régulière"},
+{id:"lockedzag",g:"decor",n:"Zigzag verrouillé",e:"Locked Zag",t:"2D",v:"Motif 2D, dont le bord se décale à chaque couche",xy:2,z:2,sp:1.5,ec:1,d:"Deux zigzags emboîtés : une peau décalée à chaque couche, près des parois, et un cœur droit au centre. Ils se recouvrent pour bien tenir ensemble, d'où plus de matière.",b:"pièces sans parois, où le remplissage se voit"}
 ];
 const RK=[{id:"xy",n:"Solidité à plat"},{id:"z",n:"Solidité en hauteur"},{id:"sp",n:"Vitesse"},{id:"ec",n:"Économie"}];
 const DZ=[[0,10,"Maquette","Figurines, vases, prototypes de forme : le motif Éclair suffit."],[10,20,"Courant","La plage par défaut (≈15 %) pour la plupart des objets."],[20,40,"Fonctionnel","Supports, fixations, pièces qui portent une charge."],[40,100,"Très sollicité","Pièces mécaniques : ajoute aussi des parois."]];
@@ -1520,13 +1543,20 @@ function conseil(){
   `<div class="inf"><div><span class="note">Remplissage conseillé</span><br><b class="num" style="font-size:24px">${p.n}, ${s.inf[1]}${NB}%</b><br><span class="note">avec ${s.w} parois</span></div><button type="button" class="btn" data-pat="${p.id}" data-d="${s.inf[1]}">Voir ce motif</button></div><p class="note">Touche une bobine pour ouvrir sa fiche complète.</p></div>`;
 }
 const mot=(k,v)=>k==="sp"?(v>=5?"très rapide":v>=4.5?"rapide":v>=4?"assez rapide":v>=3?"moyenne":v>=2?"lente":"très lente"):k==="ec"?(v>=5?"très économe":v>=4?"économe":v>=3?"normale":v>=2.5?"moyenne":"gourmand"):["","très faible","faible","moyenne","bonne","élevée"][Math.round(v)];
+// les motifs d'un usage, chacun avec sa vignette
+let gr="",dernier=null;
+function ranger(g){
+  if(g===gr)return;gr=g;for(const b of I("grp").children)b.setAttribute("aria-pressed",b.dataset.g===g);
+  I("grd").textContent=fr(GR.find(x=>x.id===g).d);I("pats").innerHTML=MO.filter(m=>m.g===g).map(m=>`<button type="button" class="tu" data-p="${m.id}" aria-pressed="${m.id===st.p}"><canvas width="232" height="174" aria-hidden="true"></canvas><span>${m.n}</span></button>`).join("");vignettes();
+}
 function infoMotif(){
-  const p=MB[st.p];for(const b of I("pats").children)b.setAttribute("aria-pressed",b.dataset.p===st.p);
-  I("pinfo").innerHTML=`<div>`+fr(`<h3>${p.n}</h3><p class="note">${p.t==="2D"?"Motif 2D, identique à chaque couche":"Motif 3D, change à chaque couche"}. « ${p.e} » dans Bambu Studio.</p><p>${p.d}</p>${st.d>99&&!["rect","conc"].includes(p.id)?"<p><strong>À 100 %, ce motif disparaît :</strong> le slicer le remplace par des lignes droites serrées, croisées d'une couche à l'autre.</p>":""}<p><strong>Idéal pour :</strong> ${p.b}.</p>`)+`</div><div class="bars" style="--bv:7em">${RK.map(r=>barre(r.n,plein(p[r.id]*20),mot(r.id,p[r.id]))).join("")}</div>`;
+  const p=MB[st.p];if(p!==dernier){dernier=p;ranger(p.g)}for(const b of I("pats").children)b.setAttribute("aria-pressed",b.dataset.p===st.p);
+  I("pinfo").innerHTML=`<div>`+fr(`<h3>${p.n}</h3><p class="note">${p.v||(p.t==="2D"?"Motif 2D, identique à chaque couche":"Motif 3D, change à chaque couche")}. « ${p.e} » dans Bambu Studio.</p><p>${p.d}</p>${st.d>99&&!MOTIFS.PLEINS.includes(p.id)?"<p><strong>À 100 %, ce motif disparaît :</strong> le slicer le remplace par des lignes droites serrées, croisées d'une couche à l'autre.</p>":""}<p><strong>Idéal pour :</strong> ${p.b}.</p>`)+`</div><div class="bars" style="--bv:7em">${RK.map(r=>barre(r.n,plein(p[r.id]*20),mot(r.id,p[r.id]))).join("")}</div>`;
 }
 function classer(){
   for(const b of I("rkC").children)b.setAttribute("aria-pressed",b.dataset.r===crk);
-  I("rk").innerHTML=[...MO].sort((a,b)=>b[crk]-a[crk]).map(p=>barre(p.n,plein(p[crk]*20),mot(crk,p[crk]),p.id===st.p?" hl":"",`data-p="${p.id}"`)).join("");
+  const L=[...MO].sort((a,b)=>b[crk]-a[crk]),T=I("rkT").getAttribute("aria-expanded")==="true";I("rkT").textContent=T?"Voir les 10 premiers":`Voir les ${MO.length} motifs`;
+  I("rk").innerHTML=L.filter((p,i)=>T||i<10||p.id===st.p).map(p=>barre(p.n,plein(p[crk]*20),mot(crk,p[crk]),p.id===st.p?" hl":"",`data-p="${p.id}"`)).join("");
 }
 function densite(){
   I("densV").textContent=st.d+NB+"%";const i=Math.max(0,DZ.findIndex(z=>st.d<=z[1]));
@@ -1539,7 +1569,7 @@ function motif(id,d){if(!MB[id])return;st.p=id;mem.set("p",id);if(d){st.d=d;dens
 
 I("spools").innerHTML=FIL.map(m=>`<button type="button" class="sp" id="sp-${m.id}" data-m="${m.id}" aria-pressed="false" tabindex="-1">${bobine(m)}<span>${m.n}</span></button>`).join("");
 const puces=(id,L,k)=>I(id).innerHTML=L.map(x=>`<button type="button" class="chip" data-${k}="${x.id}" aria-pressed="false">${x.n}</button>`).join("");
-puces("crit",CR,"c");puces("scen",USA,"s");puces("pats",MO,"p");puces("rkC",RK,"r");
+puces("crit",CR,"c");puces("scen",USA,"s");puces("grp",GR,"g");puces("rkC",RK,"r");
 I("hum").innerHTML=[...FIL].sort((a,b)=>b.s.hum-a.s.hum).map(m=>barre(`<i class="dot" style="background:${m.c}"></i>${m.n}`,plein(m.s.hum*20),fr(m.dry))).join("");
 
 const clic=(id,sel,f)=>I(id).addEventListener("click",e=>{const b=e.target.closest(sel);if(b)f(b)});
@@ -1548,7 +1578,9 @@ I("spools").addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key=
 clic("detail","[data-step]",b=>suivant(+b.dataset.step));
 clic("crit","[data-c]",b=>{mem.set("c",cc=b.dataset.c);comparer()});
 clic("scen","[data-s]",b=>{mem.set("s",cs=b.dataset.s);conseil()});
+clic("grp","[data-g]",b=>ranger(b.dataset.g));
 clic("pats","[data-p]",b=>motif(b.dataset.p));
+I("rkT").addEventListener("click",()=>{const b=I("rkT");b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");classer()});
 clic("rkC","[data-r]",b=>{mem.set("r",crk=b.dataset.r);classer()});
 clic("rk","[data-p]",b=>{motif(b.dataset.p);I("cvbox").scrollIntoView({block:"center",behavior:CALME?"auto":"smooth"})});
 document.addEventListener("click",e=>{
@@ -1563,8 +1595,21 @@ I("iplay").addEventListener("click",()=>jouer(!st.play));I("replay").addEventLis
 const cv=I("cv"),cx=cv.getContext("2d"),box=I("cvbox"),pal=I("pal"),C={},cache=new Map();
 let W=0,H=0,dpr=1,lw=3,G=null,on=false,raf=0,rev=1,duree=2.5,lastT=0,zf=1,fin=80,vite=8,intro=!CALME,r3=null,plat=false,vu=true,cur={runs:null,len:[],tot:0};
 const pieces={},P=e=>pieces[e]||(pieces[e]=MOTIFS.creer(e));let pc=P(1);
-// le cubique adaptatif se montre sur une pièce plus grande : dans une petite, il se confond avec le cubique
-function piece(){const n=P(st.p==="adaptive"?2.5:1);if(n===pc)return;const q=st.z/pc.NC;pc=n;G=null;layer.max=pc.NC;I("layN").textContent="sur "+pc.NC;poser(Math.max(1,Math.round(q*pc.NC)))}
+// vignettes : le motif vu d'un peu au-dessus, les couches du fond plus sombres, comme dans l'aperçu d'un slicer
+const VUES={cubic:[-9,0,24],gyroid:[-9,0,20],lightning:[-12,0,26,70],adaptive:[-22,0,56,150],support:[-22,0,72,186],conc:[-10,0,30],hilbert:[-10,0,24],archi:[-4,0,26],octa:[-4,0,28],lockedzag:[-15,0,20,60,14],lattice:[-9,0,20],zigzag:[-4,0,20,60,7],crosszag:[-9,0,18,60,10]},faites={};
+function vignette(c,id){
+  const q=P(MOTIFS.echelle(id)),[x0,y0,l,z=60,n=30]=VUES[id]||[-10,0,18],x=c.getContext("2d"),k=c.width/l,e=MOTIFS.echelle(id);
+  x.fillStyle="#35265c";x.fillRect(0,0,c.width,c.height);x.lineCap=x.lineJoin="round";
+  x.strokeStyle="#46337a";x.lineWidth=3;x.beginPath();for(let i=-c.height;i<c.width;i+=6){x.moveTo(i,c.height);x.lineTo(i+c.height,0)}x.stroke();
+  for(let i=n;i>=0;i--){const f=i/n,g=1-.72*f**.7,dy=f*13;x.strokeStyle=`rgb(${[236,38,108].map(v=>Math.round(v*(i?g*.82:1)))})`;x.lineWidth=Math.max(MOTIFS.W*k,3.4);x.beginPath();
+    for(const r of q.interieur(id,15,z-Math.round(i*e))){r.forEach(([a,b],j)=>x[j?"lineTo":"moveTo"](c.width/2+(a-x0)*k,c.height*.46-(b-y0)*k+dy))}x.stroke()}
+}
+let attente=0;
+function vignettes(){
+  if(!on||attente)return;const c=[...I("pats").querySelectorAll("canvas")].find(c=>!c.fait);if(!c)return;
+  attente=setTimeout(()=>{attente=0;c.fait=true;const id=c.parentNode.dataset.p,v=faites[id];if(v)c.getContext("2d").drawImage(v,0,0);else{vignette(c,id);const m=faites[id]=document.createElement("canvas");m.width=c.width;m.height=c.height;m.getContext("2d").drawImage(c,0,0)}vignettes()});
+}
+function piece(){const n=P(MOTIFS.echelle(st.p));if(n===pc)return;const q=st.z/pc.NC;pc=n;G=null;layer.max=pc.NC;I("layN").textContent="sur "+pc.NC;poser(Math.max(1,Math.round(q*pc.NC)))}
 function poser(z){st.z=z;layer.value=z;remplir(layer);I("layV").textContent=z}
 function cols(){pal.hidden=false;[...pal.children].forEach((e,i)=>C[["plate","dot","wall","acc","noz","ink","mute"][i]]=getComputedStyle(e).color);pal.hidden=true}
 const cvs=document.createElement("canvas").getContext("2d",{willReadFrequently:true});
@@ -1632,7 +1677,7 @@ const vue3=async()=>{
   }catch(e){console.warn("Vue 3D indisponible :",e&&e.message||e);I("cv3").hidden=true;I("rintro").textContent=fr("Vue de dessus d'une pièce percée : deux parois, puis le remplissage tracé par la buse. Les motifs 2D se répètent à chaque couche, les motifs 3D se transforment en montant.");if(!plat){plat=true;cols();demarrer()}}
   clearTimeout(secours);
 };
-document.addEventListener("vue",e=>{on=e.detail==="remplissage";if(!on){if(raf){cancelAnimationFrame(raf);raf=0}return}if(!demande)vue3();else{tracer();relance()}});
+document.addEventListener("vue",e=>{on=e.detail==="remplissage";if(!on){if(raf){cancelAnimationFrame(raf);raf=0}return}vignettes();if(!demande)vue3();else{tracer();relance()}});
 new IntersectionObserver(([x])=>vu=x.isIntersecting).observe(I("scene"));
 const ro=new ResizeObserver(()=>{if(on&&plat&&!r3)tracer()});ro.observe(box);
 const mo=new MutationObserver(()=>{cols();tracer()});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
