@@ -51,7 +51,7 @@ P({ id: 'electrode', n: 'Soudage à l’électrode enrobée', a: 'soudage à l�
  be: ['Parfait pour un montage sur chantier : prévois l’accès de la baguette et du marteau.'],
  cf: [['mig-mag', 'Plus rapide en atelier.']], src: 'wk:Shielded_metal_arc_welding',
  dessin: (t, s) => cordon(t, s, { crasse: 1, tete: (x, y, a, z, k) => { const l = mix(150, 60, k); return G(`translate(${n(x)} ${n(y - 4)}) rotate(28)`, L(`M0 -6V${n(-l)}`, C.n, 12), L(`M0 -6V${n(-l)}`, 's', 9), L(`M0 0V${n(-l - 12)}`, 'a', 4), R(-9, -l - 48, 18, 38, 'b', 4)); },
-  loupe: (z, on, k) => joint(on ? .6 + .3 * va(z, 3) : k, on ? 'h' : 'a') + D('M378 0H410V74L402 82H386L378 74Z', 's') + R(388, 0, 12, 82, 'a', 0, NT) + (on ? H(394, 98, 34) + O(394, mix(84, 114, cyc(z * 3, 1)), 4, 'h', NT) + Array.from({ length: 9 }, (_, i) => { const q = cyc(z * .8 + i / 9, 1); return O(394 + (i % 2 ? 1 : -1) * (18 + q * 40), 96 - q * 40 + rnd(i) * 16, 5 + q * 7, 'e', `stroke="none" opacity="${n((1 - q) * .45)}"`); }).join('') : '') + (k ? (k ? D(`M362 111Q394 ${on ? 104 : 98} 426 111`, '#5b554b', NT) : '') : ''), sous: T(284, 28, 'enrobage', 382, 40) + T(440, 194, 'laitier', 412, 110) }) });
+  loupe: (z, on, k) => joint(on ? .6 + .3 * va(z, 3) : k, on ? 'h' : 'a') + D('M378 0H410V74L402 82H386L378 74Z', 's') + R(388, 0, 12, 82, 'a', 0, NT) + (on ? H(394, 98, 34) + O(394, mix(84, 114, cyc(z * 3, 1)), 4, 'h', NT) + Array.from({ length: 9 }, (_, i) => { const q = cyc(z * .8 + i / 9, 1); return O(394 + (i % 2 ? 1 : -1) * (18 + q * 40), 96 - q * 40 + rnd(i) * 16, 5 + q * 7, 'e', `stroke="none" opacity="${n((1 - q) * .45)}"`); }).join('') : '') + (k ? D(`M362 111Q394 ${on ? 104 : 98} 426 111`, '#5b554b', NT) : ''), sous: T(284, 28, 'enrobage', 382, 40) + T(440, 194, 'laitier', 412, 110) }) });
 
 P({ id: 'arc-submerge', n: 'Soudage à l’arc sous flux', a: 'arc submergé, SAW',
  q: 'L’arc brûle caché sous une couche de poudre : pas d’éblouissement, et des cordons énormes.',
@@ -73,7 +73,7 @@ P({ id: 'points', n: 'Soudage par points', a: 'soudage par résistance', k: 1,
  ex: 'Carrosseries, armoires électriques, électroménager, paniers en fil',
  m: 'ac ix al', fo: 'tol', qt: 'pmg', px: 1, ou: 0,
  c: [['Épaisseur des tôles', '0,5 à 3 mm', 'wk:Spot_welding']],
- oui: ['Moins d’une seconde par point', 'Ni gaz, ni métal d’apport, peu de déformation'], non: ['Il faut accéder des deux côtés', 'Pas étanche', 'Résiste bien au cisaillement, mal à l’arrachement'],
+ oui: ['Un point se fait en un instant', 'Ni gaz, ni métal d’apport, peu de déformation'], non: ['Il faut accéder des deux côtés', 'Pas étanche', 'Résiste bien au cisaillement, mal à l’arrachement'],
  be: ['Laisse un recouvrement assez large pour les électrodes, et de la place pour la pince.', 'Fais travailler les points en cisaillement.', 'Espace les points : trop proches, le courant passe par le voisin.'],
  cf: [['clinchage', 'Le clinchage assemble les mêmes tôles sans chaleur.'], ['rivetage', 'Le rivet accepte des matières différentes.']], src: 'wk:Spot_welding',
  dessin(t, s) {
@@ -93,7 +93,7 @@ P({ id: 'soudage-laser', n: 'Soudage laser ou par faisceau d’électrons', a: '
  be: ['Prévois un emboîtement précis des deux pièces, un ajustement par exemple.'],
  cf: [['laser', 'Même rayon, mais un jet de gaz chasse le métal pour couper.'], ['fusion-laser', 'Même rayon encore, sur de la poudre.']], src: 'wk:Laser_beam_welding',
  dessin: (t, s) => cordon(t, s, { col: 'pl', w: 7, tete: (x, y, a) => R(x - 17, y - 150, 34, 62, 'bh', 4) + D(`M${n(x - 14)} ${n(y - 88)}H${n(x + 14)}L${n(x + 7)} ${n(y - 56)}H${n(x - 7)}Z`, 'o') + (a ? D(`M${n(x - 5)} ${n(y - 56)}H${n(x + 5)}L${n(x + 1)} ${n(y)}H${n(x - 1)}Z`, 'hl', NT) : ''),
-  loupe: (z, on, k) => { const y0 = 86, ep = 74; return DC(rd(300, y0, 93, ep), 'p') + DC(rd(395, y0, 100, ep), 'p') + (k ? (k ? D(`M380 ${y0 - 3}Q394 ${y0 - 7} 408 ${y0 - 3}L399 ${y0 + ep - 8}H389Z`, on ? 'h' : 'pl', NT) : '') : '') + (on ? D(`M388 ${y0 - 4}H400L396 ${y0 + ep - 16}H392Z`, C.hl, NT) + D('M382 0H406L396 86H392Z', 'hl', 'stroke="none" opacity=".85"') + H(394, y0, 24) + Array.from({ length: 7 }, (_, i) => { const q = cyc(z * 1.6 + i / 7, 1); return O(394 + (rnd(i) - .5) * 30 * q, y0 - q * 34, 2.4, 'hl', `stroke="none" opacity="${n(1 - q)}"`); }).join('') : ''); }, sous: T(284, 34, 'rayon', 388, 40) + T(440, 194, 'trou de vapeur', 394, 134) }) });
+  loupe: (z, on, k) => { const y0 = 86, ep = 74; return DC(rd(300, y0, 93, ep), 'p') + DC(rd(395, y0, 100, ep), 'p') + (k ? D(`M380 ${y0 - 3}Q394 ${y0 - 7} 408 ${y0 - 3}L399 ${y0 + ep - 8}H389Z`, on ? 'h' : 'pl', NT) : '') + (on ? D(`M388 ${y0 - 4}H400L396 ${y0 + ep - 16}H392Z`, C.hl, NT) + D('M382 0H406L396 86H392Z', 'hl', 'stroke="none" opacity=".85"') + H(394, y0, 24) + Array.from({ length: 7 }, (_, i) => { const q = cyc(z * 1.6 + i / 7, 1); return O(394 + (rnd(i) - .5) * 30 * q, y0 - q * 34, 2.4, 'hl', `stroke="none" opacity="${n(1 - q)}"`); }).join('') : ''); }, sous: T(284, 34, 'rayon', 388, 40) + T(440, 194, 'trou de vapeur', 394, 134) }) });
 
 P({ id: 'friction-malaxage', n: 'Soudage par friction-malaxage', a: 'FSW, friction stir welding',
  q: 'Un outil tournant s’enfonce entre deux tôles et les malaxe : elles se mélangent sans fondre.',
@@ -106,7 +106,7 @@ P({ id: 'friction-malaxage', n: 'Soudage par friction-malaxage', a: 'FSW, fricti
  be: ['Prévois un appui dessous et un bout de tôle en plus pour le trou final.'],
  cf: [['soudage-friction', 'La friction simple assemble deux pièces rondes bout à bout.']], src: 'wk:Friction_stir_welding',
  dessin: (t, s) => cordon(t, s, { col: 'pl', w: 22, feu: 0, tete: (x, y, a, z) => G(`translate(${n(x)} ${n(y - 2)})`, R(-13, -96, 26, 50, 'bh', 2), R(-21, -48, 42, 46, 'oh', 2), E(0, -2, 21, 7, 'od'), Zv(-21, -48, 42, 44, z * 3, 5), W(0, -70, 32, 160, 20, 'm', 9)) + (a ? H(x, y, 20, .5) : ''),
-  loupe: (z, on, k) => { const y0 = 96, ep = 60; return DC(rd(300, y0, 93, ep), 'p') + DC(rd(395, y0, 100, ep), '#469ce0') + (!k ? '' : (!k ? '' : D(`M352 ${y0}H436L418 ${y0 + ep - 4}H370Z`, on ? te('h', 'p', .35) : 'pl', NT) + [0, 1, 2, 3].map(i => `<ellipse cx="394" cy="${y0 + 26}" rx="${34 - i * 8}" ry="${22 - i * 5}" fill="none" stroke="${i % 2 ? C.p : C.pl}" stroke-width="2.6" stroke-dasharray="26 8" stroke-dashoffset="${n(on ? z * 60 * (i % 2 ? 1 : -1) : 0)}"/>`).join('')) + (on ? R(356, 20, 76, 74, 'oh') + D(`M378 94H410L404 ${y0 + ep - 12}H384Z`, 'o') + L(`M380 104l26 6M381 118l24 6M383 132l20 5`, 'od', 2.4) + Zv(356, 20, 76, 74, z * 3, 5) : ''); }, sous: T(280, 34, 'épaulement', 362, 70) + T(440, 194, 'pion', 398, 136) }) });
+  loupe: (z, on, k) => { const y0 = 96, ep = 60; return DC(rd(300, y0, 93, ep), 'p') + DC(rd(395, y0, 100, ep), '#469ce0') + (!k ? '' : D(`M352 ${y0}H436L418 ${y0 + ep - 4}H370Z`, on ? te('h', 'p', .35) : 'pl', NT) + [0, 1, 2, 3].map(i => `<ellipse cx="394" cy="${y0 + 26}" rx="${34 - i * 8}" ry="${22 - i * 5}" fill="none" stroke="${i % 2 ? C.p : C.pl}" stroke-width="2.6" stroke-dasharray="26 8" stroke-dashoffset="${n(on ? z * 60 * (i % 2 ? 1 : -1) : 0)}"/>`).join('')) + (on ? R(356, 20, 76, 74, 'oh') + D(`M378 94H410L404 ${y0 + ep - 12}H384Z`, 'o') + L(`M380 104l26 6M381 118l24 6M383 132l20 5`, 'od', 2.4) + Zv(356, 20, 76, 74, z * 3, 5) : ''); }, sous: T(280, 34, 'épaulement', 362, 70) + T(440, 194, 'pion', 398, 136) }) });
 
 P({ id: 'soudage-friction', n: 'Soudage par friction', a: 'friction welding',
  q: 'Une pièce tourne contre l’autre : le frottement les chauffe, puis on arrête et on pousse fort.',
@@ -146,11 +146,11 @@ P({ id: 'brasage', n: 'Brasage', a: 'brazing, soldering', k: 1,
 P({ id: 'soudage-plastique', n: 'Soudage des plastiques', a: 'ultrasons, plaque chauffante, vibration, laser',
  q: 'Un outil vibre des milliers de fois par seconde : le plastique fond juste au contact, et les deux pièces se soudent.',
  d: 8, v: .5,
- s: [[0, 'La pièce du bas porte une petite arête pointue, qui concentrera l’énergie.'], [.14, 'La sonotrode appuie et vibre : l’arête chauffe et fond.'], [.45, 'Le plastique fondu s’étale dans le joint.'], [.62, 'On arrête les vibrations et on maintient. En une seconde, c’est froid.']],
+ s: [[0, 'La pièce du bas porte une petite arête pointue, qui concentrera l’énergie.'], [.14, 'La sonotrode appuie et vibre : l’arête chauffe et fond.'], [.45, 'Le plastique fondu s’étale dans le joint.'], [.62, 'On arrête les vibrations et on maintient. C’est froid presque aussitôt.']],
  ex: 'Blocs d’alimentation, jouets, filtres, réservoirs, cartes à puce',
  m: 'th', fo: 'coq mas', qt: 'mg', px: 2, ou: 2,
  c: [['Plaque chauffante', 'On appuie les deux bords sur une plaque 30 à 100 °C plus chaude que la fusion, puis l’un contre l’autre', 'wk:Hot_plate_welding']],
- oui: ['Ni vis ni colle, étanche', 'Moins d’une seconde aux ultrasons'], non: ['Indémontable', 'Deux plastiques compatibles seulement'],
+ oui: ['Ni vis ni colle, étanche', 'Très rapide aux ultrasons'], non: ['Indémontable', 'Deux plastiques compatibles seulement'],
  be: ['Ajoute une petite arête triangulaire sur tout le tour, et un guidage des deux coques.', 'Pour pouvoir réparer, préfère des vis ou des clips.'],
  cf: [['clipsage', 'Démontable, sans machine.'], ['ultrasons', 'La même vibration, avec des grains, use le verre.']], src: 'wk:Ultrasonic_welding wk:Hot_plate_welding',
  dessin(t, s) {
@@ -186,7 +186,7 @@ P({ id: 'rivetage', n: 'Rivetage', a: 'rivet aveugle, rivet pop', k: 1,
  m: 'ac ix al cu th co', fo: 'tol', qt: 'upmg', px: 1, ou: 0,
  c: [['Rivet plein', 'Écrasé au marteau ou à la presse, avec accès des deux côtés : plus solide']],
  oui: ['Marie des matières différentes, sans chaleur', 'Tient bien aux vibrations'], non: ['Il faut percer', 'Démontage au foret'],
- be: ['Fais travailler le rivet en cisaillement.', 'Garde environ deux fois son diamètre entre l’axe et le bord.', 'Évite un rivet en acier sur de l’aluminium dehors : la corrosion s’y met.'],
+ be: ['Fais travailler le rivet en cisaillement.', 'Garde de la matière entre le trou et le bord : trop près, la tôle se déchire.', 'Évite un rivet en acier sur de l’aluminium dehors : la corrosion s’y met.'],
  cf: [['vissage', 'La vis se démonte.'], ['clinchage', 'Le clinchage n’a besoin ni de trou ni de rivet.']], src: 'wk:Rivet',
  dessin(t, s) {
   const en = u(t, .02, .16), ti = u(t, .26, .6), ca = u(t, .66, .8), y = 150, dx = (1 - en) * -90, tg = ti * 34, bul = 18 * ti; const cx = 240;
@@ -204,7 +204,7 @@ P({ id: 'clinchage', n: 'Clinchage et sertissage', a: 'clinching, crimping',
  ex: 'Gaines de ventilation, électroménager, carrosseries, cosses électriques serties',
  m: 'ac ix al cu', fo: 'tol', qt: 'mg', px: 1, ou: 1,
  c: [['Sertissage', 'On écrase une bague ou un bord pour serrer : cosse sur un câble, couvercle d’une boîte de conserve']],
- oui: ['Une seconde, sans consommable', 'Tôles prépeintes ou galvanisées'], non: ['Accès des deux côtés', 'Moins solide qu’un point soudé', 'Tôles ductiles seulement'],
+ oui: ['Très rapide, sans consommable', 'Tôles prépeintes ou galvanisées'], non: ['Accès des deux côtés', 'Moins solide qu’un point soudé', 'Tôles ductiles seulement'],
  be: ['Place la tôle la plus épaisse côté poinçon.'],
  cf: [['points', 'Le point soudé est plus solide, mais brûle le revêtement.'], ['rivetage', 'Le rivet assemble aussi des matières dures.']], src: 'wk:Clinching',
  dessin(t, s) {
@@ -222,7 +222,7 @@ P({ id: 'vissage', n: 'Vissage et boulonnage', a: 'bolting', k: 1,
  ex: 'Tout ce qui doit se démonter : carters, moteurs, roues, structures',
  m: 'ac ix al cu ti th co fo bo', fo: 'mas tol pro', qt: 'upmg', px: 1, ou: 0,
  oui: ['Démontable, normalisé, contrôlable à la clé', 'Aucune chaleur'], non: ['Peut se desserrer aux vibrations', 'Perçages, taraudages et montage à payer'],
- be: ['Prends le même diamètre partout si tu peux, et garde la place de la clé.', 'Donne une longueur en prise d’environ une fois le diamètre dans l’acier, davantage dans l’aluminium.', 'Ajoute un freinage si ça vibre : écrou frein, colle ou rondelles striées.', 'Évite de faire porter l’effort au corps de la vis : prévois un centrage ou une goupille.'],
+ be: ['Prends le même diamètre partout si tu peux, et garde la place de la clé.', 'Une longueur en prise d’une fois et demie le diamètre suffit : l’effort passe surtout dans les premiers filets.', 'Ajoute un freinage si ça vibre : écrou frein, colle ou rondelles striées.', 'Évite de faire porter l’effort au corps de la vis : prévois un centrage ou une goupille.'],
  cf: [['rivetage', 'Pour ne jamais démonter.'], ['taraudage', 'Pour faire le filet dans la pièce.'], ['collage', 'Pour ne pas percer.']],
  li: [['frottement/index.html', 'Pourquoi une vis reste serrée'], ['ressorts/index.html', 'La vis se comporte comme un ressort']], src: 'gen',
  dessin(t, s) {
@@ -244,7 +244,7 @@ P({ id: 'emmanchement', n: 'Emmanchement serré et frettage', a: 'press fit, shr
  m: 'ac ix fo al cu', fo: 'rev', qt: 'upmg', px: 4, ou: 0,
  c: [['Serrage du frettage', '0,1 à 0,25 % du diamètre', 'wk:Shrink-fitting']],
  oui: ['Transmet de grands couples, sans jeu ni clavette', 'Bien centré'], non: ['Cotes très précises à tenir', 'Démontage difficile'],
- be: ['Choisis un ajustement serré, H7 p6 par exemple, et vérifie la contrainte dans le moyeu.', 'Dessine un chanfrein d’entrée d’environ 15° et un épaulement de butée.', 'Pour un roulement, appuie toujours sur la bague qui serre.'],
+ be: ['Choisis un ajustement serré, H7 p6 par exemple, et vérifie la contrainte dans le moyeu.', 'Dessine un chanfrein d’entrée et un épaulement de butée.', 'Pour un roulement, appuie toujours sur la bague qui serre.'],
  cf: [['collage', 'Une colle de blocage permet un ajustement plus large.'], ['vissage', 'Un moyeu à serrage par vis se démonte.']],
  li: [['tolerances-geometriques/index.html#ajustements-choisir', 'Choisir un ajustement serré']], src: 'wk:Shrink-fitting wk:Interference_fit',
  dessin(t, s) {
@@ -262,7 +262,7 @@ P({ id: 'clipsage', n: 'Clipsage', a: 'snap-fit', k: 1,
  s: [[0, 'Le couvercle porte des languettes avec un petit crochet.'], [.14, 'On appuie. La pente du crochet fait plier la languette.'], [.46, 'Le crochet passe le bord : clic ! La languette se redresse.'], [.72, 'Si on tire, la face droite du crochet retient. Une face en pente permettrait de démonter.']],
  ex: 'Piles de télécommande, capots, coffrets, tableaux de bord, jouets',
  m: 'th ac', fo: 'coq', qt: 'mg', px: 2, ou: 3,
- oui: ['Assemblage en une seconde, sans pièce en plus', 'Démontable si on l’a prévu'], non: ['Languettes qui cassent si elles plient trop', 'Demande un moule bien étudié'],
+ oui: ['Assemblage immédiat, sans pièce en plus', 'Démontable si on l’a prévu'], non: ['Languettes qui cassent si elles plient trop', 'Demande un moule bien étudié'],
  be: ['Allonge la languette : à flèche égale, elle est bien moins contrainte.', 'Arrondis son pied : c’est là qu’elle casse.', 'Prévois une fenêtre en face du crochet : le moule reste simple, sans tiroir, et on peut démonter.'],
  cf: [['soudage-plastique', 'Définitif et étanche.'], ['vissage', 'Pour serrer vraiment.']],
  li: [['ressorts/index.html', 'Une languette est une poutre qui fléchit']], src: 'wk:Snap-fit',

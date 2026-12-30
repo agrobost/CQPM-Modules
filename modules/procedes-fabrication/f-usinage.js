@@ -135,10 +135,10 @@ P({ id: 'brochage', n: 'Brochage', a: 'broaching',
  s: [[0, 'La broche traverse un trou déjà percé. Chaque dent dépasse un peu plus que la précédente.'], [.12, 'On la tire d’un trait. Chaque dent enlève une fine épaisseur : l’ébauche et la finition se suivent sur le même outil.'], [.85, 'La dernière dent passe, la rainure est finie. La forme est exactement celle de l’outil.']],
  ex: 'Rainures de clavette, cannelures, trous carrés ou hexagonaux, pieds d’aubes',
  m: 'ac fo al cu ti', fo: 'mas', qt: 'mg', px: 3, ra: [1.2, 4.3], ou: 3,
- c: [['Précision courante', '±0,05 mm, jusqu’à ±0,01 mm', 'w:Broaching_(metalworking)']],
+ c: [['Précision courante', '±0,05 mm, jusqu’à ±0,01 mm', 'wk:Broaching_(metalworking)']],
  oui: ['Une pièce en quelques secondes, toujours identique', 'Fait des formes intérieures impossibles à la fraise'], non: ['Une broche par forme, longue à fabriquer et chère', 'Le trou doit déboucher et la forme rester constante'],
  be: ['Laisse la forme déboucher des deux côtés.', 'Prends une taille de cannelure ou de clavette normalisée : la broche existe déjà.'],
- cf: [['mortaisage', 'Pour quelques pièces, le mortaisage fait la même rainure avec un petit outil simple.'], ['edm-fil', 'L’électroérosion à fil fait aussi ces formes, sans outil spécial mais lentement.']], src: 'w:Broaching_(metalworking) etb',
+ cf: [['mortaisage', 'Pour quelques pièces, le mortaisage fait la même rainure avec un petit outil simple.'], ['edm-fil', 'L’électroérosion à fil fait aussi ces formes, sans outil spécial mais lentement.']], src: 'wk:Broaching_(metalworking) etb',
  dessin(t, s) {
   const k = U(t, .1, .88), x = mix(80, 640, k), N = 21, dx = 25, y = 162, xg = 176, xd = 312, creux = Math.max(0, U(k, .24, .96) * 26);
   let g = 'M-560 22H270V-8H-20'; for (let i = N; i >= 0; i--) { const h = 4 + (N - i) / N * 26; g += `L${i * dx - 546} ${n(-h + 8)}L${i * dx - 560} ${n(-h - 6)}L${i * dx - 560} -4`; } g += 'Z';
@@ -159,7 +159,7 @@ P({ id: 'taillage', n: 'Taillage d’engrenages', a: 'gear hobbing, fraise-mère
  oui: ['Rapide, précis, tout nombre de dents avec un seul outil'], non: ['Il faut de la place au bout de la denture pour que la fraise sorte'],
  be: ['Choisis un module normalisé.', 'Laisse un dégagement entre la denture et un épaulement voisin.', 'Indique le module, le nombre de dents et l’angle de pression : l’atelier ne mesure pas une dent sur un plan.'],
  cf: [['frittage', 'En grande série, une petite roue peut sortir finie d’un moule à poudre.'], ['injection', 'Une roue en plastique se moule.']],
- li: [['engrenages/index.html', 'Tout sur les engrenages']], src: 'w:Hobbing',
+ li: [['engrenages/index.html', 'Tout sur les engrenages']], src: 'wk:Hobbing',
  dessin(t, s) {
   const z = 22, r = 108, k = u(t, .1, .88), h = 1 + 19 * k, a = -s * .11 * 360 / z * 9 / 2, cx = 240, cy = 206, yh = cy - r - 34 + 18 * k - (t < .1 ? 20 * (1 - U(t, 0, .1)) : 0), tr = s * .11 * 9 / 2;
   const fil = Array.from({ length: 11 }, (_, i) => { const x = 92 + ((i + tr) % 11) * 27, w = 9, e = Math.min(1, (x - 84) / 14, (388 - x) / 14); return x < 100 || x > 372 ? '' : D(`M${n(x - w)} ${n(yh + 28)}L${n(x - 5)} ${n(yh + 28 + 20)}H${n(x + 5)}L${n(x + w)} ${n(yh + 28)}Z`, 'ol') + D(`M${n(x - w - 6)} ${n(yh - 28)}L${n(x - 11)} ${n(yh - 48)}H${n(x - 1)}L${n(x + w - 6)} ${n(yh - 28)}Z`, 'ol') + L(`M${n(x - 6)} ${n(yh - 28)}L${n(x)} ${n(yh + 28)}`, 'ol', 7) + L(`M${n(x - 1)} ${n(yh - 28)}L${n(x + 5)} ${n(yh + 28)}`, C.n, 1.2, 'opacity=".5"'); }).join('');
