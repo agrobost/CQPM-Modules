@@ -107,7 +107,7 @@ P({ id: 'depot-laser', n: 'Dépôt de métal au laser', a: 'DED, LMD, rechargeme
   return sol() + RC(60, yb, 360, 50, 'p') + R(40, 258, 400, 14, 'b', 3) + (us > 0 ? usi + L(`M148 ${yb - N * e + 7}H332`, 'pl', 2.4) : co)
    + G(`translate(${n(xt)} ${n(yt)})`, D('M-8 -14L-26 -52V-112H26V-52L8 -14H4L14 -54V-100H-14V-54L-4 -14Z', 'o'), D('M-14 -112H14V-54L3 -14H-3L-14 -54Z', '#33241a', NT), R(-18, -126, 36, 14, 'bh', 2), [-1, 1].map(k => L(`M${k * 34} -112L${k * 13} -18`, 'od', 7) + L(`M${k * 34} -112Q${k * 40} -150 ${k * 60} -160`, 'od', 6)).join(''), act ? D('M-9 -112H9L2 0H-2Z', 'hl', 'stroke="none" opacity=".9"') : '')
    + (act ? Array.from({ length: 16 }, (_, j) => { const k = j % 2 ? 1 : -1, q2 = cyc(s * 2.2 + j / 16, 1); return O(xt + mix(k * 34, k * 1, q2) + (rnd(j) - .5) * 4, yt + mix(-112, 2, q2), 2.3, 'a', NT); }).join('') + H(xt, yt + 4, 26) + X(xt, yt + 2, s, { k: 12, dir: -90, ouv: 130, l: 44, g: 40, v: 2.4 }) + V(xt + (dr ? -44 : 44), yt - 34, xt + (dr ? -84 : 84), yt - 34) : '') + (us > 0 && us < 1 ? R(mix(130, 340, us), yb - N * e - 50, 24, 57, 'oh', 2) : '')
-   + T(xt > 250 ? 110 : 380, 40, 'poudre de métal', xt + (xt > 250 ? -30 : 30), Math.max(14, yt - 100)) + T(xt > 250 ? 90 : 410, 84, 'laser', xt, Math.max(30, yt - 70)) + T(110, 238, 'pièce à réparer') + (i > 1 ? T(424, 180, 'métal ajouté', 326, 196) : '');
+   + T(xt > 250 ? 110 : 380, 40, 'poudre de métal', xt + (xt > 250 ? -30 : 30), Math.max(14, yt - 100)) + T(xt > 250 ? 90 : 410, 84, 'laser', xt, Math.max(30, yt - 70)) + T(124, 238, 'pièce à réparer') + (i > 1 ? T(424, 180, 'métal ajouté', 326, 196) : '');
  } });
 
 P({ id: 'fil-arc', n: 'Fabrication arc-fil', a: 'WAAM',
