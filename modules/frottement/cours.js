@@ -162,7 +162,7 @@ window.CHAPITRES = [
   { t: 'Réversible ou non ?', h: `<p>Lâche le volant. Si $i<\\cS{\\varphi'}$, la charge ne redescend pas : la vis est <b>irréversible</b>, comme dans un cric ou un étau.</p>`, reg: ['pas', 'mu'], e: p => etat(!C.vis(p).bloque, 'Irréversible : elle tient', 'Réversible : elle redescend'), note: 'Passe le pas à 20 mm : la charge fait tourner la vis.',
     f: p => { const r = C.vis(p); return [[`i\\ \\text{comparé à}\\ \\cS{\\varphi'}`, `${deg(r.id, 1)}\\ ${r.bloque ? '<' : '\\ge'}\\ ${res(deg(r.phid, 1))}`]]; },
     s: { on: { Q: 1, lache: 1 }, p: { pas: 4, mu: .15, der: 0, d2: 18, fl: 15, Q: 10000 }, cam: { cy: .4, h: 4.4, w: 4 } } },
-  { t: 'Le rendement', h: `<p>Une vis irréversible perd <b>plus de la moitié</b> de l’énergie. Une vis à billes roule : elle dépasse 90 %, mais il faut un frein pour la tenir.</p>`, choix: [['Trapézoïdale', { pas: 4, mu: .15 }], ['À billes', { pas: 5, mu: .004 }]], fig: 'rendement', note: 'Vis Tr 20 × 4 calculée avec μ = 0,15. Bien huilée (0,10), elle rend 40 %. Mal graissée (0,20), seulement 25 %.',
+  { t: 'Le rendement', h: `<p>Une vis irréversible perd <b>plus de la moitié</b> de l’énergie. Une vis à billes roule : elle dépasse 90 %, mais il faut un frein pour la tenir.</p>`, choix: [['Trapézoïdale', { pas: 4, mu: .15 }], ['À billes', { pas: 5, mu: .004 }]], fig: 'rendement', note: 'Vis Tr 20 × 4 calculée avec μ = 0,15. Bien huilée (0,10), elle rend 40 %. Mal graissée (0,20), seulement 25 %.', lien: ['La vis à billes, dans le module Mécanismes', '../mecanismes/index.html#vis-a-billes'],
     f: p => { const r = C.vis(p); return [[`\\eta=\\dfrac{\\tan i}{\\tan(i+\\cS{\\varphi'})}`, `\\dfrac{\\tan ${deg(r.id, 1)}}{\\tan ${deg(r.id + r.phid, 1)}}=${res(n(r.eta * 100, 0) + '\\,\\%')}`, 1]]; },
     s: { on: { Q: 1, monte: 1, C: 1 }, p: { pas: 4, mu: .15, der: 0, d2: 18, fl: 15, Q: 10000 }, cam: { cy: .4, h: 4.4, w: 4 } } }
 ] },
@@ -177,7 +177,7 @@ window.CHAPITRES = [
   { t: 'Choisir la tension de serrage', h: `<p>En bureau d’études, on part de l’effort à transmettre et on cherche la tension <b>par boulon</b>. S’il existe aussi un effort $F_A$ dans l’axe des vis, on l’ajoute.</p>`, reg: ['FtG', 'nb'], src: 5,
     f: p => [[`\\cR{F_0}\\ge \\dfrac{F_t}{${mu}${X}n_{\\text{boulons}}}+F_A`, `\\dfrac{${n(p.Ftot / 1000, 0)}}{${n(p.mup, 2)}${X}${p.nb}}=${res(n(p.Ftot / (p.mup * p.nb) / 1000, 1) + u('kN'))}`]],
     s: { on: { F0: 1, Ft: 1, F: 1 }, p: { Ftot: 12000, nb: 4, mup: .15, ns: 1 }, lie: p => ({ F0: p.Ftot / (p.mup * p.nb), Ft: p.Ftot / p.nb * .999 }), cam: { az: .38, el: .2, w: 5, h: 3.6 } } },
-  { t: 'Le frettage', sch: 'frette', h: `<p>On monte l’arbre en force, ou à chaud, dans un alésage un peu trop petit. La pression $\\cR{p}$ suffit à passer le couple, sans clavette.</p>`, reg: ['pr', 'L', 'Ca'], e: p => etat(p.Ca > C.frette(p).C, 'Le couple passe', 'L’arbre patine'),
+  { t: 'Le frettage', sch: 'frette', h: `<p>On monte l’arbre en force, ou à chaud, dans un alésage un peu trop petit. La pression $\\cR{p}$ suffit à passer le couple, sans clavette.</p>`, lien: ['Choisir l’ajustement, dans le module Cotation et tolérances', '../tolerances-geometriques/index.html#ajustements-choisir'], reg: ['pr', 'L', 'Ca'], e: p => etat(p.Ca > C.frette(p).C, 'Le couple passe', 'L’arbre patine'),
     f: p => { const r = C.frette(p); return [[`C_{max}=${mu}${X}\\cR{p}${X}\\dfrac{\\pi${X}d^2${X}L}{2}`, `${n(p.mu, 2)}${X}${n(p.pr, 0)}${X}\\dfrac{\\pi${X}40^2${X}${n(p.L, 0)}}{2}=${res(n(r.C, 0) + u('N·m'))}`]]; },
     s: { on: { pr: 1, Ca: 1, Cf: [1, .5] }, p: { pr: 60, d: 40, L: 40, mu: .12, Ca: 400 } } }
 ] },
@@ -219,7 +219,7 @@ window.CHAPITRES = [
   { t: 'La courroie plate', sch: 'courroie', h: `<p>Le brin qui tire est tendu ($\\cP{T}$), l’autre est mou ($t$). Si l’on demande plus que ce rapport, la courroie <b>patine</b>.</p>`, reg: ['th', 'mu'],
     f: p => { const r = C.corde(p); return [[`\\cP{T}=t${X}e^{\\,${mu}\\,\\theta}`, `100${X}e^{\\,${n(p.mu, 2)}${X}${n(r.th, 2)}}=${res(n(r.T, 0) + u('N'))}`, 1], [`\\cX{C}=(\\cP{T}-t)${X}r`, `(${n(r.T, 0)}-100)${X}0{,}06=${res(n((r.T - 100) * .06, 1) + u('N·m'))}`, 1]]; },
     s: { on: { T: 1, t: 1, F: 1, th: 1 }, p: { mu: .3, th: 180, t: 100, gorge: 0, r: 60 } } },
-  { t: 'La courroie trapézoïdale', sch: 'gorge', h: `<p>La courroie se coince dans la gorge comme un <b>coin</b>. Les flancs appuient plus fort : elle adhère environ trois fois mieux.</p>`, reg: ['gorge', 'mu'], lien: ['Module Courroies et chaînes', '../courroies-chaines/index.html'],
+  { t: 'La courroie trapézoïdale', sch: 'gorge', h: `<p>La courroie se coince dans la gorge comme un <b>coin</b>. Les flancs appuient plus fort : elle adhère environ trois fois mieux.</p>`, reg: ['gorge', 'mu'], lien: ['Module Courroies et chaînes', '../courroies-chaines/index.html#courroies'],
     f: p => { const m = p.mu / Math.sin(p.gorge / 2 * D); return [[`${mu}'=\\dfrac{${mu}}{\\sin(\\beta/2)}`, `\\dfrac{${n(p.mu, 2)}}{\\sin ${deg(p.gorge / 2, 1)}}=${res(n(m, 2))}`, 1], [`\\dfrac{\\cP{T}}{t}=e^{\\,${mu}'\\theta}`, `e^{\\,${n(m, 2)}${X}\\pi}=${res(n(Math.exp(m * Math.PI), 1))}\\ \\text{(plate : }${n(Math.exp(p.mu * Math.PI), 1)})`, 1]]; },
     s: { on: { F: 1, N: [1, .3], g: 1 }, p: { mu: .3, gorge: 38 } } }
 ] },
@@ -242,7 +242,7 @@ window.CHAPITRES = [
 { id: 'lubrification', t: 'Maîtriser le frottement', c: 'Lubrification', sch: 'film', et: [
   { t: 'Séparer les surfaces', h: `<p>À l’arrêt, les sommets se touchent. Avec la vitesse, l’huile s’infiltre et porte la charge : les pièces ne se touchent plus.</p>`, reg: ['u'], fig: 'stribeck', e: p => ({ c: 'lim', t: { limite: 'Régime limite : contact', mixte: 'Régime mixte : contact partiel', film: 'Film complet : plus de contact' }[C.film(p).reg] }),
     s: { on: { contacts: 1, F: 1, v: 1, huile: 1 }, p: { u: .1 } } },
-  { t: 'Choisir les matériaux', h: `<p>Évite acier sur acier à sec : ça <b>grippe</b>. Associe un acier dur à un matériau tendre : bronze, PTFE, polyamide.</p>`, fig: 'valeurs', note: 'Valeurs de $\\mu$. Sources dans la <a href="#memo">fiche mémo</a>.',
+  { t: 'Choisir les matériaux', h: `<p>Évite acier sur acier à sec : ça <b>grippe</b>. Associe un acier dur à un matériau tendre : bronze, PTFE, polyamide.</p>`, fig: 'valeurs', note: 'Valeurs de $\\mu$. Sources dans la <a href="#memo">fiche mémo</a>.', lien: ['L’usure et les bons couples de matières, dans le module Matériaux', '../materiaux/index.html#usure'],
     s: { on: { contacts: 1, F: 1, v: 1 }, p: { u: .12 }, cam: { az: .34, el: .18, cx: 0, cy: .22, w: 4.6, h: 3 } } },
   { t: 'Réduire ou augmenter ?', h: `<div class="deux"><div><h3>Moins de frottement</h3><ul><li>graisser ou huiler</li><li>rouler : billes, rouleaux</li><li>bague bronze ou PTFE</li><li>surface plus lisse</li></ul></div><div><h3>Plus de frottement</h3><ul><li>garniture, caoutchouc</li><li>serrer plus fort</li><li>plus de surfaces</li><li>effet de coin : gorge, cône</li></ul></div></div>`,
     plus: ['Et l’usure ?', `<p>Le volume usé augmente avec la charge et la distance parcourue, et diminue avec la dureté (loi d’Archard). C’est pour cela qu’on limite le produit $p${X}V$ d’une bague.</p>`],
