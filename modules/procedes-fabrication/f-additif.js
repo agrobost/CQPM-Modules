@@ -15,7 +15,7 @@ P({ id: 'fdm', n: 'Dépôt de fil', a: 'FDM, FFF, impression 3D à filament', k:
  m: 'th', fo: 'int mas coq cre', qt: 'up', px: 1, ou: 0,
  c: [['Précision', '±0,5 % (au mieux ±0,5 mm) sur une machine de bureau', 'hub3'], ['Épaisseur de couche', '0,05 à 0,4 mm', 'hub3']],
  oui: ['La machine la plus simple et la moins chère', 'Vraies matières plastiques'], non: ['Traces de couches', 'Moins solide entre les couches', 'Supports sous les porte-à-faux'],
- be: ['Oriente la pièce pour que l’effort ne tire pas sur les couches.', 'Le module Imprimantes 3D détaille les réglages, les matières et les machines.'],
+ be: ['Oriente la pièce pour que l’effort ne tire pas sur les couches.', 'Le module sur l’impression 3D détaille les réglages, les matières et les machines.'],
  cf: [['resine', 'La résine est plus fine et plus lisse.'], ['sls', 'La poudre n’a pas besoin de supports.'], ['extrusion', 'L’extrusion pousse aussi du plastique fondu, mais dans une filière fixe.']],
  li: [['filaments/index.html', 'Tout le détail dans Choisir son imprimante 3D']], src: 'hub3 wk:Fused_filament_fabrication',
  dessin(t, s) {

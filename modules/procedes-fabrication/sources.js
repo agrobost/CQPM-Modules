@@ -32,5 +32,6 @@ window.SOURCES = {
   cuk: ['Composites UK, les procédés', 'https://compositesuk.co.uk/composite-materials/processes/'],
   cw: ['CompositesWorld, méthodes de fabrication', 'https://compositesworld.com/articles/fabrication-methods'],
   tm: ['Total Materia, durcissement superficiel des aciers', 'https://www.totalmateria.com/articles/surface-hardening-of-steels'],
+  gear: ['Gear Technology, profondeur de cémentation des engrenages', 'https://ik.imagekit.io/agmamedia/gt/issues/0120x/case-depth.pdf'],
   coat: ['The Coatinc Company, brochure des procédés de surface', 'https://www.coatinc.com/wp-content/uploads/2018/06/coatinc_fr_brochure-procedes_2017_web.pdf'],
 };
