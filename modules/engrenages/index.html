@@ -246,6 +246,25 @@ details[open] summary{margin-bottom:2px}
 .s-fil .br{stroke:#fff;stroke-width:2;fill:none}
 .filw{margin-bottom:18px}
 table.fil{margin-bottom:10px}
+.etq{position:absolute;left:0;top:0;font:600 15px/1.2 Barlow,sans-serif;white-space:nowrap;background:rgba(8,22,74,.66);padding:4px 9px;border-radius:7px;pointer-events:none}
+.etq[hidden]{display:none}
+.s-calc .fl{fill:var(--y);stroke:#0d2470;stroke-width:3.4;paint-order:stroke;stroke-linejoin:round}
+.s-calc text.pl{fill:#fff;font:600 15px Barlow,sans-serif}
+.s-calc rect.pl{fill:rgba(8,22,74,.74)}
+.s-calc text.pt{fill:#d5e0ff;font:500 14px Barlow,sans-serif}
+.s-calc text.gd{fill:#fff;font:700 26px "Barlow Condensed",sans-serif}
+.s-calc text.vl{fill:#fff;font:600 16px Barlow,sans-serif}
+.stage.s-arb{height:clamp(440px,62vh,540px)}
+.stage.s-mod{height:410px}
+.stage.s-fig{height:320px}
+.stage.s-tour{height:250px}
+.tel{margin-bottom:24px}
+.figf{margin:0}
+@media(max-width:600px){
+.figf>.stage{border-radius:0;margin-inline:calc(-1 * max(16px,4vw))}
+.stage.s-arb{height:440px}
+.stage.s-mod{height:356px}
+}
 @media(max-width:600px){
 .viewer>.stage{border-radius:0;margin-inline:calc(-1 * max(16px,4vw))}
 .calc .viewer>.stage{border-radius:0}
@@ -276,12 +295,13 @@ dl.res2{grid-template-columns:1fr 1fr}
 </style>
 <header class="top">
 <h1>Les engrenages</h1>
-<p>Tous les types d’engrenages, chacun animé en 3D ou en 2D, avec son principe, ses formules, ses avantages et ses usages. Code couleur : <span class="key"><i style="background:#ff6a1a"></i><b>orange</b> = menant</span><span class="key"><i style="background:#dbe2e9"></i><b>acier</b> = mené</span><span class="key"><i style="background:#ffd23f"></i><b>jaune</b> = efforts et repères</span></p>
+<p>Tous les types d’engrenages, chacun animé en 3D ou en 2D, avec son principe, ses formules, ses avantages et ses usages. En plus, un calcul complet : l’effort sur la dent, l’arbre et le module. Code couleur : <span class="key"><i style="background:#ff6a1a"></i><b>orange</b> = menant</span><span class="key"><i style="background:#dbe2e9"></i><b>acier</b> = mené</span><span class="key"><i style="background:#ffd23f"></i><b>jaune</b> = efforts et repères</span></p>
 </header>
 <div class="wrap">
 <nav class="tabs" id="tabs" aria-label="Types d’engrenages">
 <div class="retour"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a></div>
 <div class="grp"><span class="gl">Pour commencer</span><div class="gt"><a href="#bases">Les bases</a></div></div>
+<div class="grp"><span class="gl">Calculer</span><div class="gt"><a href="#effort-dent">L’effort sur la dent</a><a href="#effort-arbre">L’effort sur l’arbre</a><a href="#choix-module">Le choix du module</a></div></div>
 <div class="grp"><span class="gl">Axes parallèles</span><div class="gt"><a href="#droit">Denture droite</a><a href="#helicoidal">Hélicoïdal</a><a href="#chevrons">Chevrons</a><a href="#interieur">Intérieur</a><a href="#cremaillere">Crémaillère</a></div></div>
 <div class="grp"><span class="gl">Axes concourants</span><div class="gt"><a href="#conique-droit">Conique droit</a><a href="#conique-spiral">Conique spiral</a></div></div>
 <div class="grp"><span class="gl">Axes gauches</span><div class="gt"><a href="#hypoide">Hypoïde</a><a href="#vis-sans-fin">Roue et vis</a><a href="#gauche">Gauche hélicoïdal</a></div></div>
@@ -431,7 +451,7 @@ dl.res2{grid-template-columns:1fr 1fr}
 <p>On affecte le rapport d’un signe moins quand l’entrée et la sortie tournent en sens contraire (contact extérieur), d’un signe plus pour un engrenage intérieur.</p>
 <p>Pour un train de plusieurs engrenages : i = (−1)<sup>k</sup> × (produit des z menées) / (produit des z menantes), où k est le nombre de contacts extérieurs.</p>
 <p>La puissance se conserve aux pertes près : C<sub>sortie</sub> = C<sub>entrée</sub> × i × η. Exemple : z<sub>1</sub> = 20 et z<sub>2</sub> = 60 donnent i = 3 ; la roue tourne 3 fois moins vite et reçoit presque 3 fois plus de couple.</p>
-<p>Ce couple tord l’arbre, et l’effort sur les dents le fait plier. Le module <a href="../materiaux/index.html#combiner">Matériaux</a> calcule son diamètre avec les deux.</p>
+<p>Ce couple tord l’arbre, et l’effort sur les dents le fait plier. L’onglet <a href="#effort-arbre">L’effort sur l’arbre</a> calcule son diamètre avec les deux.</p>
 </div>
 <div class="blk">
 <h3>Représentation et lubrification</h3>
@@ -474,6 +494,254 @@ dl.res2{grid-template-columns:1fr 1fr}
 </div>
 </section>
 
+<section class="tab" id="effort-dent" aria-labelledby="h-effort-dent">
+<div class="head"><h2 id="h-effort-dent">L’effort sur la dent</h2><span class="aka">Calcul, étape 1 sur 3</span></div>
+<p class="lead">Un treuil à manivelle tire 500 kg. La main pousse avec 200 N. La dent, elle, reçoit plus de neuf fois cet effort. On le calcule ici, puis ce qu’il fait à l’arbre, puis la taille de dent qui le supporte.</p>
+<figure class="viewer" data-kind="3d" data-scene="treuil">
+<div class="stage"><div class="hint">Glissez pour faire tourner la vue</div></div>
+<figcaption class="ctrl"><div class="seg" role="group" aria-label="Ce que montre la vue"><button type="button" data-vue="tout" aria-pressed="true">L’ensemble</button><button type="button" data-vue="main" aria-pressed="false">La main</button><button type="button" data-vue="dent" aria-pressed="false">La dent</button><button type="button" data-vue="cable" aria-pressed="false">Le câble</button></div><p class="read" id="read-treuil"></p></figcaption>
+</figure>
+<dl class="facts"><div><dt>Charge au câble</dt><dd>500 kg, soit 4 905 N</dd></div><div><dt>Effort de la main</dt><dd>200 N</dd></div><div><dt>Manivelle</dt><dd>250 mm</dd></div><div><dt>Rapport</dt><dd>4,5</dd></div><div><dt>Câble par tour</dt><dd>46 mm</dd></div></dl>
+
+<div class="split tel">
+<figure class="figf"><div class="stage s-calc s-fig"><svg data-fig="levier" role="img" aria-label="La manivelle et le pignon vus de face, à l’échelle. À gauche, la main pousse avec 200 newtons à 250 millimètres de l’axe. À droite, la dent reçoit 1 852 newtons à 27 millimètres de l’axe : une flèche neuf fois plus longue."></svg></div></figure>
+<div class="blk">
+<h3>La manivelle et la dent forment un levier</h3>
+<p>La main pousse à 250 mm de l’axe. La dent pousse à 27 mm, sur le cercle primitif. Les deux flèches du dessin sont à la même échelle.</p>
+<ul class="eqs">
+<li><span class="eq">C<sub>1</sub> = F · L = 200 × 0,25 = 50 N·m</span><small>le couple que la main donne au pignon</small></li>
+<li><span class="eq">d<sub>1</sub> = m · z<sub>1</sub> = 3 × 18 = 54 mm</span><small>le diamètre primitif du pignon</small></li>
+<li><span class="eq">F<sub>t</sub> = 2 · C<sub>1</sub> / d<sub>1</sub> = 2 × 50 / 0,054 = 1 852 N</span><small>l’effort tangentiel sur la dent, avec d<sub>1</sub> en mètres</small></li>
+</ul>
+<p>Le module de 3 mm est une première idée. L’<a href="#choix-module">étape 3</a> le vérifie.</p>
+</div>
+</div>
+
+<figure class="viewer" data-kind="2d" data-anim="effort">
+<div class="stage s-calc"><svg role="img" aria-label="Zoom sur le contact entre le pignon et la roue. L’effort total suit la ligne d’action, inclinée de 20 degrés. Il se partage en un effort tangentiel et un effort radial."></svg></div>
+<figcaption class="ctrl"><div class="seg" role="group" aria-label="Pièce étudiée"><button type="button" data-sur="2" aria-pressed="true">Sur la roue</button><button type="button" data-sur="1" aria-pressed="false">Sur le pignon</button></div><label class="rng" for="ef-z">Dents du pignon <input type="range" id="ef-z" min="12" max="40" value="18"><output id="ef-zo" for="ef-z">18</output></label><p class="read" id="read-effort"></p></figcaption>
+</figure>
+<div class="cols">
+<div class="blk">
+<h3>L’effort est incliné de 20°</h3>
+<p>Deux dents en développante se poussent toujours le long de la ligne d’action, en jaune. Elle est inclinée de α = 20°. L’effort total F<sub>n</sub> a donc deux parts.</p>
+<ul class="eqs">
+<li><span class="eq">F<sub>r</sub> = F<sub>t</sub> · tan α = 1 852 × 0,364 = 674 N</span><small>l’effort radial : il écarte les deux roues et ne fait rien tourner</small></li>
+<li><span class="eq">F<sub>n</sub> = F<sub>t</sub> / cos α = 1 852 / 0,940 = 1 971 N</span><small>l’effort total : c’est lui que l’arbre et les paliers reçoivent</small></li>
+</ul>
+</div>
+<div class="blk">
+<h3>Un petit pignon donne un gros effort</h3>
+<p>Le couple reste de 50 N·m. Avec 12 dents, le bras tombe à 18 mm et F<sub>t</sub> monte à 2 778 N. Avec 36 dents, il descend à 926 N. Essayez avec le réglage.</p>
+<p>La roue et le pignon reçoivent le même effort. On calcule pourtant la dent du pignon : elle est plus mince au pied, et elle travaille 4,5 fois plus souvent.</p>
+<p>Les points blancs marquent les contacts. Ils avancent sur la ligne jaune, jamais ailleurs : la direction de l’effort ne change pas.</p>
+</div>
+</div>
+
+<div class="split tel">
+<div class="blk">
+<h3>De la main au câble, toujours effort × rayon</h3>
+<table class="res"><thead><tr><th>Où</th><th>Effort</th><th>Rayon</th><th>Couple</th></tr></thead><tbody>
+<tr><th>La main sur la manivelle</th><td>200 N</td><td>250 mm</td><td>50 N·m</td></tr>
+<tr><th>La dent du pignon</th><td>1 852 N</td><td>27 mm</td><td>50 N·m</td></tr>
+<tr><th>La dent de la roue</th><td>1 852 N</td><td>121,5 mm</td><td>225 N·m</td></tr>
+<tr><th>Le câble sur le tambour</th><td>4 905 N</td><td>32,5 mm</td><td>159 N·m</td></tr>
+</tbody></table>
+<p>L’effort passe d’une dent à l’autre sans changer. Le couple, lui, est multiplié par 4,5, parce que la roue est 4,5 fois plus grande.</p>
+<p>Le câble ne demande que 159 N·m sur les 225. Le reste part en frottements dans les dents, les paliers et le câble : le rendement est de 159 / 225 = 71 %.</p>
+</div>
+<div class="blk">
+<h3>Et avec un moteur ?</h3>
+<figure class="figf" style="margin-bottom:12px"><div class="stage s-calc s-fig"><svg data-fig="moteur" role="img" aria-label="Moteur électrique de 1,5 kilowatt vu de côté, avec ses ailettes, ses pattes et un pignon orange au bout de l’arbre"></svg></div></figure>
+<p>Un moteur annonce une puissance et une vitesse. On en tire le couple, et la suite est la même.</p>
+<ul class="eqs">
+<li><span class="eq">C<sub>1</sub> = 60 · P / (2π · n<sub>1</sub>) ≈ 9,55 · P / n<sub>1</sub></span><small>P en watts, n<sub>1</sub> en tr/min, C<sub>1</sub> en N·m</small></li>
+<li><span class="eq">9,55 × 1 500 / 1 450 = 9,9 N·m</span><small>un moteur de 1,5 kW à 1 450 tr/min : cinq fois moins de couple que la main, mais bien plus de tours</small></li>
+</ul>
+</div>
+</div>
+
+<div class="blk" style="margin-bottom:22px">
+<h3>Avec des dents inclinées, un troisième effort</h3>
+<p>En <a href="#helicoidal">denture hélicoïdale</a>, la dent pousse aussi la roue le long de son arbre : F<sub>a</sub> = F<sub>t</sub> · tan β. Avec β = 25° et le même diamètre, l’arbre du treuil recevrait 1 852 × 0,466 = 864 N de poussée axiale. Il faudrait des paliers qui la retiennent. Des dents droites évitent ce problème.</p>
+</div>
+</section>
+
+<section class="tab" id="effort-arbre" aria-labelledby="h-effort-arbre">
+<div class="head"><h2 id="h-effort-arbre">L’effort sur l’arbre</h2><span class="aka">Calcul, étape 2 sur 3</span></div>
+<p class="lead">La dent pousse l’arbre de côté. Entre ses deux paliers, il plie comme une poutre. Son diamètre doit donc remplir deux conditions : résister, et rester assez droit pour que les dents portent sur toute leur largeur.</p>
+<figure class="viewer" data-kind="2d" data-anim="arbre">
+<div class="stage s-calc s-arb"><svg role="img" aria-label="L’arbre du pignon sur ses deux paliers, plié par l’effort de la dent. Des flèches donnent l’effort et les deux réactions. Dessous, le diagramme du moment fléchissant, puis deux jauges : résister et rester droit."></svg></div>
+<figcaption class="ctrl"><div class="seg" role="group" aria-label="Position du pignon"><button type="button" data-pos="25" aria-pressed="true">Près d’un palier</button><button type="button" data-pos="65" aria-pressed="false">Au milieu</button><button type="button" data-pos="175" aria-pressed="false">En porte-à-faux</button></div><label class="rng" for="ar-x">Position <input type="range" id="ar-x" min="20" max="175" value="25"><output id="ar-xo" for="ar-x">25 mm</output></label><label class="rng" for="ar-d">Diamètre de l’arbre <input type="range" id="ar-d" min="14" max="30" value="18"><output id="ar-do" for="ar-d">18 mm</output></label><p class="read" id="read-arbre"></p></figcaption>
+</figure>
+
+<div class="split tel">
+<figure class="figf"><div class="stage s-calc s-fig"><svg data-fig="transport" role="img" aria-label="À gauche, l’effort appliqué sur la dent, à 27 millimètres de l’axe. À droite, le même effort appliqué sur l’axe, avec en plus un couple de 50 newtons mètres."></svg></div></figure>
+<div class="blk">
+<h3>Vu de l’axe : le même effort, plus un couple</h3>
+<p>La dent est poussée à 27 mm de l’axe. Pour calculer l’arbre, on ramène cet effort sur l’axe. Il garde sa valeur et sa direction, et un couple de 50 N·m apparaît.</p>
+<p>L’effort fait <b>plier</b> l’arbre. Le couple le <b>tord</b>. C’est le transport d’un torseur, la <a href="../torseurs/index.html#transport">formule BABAR</a> de Torseurs et liaisons.</p>
+</div>
+</div>
+
+<div class="cols">
+<div class="blk panel">
+<h3>Le calcul, avec le pignon à 25 mm du palier A</h3>
+<ul class="eqs">
+<li><span class="eq">R<sub>A</sub> = F<sub>n</sub> · (L − x) / L = 1 971 × 105 / 130 = 1 592 N</span><small>L = 130 mm entre les paliers, x = 25 mm de A au pignon</small></li>
+<li><span class="eq">R<sub>B</sub> = F<sub>n</sub> · x / L = 1 971 × 25 / 130 = 379 N</span><small>les deux réactions font bien 1 971 N</small></li>
+<li><span class="eq">M<sub>f</sub> = R<sub>A</sub> · x = 1 592 × 0,025 = 39,8 N·m</span><small>le moment fléchissant, le plus grand sous le pignon</small></li>
+<li><span class="eq">M<sub>i</sub> = √(M<sub>f</sub>² + C<sub>1</sub>²) = √(39,8² + 50²) = 63,9 N·m</span><small>la flexion et la torsion réunies</small></li>
+<li><span class="eq">d ≥ ∛(32 · M<sub>i</sub> / (π · R<sub>pe</sub>)) = 16,6 mm</span><small>C45 trempé et revenu, R<sub>e</sub> = 430 MPa entre 16 et 40 mm, s = 3 : R<sub>pe</sub> = 143 MPa</small></li>
+</ul>
+<p class="note">Les deux dernières formules sont expliquées dans <a href="../materiaux/index.html#combiner">Un arbre plie et se tord</a>, du module Matériaux.</p>
+</div>
+<div class="blk">
+<h3>Résister ne suffit pas, il faut rester droit</h3>
+<p>Quand l’arbre plie, le pignon penche. Ses dents ne portent plus que d’un côté, et c’est là qu’elles s’abîment. Shigley conseille de ne pas dépasser 0,5 mm par mètre.</p>
+<p>Avec 18 mm, l’arbre résiste, mais le pignon penche deux fois trop. Avec 22 mm, les deux conditions passent : c’est le diamètre retenu.</p>
+<p>La main pousse aussi l’arbre, à 100 mm du palier. Elle ajoute au plus 16 N·m sous le pignon. Il faudrait alors 17,5 mm : les 22 mm suffisent encore.</p>
+<p>Un diamètre doublé divise la contrainte par 8 et la flèche par 16. Quelques millimètres changent tout.</p>
+</div>
+</div>
+
+<div class="split tel">
+<div class="blk">
+<h3>Où placer le pignon</h3>
+<table class="res"><thead><tr><th>Arbre de 18 mm</th><th>M<sub>f</sub></th><th>Il faut</th><th>Il penche de</th></tr></thead><tbody>
+<tr><th>Près d’un palier</th><td>39,8 N·m</td><td>16,6 mm</td><td>1 mm/m</td></tr>
+<tr><th>Au milieu</th><td>64,1 N·m</td><td>17,9 mm</td><td>0</td></tr>
+<tr><th>En porte-à-faux</th><td>88,7 N·m</td><td>19,3 mm</td><td>5,4 mm/m</td></tr>
+</tbody></table>
+<p>Près d’un palier, l’arbre plie peu. Au milieu, il plie plus, mais le pignon reste parallèle à la roue. En porte-à-faux, tout est moins bon : le palier B reçoit 2 653 N, plus que l’effort de la dent, et le palier A est tiré vers le haut.</p>
+<p>Les réactions R<sub>A</sub> et R<sub>B</sub> serviront ensuite à choisir les bagues ou les roulements.</p>
+</div>
+<div class="blk">
+<h3>À chaque tour, l’acier est tiré puis comprimé</h3>
+<figure class="viewer" data-kind="2d" data-anim="tour" style="margin:0 0 10px">
+<div class="stage s-calc s-tour"><svg role="img" aria-label="Section de l’arbre qui tourne. Un point de sa surface est comprimé quand il passe en haut et tiré quand il passe en bas. Une courbe montre la contrainte qui oscille entre moins 38 et plus 38 mégapascals."></svg></div>
+<figcaption class="ctrl"></figcaption>
+</figure>
+<p>L’effort garde sa direction et l’arbre tourne dessous. Un point de la surface passe donc en bas, où il est tiré, puis en haut, où il est comprimé. À 100 tr/min, il le fait 6 000 fois par heure.</p>
+<p>Ce va-et-vient finit par fissurer l’acier : c’est la <a href="../materiaux/index.html#fatigue">fatigue</a>. D’où la sécurité de 3, et des arrondis à chaque changement de diamètre.</p>
+</div>
+</div>
+</section>
+
+<section class="tab" id="choix-module" aria-labelledby="h-choix-module">
+<div class="head"><h2 id="h-choix-module">Le choix du module</h2><span class="aka">Calcul, étape 3 sur 3</span></div>
+<p class="lead">Le module fixe la taille de la dent. Trop petite, elle plie ou casse. Trop grosse, l’engrenage est lourd et cher pour rien. On cherche le plus petit module normalisé qui tient.</p>
+<div class="calc">
+<div class="calcl">
+<figure class="viewer" data-kind="2d" data-anim="module">
+<div class="stage s-calc s-mod"><svg role="img" aria-label="Six dents de modules voisins, dessinées à la même échelle et poussées par le même couple. Les plus petites cassent ou plient, les plus grosses tiennent. Sous chaque dent : le module, l’effort, la contrainte et le verdict."></svg></div>
+<figcaption class="ctrl"><p class="read">Le même couple pousse chaque dent. Un petit module est puni deux fois : la dent est plus mince, et l’effort est plus grand, car le pignon est plus petit. Le cadre blanc montre le module à prendre. La flexion est exagérée.</p></figcaption>
+</figure>
+<div class="blk">
+<h3>Trois réglages pour changer le module</h3>
+<p>Partez du treuil et changez une seule chose à la fois.</p>
+<table class="res"><thead><tr><th>Ce qui change</th><th>Module</th><th>d<sub>1</sub></th><th>Largeur b</th></tr></thead><tbody>
+<tr><th>Rien</th><td>3 mm</td><td>54 mm</td><td>30 mm</td></tr>
+<tr><th>Acier 42CrMo4 au lieu de C45</th><td>2,5 mm</td><td>45 mm</td><td>25 mm</td></tr>
+<tr><th>36 dents au lieu de 18</th><td>2,5 mm</td><td>90 mm</td><td>25 mm</td></tr>
+<tr><th>Dent moins large, k = 6</th><td>4 mm</td><td>72 mm</td><td>24 mm</td></tr>
+</tbody></table>
+<p>Un acier plus résistant réduit tout. Plus de dents réduit le module, mais l’engrenage grossit.</p>
+</div>
+</div>
+<div class="panel">
+<h3>Calculateur de module</h3>
+<div class="seg" role="group" aria-label="Exemple à charger" style="margin-bottom:8px"><button type="button" data-ex="treuil" aria-pressed="true">Le treuil</button><button type="button" data-ex="moteur" aria-pressed="false">Moteur 1,5 kW</button></div>
+<div class="field"><label for="mo-c">Couple du pignon C<sub>1</sub> (N·m)</label><input type="number" id="mo-c" min="0.1" max="5000" step="0.1" value="50" inputmode="decimal"></div>
+<div class="field"><label for="mo-n">Vitesse n<sub>1</sub> (tr/min), 0 à la main</label><input type="number" id="mo-n" min="0" max="20000" step="10" value="0" inputmode="decimal"></div>
+<div class="field"><label for="mo-z">Dents du pignon z<sub>1</sub></label><input type="range" id="mo-z" min="12" max="40" value="18"><output id="mo-zo" for="mo-z">18</output></div>
+<div class="field"><label for="mo-i">Rapport i</label><input type="range" id="mo-i" min="1" max="6" step="0.5" value="4.5"><output id="mo-io" for="mo-i">4,5</output></div>
+<div class="field"><label for="mo-k">Largeur b = k · m, avec k</label><input type="range" id="mo-k" min="6" max="10" value="10"><output id="mo-ko" for="mo-k">10</output></div>
+<div class="field"><label for="mo-mat">Acier du pignon</label><select id="mo-mat"><option value="c45n">C45 normalisé, Re 305 MPa</option><option value="c45" selected>C45 trempé et revenu, Re 370 MPa</option><option value="c42">42CrMo4 trempé et revenu, Re 650 MPa</option></select></div>
+<div class="field"><label for="mo-s">Sécurité s</label><select id="mo-s"><option value="2">2, effort régulier et bien connu</option><option value="3" selected>3, cas courant</option><option value="5">5, chocs</option></select></div>
+<dl class="res2"><div><dt>Module calculé</dt><dd id="mr-m"></dd></div><div><dt>À prendre</dt><dd id="mr-p"></dd></div><div><dt>Effort F<sub>t</sub></dt><dd id="mr-f"></dd></div><div><dt>Contrainte au pied</dt><dd id="mr-s"></dd></div><div><dt>Diamètre d<sub>1</sub></dt><dd id="mr-d"></dd></div><div><dt>Largeur b</dt><dd id="mr-b"></dd></div><div><dt>Vitesse des dents</dt><dd id="mr-v"></dd></div><div><dt>Pression sur le flanc</dt><dd id="mr-h"></dd></div></dl>
+<p class="note" id="mr-t"></p>
+</div>
+</div>
+
+<div class="split tel">
+<figure class="figf"><div class="stage s-calc s-fig"><svg data-fig="poutre" role="img" aria-label="Une dent en perspective, remplacée par une petite poutre encastrée en pointillés : hauteur h, épaisseur e, largeur b. L’effort tangentiel est réparti sur toute la largeur, en haut de la dent."></svg></div></figure>
+<div class="blk">
+<h3>La dent est une petite poutre encastrée</h3>
+<p>On remplace la dent par une poutre rectangulaire, plantée dans la jante. On imagine le pire : une seule dent porte tout l’effort, et tout en haut.</p>
+<ul class="eqs">
+<li><span class="eq">h = 2,25 · m ; e = π · m / 2 ; b = k · m</span><small>la hauteur, l’épaisseur sur le cercle primitif et la largeur</small></li>
+<li><span class="eq">M<sub>f</sub> = F<sub>t</sub> · h</span><small>le moment fléchissant au pied</small></li>
+<li><span class="eq">σ = 6 · M<sub>f</sub> / (b · e²) = 5,47 · F<sub>t</sub> / (k · m²)</span><small>la contrainte au pied, car 6 × 2,25 / (π/2)² = 5,47</small></li>
+<li><span class="eq">m ≥ 2,34 · √(F<sub>t</sub> / (k · R<sub>pe</sub>))</span><small>la formule des cours français, avec R<sub>pe</sub> = R<sub>e</sub> / s</small></li>
+</ul>
+</div>
+</div>
+
+<div class="cols">
+<div class="blk panel">
+<h3>Le module du treuil, pas à pas</h3>
+<ul class="eqs">
+<li><span class="eq">R<sub>pe</sub> = R<sub>e</sub> / s = 370 / 3 = 123 MPa</span><small>C45 trempé et revenu, entre 40 et 100 mm de diamètre</small></li>
+<li><span class="eq">m ≥ 2,22 · ∛(C<sub>1</sub> / (k · z<sub>1</sub> · R<sub>pe</sub>))</span><small>la même formule, écrite avec le couple en N·mm</small></li>
+<li><span class="eq">m ≥ 2,22 × ∛(50 000 / (10 × 18 × 123)) = 2,9 mm</span><small>on prend la valeur normalisée au-dessus : 3 mm</small></li>
+<li><span class="eq">σ = 5,47 × 1 852 / (10 × 3²) = 113 MPa</span><small>sous les 123 MPa admis : la dent tient</small></li>
+<li><span class="eq">d<sub>1</sub> = 54 ; d<sub>2</sub> = 243 ; b = 30 ; a = 148,5 mm</span><small>les cotes de l’engrenage</small></li>
+</ul>
+</div>
+<div class="blk">
+<h3>Pourquoi deux formules</h3>
+<p>F<sub>t</sub> dépend du diamètre du pignon, donc du module que l’on cherche. On tourne en rond. Deux solutions : choisir un module, calculer F<sub>t</sub>, vérifier, puis recommencer. Ou remplacer F<sub>t</sub> par <span style="white-space:nowrap">2 · C<sub>1</sub> / (m · z<sub>1</sub>)</span> : le module se retrouve seul, et la racine carrée devient une racine cubique.</p>
+<h3 style="margin-top:18px">Avec un moteur, les chocs comptent</h3>
+<p>À grande vitesse, chaque entrée en prise donne un petit coup. On grossit donc F<sub>t</sub> avec K<sub>v</sub> = (6,1 + V) / 6,1, où V est la vitesse des dents en m/s, pour des dents taillées à la fraise.</p>
+<p>Le moteur de 1,5 kW, avec 20 dents au module 2, donne V = 3 m/s, donc K<sub>v</sub> = 1,5 : moitié plus d’effort. À la main, K<sub>v</sub> = 1.</p>
+</div>
+</div>
+
+<div class="split tel">
+<div class="blk">
+<figure class="figf"><div class="stage s-calc s-fig"><svg data-fig="rupture" role="img" aria-label="Une dent en perspective, avec une fissure qui part du pied, du côté où l’effort appuie, et traverse la dent."></svg></div></figure>
+<h3 style="margin-top:14px">Rupture en pied de dent</h3>
+<p>La dent plie. Le pied est tiré du côté où l’effort appuie : la fissure part de là, traverse la dent, et la dent s’en va d’un coup. L’engrenage est perdu.</p>
+<p><b>Le remède : la taille de la dent.</b> Doubler le module divise la contrainte par 8.</p>
+</div>
+<div class="blk">
+<figure class="figf"><div class="stage s-calc s-fig"><svg data-fig="ecaillage" role="img" aria-label="Une dent en perspective, avec de petits cratères sur le flanc, juste sous le cercle primitif."></svg></div></figure>
+<h3 style="margin-top:14px">Écaillage du flanc</h3>
+<p>Les deux flancs se touchent sur une ligne très mince. La pression y est énorme, et de petits éclats finissent par partir, souvent juste sous le cercle primitif. L’engrenage devient bruyant, puis s’use vite.</p>
+<p><b>Le remède : la dureté de la surface.</b> On trempe les dents par <a href="../procedes-fabrication/index.html#induction">induction</a>, ou on les <a href="../procedes-fabrication/index.html#cementation">cémente</a>.</p>
+</div>
+</div>
+
+<div class="split tel">
+<figure class="figf"><div class="stage s-calc s-fig"><svg data-fig="traitements" role="img" aria-label="Couple admis par la pression pour le même pignon, module 3, 20 dents : C45 non trempé, 10 newtons mètres ; C45 à dents trempées par induction, 46 ; 42CrMo4 trempé et revenu, 59 ; acier cémenté, trempé et rectifié, 236."></svg></div></figure>
+<div class="blk">
+<h3>La même dent, de 10 à 236 N·m</h3>
+<p>Ces quatre pignons sont dans un vrai catalogue. Ils ont le même module 3, les mêmes 20 dents et la même largeur de 30 mm. Seuls l’acier et le traitement changent. En sombre, la partie durcie.</p>
+<p>Ces couples sont limités par la pression sur le flanc, pour plus de dix millions de tours. Un moteur à 1 450 tr/min y arrive en cinq jours. En flexion, le même catalogue donne au moins 129 N·m à chacun de ces aciers.</p>
+<ul class="eqs">
+<li><span class="eq">σ<sub>H</sub> = 473,5 · √(F<sub>t</sub> · (u + 1) / (b · d<sub>1</sub> · u))</span><small>la pression de Hertz entre deux dents en acier, avec α = 20° et u = z<sub>2</sub> / z<sub>1</sub></small></li>
+<li><span class="eq">473,5 × √(1 852 × 5,5 / (30 × 54 × 4,5)) = 560 MPa</span><small>pour le treuil. Avec la même formule, le catalogue admet 280 MPa sans trempe et 610 MPa avec des dents trempées.</small></li>
+</ul>
+<p>À la main, le treuil fera bien moins de tours : 217 pour 10 m de câble. Mais 560 MPa, c’est deux fois ce que supporte le C45 non trempé. Son pignon sera donc en C45, module 3, avec des dents trempées par induction.</p>
+</div>
+</div>
+
+<div class="cols">
+<div class="blk">
+<h3>Pourquoi le vrai treuil est plus petit</h3>
+<p>Notre roue mesure 249 mm de diamètre. Le treuil du catalogue tient dans 170 mm. Son fabricant a donc choisi autrement.</p>
+<p>Essayez dans le calculateur 12 dents et un 42CrMo4 : le module reste à 3, et la roue de 54 dents ne mesure plus que 168 mm. En échange, la pression monte à 840 MPa : il faut passer à un acier cémenté. Et un pignon de 12 dents demande une correction de denture, expliquée dans <a href="#bases">Les bases</a>.</p>
+</div>
+<div class="blk">
+<h3>Les limites de ce calcul</h3>
+<p>Il est simple et prudent. Avec la vraie forme de la dent, la formule de Lewis donne 67 MPa au lieu de 113 pour le treuil. Il sert à dégrossir, au début d’un projet.</p>
+<p>Pour une série, ou si une personne peut être blessée, on calcule selon l’ISO 6336, avec un logiciel ou avec le fabricant. Un vrai treuil a aussi un frein, et sa norme : NF EN 13157.</p>
+</div>
+</div>
+<aside class="know"><h3>À retenir</h3><p>Le couple donne l’effort sur la dent. L’effort donne la flexion de l’arbre et la taille de la dent. <b>La flexion choisit le module. La pression choisit le traitement.</b></p></aside>
+</section>
+
 <section class="tab" id="droit" aria-labelledby="h-droit">
 <div class="head"><h2 id="h-droit">Denture droite</h2><span class="aka">Engrenage cylindrique à denture droite · <i>spur gear</i></span></div>
 <div class="badges"><span class="badge">Axes parallèles</span><span class="badge">Sens de rotation inversé</span><span class="badge">Le plus répandu</span></div>
@@ -495,7 +763,7 @@ dl.res2{grid-template-columns:1fr 1fr}
 <li><span class="eq">i = n<sub>1</sub> / n<sub>2</sub> = −z<sub>2</sub> / z<sub>1</sub></span><small>signe moins : sens inversé</small></li>
 <li>Même module et même angle de pression sur les deux roues.</li>
 <li>z ≥ 17 sans correction ; largeur b ≈ 6 à 10·m.</li>
-<li>Vérifier la flexion en pied de dent et la pression de contact (méthodes de Lewis et de Hertz, norme ISO 6336).</li>
+<li>Vérifier la flexion en pied de dent et la pression de contact (méthodes de Lewis et de Hertz, norme ISO 6336). Un exemple complet est dans <a href="#choix-module">Le choix du module</a>.</li>
 </ul></div>
 </div>
 <div class="kinb"><h3>Schéma cinématique</h3><figure class="kin" data-kin="ext"><svg role="img" aria-label="Schéma cinématique d’un engrenage cylindrique extérieur, en vue de face et de côté"></svg><figcaption>Symboles de l’ISO 3952-2 pour l’engrenage, de l’ISO 3952-1 pour les liaisons pivot. 0 : bâti ; 1 : pignon ; 2 : roue. En vue de face, les cercles primitifs sont tangents au point I ; en vue de côté, chaque roue est réduite à un trait perpendiculaire à son arbre.</figcaption></figure></div>
@@ -1123,6 +1391,7 @@ dl.res2{grid-template-columns:1fr 1fr}
 </div>
 <footer>
 <p>Normes citées : ISO 53 (crémaillère de référence), ISO 54 (modules), ISO 2203 (représentation des engrenages), ISO 6336 (capacité de charge des engrenages cylindriques). Rendements, rapports et plages de valeurs sont des ordres de grandeur courants : pour un dimensionnement, se reporter aux normes, aux catalogues des fabricants et au calcul.</p>
+<p>Sources du calcul : <a href="https://cdn.shopify.com/s/files/1/1563/3349/files/HAACON_WINCH_CATALOGUE_-_ENGLISH.pdf">catalogue haacon, treuil Tango 500, p. 51</a>, <a href="http://tof.cassin.free.fr/myriam/pourvacataires%20BE/Mes%20Cours/ENGRENAGES/Amphi2_Engr.pdf">IUT de Toulon, calcul des dentures</a>, <a href="https://www.technologuepro.com/cours-conception-mecanique/chapitre-5-transmission-puissance-engrenages.pdf">ISET de Radès, transmission par engrenages</a>, Shigley, <a href="https://highered.mheducation.com/sites/dl/free/0070668612/365766/chapter07.pdf">chapitre 7</a> (pente de l’arbre) et <a href="https://highered.mheducation.com/sites/dl/free/9814595284/1054140/Budynas_Chapter_14.pdf">chapitre 14</a> (Lewis, Hertz, vitesse), <a href="https://khkgears.us/media/gqxbee2t/catalog-2025-spur-gears.pdf">catalogue KHK 2025</a>, Saarstahl, <a href="https://en.saarstahl.com/app/uploads/2024/03/20160401102929-0503_C45.pdf">C45</a> et <a href="https://www.saarstahl.com/app/uploads/2024/03/20160318093454-42CrMo4-42CrMoS4-.pdf">42CrMo4</a>. Les nombres de dents, le module et la longueur de l’arbre du treuil sont choisis pour l’exemple.</p>
 <p>Les modèles 3D sont générés par le programme à partir des profils en développante ; l’hypoïde et le réducteur harmonique sont simplifiés pour la lisibilité.</p>
 </footer>
 
@@ -1300,7 +1569,7 @@ function gearGeo(o) {
       const rc = (rIn + rOut) / 2, rh = Math.min((rOut - rIn) / 2 * 0.8, rc * Math.sin(Math.PI / o.holes) * 0.72);
       for (let i = 0; i < o.holes; i++) {
         const a = TAU * (i + 0.5) / o.holes;
-        loops.push({ pts: ccw(circlePts(rh, 24, rc * Math.cos(a), rc * Math.sin(a))), follow: false, inner: true });
+        loops.push({ pts: ccw(circlePts(rh, o.nHole ?? 24, rc * Math.cos(a), rc * Math.sin(a))), follow: false, inner: true });
       }
     }
   }
@@ -1461,9 +1730,9 @@ const E3 = {
     m.quaternion.setFromUnitVectors(AX.y, d.normalize());
     return m;
   },
-  arrow(from, dir, len, mat, rad = 0.32) {
+  arrow(from, dir, len, mat, rad = 0.32, tete = 2.6) {
     const g = new THREE.Group(), d = dir.clone().normalize();
-    const head = Math.min(len * 0.38, 2.6);
+    const head = Math.min(len * 0.38, tete);
     g.add(this.rod(from, from.clone().addScaledVector(d, len - head), rad, mat));
     const c = new THREE.Mesh(new THREE.ConeGeometry(rad * 2.6, head, 18), mat);
     c.position.copy(from).addScaledVector(d, len - head / 2);
@@ -1542,12 +1811,23 @@ const E3 = {
     o.dist = d;
     c.near = d / 25; c.far = d * 8; c.updateProjectionMatrix();
   },
-  goto(az, el) { this.anim = { az0: this.orbit.az, el0: this.orbit.el, az, el, t: 0 }; this.dirty = true; },
+  goto(az, el, box) {
+    const o = this.orbit, a = this.anim = { az0: o.az, el0: o.el, az, el, t: 0 };
+    if (box) { // on change aussi de cadrage : point visé et distance
+      const d0 = o.dist, c0 = o.target.clone();
+      this.cur.box = box; box.getCenter(this.cur.center); o.az = az; o.el = el; this.fit();
+      Object.assign(a, { d0, d1: o.dist, c0, c1: o.target.clone() });
+      o.az = a.az0; o.el = a.el0; o.dist = d0; o.target.copy(c0);
+      this.cam.near = Math.min(d0, a.d1) / 25; this.cam.far = Math.max(d0, a.d1) * 8; this.cam.updateProjectionMatrix();
+    }
+    this.dirty = true;
+  },
   step(dt) {
     const a = this.anim; if (!a) return;
     a.t = Math.min(1, a.t + dt / 0.7);
     const e = a.t < 0.5 ? 2 * a.t * a.t : 1 - (-2 * a.t + 2) ** 2 / 2;
     this.orbit.az = a.az0 + (a.az - a.az0) * e; this.orbit.el = a.el0 + (a.el - a.el0) * e;
+    if (a.c1) { this.orbit.target.lerpVectors(a.c0, a.c1, e); this.orbit.dist = a.d0 + (a.d1 - a.d0) * e; }
     this.dirty = true;
     if (a.t >= 1) this.anim = null;
   },
@@ -1561,6 +1841,7 @@ const E3 = {
     S.scene = sc; S.root = root; S.id = id; S.def = def; S.params = params || {};
     S.tick(0);
     const box = this.frameScene(S);
+    if (S.cadre) { S.box = S.cadre; S.box.getCenter(S.center); }
     const hemi = new THREE.HemisphereLight(0xdfe8ff, 0x1a2a66, 0.35);
     sc.add(hemi);
     const L = new THREE.DirectionalLight(0xffffff, 1.35);
@@ -1626,7 +1907,19 @@ const E3 = {
     S.tick(t);
     this.setCam();
     this.renderer.render(S.scene, this.cam);
+    if (S.etiq) this.etiqueter(S);
     this.dirty = false;
+  },
+  // étiquettes en texte, accrochées à des points de la scène
+  etiqueter(S) {
+    const st = this.host.querySelector('.stage'), w = st.clientWidth, h = st.clientHeight;
+    for (const e of S.etiq) {
+      if (!e.el) { e.el = document.createElement('div'); e.el.className = 'etq'; e.el.innerHTML = e.t; st.appendChild(e.el); }
+      e.el.hidden = !e.v.includes(S.vue);
+      if (e.el.hidden) continue;
+      const q = e.p().project(this.cam), l = e.el.offsetWidth / 2 + 6;
+      e.el.style.transform = `translate(-50%,-50%) translate(${clamp((q.x + 1) / 2 * w + (e.dx || 0), l, w - l).toFixed(1)}px,${clamp((1 - q.y) / 2 * h + (e.dy || 0), 16, h - 16).toFixed(1)}px)`;
+    }
   },
 };
 
@@ -1939,6 +2232,92 @@ SC.epicycloidal = (H, root, P) => {
   };
 };
 
+// ---- Le treuil à manivelle, exemple des trois onglets de calcul (1 unité = 3 mm, donc un module de 1) ----
+const TREUIL = { z1: 18, z2: 81, m: 3, C1: 50 };
+SC.treuil = (H, root, P) => {
+  const { z1, z2 } = TREUIL, w = 10, r1 = z1 / 2, r2 = z2 / 2, a = r1 + r2, th = 30 * DEG;
+  const u = V3(Math.cos(th), Math.sin(th), 0), v = V3(u.y, -u.x, 0), PB = u.clone().multiplyScalar(a);
+  const A = H.part(AX.z, V3(0, 0, 0)), B = H.part(AX.z, PB);
+  root.add(A.pivot, B.pivot);
+  const M = H.mat, zAv = 8.4, zAr = -35, y0 = PB.y - r2 - 4, Rm = 250 / 3, rt = 10, rc = 0.84;
+  const put = (o, x, y, z) => { o.position.set(x, y, z); return o; };
+  const bloc = (lx, ly, lz, mat) => H.mesh(new THREE.BoxGeometry(lx, ly, lz), mat);
+  // ce qui mène : pignon, arbre, manivelle
+  A.spin.add(H.mesh(gearGeo({ z: z1, m: 1, width: w, bore: 3.67, key: false, nFlank: 7 }), M.drv), H.cyl(3.67, 50, M.drv, -13.5), H.cyl(5.7, 1.4, M.drv, 6.1));
+  const maniv = new THREE.Group(); A.spin.add(maniv);
+  maniv.add(H.cyl(6.4, 8, M.drv, 17.5), put(bloc(Rm, 7, 2.4, M.drv), Rm / 2, 0, 19), put(H.cyl(4.6, 2.4, M.drv, 0), Rm, 0, 19), put(H.cyl(1.7, 46, M.shaft, 0), Rm, 0, 42));
+  const poignee = H.mesh(new THREE.CylinderGeometry(4.4, 5.2, 38, 32), M.dark); poignee.rotation.x = Math.PI / 2; put(poignee, Rm, 0, 41.5);
+  const bout = H.mesh(new THREE.SphereGeometry(4.4, 24, 12), M.dark); bout.scale.z = 0.45; put(bout, Rm, 0, 60.5);
+  maniv.add(poignee, bout);
+  // ce qui est mené : roue, tambour, câble
+  B.spin.add(H.mesh(gearGeo({ z: z2, m: 1, width: w, bore: 4.2, key: false, holes: 6, nHole: 48, nFlank: 6 }), M.drn), H.cyl(8, 3, M.drn, 6), H.cyl(rt, 28, M.drn, -19), H.cyl(27, 1, M.drn, -32.4, 72));
+  B.pivot.add(H.cyl(4, 50, M.shaft, -13));
+  const spires = [];
+  for (let i = 0; i < 15; i++) { const g = new THREE.TorusGeometry(rt + rc, rc, 8, 56); g.translate(0, 0, -6.6 - i * 1.72); spires.push(g); }
+  B.pivot.add(H.mesh(mergeGeos(spires), M.planet));
+  const zc = -6.6 - 14 * 1.72, yc = PB.y + rt + rc, x0 = 150;
+  const cable = H.mesh(new THREE.CylinderGeometry(rc, rc, 1, 10), M.planet); cable.rotation.z = Math.PI / 2; root.add(cable);
+  const crochet = new THREE.Group();
+  const anneau = H.mesh(new THREE.TorusGeometry(4.6, 1.15, 10, 36, 4.3), M.drn); anneau.rotation.z = -2.6; put(anneau, 11.5, 0, 0);
+  const tige = H.mesh(new THREE.CylinderGeometry(1.5, 1.9, 6, 20), M.drn); tige.rotation.z = Math.PI / 2; put(tige, 3.6, 0, 0);
+  crochet.add(anneau, tige); root.add(crochet);
+  // le bâti : deux joues, une semelle, deux entretoises, un poteau
+  const f = new THREE.Shape();
+  [[-15, y0], [82, y0], [82, y0 + 16], [PB.x + 13, PB.y + 9], [PB.x + 7, PB.y + 13], [PB.x - 7, PB.y + 13], [-9, 9.5], [-15, 3]].forEach((q, i) => (i ? f.lineTo(...q) : f.moveTo(...q)));
+  f.closePath();
+  const joue = new THREE.ExtrudeGeometry(f, { depth: 1.3, bevelEnabled: false });
+  root.add(put(H.mesh(joue, M.dark), 0, 0, zAr - 1.3));
+  const verre = new THREE.Group(), vitre = new THREE.Mesh(joue, M.ghost);
+  verre.add(vitre, new THREE.LineSegments(new THREE.EdgesGeometry(joue, 20), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75 })));
+  root.add(put(verre, 0, 0, zAv - 0.65));
+  root.add(put(bloc(97, 1.4, 46, M.dark), 33.5, y0 - 0.7, -13.9), put(H.cyl(1.7, 43, M.dark, 0), 76, y0 + 11, -13.4));
+  const bague = (r, x, y, z) => put(H.cyl(r, 2.6, M.bronze, 0), x, y, z);
+  root.add(bague(5.3, 0, 0, zAr - 0.6), bague(5.8, PB.x, PB.y, zAr - 0.6));
+  verre.add(bague(5.3, 0, 0, 0.65), bague(5.8, PB.x, PB.y, 0.65));
+  const sol = -Rm - 9, hp = y0 - 1.4 - sol;
+  root.add(put(bloc(20, hp, 20, M.dark), 34, sol + hp / 2, -14));
+  // efforts
+  const I = u.clone().multiplyScalar(r1).setZ(w / 2 + 0.3), n = v.clone().multiplyScalar(Math.cos(20 * DEG)).addScaledVector(u, Math.sin(20 * DEG));
+  const eMain = new THREE.Group(), eDent = new THREE.Group(), eFin = new THREE.Group(), eCab = new THREE.Group();
+  eMain.add(H.arrow(V3(Rm, 36, 42), V3(0, -1, 0), 30, M.force, 1.5, 9)); A.spin.add(eMain);
+  eDent.add(H.arrow(I, n, 32, M.force, 1.5, 9));
+  eFin.add(H.arrow(I, n, 7.6, M.force, 0.17, 1.5), H.arrow(I, v, 7.6 * Math.cos(20 * DEG), M.white, 0.1, 1.1), H.arrow(I, u, 7.6 * Math.sin(20 * DEG), M.white, 0.1, 1.1));
+  eCab.add(H.arrow(V3(20, 0, 0), V3(1, 0, 0), 34, M.force, 1.5, 9)); crochet.add(eCab);
+  root.add(eDent, eFin);
+  const B3 = (x, X, y, Y, z, Z) => new THREE.Box3(V3(x, y, z), V3(X, Y, Z));
+  const VUES = {
+    tout: { az: -0.5, el: 0.2, zoom: 1.2, box: B3(-Rm - 2, 206, sol, Rm + 2, -36, 58) },
+    main: { az: -0.42, el: 0.14, zoom: 1.2, box: B3(-Rm - 4, 66, -Rm, Rm, -20, 58) },
+    dent: { az: -0.34, el: 0.26, zoom: 1, box: B3(I.x - 10, I.x + 12, I.y - 11, I.y + 8, 4, 6) },
+    cable: { az: 0.95, el: 0.62, zoom: 1.1, box: B3(8, 200, y0, PB.y + r2, -36, 8) },
+  };
+  const S = {
+    vue: 'tout', cam: { az: VUES.tout.az, el: VUES.tout.el }, cadre: VUES.tout.box, floorGap: 0, speed: 1,
+    tick(t) {
+      const q = 2 * TAU * (1 - Math.cos(TAU * t / 26)) / 2, f1 = 3.5 - q;
+      A.spin.rotation.z = f1; B.spin.rotation.z = meshExt(th, f1, z1, z2);
+      const x = x0 - (rt + rc) * q * z1 / z2;
+      cable.scale.y = x - PB.x; cable.position.set((x + PB.x) / 2, yc, zc); crochet.position.set(x, yc, zc);
+    },
+    montre(k) {
+      this.vue = this.params.vue = k; this.cadre = VUES[k].box; this.zoom = VUES[k].zoom;
+      eMain.visible = k === 'tout' || k === 'main'; eDent.visible = k === 'tout'; eFin.visible = k === 'dent'; eCab.visible = k === 'tout' || k === 'cable';
+      verre.visible = k !== 'dent'; maniv.visible = k === 'tout' || k === 'main';
+    },
+    voir(k) { this.montre(k); this.cam = { az: VUES[k].az, el: VUES[k].el }; H.goto(VUES[k].az, VUES[k].el, VUES[k].box); },
+    etiq: [
+      { v: ['tout', 'main'], t: 'Main : 200 N', dx: 62, p: () => A.spin.localToWorld(V3(Rm, 24, 42)) },
+      { v: ['tout'], t: 'Dent : 1 852 N', dx: 40, dy: 24, p: () => I.clone().addScaledVector(n, 32) },
+      { v: ['tout', 'cable'], t: 'Câble : 4 905 N', dy: -30, p: () => crochet.localToWorld(V3(36, 0, 0)) },
+      { v: ['dent'], t: 'F<sub>n</sub>', p: () => I.clone().addScaledVector(n, 8.8) },
+      { v: ['dent'], t: 'F<sub>t</sub>', p: () => I.clone().addScaledVector(v, 8.2) },
+      { v: ['dent'], t: 'F<sub>r</sub>', p: () => I.clone().addScaledVector(u, 4) },
+    ],
+  };
+  S.params = P; S.montre('tout');
+  return S;
+};
+
 // ---------- animations 2D (SVG) ----------
 const NS = 'http://www.w3.org/2000/svg';
 const C2 = { drv: '#ff6a1a', drvD: '#c94c0c', drn: '#dbe2e9', drnD: '#9aa6b2', dark: '#20262f', dark2: '#323a46', y: '#ffd23f', w: '#ffffff', wood: '#c08a4f', woodD: '#8a5a2c', n: '#ff4d4d', s: '#e9eef3' };
@@ -2111,6 +2490,340 @@ A2.friction = {
     else this.p2 -= 0.5 * 0.9 * dt * (this.load ? 0.35 : 1);
     this.g1.setAttribute('transform', `translate(${this.c1[0]},${this.c1[1]}) rotate(${rotDeg(f1)})`);
     this.g2.setAttribute('transform', `translate(${this.c2[0]},${this.c2[1]}) rotate(${rotDeg(this.p2)})`);
+  },
+};
+
+// ---- Calcul d'une dent : une poutre encastrée de hauteur 2,25 m et d'épaisseur π·m/2, effort en bout ----
+const DENT = {
+  mod: [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10],
+  k0: 6 * 2.25 / (Math.PI / 2) ** 2,
+  // C en N·m, longueurs en mm, contraintes en MPa ; i = z2/z1
+  calc(o) {
+    const d = o.m * o.z, b = o.k * o.m, V = Math.PI * d * (o.n || 0) / 60000, kv = (6.1 + V) / 6.1, Ft = 2000 * o.C / d;
+    return { d, b, V, kv, Ft, Fr: Ft * Math.tan(20 * DEG), Fn: Ft / Math.cos(20 * DEG), sig: this.k0 * kv * Ft / (b * o.m), p: 473.5 * Math.sqrt(kv * Ft / (b * d) * (o.i + 1) / o.i) };
+  },
+};
+// nombre à la française, milliers séparés
+const nb = (v, d = 0) => { const [e, f] = (d ? fmt(v, d) : String(Math.round(v))).split(','); return e.replace(/\B(?=(\d{3})+$)/g, '\u00a0') + (f ? ',' + f : ''); };
+const ind = (a, b) => `${a}<tspan dy="4" font-size=".74em">${b}</tspan><tspan dy="-4">\u200b</tspan>`;
+const tx = (x, y, t, a = 'middle', c = 'pl') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${c}">${t}</text>`;
+// flèche d'effort de (x1, y1) à (x2, y2)
+const fleche = (x1, y1, x2, y2, e = 5) => {
+  const L = Math.hypot(x2 - x1, y2 - y1);
+  if (L < 2) return '';
+  const c = (x2 - x1) / L, s = (y2 - y1) / L, t = Math.min(L * 0.6, 6 + e * 2), a = e / 2, b = t * 0.46;
+  const p = (u, v) => `${(x1 + u * c - v * s).toFixed(1)},${(y1 + u * s + v * c).toFixed(1)}`;
+  return `<path class="fl" d="M${p(0, -a)}L${p(L - t, -a)}L${p(L - t, -b)}L${p(L, 0)}L${p(L - t, b)}L${p(L - t, a)}L${p(0, a)}Z"/>`;
+};
+// fond sombre sous chaque étiquette, comme dans les vues 3D
+const pastilles = s => s.querySelectorAll('text.pl').forEach(t => {
+  const b = t.getBBox(), r = el('rect', { x: b.x - 7, y: b.y - 3, width: b.width + 14, height: b.height + 6, rx: 6, class: 'pl' });
+  t.parentNode.insertBefore(r, t);
+});
+const quandPret = f => { if (doc.fonts) doc.fonts.ready.then(f); };
+
+// ---- L'effort entre deux dents, au point I : action sur la roue ou sur le pignon ----
+A2.effort = {
+  init(host) {
+    this.svg = host.querySelector('svg'); this.sur = 2; this.t = 0;
+    this.zi = host.querySelector('#ef-z'); this.zo = host.querySelector('#ef-zo');
+    this.zi.addEventListener('input', () => this.draw());
+    host.querySelectorAll('[data-sur]').forEach(b => b.addEventListener('click', () => { this.sur = +b.dataset.sur; this.draw(); }));
+    this.ro = new ResizeObserver(() => this.draw());
+    this.ro.observe(this.svg);
+    this.draw(); quandPret(() => this.draw());
+  },
+  draw() {
+    const s = this.svg, W = s.clientWidth, H = s.clientHeight, m = TREUIL.m, z1 = +this.zi.value, z2 = TREUIL.z2, al = 20 * DEG, bl = 0.05;
+    if (!W || !H) return;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const k = Math.min(H / 41, W / 56), r1 = m * z1 / 2, r2 = m * z2 / 2, ix = W * 0.5, iy = H * 0.5;
+    const c1 = [ix - r1 * k, iy], c2 = [ix + r2 * k, iy], e = DENT.calc({ C: TREUIL.C1, z: z1, m, k: 10, i: z2 / z1 });
+    this.g = { k, z1, z2, m, r1, r2, rb1: r1 * Math.cos(al), c1, c2, ix, iy, bl,
+      s0: -(Math.sqrt((r2 + m) ** 2 - (r2 * Math.cos(al)) ** 2) - r2 * Math.sin(al)), s1: Math.sqrt((r1 + m) ** 2 - (r1 * Math.cos(al)) ** 2) - r1 * Math.sin(al) };
+    // la pièce étudiée est pleine, l'autre est réduite à son contour
+    const roue = (id, z, col, trait, off) => `<g id="${id}"><path d="${svgPath(gearOutline({ z, m, backlash: bl, nFlank: 8, nTip: 2, nRoot: 4 }).pts, 0, 0, k)}" fill="${col}"${off ? ` fill-opacity=".13" stroke="${trait}" stroke-width="1.8" stroke-linejoin="round"` : ''}/></g>`;
+    const q = this.sur === 2 ? 1 : -1, u = H * 0.27 / 1852, X = v => ix + q * v, Y = v => iy + q * v, a1 = q > 0 ? 'start' : 'end', a2 = q > 0 ? 'end' : 'start';
+    const ex = e.Fr * u, ey = e.Ft * u, sa = Math.sin(al), ca = Math.cos(al), R = H * 0.44;
+    let h = q > 0 ? roue('ef2', z2, C2.drn, '', false) + roue('ef1', z1, C2.drv, '#ffa371', true) : roue('ef1', z1, C2.drv, '', false) + roue('ef2', z2, C2.drn, '#dbe2e9', true);
+    h += `<circle cx="${c1[0]}" cy="${iy}" r="${r1 * k}" class="pitch"/><circle cx="${c2[0]}" cy="${iy}" r="${r2 * k}" class="pitch"/>`;
+    h += `<line x1="0" y1="${iy}" x2="${W}" y2="${iy}" class="axe"/><line x1="${ix}" y1="${iy - R}" x2="${ix}" y2="${iy + R}" class="tan"/>`;
+    h += `<line x1="${ix - R * sa}" y1="${iy - R * ca}" x2="${ix + R * sa}" y2="${iy + R * ca}" stroke="#0d2470" stroke-width="4" stroke-opacity=".5"/><line x1="${ix - R * sa}" y1="${iy - R * ca}" x2="${ix + R * sa}" y2="${iy + R * ca}" class="loa" stroke-dasharray="7 5" style="stroke-width:1.8"/>`;
+    // parallélogramme, puis les trois efforts
+    h += `<path d="M${X(ex)},${iy}V${Y(ey)}H${ix}" fill="none" stroke="#0d2470" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+    h += fleche(ix, iy, ix, Y(ey), 3.6) + fleche(ix, iy, X(ex), iy, 3.6) + fleche(ix, iy, X(ex), Y(ey), 6.5);
+    const ra = H * 0.4, p = v => [ix - q * ra * Math.sin(v), iy - q * ra * Math.cos(v)];
+    h += `<path d="M${p(0)}A${ra},${ra} 0 0,0 ${p(al)}" fill="none" stroke="#fff" stroke-width="1.8"/>`;
+    h += tx(ix - q * (ra * sa + 14), iy - q * ra * 0.985 + 5, 'α = 20°', a2);
+    h += tx(X(ex + 16), Y(ey + 6) + 5, `${ind('F', 'n')} = ${nb(e.Fn)}\u00a0N`, a1) + tx(X(-18), Y(ey * 0.62) + 5, `${ind('F', 't')} = ${nb(e.Ft)}\u00a0N`, a2) + tx(X(ex + 14), Y(-17) + 5, `${ind('F', 'r')} = ${nb(e.Fr)}\u00a0N`, a1);
+    h += '<g id="efc"></g>' + tx(18, 30, 'Pignon 1', 'start') + tx(W - 18, 30, 'Roue 2', 'end');
+    s.innerHTML = h; pastilles(s);
+    this.e1 = s.querySelector('#ef1'); this.e2 = s.querySelector('#ef2'); this.ec = s.querySelector('#efc');
+    this.zo.textContent = z1;
+    const o = doc.getElementById('read-effort');
+    if (o) o.innerHTML = (this.sur === 2 ? '<b>Ce que reçoit la roue</b>\u00a0: F<sub>t</sub> la fait tourner, F<sub>r</sub> la repousse loin du pignon. ' : '<b>Ce que reçoit le pignon</b>\u00a0: les mêmes efforts, en sens opposé. F<sub>t</sub> le freine, F<sub>r</sub> le repousse loin de la roue. ') +
+      `Pignon de ${z1}\u00a0dents\u00a0: d<sub>1</sub> = ${nb(e.d)}\u00a0mm, donc F<sub>t</sub> = 2 × 50 / ${fmt(e.d / 1000, 3)} = ${nb(e.Ft)}\u00a0N.`;
+    this.frame(this.t);
+  },
+  frame(t) {
+    this.t = t;
+    const g = this.g;
+    if (!this.e1) return;
+    const f1 = -t * 0.28, f2 = meshExt(0, f1, g.z1, g.z2) - Math.PI * g.m * g.bl / 2 / g.r2, pb = Math.PI * g.m * Math.cos(20 * DEG);
+    this.e1.setAttribute('transform', `translate(${g.c1[0]},${g.c1[1]}) rotate(${rotDeg(f1)})`);
+    this.e2.setAttribute('transform', `translate(${g.c2[0]},${g.c2[1]}) rotate(${rotDeg(f2)})`);
+    // points de contact : ils se suivent à un pas de base l'un de l'autre sur la ligne d'action
+    let s = g.rb1 * (Math.PI / (2 * g.z1) * (1 - g.bl) - f1), h = '';
+    s -= Math.floor((s - g.s0) / pb) * pb;
+    for (; s <= g.s1; s += pb) h += `<circle cx="${(g.ix + s * Math.sin(20 * DEG) * g.k).toFixed(1)}" cy="${(g.iy + s * Math.cos(20 * DEG) * g.k).toFixed(1)}" r="6" fill="#fff" stroke="#1d46c8" stroke-width="2.6"/>`;
+    this.ec.innerHTML = h;
+  },
+};
+
+// ---- L'arbre du pignon : une poutre sur deux paliers, chargée par l'effort F_n de la dent ----
+const ARBRE = {
+  F: 1971, C: 50, L: 130, Rpe: 430 / 3, E: 210000, large: 30,
+  // x : du palier A au pignon ; d : diamètre de l'arbre (mm). Réactions en N, moments en N·m, pente en radians
+  calc(x, d) {
+    const { F, L, C } = this, K = F / (6 * this.E * Math.PI * d ** 4 / 64), a = x, b = L - x, c = x - L;
+    const RA = F * b / L, RB = F * a / L, Mf = (c > 0 ? F * c : RA * a) / 1000, Mi = Math.hypot(Mf, C);
+    const pt = c > 0 ? K * c * (2 * L + 3 * c) : K / L * b * (L * L - b * b - 3 * a * a);
+    // déformée, en mm vers le bas, à l'abscisse u
+    const y = u => {
+      if (c > 0) {
+        if (u <= 0) return -K * c * L * u;
+        if (u <= L) return -K * c * u * (L * L - u * u) / L;
+        const s = Math.min(u, x) - L;
+        return K * s * (2 * c * L + 3 * c * s - s * s) + pt * Math.max(0, u - x);
+      }
+      if (u <= 0) return K / L * b * (L * L - b * b) * u;
+      if (u <= a) return K / L * b * u * (L * L - b * b - u * u);
+      if (u <= L) return K / L * a * (L - u) * (2 * L * u - u * u - a * a);
+      return -K / L * a * (L * L - a * a) * (u - L);
+    };
+    return { RA, RB, Mf, Mi, y, pt, dn: Math.cbrt(32000 * Mi / (Math.PI * this.Rpe)) };
+  },
+};
+A2.arbre = {
+  init(host) {
+    this.svg = host.querySelector('svg'); this.t = 0;
+    this.ix = host.querySelector('#ar-x'); this.id = host.querySelector('#ar-d'); this.ps = [...host.querySelectorAll('[data-pos]')];
+    for (const i of [this.ix, this.id]) i.addEventListener('input', () => this.draw());
+    this.ps.forEach(b => b.addEventListener('click', () => { this.ix.value = b.dataset.pos; this.draw(); }));
+    // on peut aussi tirer le pignon sur le dessin
+    const tire = e => { if (this.g) { this.ix.value = Math.round((e.clientX - this.svg.getBoundingClientRect().left - this.g.x0) / this.g.k); this.draw(); } };
+    this.svg.addEventListener('pointerdown', e => { this.prise = true; this.svg.setPointerCapture(e.pointerId); tire(e); });
+    this.svg.addEventListener('pointermove', e => { if (this.prise) tire(e); });
+    for (const n of ['pointerup', 'pointercancel']) this.svg.addEventListener(n, () => { this.prise = false; });
+    this.ro = new ResizeObserver(() => this.draw());
+    this.ro.observe(this.svg);
+    this.draw(); quandPret(() => this.draw());
+  },
+  draw() {
+    const s = this.svg, W = s.clientWidth, H = s.clientHeight, v = +this.ix.value, d = +this.id.value, L = ARBRE.L;
+    const x = Math.abs(v - L) < 22 ? (v < L ? L - 22 : L + 22) : v, r = ARBRE.calc(x, d); // jamais sur le palier B
+    doc.getElementById('ar-xo').textContent = x + '\u00a0mm'; doc.getElementById('ar-do').textContent = d + '\u00a0mm';
+    this.ps.forEach(b => b.setAttribute('aria-pressed', +b.dataset.pos === x));
+    if (!W || !H) return;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const petit = W < 520, hb = 74, hm = petit ? 84 : 104, k = Math.min((W - 28) / 212, (H - hb - hm - 176) / 55), x0 = (W - 212 * k) / 2 + 14 * k, X = u => x0 + u * k, gr = 60;
+    const ya = 82 + 30 * k, Y = u => ya + r.y(u) * gr * k, ym = H - hb - 26, ech = 52 / ARBRE.F, u0 = -14, u1 = Math.max(L + 14, x + 23), ta = Math.atan(r.pt * gr);
+    this.g = { x0, k, x, X, Y, u0, u1, d, r };
+    // l'arbre suit la déformée, amplifiée 60 fois
+    let ax = '';
+    for (let u = u0; u <= u1; u += 2) ax += (ax ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(u).toFixed(1);
+    const palier = u => `<rect x="${X(u) - 6 * k}" y="${ya - 25 * k}" width="${12 * k}" height="${50 * k}" rx="${2.5 * k}" fill="${C2.dark}" stroke="#5b6675" stroke-width="1.2"/><rect x="${X(u) - 8 * k}" y="${ya - (d / 2 + 4.5) * k}" width="${16 * k}" height="${(d + 9) * k}" rx="${1.2 * k}" fill="#c98f3c" stroke="#7a5218" stroke-width="1.2"/>`;
+    const couche = (col, l, dy, o = 1) => `<path d="${ax}" transform="translate(0,${(dy * k).toFixed(1)})" fill="none" stroke="${col}" stroke-width="${(l * k).toFixed(1)}" stroke-opacity="${o}"/>`;
+    let h = `<defs><linearGradient id="gpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a83c06" stop-opacity=".7"/><stop offset=".3" stop-color="#ffd9c2" stop-opacity=".3"/><stop offset=".55" stop-color="#ff6a1a" stop-opacity="0"/><stop offset="1" stop-color="#8a2f04" stop-opacity=".75"/></linearGradient></defs>`;
+    h += trait(X(u0) - 6, ya, X(L + 60), ya, 'axe') + palier(0) + palier(L);
+    h += couche('#a83c06', d, 0) + couche(C2.drv, d * 0.8, -d * 0.03) + couche('#ff9a62', d * 0.34, -d * 0.17) + '<path id="art" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>';
+    h += `<g transform="translate(${X(x).toFixed(1)},${Y(x).toFixed(1)}) rotate(${(ta / DEG).toFixed(2)})"><rect x="${-15 * k}" y="${-30 * k}" width="${30 * k}" height="${60 * k}" rx="1.5" fill="#d9540f"/><g id="arp"></g><rect x="${-15 * k}" y="${-30 * k}" width="${30 * k}" height="${60 * k}" rx="1.5" fill="url(#gpi)"/></g>`;
+    // efforts
+    const yp = Y(x) - 30 * k / Math.cos(ta) - 5, bas = ya + 25 * k + 5, haut = ya - 25 * k - 5, g1 = x > L ? 'end' : 'start', dx = x > L ? -16 : 16;
+    h += fleche(X(x), yp - ARBRE.F * ech, X(x), yp, 6.5) + tx(X(x) + dx, yp - ARBRE.F * ech + 16, `${ind('F', 'n')} = ${nb(ARBRE.F)}\u00a0N`, g1);
+    h += r.RA >= 0 ? fleche(X(0), bas + r.RA * ech, X(0), bas, 6.5) : fleche(X(0), haut + r.RA * ech, X(0), haut, 6.5);
+    h += tx(X(0) + 16, r.RA >= 0 ? bas + 37 : haut - 16, `${ind('R', 'A')} = ${nb(Math.abs(r.RA))}\u00a0N${r.RA < 0 ? ', vers le bas' : ''}`, 'start');
+    h += fleche(X(L), bas + r.RB * ech, X(L), bas, 6.5) + tx(X(L) - 16, bas + 37, `${ind('R', 'B')} = ${nb(r.RB)}\u00a0N`, 'end');
+    // moment fléchissant
+    const mm = v => ym - v * (hm - 40) / 92, xs = x > L ? L : x, xd = x > L ? x : L;
+    h += `<path d="M${X(0)},${ym}L${X(xs)},${mm(r.Mf)}L${X(xd)},${ym}Z" fill="${C2.y}" fill-opacity=".34" stroke="${C2.y}" stroke-width="2.4" stroke-linejoin="round"/>` + trait(X(u0), ym, X(L + 60), ym, 'dim') + trait(X(xs), mm(r.Mf), X(xs), ym, 'tan');
+    h += tx(Math.max(X(xs) - (x > L ? 58 : 0), 72), mm(r.Mf) - 14, `${ind('M', 'f')} = ${fmt(r.Mf, 1)}\u00a0N·m`) + tx(X(L + 60), ym + 18, 'Moment fléchissant', 'end', 'pt');
+    // deux jauges : résister, et rester droit ; le trait est la limite
+    const lb = (W - 28 - 26) / 2, yb = H - 34, mr = Math.abs(r.pt) * 1000, o1 = r.dn <= d, o2 = mr <= 0.5;
+    const jauge = (bx, titre, v, lim, bout) => {
+      const m = lb * 0.62, l = clamp(m * v / lim, 9, lb), ok = v <= lim, xv = bx + lb - 7, yv = yb - 15;
+      return tx(bx, yb - 11, titre, 'start', petit ? 'pt' : 'vl') + `<path d="${ok ? `M${xv - 7},${yv}l4,5l8,-10` : `M${xv - 5},${yv - 5}l10,10m0,-10l-10,10`}" fill="none" stroke="${ok ? '#fff' : C2.y}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<rect x="${bx}" y="${yb}" width="${lb}" height="9" rx="4.5" fill="#fff" fill-opacity=".2"/><rect x="${bx}" y="${yb}" width="${l.toFixed(1)}" height="9" rx="4.5" fill="${ok ? '#fff' : C2.y}"/><line x1="${bx + m}" x2="${bx + m}" y1="${yb - 4}" y2="${yb + 13}" stroke="#fff" stroke-width="2.6"/>` + tx(bx + m, yb + 26, bout, 'middle', 'pt');
+    };
+    h += jauge(14, `${petit ? 'Il faut' : 'Résister\u00a0: il faut'} ${fmt(r.dn, 1)}\u00a0mm`, r.dn, d, `l’arbre\u00a0: ${d}\u00a0mm`) + jauge(14 + lb + 26, `${petit ? 'Penche de' : 'Rester droit\u00a0: penche de'} ${fmt(mr, 1)}\u00a0mm/m`, mr, 0.5, '0,5 au plus');
+    s.innerHTML = h; pastilles(s);
+    this.pm = s.querySelector('#art'); this.pg = s.querySelector('#arp');
+    const o = doc.getElementById('read-arbre'), ou = x > L ? `F<sub>n</sub> × ${x - L}\u00a0mm` : `R<sub>A</sub> × ${x}\u00a0mm`;
+    if (o) o.innerHTML = `<b>Résister</b>\u00a0: M<sub>f</sub> = ${ou} = ${fmt(r.Mf, 1)}\u00a0N·m, et avec le couple M<sub>i</sub> = ${fmt(r.Mi, 1)}\u00a0N·m. Il faut au moins ${fmt(r.dn, 1)}\u00a0mm${o1 ? '' : `, l’arbre de ${d}\u00a0mm est trop mince`}. <b>Rester droit</b>\u00a0: le pignon penche de ${fmt(mr, 1)}\u00a0mm par mètre, pour 0,5 au plus. L’arbre est dessiné 60 fois plus plié qu’en vrai.`;
+    this.frame(this.t);
+  },
+  frame(t) {
+    this.t = t;
+    const g = this.g;
+    if (!this.pg) return;
+    const z = 18, ra = 30 * g.k, f = t * 0.9;
+    // les dents qui passent devant, vues de côté
+    let h = '';
+    for (let i = 0; i < z; i++) {
+      const a = f + TAU * i / z;
+      if (Math.cos(a) <= 0.02) continue;
+      const y1 = ra * Math.sin(a - 0.045), y2 = ra * Math.sin(a + 0.045), y3 = 0.9 * ra * Math.sin(a + 0.11);
+      h += `<rect x="${-15 * g.k}" y="${y1.toFixed(1)}" width="${30 * g.k}" height="${Math.max(0.6, y2 - y1).toFixed(1)}" fill="#ff8a45"/><rect x="${-15 * g.k}" y="${y2.toFixed(1)}" width="${30 * g.k}" height="${Math.max(0.4, y3 - y2).toFixed(1)}" fill="${C2.drv}"/>`;
+    }
+    this.pg.innerHTML = h;
+    // un trait peint sur l'arbre : il tourne, la courbure ne tourne pas
+    const c = Math.cos(f), dy = g.d / 2 * g.k * Math.sin(f);
+    let p = '';
+    if (c > 0) for (let u = g.u0; u <= g.u1; u += 2) p += (p ? 'L' : 'M') + g.X(u).toFixed(1) + ',' + (g.Y(u) + dy).toFixed(1);
+    this.pm.setAttribute('d', p); this.pm.setAttribute('stroke-opacity', Math.min(1, c * 2).toFixed(2));
+  },
+};
+
+// ---- Un point de la surface de l'arbre : tiré en bas, comprimé en haut, à chaque tour ----
+A2.tour = {
+  init(host) {
+    this.svg = host.querySelector('svg'); this.t = 0.7;
+    this.ro = new ResizeObserver(() => this.draw());
+    this.ro.observe(this.svg);
+    this.draw(); quandPret(() => this.draw());
+  },
+  draw() {
+    const s = this.svg, W = s.clientWidth, H = s.clientHeight;
+    if (!W || !H) return;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const R = Math.min(H * 0.27, W * 0.16), cx = R + 26, cy = H / 2, x0 = cx + R + 30, x1 = W - 14, S = 32 * 39.8e3 / (Math.PI * 22 ** 3);
+    this.g = { R, cx, cy, x0, x1 };
+    let h = `<defs><radialGradient id="gto" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#ffa36d"/><stop offset=".55" stop-color="#ff6a1a"/><stop offset="1" stop-color="#b9450a"/></radialGradient></defs>`;
+    h += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#gto)"/><g id="tor"><path d="M${-R * 0.16},${-R}H${R * 0.16}V${-R * 0.72}H${-R * 0.16}Z" fill="${C2.dark}"/></g>`;
+    h += trait(cx - R - 14, cy, x1, cy, 'axe') + trait(x0, cy - R, x1, cy - R, 'tan') + trait(x0, cy + R, x1, cy + R, 'tan');
+    h += '<path id="toc" fill="none" stroke="#ffd23f" stroke-width="3.4" stroke-linecap="round"/><line id="tol" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4"/><circle id="top1" r="7" fill="#fff" stroke="#0d2470" stroke-width="2.4"/><circle id="top2" r="5.5" fill="#fff" stroke="#0d2470" stroke-width="2.4"/>';
+    h += tx(x1, cy - R - 12, `en haut, comprimé\u00a0: −${nb(S)}\u00a0MPa`, 'end', 'vl') + tx(x1, cy + R + 24, `en bas, tiré\u00a0: +${nb(S)}\u00a0MPa`, 'end', 'vl') + tx(cx, H - 14, 'Ø\u00a022', 'middle', 'pt');
+    s.innerHTML = h;
+    this.q = {}; for (const i of ['tor', 'toc', 'tol', 'top1', 'top2']) this.q[i] = s.querySelector('#' + i);
+    this.frame(this.t);
+  },
+  frame(t) {
+    this.t = t;
+    const g = this.g, q = this.q;
+    if (!g || !q) return;
+    const f = t * 1.3 + 0.7, x = g.cx + g.R * Math.cos(f), y = g.cy + g.R * Math.sin(f);
+    q.tor.setAttribute('transform', `translate(${g.cx},${g.cy}) rotate(${(f / DEG + 200).toFixed(1)})`);
+    let d = '';
+    for (let u = g.x0; u <= g.x1; u += 4) d += (d ? 'L' : 'M') + u.toFixed(1) + ',' + (g.cy + g.R * Math.sin(f - (u - g.x0) / 34)).toFixed(1);
+    q.toc.setAttribute('d', d);
+    for (const [k, v] of Object.entries({ x1: x, y1: y, x2: g.x0, y2: y })) q.tol.setAttribute(k, v.toFixed(1));
+    q.top1.setAttribute('cx', x.toFixed(1)); q.top1.setAttribute('cy', y.toFixed(1)); q.top2.setAttribute('cx', g.x0); q.top2.setAttribute('cy', y.toFixed(1));
+  },
+};
+
+// ---- Le choix du module : la même charge sur des dents de plus en plus grosses, toutes à la même échelle ----
+// Une dent de pignon, en modules : pointe vers le haut, pied en y = 0, pied arrondi, de gauche à droite
+const profilDent = z => {
+  const o = gearOutline({ z, m: 1, backlash: 0, nFlank: 10, nTip: 4, nRoot: 8, phase: Math.PI / 2 }), st = TAU / z, rf = o.rf, ro = 0.42, rv = 0.62, C = Math.PI / 2;
+  let hs = 0;
+  for (const q of o.pts) { const a = Math.atan2(q.y, q.x) - C; if (Math.abs(a) < st / 2 && Math.hypot(q.x, q.y) > rf + 0.02) hs = Math.max(hs, Math.abs(a)); }
+  const g = [], P = (r, a) => [r * Math.cos(a), r * Math.sin(a) - rf];
+  for (let i = 0; i <= 5; i++) g.push(P(rf, C + st / 2 + (hs + ro / rf - st / 2) * i / 5));
+  const a = C + hs, c = [Math.cos(a), Math.sin(a)], t = [-Math.sin(a), Math.cos(a)], K = [(rf + rv) * c[0] + ro * t[0], (rf + rv) * c[1] + ro * t[1]];
+  for (let i = 1; i <= 6; i++) { const v = C * i / 6; g.push([K[0] - rv * Math.cos(v) * c[0] - ro * Math.sin(v) * t[0], K[1] - rv * Math.cos(v) * c[1] - ro * Math.sin(v) * t[1] - rf]); }
+  for (const q of o.pts.map(q => ({ r: Math.hypot(q.x, q.y), a: Math.atan2(q.y, q.x) - C })).filter(q => q.a > 1e-4 && q.a < st / 2 && q.r > rf + rv + 0.02).sort((u, v) => u.r - v.r || v.a - u.a)) g.push(P(q.r, C + q.a));
+  return [...g, ...g.slice().reverse().map(q => [-q[0], q[1]])];
+};
+const ACIER = { c45n: [305, 580], c45: [370, 630], c42: [650, 900] };
+A2.module = {
+  init(host) {
+    this.svg = host.querySelector('svg'); this.t = 1.5;
+    const $ = i => doc.getElementById(i);
+    this.f = { C: $('mo-c'), n: $('mo-n'), z: $('mo-z'), i: $('mo-i'), k: $('mo-k'), mat: $('mo-mat'), s: $('mo-s') };
+    this.ex = [...doc.querySelectorAll('[data-ex]')];
+    const EX = { treuil: [50, 0, 18, 4.5, 10], moteur: [9.9, 1450, 20, 3, 10] };
+    this.ex.forEach(b => b.addEventListener('click', () => { const e = EX[b.dataset.ex]; ['C', 'n', 'z', 'i', 'k'].forEach((c, j) => { this.f[c].value = e[j]; }); this.maj(); b.setAttribute('aria-pressed', 'true'); }));
+    for (const c in this.f) this.f[c].addEventListener('input', () => this.maj());
+    this.ro = new ResizeObserver(() => this.draw());
+    this.ro.observe(this.svg);
+    this.maj(); this.ex[0].setAttribute('aria-pressed', 'true'); quandPret(() => this.draw());
+  },
+  maj() {
+    const v = c => +String(this.f[c].value).replace(',', '.') || 0, [Re, Rm] = ACIER[this.f.mat.value], s = v('s');
+    const o = { C: clamp(v('C'), 0.1, 5000), n: clamp(v('n'), 0, 20000), z: v('z'), i: clamp(v('i'), 1, 10), k: v('k') }, sg = m => DENT.calc({ ...o, m }).sig;
+    this.ex.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    let a = 0.05, b = 100;
+    for (let j = 0; j < 50; j++) { const m = (a + b) / 2; if (sg(m) > Re / s) a = m; else b = m; }
+    const mod = DENT.mod.find(m => sg(m) <= Re / s), der = DENT.mod.length;
+    const j0 = clamp(DENT.mod.indexOf(mod === undefined ? 10 : mod) - 3, 0, der - 6);
+    this.d = { o, Re, Rm, s, calc: b, mod, liste: DENT.mod.slice(j0, j0 + 6).map(m => { const c = DENT.calc({ ...o, m }); return { m, ...c, etat: c.sig > Rm ? 'casse' : c.sig > Re ? 'plie' : c.sig > Re / s ? 'juste' : m === mod ? 'pris' : 'tient' }; }) };
+    const out = (i, t) => { const e = doc.getElementById(i); if (e) e.innerHTML = t; }, c = mod && DENT.calc({ ...o, m: mod }), u = '\u00a0';
+    out('mo-zo', o.z); out('mo-io', fmt(o.i, 1)); out('mo-ko', o.k);
+    out('mr-m', fmt(b, 1) + u + 'mm'); out('mr-p', mod ? `m = ${fmt(mod, 2)}${u}mm` : 'plus de 10' + u + 'mm');
+    out('mr-f', c ? nb(c.Ft) + u + 'N' : '—'); out('mr-s', c ? `${nb(c.sig)} pour ${nb(Re / s)}${u}MPa` : '—');
+    out('mr-d', c ? fmt(c.d, 2) + u + 'mm' : '—'); out('mr-b', c ? fmt(c.b, 1) + u + 'mm' : '—');
+    out('mr-h', c ? nb(c.p, 0) + u + 'MPa' : '—');
+    out('mr-v', c ? (c.V < 0.05 ? 'lente' : fmt(c.V, 1) + u + 'm/s') : '—');
+    // pressions admises pour plus de dix millions de tours : couples du catalogue KHK remis dans la même formule
+    const c42 = this.f.mat.value === 'c42', T = c42 ? 690 : 280, Q = c42 ? 690 : 610;
+    out('mr-t', !c ? 'Aucun module jusqu’à 10\u00a0mm ne suffit. Changez d’acier, de largeur ou de nombre de dents.' : c.p <= T ? '<b>Pression faible\u00a0:</b> cet acier suffit sans durcir les dents.' : c.p <= Q ? '<b>Pression à surveiller\u00a0:</b> il faut durcir les dents, par une trempe par induction.' : c.p <= 1400 ? '<b>Forte pression\u00a0:</b> il faut un acier cémenté et trempé.' : '<b>Pression trop forte,</b> même pour un acier cémenté\u00a0: prenez un module plus grand.');
+    this.draw();
+  },
+  draw() {
+    const s = this.svg, W = s.clientWidth, H = s.clientHeight, D = this.d;
+    if (!W || !H || !D) return;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const petit = W < 560, gx = 8, lig = petit ? [26, 70, 114, 140] : [30, 78, 126, 154], base = H - lig[3] - 32, L = W - 2 * gx, mini = petit ? 46 : 62, li = D.liste, pas = 2.75;
+    // largeur des colonnes : proportionnelle au module, avec un minimum pour le texte
+    let k0 = 0, k1 = 200;
+    for (let j = 0; j < 40; j++) { const k = (k0 + k1) / 2; if (li.reduce((a, e) => a + Math.max(mini, pas * e.m * k), 0) > L) k1 = k; else k0 = k; }
+    const k = Math.min(k0, (base - 62) / (2.25 * li[5].m)), pr = profilDent(D.o.z), Fm = Math.max(...li.map(e => e.Ft * e.kv));
+    let lar = li.map(e => Math.max(mini, pas * e.m * k)); const reste = (L - lar.reduce((a, b) => a + b, 0)) / 6; lar = lar.map(l => l + reste);
+    let x = gx, h = `<defs><linearGradient id="gso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a1a"/><stop offset="1" stop-color="#b9450a"/></linearGradient><linearGradient id="gde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9355"/><stop offset=".8" stop-color="#ff6a1a"/></linearGradient></defs>`, t = '';
+    const mots = { casse: 'casse', plie: 'plie', juste: 'juste', pris: 'tient', tient: 'tient' }, y = base + 18;
+    this.cols = li.map((e, j) => {
+      const l = lar[j], cx = x + l / 2, q = { ...e, cx, l, x };
+      if (e.etat === 'pris') {
+        h += `<rect x="${(x + 2).toFixed(1)}" y="26" width="${(l - 4).toFixed(1)}" height="${H - 36}" rx="10" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-width="2.4"/>`;
+        t += `<rect x="${(cx - 41).toFixed(1)}" y="12" width="82" height="28" rx="14" fill="#fff"/><text x="${cx.toFixed(1)}" y="31" text-anchor="middle" style="fill:#1d46c8;font:600 15px Barlow,sans-serif">à prendre</text>`;
+      }
+      t += tx(cx, y + lig[0], fmt(e.m, 2), 'middle', 'gd') + tx(cx, y + lig[1], nb(e.Ft * e.kv), 'middle', 'vl') + tx(cx, y + lig[2], nb(e.sig), 'middle', 'vl') + tx(cx, y + lig[3], mots[e.etat], 'middle', 'vl');
+      x += l;
+      return q;
+    });
+    t += tx(gx + 6, y + lig[1] - 21, petit ? 'Effort (N)' : 'Effort sur la dent, en N', 'start', 'pt') + tx(gx + 6, y + lig[2] - 21, petit ? 'Contrainte (MPa)' : 'Contrainte au pied, en MPa', 'start', 'pt');
+    h += `<path d="M${gx},${base - 0.6}H${W - gx}V${base + 13}H${gx}Z" fill="url(#gso)"/>`;
+    this.g = { k, base, pr, Fm };
+    s.innerHTML = h + '<g id="mog"></g>' + t;
+    this.gd = s.querySelector('#mog');
+    this.frame(this.t);
+  },
+  frame(t) {
+    this.t = t;
+    const g = this.g;
+    if (!this.gd || !g) return;
+    // l'effort monte, reste un moment, puis on relâche : les dents trop faibles restent abîmées
+    const T = 5, p = ((t + 1.6) % T) / T, f = p < 0.25 ? p / 0.25 : p < 0.72 ? 1 : p < 0.8 ? (0.8 - p) / 0.08 : 0, fini = p >= 0.25;
+    let h = '';
+    for (const c of this.cols) {
+      const { m, cx, etat, sig } = c, K = m * g.k, { Re } = this.d, haut = 2.25;
+      const el = 0.07 * Math.min(1, sig / Re) * f, pl = etat === 'plie' ? 0.42 * (fini ? 1 : f) : 0, amp = el + pl;
+      const pt = ([u, v]) => { const w = Math.max(0, v / haut); return [cx + (u - amp * haut * w ** 1.6) * K, g.base - (v - amp * amp * 0.55 * w * w) * K]; };
+      const pts = g.pr, F = (c.Ft * c.kv) / g.Fm, l = (0.32 + 0.68 * F) * Math.min(58, c.l * 0.52), e = 3.2 + 3.4 * F;
+      const chemin = a => a.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('');
+      if (etat === 'casse' && fini) {
+        // cassure en dents de scie au pied : le haut de la dent bascule à gauche, plus rien ne porte l'effort
+        const yc = 0.5, bas = pts.filter(q => q[1] <= yc), i0 = bas.findIndex((q, i) => i && bas[i - 1][0] < 0 && q[0] > 0), scie = [[-0.66, 0.66], [-0.36, 0.42], [-0.08, 0.6], [0.2, 0.36], [0.44, 0.5], [0.7, 0.34]];
+        const haut3 = [...scie, ...pts.filter(q => q[1] > yc + 0.12).slice().reverse()], a = 0.52, co = Math.cos(a), si = Math.sin(a), bord = Math.max(1, K * 0.05).toFixed(1);
+        const mor = haut3.map(([u, v]) => { const X = u + 0.7, Y = v - 0.6; return [cx + (-0.95 + X * co - Y * si) * K, g.base - (0.62 + X * si + Y * co) * K]; });
+        h += `<path d="${chemin([...bas.slice(0, i0), ...scie, ...bas.slice(i0)].map(pt))}Z" fill="#ff6a1a"/><path d="${chemin(scie.map(pt))}" fill="none" stroke="#7a2a02" stroke-width="${bord}"/><path d="${chemin(mor)}Z" fill="url(#gde)" stroke="#7a2a02" stroke-width="${bord}" stroke-linejoin="round"/>`;
+        continue;
+      }
+      const q = pts.map(pt), bout = q.reduce((a, b) => (b[1] < g.base - 2.05 * K * (1 - amp * 0.2) && (!a || b[0] > a[0]) ? b : a), null) || pt([0.35, 2.2]);
+      h += `<path d="${chemin(q)}Z" fill="url(#gde)"/>`;
+      if (f > 0.05) h += fleche(bout[0] + 4 + l * f, bout[1] + 3, bout[0] + 3, bout[1] + 3, e);
+    }
+    this.gd.innerHTML = h;
   },
 };
 
@@ -2798,7 +3511,167 @@ if (kleg) { try { kleg.innerHTML = kinLegend(); } catch (e) { /* légende facult
 const anat = doc.getElementById('anat');
 if (anat) { try { drawAnatomy(anat); } catch (e) { /* dessin facultatif */ } }
 
+// ---- Figures fixes du calcul, dessinées à la taille réelle de l'écran : FIG[nom](L) donne la hauteur et le contenu ----
+const FIG = {};
+const roueFig = (z, m, k, x, y, a = 0) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rotDeg(a)})"><path d="${svgPath(gearOutline({ z, m, nFlank: 6, nTip: 2, nRoot: 4 }).pts, 0, 0, k)}"/></g>`;
+const cote = (x1, y1, x2, y2) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="dim" marker-start="url(#ar2)" marker-end="url(#ar2)"/>`;
+const trait = (x1, y1, x2, y2, c = 'ext') => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${c}"/>`;
+
+// La manivelle et la dent, à l'échelle, avec deux efforts à la même échelle
+FIG.levier = W => {
+  const k = W / 336, y = W < 520 ? 104 : 128, x = 268 * k, r1 = 27, ech = 172 * k / 1852, xm = x - 250 * k, xi = x + r1 * k, H = y + 172 * k + 26;
+  let h = `<g fill="${C2.drn}" fill-opacity=".16" stroke="${C2.drn}" stroke-width="1.6">${roueFig(81, 3, k, x + 148.5 * k, y, Math.PI)}</g>`;
+  h += `<g fill="${C2.drv}">${roueFig(18, 3, k, x, y, Math.PI / 18)}</g><circle cx="${x}" cy="${y}" r="${r1 * k}" class="pitch"/>`;
+  // manivelle : bras, moyeu, poignée vue de bout
+  const a = 10.5 * k, e = 13 * k;
+  h += `<path d="M${xm},${y - e * 0.86}L${x},${y - a * 1.25}V${y + a * 1.25}L${xm},${y + e * 0.86}A${e * 0.86},${e * 0.86} 0 0,1 ${xm},${y - e * 0.86}Z" fill="#ff8a45" stroke="${C2.drvD}" stroke-width="1.4"/>`;
+  h += `<circle cx="${x}" cy="${y}" r="${18 * k}" fill="#ff8a45" stroke="${C2.drvD}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${11 * k}" fill="${C2.drv}" stroke="${C2.drvD}" stroke-width="1.2"/>`;
+  h += `<circle cx="${xm}" cy="${y}" r="${e}" fill="${C2.dark}" stroke="#5b6675" stroke-width="1.5"/><circle cx="${xm}" cy="${y}" r="${5 * k}" fill="#8f9aa8"/><circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`;
+  // cotes
+  const yc = y - 40 * k - 18;
+  h += trait(xm, yc - 6, xm, y) + trait(x, yc - 6, x, y) + trait(xi, yc - 6, xi, y) + cote(xm, yc, x, yc) + cote(x, yc, xi, yc);
+  h += tx((xm + x) / 2, yc - 9, '250 mm', 'middle', 'vl') + tx((x + xi) / 2, yc - 9, '27 mm', 'middle', 'vl');
+  // efforts, à la même échelle
+  h += fleche(xm, y + e + 5 + 200 * ech, xm, y + e + 5, 6) + fleche(xi, y + 1852 * ech, xi, y, 8);
+  h += tx(xm + 14, y + e + 12 + 200 * ech, 'Main : 200\u00a0N', 'start') + tx(xi - 18, y + 1852 * ech - 14, 'Dent : 1\u00a0852\u00a0N', 'end');
+  const yt = y + (W < 520 ? 118 : 128 + 40 * k);
+  h += tx(xm - 6, yt, '250 / 27 = 9,26', 'start', 'gd') + tx(xm - 6, yt + 24, 'Bras 9,26 fois plus court,', 'start', 'vl') + tx(xm - 6, yt + 46, 'effort 9,26 fois plus grand.', 'start', 'vl');
+  return { H, h };
+};
+
+// Un effort sur la dent = le même effort sur l'axe, plus un couple
+FIG.transport = W => {
+  const R = Math.min(W * 0.17, 92), k = R / 30, H = R * 2 + 96, y = R + 62, x1 = W * 0.25 - R * 0.1, x2 = W * 0.75 + R * 0.05, L = R * 1.3, s = Math.sin(20 * DEG), c = Math.cos(20 * DEG), xi = x1 + 27 * k;
+  const pignon = x => `<g fill="${C2.drv}">${roueFig(18, 3, k, x, y, Math.PI / 18)}</g><circle cx="${x}" cy="${y}" r="${27 * k}" class="pitch"/><circle cx="${x}" cy="${y}" r="${11 * k}" fill="#ff8a45" stroke="${C2.drvD}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`;
+  let h = pignon(x1) + pignon(x2);
+  h += fleche(xi, y, xi - L * s, y - L * c, 7) + `<circle cx="${xi}" cy="${y}" r="5" fill="#fff" stroke="#0d2470" stroke-width="2"/>`;
+  // couple, dans le sens où l'effort fait tourner le pignon
+  const rc = 19 * k, A = v => [x2 + rc * Math.cos(v), y - rc * Math.sin(v)], f = A(3.75), g = A(3.75 - 0.1), l = 13;
+  const ux = (f[0] - g[0]) / Math.hypot(f[0] - g[0], f[1] - g[1]), uy = (f[1] - g[1]) / Math.hypot(f[0] - g[0], f[1] - g[1]);
+  const arc = `M${A(-1.1)}A${rc},${rc} 0 1,0 ${f}`, tete = `M${f[0] + ux * l},${f[1] + uy * l}L${f[0] - uy * l * 0.6},${f[1] + ux * l * 0.6}L${f[0] + uy * l * 0.6},${f[1] - ux * l * 0.6}Z`;
+  h += `<path d="${arc}" fill="none" stroke="#0d2470" stroke-width="8"/><path d="${tete}" class="fl"/><path d="${arc}" fill="none" stroke="${C2.y}" stroke-width="5"/>`;
+  h += fleche(x2, y, x2 - L * s, y - L * c, 7);
+  h += tx(x1, 24, 'Sur la dent', 'middle', 'vl') + tx(x2, 24, 'Sur l’axe', 'middle', 'vl') + tx((x1 + x2) / 2, y + 9, '=', 'middle', 'gd');
+  h += tx(xi - L * s + (W < 520 ? 24 : 34), y - L * c + 8, ind('F', 'n'), 'start') + tx(x2 - L * s + 18, y - L * c + 8, ind('F', 'n'), 'start') + tx(x1, H - 12, `${ind('F', 'n')} = 1\u00a0971\u00a0N`) + tx(x2, H - 12, `${ind('F', 'n')} et ${ind('C', '1')} = 50\u00a0N·m`);
+  return { H, h };
+};
+
+// Moteur asynchrone de 1,5 kW vu de côté, avec son pignon
+FIG.moteur = W => {
+  const k = W / 330, H = 212 * k, y = 118 * k, x = v => (v * k).toFixed(1), Y = v => (y + v * k).toFixed(1), R = (a, b, w, hh, f, r = 0) => `<rect x="${x(a)}" y="${Y(b)}" width="${x(w)}" height="${x(hh)}" rx="${x(r)}" fill="${f}"/>`;
+  let h = `<defs><linearGradient id="gmo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9bab"/><stop offset=".22" stop-color="#c9d2dc"/><stop offset=".55" stop-color="#7c8898"/><stop offset="1" stop-color="#424d5c"/></linearGradient><linearGradient id="gma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c94c0c"/><stop offset=".3" stop-color="#ffa069"/><stop offset=".6" stop-color="#ff6a1a"/><stop offset="1" stop-color="#a83c06"/></linearGradient></defs>`;
+  h += `<rect x="0" y="${Y(90)}" width="${W}" height="${(H - y - 90 * k).toFixed(1)}" fill="#20262f"/>`;
+  h += R(92, 70, 34, 20, '#59657a', 3) + R(172, 70, 34, 20, '#59657a', 3) + R(84, 84, 130, 6, '#465264', 2);
+  h += R(60, -78, 172, 156, 'url(#gmo)', 8);
+  for (let i = 0; i < 12; i++) h += `<line x1="${x(66)}" x2="${x(226)}" y1="${Y(-70 + i * 12.7)}" y2="${Y(-70 + i * 12.7)}" stroke="#2f3947" stroke-opacity=".6" stroke-width="${(1.8 * k).toFixed(1)}"/>`;
+  h += R(18, -80, 46, 160, 'url(#gmo)', 14) + R(226, -80, 14, 160, 'url(#gmo)', 4) + R(240, -34, 8, 68, 'url(#gmo)', 3);
+  for (let i = 0; i < 7; i++) h += `<line x1="${x(26)}" x2="${x(50)}" y1="${Y(-54 + i * 18)}" y2="${Y(-54 + i * 18)}" stroke="#2f3947" stroke-opacity=".7" stroke-width="${(3 * k).toFixed(1)}" stroke-linecap="round"/>`;
+  h += R(112, -104, 66, 32, '#59657a', 4) + R(108, -108, 74, 8, '#6f7c90', 3) + `<circle cx="${x(145)}" cy="${Y(-88)}" r="${x(5)}" fill="#2f3947"/>`;
+  h += R(248, -12, 56, 24, 'url(#gma)', 2) + R(264, -22, 30, 44, C2.drvD, 2);
+  for (let i = -5; i <= 5; i++) { const a = i * 16 * DEG, b = 22 * Math.sin(a), e = 2.6 * Math.cos(a) + 0.4; h += R(264, b - e / 2, 30, e, '#ff8a45', 0.6); }
+  h += `<rect x="${x(264)}" y="${Y(-22)}" width="${x(30)}" height="${x(44)}" fill="url(#gma)" opacity=".35"/>`;
+  h += tx(145 * k, y + 5, '1,5\u00a0kW', 'middle') + tx(279 * k, y + 56 * k, `${ind('C', '1')} = 9,9\u00a0N·m`, 'middle');
+  return { H, h };
+};
+
+// Une dent en perspective : profil de face en modules, profondeur D en pixels. Donne le dessin et le repère [x, y, s]
+const dent3D = (k, ox, oy, D, socle) => {
+  const p = profilDent(TREUIL.z1), P = (x, y, s = 0) => [ox + x * k + s * D[0], oy - y * k + s * D[1]], f = q => q[0].toFixed(1) + ',' + q[1].toFixed(1);
+  const mel = t => { const a = [168, 60, 6], b = [255, 164, 112]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`; };
+  const pan = (a, b) => { // facette entre deux points du profil, si on la voit
+    const u = b[0] - a[0], v = b[1] - a[1], l = Math.hypot(u, v) || 1, nx = v / l, ny = -u / l;
+    if (nx * D[0] + ny * D[1] <= 0) return '';
+    const c = mel(clamp(0.12 + 0.88 * Math.max(0, -ny), 0, 1));
+    return `<path d="M${f(a)}L${f(b)}L${f([b[0] + D[0], b[1] + D[1]])}L${f([a[0] + D[0], a[1] + D[1]])}Z" fill="${c}" stroke="${c}" stroke-width=".9"/>`;
+  };
+  const q = p.map(([x, y]) => P(x, y)), g = q[0], d = q.at(-1), G = [g[0], oy + socle * k], E = [d[0], oy + socle * k];
+  let h = '';
+  for (let i = 1; i < q.length; i++) h += pan(q[i - 1], q[i]);
+  h += pan(d, E) + `<path d="M${q.map(f).join('L')}L${f(E)}L${f(G)}Z" fill="#ff6a1a"/><path d="M${q.map(f).join('L')}" fill="none" stroke="#ffb48a" stroke-width="1.4" stroke-opacity=".8"/>`;
+  return { h, P, f, p, G, E, D };
+};
+const hach = (x1, x2, y, n) => { let d = ''; for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n; d += `M${x.toFixed(1)},${y.toFixed(1)}l-9,11`; } return `<path d="${d}" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" fill="none"/>`; };
+
+// La dent remplacée par une petite poutre encastrée
+FIG.poutre = W => {
+  const k = Math.min(W / 8.1, 74), D = [3 * k, -1.75 * k], ox = W / 2 - 1.25 * k, H = 5.35 * k + 92, oy = H - 1.1 * k - 34, t = dent3D(k, ox, oy, D, 1.1), { P, f } = t, e = Math.PI / 4, ht = 2.25;
+  let h = t.h + hach(t.G[0] + 8, t.E[0], t.G[1], 10);
+  // la poutre équivalente
+  const a = [P(-e, 0), P(-e, ht), P(e, ht), P(e, 0)], b = a.map(q => [q[0] + D[0], q[1] + D[1]]);
+  h += `<g fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"><path d="M${f(a[0])}L${f(a[1])}L${f(a[2])}L${f(a[3])}Z" fill="#fff" fill-opacity=".14"/><path d="M${f(a[1])}L${f(b[1])}L${f(b[2])}L${f(a[2])}M${f(b[2])}L${f(b[3])}L${f(a[3])}"/></g>`;
+  // l'effort, réparti sur la largeur, tout en haut
+  for (const s of [0.08, 0.5, 0.92]) { const c = P(e, ht - 0.08, s); h += fleche(c[0] + 1.15 * k, c[1], c[0] + 4, c[1], 6); }
+  const c = P(e, ht, 0.92); h += tx(c[0] + 1.15 * k, c[1] - 22, `${ind('F', 't')}, tout en haut`, 'end');
+  // cotes : h, e et b
+  const xh = t.G[0] - 10, yh = P(0, ht)[1], ye = oy + 0.52 * k;
+  h += trait(xh - 6, yh, a[1][0], yh) + trait(xh - 6, oy, a[0][0], oy) + cote(xh, oy, xh, yh) + tx(xh - 10, (oy + yh) / 2 + 5, 'h', 'end', 'gd');
+  h += trait(a[0][0], oy, a[0][0], ye + 6) + trait(a[3][0], oy, a[3][0], ye + 6) + cote(a[0][0], ye, a[3][0], ye) + tx(ox, ye + 24, 'e', 'middle', 'gd');
+  const u = [t.E[0] + 10, t.E[1] + 6]; h += cote(u[0], u[1], u[0] + D[0], u[1] + D[1]) + tx(u[0] + D[0] / 2 + 12, u[1] + D[1] / 2 + 18, 'b', 'start', 'gd');
+  return { H, h };
+};
+
+// Première façon de casser : la fissure part du pied, du côté où l'effort appuie
+FIG.rupture = W => {
+  const k = Math.min(W / 6.9, 64), D = [3 * k, -1.75 * k], ox = W / 2 - 1.3 * k, H = 5.2 * k + 26, oy = H - 1.1 * k - 18, t = dent3D(k, ox, oy, D, 1.1), { P, f } = t;
+  const fis = [[1.06, 0.2], [0.86, 0.02], [0.6, 0.06], [0.42, -0.14], [0.14, -0.1], [-0.08, -0.26], [-0.34, -0.2]], larg = [0.09, 0.085, 0.07, 0.055, 0.04, 0.02, 0];
+  const haut = fis.map((q, i) => P(q[0], q[1] + larg[i])), bas = fis.map((q, i) => P(q[0], q[1] - larg[i])).reverse();
+  let h = t.h + `<path d="M${f(P(1.06, 0.28))}L${f(P(1.06, 0.28, 1))}L${f(P(1.06, 0.12, 1))}L${f(P(1.06, 0.12))}Z" fill="#2b0f02"/><path d="M${[...haut, ...bas].map(f).join('L')}Z" fill="#2b0f02" stroke="#2b0f02" stroke-width="1.6" stroke-linejoin="round"/>`;
+  for (const s of [0.1, 0.5, 0.9]) { const c = P(0.4, 2.12, s); h += fleche(c[0] + 1.2 * k, c[1], c[0] + 4, c[1], 6); }
+  return { H, h };
+};
+
+// Seconde façon d'user : des éclats partent du flanc, juste sous le cercle primitif
+FIG.ecaillage = W => {
+  const k = Math.min(W / 6.9, 64), D = [3 * k, -1.75 * k], ox = W / 2 - 1.3 * k, H = 5.2 * k + 26, oy = H - 1.1 * k - 18, t = dent3D(k, ox, oy, D, 1.1), { P, f, p } = t;
+  const fl = p.filter(q => q[0] > 0 && q[1] > 0.3), X = y => { for (let i = 1; i < fl.length; i++) { const [a, b] = [fl[i - 1], fl[i]]; if (y <= a[1] && y >= b[1]) return b[0] + (a[0] - b[0]) * (y - b[1]) / (a[1] - b[1] || 1); } return 0.8; };
+  let h = t.h, g = 7;
+  const alea = () => (g = (g * 9301 + 49297) % 233280) / 233280;
+  h += `<path d="M${f(P(X(1.25), 1.25))}L${f(P(X(1.25), 1.25, 1))}" stroke="#fff" stroke-width="1.8" stroke-dasharray="12 4 3 4"/>`;
+  for (let i = 0; i < 26; i++) {
+    const s = 0.04 + 0.92 * ((i * 0.618) % 1), y = 0.86 + 0.3 * alea(), r = 0.035 + 0.06 * alea() ** 2, pts = [], bord = [];
+    for (let j = 0; j < 8; j++) { const a = TAU * j / 8, q = r * (0.7 + 0.6 * alea()), yy = y + q * 1.1 * Math.sin(a), ss = s + q * 0.62 * Math.cos(a); pts.push(P(X(yy), yy, ss)); if (j >= 4) bord.push(pts.at(-1)); }
+    h += `<path d="M${pts.map(f).join('L')}Z" fill="#4a1a04"/><path d="M${bord.map(f).join('L')}" fill="none" stroke="#ffb48a" stroke-width="1.3" stroke-linecap="round"/>`;
+  }
+  const c = P(X(1.25), 1.25, 1); h += tx(c[0] - 0.5 * D[0] - 10, c[1] - 0.5 * D[1] - 26, 'cercle primitif');
+  return { H, h };
+};
+
+// Le même pignon, module 3, 20 dents, 30 mm de large, avec quatre aciers et traitements : couple admis par la pression
+FIG.traitements = W => {
+  const L = [['C45, non trempé', 9.95, 0], ['C45, dents trempées par induction', 45.6, 0.42], ['42CrMo4, trempé et revenu à cœur', 59.1, 2], ['Acier cémenté, trempé et rectifié', 236, 0.24]];
+  const pas = 72, H = L.length * pas + 18, x0 = W < 340 ? 70 : 92, xm = W - 92, k = 15.5, pr = profilDent(20), c = pr.map((q, i) => (i ? 'L' : 'M') + (q[0] * k).toFixed(1) + ',' + (-q[1] * k).toFixed(1)).join('');
+  let h = '';
+  L.forEach(([n, v, e], i) => {
+    const y = 18 + i * pas, l = (xm - x0) * v / 236, d = `${c}V${0.62 * k}H${(pr[0][0] * k).toFixed(1)}Z`;
+    h += `<clipPath id="tt${i}"><path d="${d}"/></clipPath><g transform="translate(${x0 / 2},${y + 38})"><path d="${d}" fill="#ff6a1a"/>${e ? `<path d="${c}" clip-path="url(#tt${i})" fill="${e > 1 ? '#8a2f04' : 'none'}" stroke="#8a2f04" stroke-width="${(2 * e * k).toFixed(1)}" stroke-linejoin="round"/>` : ''}<path d="${c}" fill="none" stroke="#ffb48a" stroke-width="1.2"/></g>`;
+    h += tx(x0, y + 14, n, 'start', 'vl') + `<path d="M${x0},${y + 24}H${(x0 + l - 4).toFixed(1)}q4,0 4,4v8q0,4 -4,4H${x0}Z" fill="${C2.y}"/>` + tx(x0 + l + 9, y + 38, `${nb(v)}\u00a0N·m`, 'start', 'vl');
+  });
+  return { H, h };
+};
+
+doc.querySelectorAll('svg[data-fig]').forEach(s => {
+  let large = 0;
+  const tracer = () => {
+    const W = s.parentNode.clientWidth;
+    if (!W || W === large) return;
+    large = W;
+    const { H, h } = FIG[s.dataset.fig](W);
+    s.parentNode.style.height = H.toFixed(0) + 'px';
+    s.setAttribute('viewBox', `0 0 ${W} ${H.toFixed(0)}`);
+    s.innerHTML = '<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1L10,5L0,9Z" fill="#fff"/></marker></defs>' + h;
+    pastilles(s);
+  };
+  new ResizeObserver(tracer).observe(s.parentNode);
+  quandPret(() => { large = 0; tracer(); });
+});
+
 const READ = {
+  treuil: P => ({
+    tout: '<b>Orange, ce qui mène</b> : la manivelle, son arbre et le pignon. <b>Acier, ce qui est mené</b> : la roue, le tambour et le câble. La joue avant du bâti est montrée en transparence. Les flèches ne sont pas à l’échelle.',
+    main: '<b>La main</b> pousse avec 200 N au bout d’une manivelle de 250 mm. Le couple sur le pignon est C<sub>1</sub> = 200 × 0,25 = 50 N·m.',
+    dent: '<b>La dent</b> du pignon pousse celle de la roue avec F<sub>n</sub> = 1 971 N, en biais. Sa part utile est F<sub>t</sub> = 1 852 N. Sa part F<sub>r</sub> = 674 N écarte les deux roues.',
+    cable: '<b>Le câble</b> tire 4 905 N à 32,5 mm de l’axe du tambour : il demande 159 N·m. La roue en reçoit 225 : le reste part en frottements.',
+  })[P.vue || 'tout'],
   helicoidal: P => {
     const b = P.beta ?? 25, c = Math.cos(b * DEG);
     return `<b>β = ${b}°</b> · module normal 1 mm : d<sub>1</sub> = ${fmt(16 / c, 1)} mm, d<sub>2</sub> = ${fmt(32 / c, 1)} mm, entraxe a = ${fmt(24 / c, 1)} mm · ` +
@@ -2859,6 +3732,8 @@ doc.querySelectorAll('.viewer').forEach(fig => {
   }));
   cap.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
     b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (b.dataset.vue && st.scene && st.scene === E3.cur) { st.scene.voir(b.dataset.vue); read(st); }
+    if (!b.dataset.param) return;
     const v = isNaN(+b.dataset.value) ? b.dataset.value : +b.dataset.value;
     rebuild({ [b.dataset.param]: v });
   }));
