@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choisir son imprimante 3D</title>
+<title>Impression 3D</title>
 <meta name="claude:search" content="Guide interactif en français pour choisir une imprimante 3D à filament en partant de zéro. Imprimante en 3D qu'on fait tourner, tableau filtrable des Bambu Lab séries P, X et H face à neuf rivales, questionnaire, visite d'un slicer et logiciels comparés par marque, fiches de dix filaments, formats de fichier, 22 motifs de remplissage en 3D couche par couche, coût d'un objet, recyclage du fil. Page à onglets jaune et graphite. Autres noms : comparatif imprimantes 3D, guide des filaments et des slicers.">
 <style>
 /* Polices hébergées avec le module, dans polices/ */
@@ -120,7 +120,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 .fig svg text{fill:#1f1f25}
 </style>
 <div class="sun"><div class="wrap hero">
-<header><h1>Choisir son imprimante 3D en partant de zéro</h1>
+<header><h1>L'impression 3D en partant de zéro</h1>
 <p>Une imprimante 3D fait fondre un fil de plastique et le dépose en traits fins, une couche sur l'autre, jusqu'à former un objet. Regarde-la faire, puis avance d'onglet en onglet : à la fin, tu sauras lire le comparatif et choisir ta machine.</p></header>
 <figure><svg id="imp" viewBox="40 0 440 516" role="img" aria-label="Imprimante 3D fermée vue de face : sous un boîtier de quatre bobines, la tête va et vient et dépose un cactus en pot couche par couche, pendant que le plateau descend.">
 <defs><clipPath id="cl"><rect id="clr" x="0" y="-60" width="520" height="700"/></clipPath></defs>
@@ -182,7 +182,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 </div></div>
 
 <div class="sun2"><div class="wrap g2"><h2>Et les imprimantes à résine ?</h2>
-<p style="margin:0">C'est une autre famille : elles durcissent un liquide avec de la lumière. Elles sont imbattables pour les petites figurines, mais la résine irrite la peau, sent fort et impose des gants, une pièce ventilée et un lavage après chaque impression. Toutes les machines de ce guide travaillent avec du fil. C'est plus propre, plus polyvalent, et le bon point de départ.</p></div></div>
+<p style="margin:0">C'est une autre famille : elles durcissent un liquide avec de la lumière. Elles sont imbattables pour les petites figurines, mais la résine irrite la peau, sent fort et impose des gants, une pièce ventilée et un lavage après chaque impression. Toutes les machines de ce guide travaillent avec du fil. C'est plus propre, plus polyvalent, et le bon point de départ. Les autres façons d'imprimer, en résine, en poudre ou en métal, sont animées dans <a href="../procedes-fabrication/index.html#f-additif">Procédés de fabrication</a>.</p></div></div>
 <div class="next"><div class="wrap"><p>Tu sais comment un objet se construit. Reste à savoir en quoi il est fait.</p><a class="btn" href="#materiaux">Voir les matériaux</a></div></div>
 </section>
 <!-- ============ MATÉRIAUX ============ -->
@@ -264,7 +264,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <p class="note">Plages habituelles. L'étiquette de la bobine a toujours le dernier mot.</p></div>
 </div></div>
 
-<div class="shelf"><div class="wrap"><h2>Dix familles, une bobine chacune</h2><p>Touche une bobine : à quoi elle sert, ce qu'elle encaisse, ce qu'elle coûte et quelles machines l'acceptent.</p>
+<div class="shelf"><div class="wrap"><h2>Dix familles, une bobine chacune</h2><p>Touche une bobine : à quoi elle sert, ce qu'elle encaisse, ce qu'elle coûte et quelles machines l'acceptent. Pour les plastiques en général, imprimés ou non, ouvre le module <a href="../materiaux/index.html#plastiques" style="color:inherit">Matériaux</a>.</p>
 <div class="spools" id="spools" role="group" aria-label="Familles de filaments"></div></div></div>
 <div class="wrap"><div class="detail" id="detail" aria-live="polite"></div></div>
 
@@ -462,7 +462,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 </ol></div></div></div>
 
 <div class="sun2"><div class="wrap"><h2 id="formats">STEP, STL, 3MF, G-code : ce que contient chaque fichier</h2>
-<p>La même bague à collerette, enregistrée de quatre façons. Le nom du fichier change, et surtout ce qu'il garde de ta pièce.</p>
+<p>La même bague à collerette, enregistrée de quatre façons. Le nom du fichier change, et surtout ce qu'il garde de ta pièce. Les fichiers qu'on s'échange entre bureaux d'études sont dans <a href="../cao-simulation-pdm/index.html#echange">CAO, simulation et PDM</a>.</p>
 <ol class="fmt">
 <li><svg id="fmt-step" viewBox="0 0 260 200" role="img" aria-label="La bague en STEP : surfaces lisses, avec son diamètre exact de 60 millimètres"></svg><h3>STEP</h3><p>La forme exacte, venue de la CAO : ce rond est un vrai cylindre. Un autre logiciel de CAO peut l'ouvrir et la modifier.</p><dl><div><dt>Forme</dt><dd>exacte</dd></div><div><dt>Unités</dt><dd>oui</dd></div><div><dt>Couleurs</dt><dd>selon le logiciel</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> tu as dessiné la pièce sous SolidWorks, Fusion ou Onshape.</p></li>
 <li><svg id="fmt-stl" viewBox="0 0 260 200" role="img" aria-label="La bague en STL : toute la surface est découpée en triangles"></svg><h3>STL</h3><p>Seulement la surface, découpée en triangles. Presque tous les logiciels le lisent, mais les couleurs et les réglages sont à refaire.</p><dl><div><dt>Forme</dt><dd>en triangles</dd></div><div><dt>Unités</dt><dd>non</dd></div><div><dt>Couleurs</dt><dd>non</dd></div><div><dt>Réglages</dt><dd>non</dd></div></dl><p class="qd"><b>Prends-le quand</b> on ne te donne ni 3MF ni STEP.</p></li>
