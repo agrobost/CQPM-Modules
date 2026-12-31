@@ -55,9 +55,9 @@ Le questionnaire classe les machines avec la fonction `choisir`. Les coûts et l
 
 ## Pour modifier
 
-- Les prix des machines ont été relevés du 2 au 30 décembre 2026. Si tu en changes un, change aussi sa `date` dans `MACH`, et la source dans l'onglet Lexique.
+- Les prix des machines ont été relevés du 2 au 31 décembre 2026. La Snapmaker U1 et la Creator 5 Pro sont à leur prix du 1er janvier 2027, les Bambu Lab à leur prix de fin d'année, valable jusqu'au 5 janvier 2027. Si tu en changes un, change aussi sa `date` dans `MACH`, et la source dans l'onglet Lexique.
 - Les prix sont aussi écrits en toutes lettres dans « L'avis du guide, cas par cas » et dans « Avant de payer » : relis ces textes quand `MACH` change.
-- « Avant de payer » cite des stocks et des promotions qui expirent dès le 31 décembre 2026 : c'est le premier passage à relire.
+- « Avant de payer » cite des stocks et des promotions qui expirent le 5 janvier 2027 : c'est le premier passage à relire.
 - Les titres du comparateur de filaments sont des conclusions (« Le PLA reste le plus facile ») : relis-les quand une note change.
 - Ce que chaque logiciel ouvre a été relevé le 30 décembre 2026 : les liens sont dans l'onglet Lexique, sous « Formats de fichier ».
 - La bague des formats est calculée par `bague` : cotes en mm au début du bloc. L'écart affiché est la flèche de la corde, 30 × (1 − cos(180° / facettes)), et la pièce compte 12 triangles par facette.
