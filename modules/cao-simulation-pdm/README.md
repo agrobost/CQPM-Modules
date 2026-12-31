@@ -55,6 +55,7 @@ Chaque état a aussi un mot, une forme ou un cadenas : la couleur n'est jamais s
 | Révision, ou indice | une version validée, avec une lettre : A, B |
 | Extraire, archiver | réserver un fichier du coffre, le rendre |
 | `MP-…`, `QC-…` | pièce fabriquée, pièce achetée |
+| A, B, C dans un cadre de tolérance | les références du plan : la face posée et les deux plans milieux. Rien à voir avec les révisions |
 | s | coefficient de sécurité : limite élastique ÷ contrainte |
 | x, y, z | x suit le vantail, y s'éloigne du vantail, z monte ; à l'écran, y est vers le haut |
 
@@ -68,7 +69,7 @@ La révision A de la patte a un angle vif au pied, la révision B un congé de 8
 | **Calculé dans la page** | l'esquisse et ses libertés, les masses, le jeu de la chape, la barre et la poutre, la patte à plat et dix des douze « calculs faux », le mouvement du portail, les quantités de la nomenclature |
 | **Pris dans une source**, citée dans la page « Sources » | profilé T 60 × 60 × 7, limite élastique du S235, trous de passage, cartouche ISO 7200, couleurs d'esquisse, règle « forme, montage, fonction » |
 | **Repris d'un autre module** | l'implantation du vérin et le vent, dans `besoin-solution` |
-| **Inventé pour le cours**, et la page le dit | la patte, les personnes, les dates, la fissure à 31 000 cycles, les 60 kg du vantail, le coefficient minimal de 1,5 |
+| **Inventé pour le cours**, et la page le dit | la patte, les personnes, les dates, la fissure à 31 000 mouvements, les 60 kg du vantail, le coefficient minimal de 1,5 |
 | **Images d'idée**, et la page le dit | les animations du chapitre « Les études », sauf l'optimisation topologique |
 
 Contrôle à la main de la patte : moment 3 259 × 26 = 84 700 N·mm, module 7 × 34² ÷ 6 = 1 349 mm³, flexion 62,8 MPa, plus 2,2 MPa de traction, soit 65 MPa sans le congé.
