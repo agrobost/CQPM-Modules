@@ -29,7 +29,7 @@ Un seul fichier, `index.html` : styles, puis texte, puis script. La bibliothèqu
 
 - Les identifiants des 20 sections : `bases`, `droit`, `helicoidal`, `chevrons`, `interieur`, `cremaillere`, `conique-droit`, `conique-spiral`, `hypoide`, `vis-sans-fin`, `gauche`, `epicycloidal`, `harmonique`, `cycloidal`, `non-circulaire`, `croix-de-malte`, `magnetique`, `autres`, `comparatif`, `exercices`. Ce sont les adresses `#…` de la page.
 - Leur ordre : il commande les boutons Précédent et Suivant.
-- Le plan commun des fiches : Principe, Pour le bureau d'études, Schéma cinématique, Avantages, Limites, Où on le trouve, Le saviez-vous ?
+- Le plan commun des fiches : Principe, Pour le bureau d'études, Schéma cinématique, Avantages, Limites, Où on le trouve, Le saviez-vous ? Une exception : l'onglet Croix de Malte est court, sa fiche complète et ses formules sont dans `mecanismes`.
 
 ## Pour modifier
 

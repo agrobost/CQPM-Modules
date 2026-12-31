@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Types d’engrenages</title>
+<title>Engrenages</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
@@ -430,7 +430,8 @@ dl.res2{grid-template-columns:1fr 1fr}
 <h3>Sens de rotation, trains et couple</h3>
 <p>On affecte le rapport d’un signe moins quand l’entrée et la sortie tournent en sens contraire (contact extérieur), d’un signe plus pour un engrenage intérieur.</p>
 <p>Pour un train de plusieurs engrenages : i = (−1)<sup>k</sup> × (produit des z menées) / (produit des z menantes), où k est le nombre de contacts extérieurs.</p>
-<p>La puissance se conserve aux pertes près : C<sub>sortie</sub> = C<sub>entrée</sub> × i × η. Exemple : z<sub>1</sub> = 20 et z<sub>2</sub> = 60 donnent i = 3 ; la roue tourne 3 fois moins vite et reçoit presque 3 fois plus de couple.</p>
+<p>La puissance se conserve aux pertes près : C<sub>sortie</sub> = C<sub>entrée</sub> × i × η. Exemple : z<sub>1</sub> = 20 et z<sub>2</sub> = 60 donnent i = 3 ; la roue tourne 3 fois moins vite et reçoit presque 3 fois plus de couple.</p>
+<p>Ce couple tord l’arbre, et l’effort sur les dents le fait plier. Le module <a href="../materiaux/index.html#combiner">Matériaux</a> calcule son diamètre avec les deux.</p>
 </div>
 <div class="blk">
 <h3>Représentation et lubrification</h3>
@@ -442,7 +443,7 @@ dl.res2{grid-template-columns:1fr 1fr}
 <div class="kinbase">
 <div class="blk">
 <h3>Le schéma cinématique</h3>
-<p>Le schéma cinématique montre comment le mouvement se transmet, sans dessiner les pièces. Chaque groupe de pièces sans mouvement relatif entre elles (classe d’équivalence) reçoit un repère, 0 étant le bâti. Les liaisons sont représentées avec les symboles de l’ISO 3952-1, les engrenages avec ceux de l’ISO 3952-2 ; la croix de Malte et le rochet relèvent de l’ISO 3952-3.</p>
+<p>Le schéma cinématique montre comment le mouvement se transmet, sans dessiner les pièces. Chaque groupe de pièces sans mouvement relatif entre elles (classe d’équivalence) reçoit un repère, 0 étant le bâti. Les liaisons sont représentées avec les symboles de l’ISO 3952-1, les engrenages avec ceux de l’ISO 3952-2 ; la croix de Malte et le rochet relèvent de l’ISO 3952-3. Tous les <a href="../torseurs/index.html#symboles">symboles des liaisons</a> sont dans Torseurs et liaisons.</p>
 <p>Un engrenage se schématise souvent en deux vues. En vue de face, les axes sont perpendiculaires au plan et les roues sont représentées par leurs cercles primitifs, tangents au point I. En vue de côté, les axes sont dans le plan et chaque roue devient un trait perpendiculaire à son arbre. Chaque onglet de type d’engrenage montre son schéma.</p>
 </div>
 <div class="kleg" id="kleg" aria-label="Symboles de base du schéma cinématique"></div>
@@ -464,11 +465,11 @@ dl.res2{grid-template-columns:1fr 1fr}
 <div class="cols">
 <div class="blk">
 <h3>Matériaux et traitements</h3>
-<p><b>Aciers de cémentation</b> (16NiCr6, 20MnCr5, 18CrNiMo7-6) cémentés puis trempés pour les dentures très chargées. <b>Aciers de trempe</b> (C45, 42CrMo4), parfois trempés par induction, pour les charges moyennes. <b>Fontes</b> pour les grandes roues peu chargées, <b>bronze</b> (CuSn12) pour les roues de vis sans fin, <b>laiton</b> en horlogerie, <b>plastiques</b> (POM, PA) pour les mécanismes légers et silencieux.</p>
+<p><b>Aciers de cémentation</b> (16NiCr6, 20MnCr5, 18CrNiMo7-6) <a href="../procedes-fabrication/index.html#cementation">cémentés</a> puis trempés pour les dentures très chargées. <b>Aciers de trempe</b> (C45, 42CrMo4), parfois trempés par induction, pour les charges moyennes. <b>Fontes</b> pour les grandes roues peu chargées, <b>bronze</b> (CuSn12) pour les roues de vis sans fin, <b>laiton</b> en horlogerie, <b>plastiques</b> (POM, PA) pour les mécanismes légers et silencieux.</p>
 </div>
 <div class="blk">
 <h3>Fabrication des dentures</h3>
-<p><b>Taillage par fraise-mère</b> (génération, le plus courant pour les dentures extérieures), <b>taillage par outil-pignon</b> ou mortaisage (dentures intérieures et dentures épaulées), <b>fraise-module</b> avec diviseur (pièce unique, une dent après l’autre), <b>brochage</b> (dentures intérieures en série). Finition par <b>rasage</b> avant traitement, <b>rectification</b> ou <b>rodage</b> après. Machines spécialisées pour les coniques spiraux. Injection plastique, frittage ou impression 3D pour les petites séries et prototypes.</p>
+<p><b><a href="../procedes-fabrication/index.html#taillage">Taillage par fraise-mère</a></b> (génération, le plus courant pour les dentures extérieures), <b>taillage par outil-pignon</b> ou mortaisage (dentures intérieures et dentures épaulées), <b>fraise-module</b> avec diviseur (pièce unique, une dent après l’autre), <b><a href="../procedes-fabrication/index.html#brochage">brochage</a></b> (dentures intérieures en série). Finition par <b>rasage</b> avant traitement, <b><a href="../procedes-fabrication/index.html#rectification">rectification</a></b> ou <b>rodage</b> après. Machines spécialisées pour les coniques spiraux. Injection plastique, frittage ou impression 3D pour les petites séries et prototypes.</p>
 </div>
 </div>
 </section>
@@ -736,7 +737,7 @@ dl.res2{grid-template-columns:1fr 1fr}
 <div class="blk"><h3>Principe</h3>
 <p>Une vis à un ou plusieurs filets entraîne une roue hélicoïdale dont l’axe lui est perpendiculaire. À chaque tour de vis, la roue avance d’autant de dents que la vis a de filets : une vis à 1 filet et une roue de 30 dents donnent un rapport i = 30 en un seul étage.</p>
 <p>Le contact se fait surtout par glissement : le rendement est modeste et la chaleur doit être évacuée. La roue est souvent creusée (globique) pour envelopper la vis et augmenter la surface de contact, comme sur la maquette.</p>
-<p>Si l’angle d’inclinaison γ de l’hélice est plus petit que l’angle de frottement φ, la roue ne peut pas entraîner la vis : le système est irréversible. C’est pratique pour un appareil de levage, mais ce n’est pas un frein de sécurité, car les vibrations peuvent le faire céder.</p>
+<p>Si l’angle d’inclinaison γ de l’hélice est plus petit que l’<a href="../frottement/index.html#vis-3">angle de frottement</a> φ, la roue ne peut pas entraîner la vis : le système est irréversible. C’est pratique pour un appareil de levage, mais ce n’est pas un frein de sécurité, car les vibrations peuvent le faire céder.</p>
 </div>
 <div class="blk panel"><h3>Pour le bureau d’études</h3>
 <ul class="eqs">
@@ -949,20 +950,10 @@ dl.res2{grid-template-columns:1fr 1fr}
 <p>La roue menante porte un doigt et un disque de verrouillage. Le doigt entre dans une rainure de la croix, la fait tourner d’un pas, puis ressort. Pendant le reste du tour, le disque de verrouillage s’appuie dans un creux de la croix et l’empêche de bouger.</p>
 <p>Ce n’est pas un engrenage au sens strict, puisqu’il n’y a pas de dents en prise continue, mais il est classé parmi les mécanismes de transmission à mouvement intermittent.</p>
 </div>
-<div class="blk panel"><h3>Pour le bureau d’études</h3>
-<ul class="eqs">
-<li><span class="eq">Pas de la croix = 360° / n</span><small>n rainures</small></li>
-<li><span class="eq">Angle de travail de la manivelle = 180° − 360° / n</span><small>90° pour n = 4</small></li>
-<li><span class="eq">Entraxe C = R / sin(180° / n)</span><small>R : rayon de manivelle ; le doigt entre dans la rainure dans son axe, à vitesse nulle de la croix</small></li>
-<li>L’accélération varie brusquement en début et en fin de pas : limiter la vitesse et l’inertie entraînée.</li><li>Symbole de schéma cinématique : ISO 3952-3, consacrée aux mécanismes à croix de Malte et à rochet.</li>
-</ul></div>
+<div class="blk panel"><h3>La fiche complète est dans Mécanismes</h3>
+<p>Vous y trouverez une <a href="../mecanismes/index.html#croix-de-malte">croix de Malte</a> qui fait avancer une pellicule image par image, sa nomenclature, le calcul du pas, de l’angle de travail et de l’entraxe, et ses usages en atelier.</p>
 </div>
-<div class="cols">
-<div class="blk"><h3>Avantages</h3><ul class="pc pro"><li>Arrêt précis et verrouillé</li><li>Simple et robuste</li><li>Aucun pilotage nécessaire</li></ul></div>
-<div class="blk"><h3>Limites</h3><ul class="pc con"><li>Accélérations brusques en début et fin de pas</li><li>Nombre de pas fixé par la croix</li><li>Vitesse limitée</li></ul></div>
 </div>
-<div class="blk" style="margin-bottom:22px"><h3>Où on le trouve</h3><div class="chips"><span>Projecteurs de cinéma</span><span>Tables d’indexage</span><span>Machines d’assemblage et de conditionnement</span><span>Horlogerie (arrêtoir de remontage)</span></div></div>
-<aside class="know"><h3>Le saviez-vous ?</h3><p>Dans un projecteur de cinéma argentique, une croix de Malte arrête chaque image devant la lampe, puis avance le film d’un cran : 24 fois par seconde.</p></aside>
 </section>
 
 <section class="tab" id="magnetique" aria-labelledby="h-magnetique">
