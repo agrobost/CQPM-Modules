@@ -44,7 +44,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | Dossier | On dit | Repères à ne pas confondre |
 |---|---|---|
 | `engrenages` | vous | orange = roue menante, acier = roue menée, jaune = efforts ; entraxe a ; i = z2/z1 |
-| `mecanismes` | tu | orange = entrée, bleu = sortie, hachures = pièce fixe ; numéros de la nomenclature |
+| `mecanismes` | tu | orange = entrée, bleu = sortie, hachures = pièce fixe ; numéros de la nomenclature ; quatre bases avec leur calcul, dont les lettres changent d'un onglet à l'autre |
 | `courroies-chaines` | vous | corail = efforts et résultats ; entraxe E ; r = n2/n1 et i = n1/n2 ; angle de gorge α |
 | `torseurs` | tu | page « Torseurs et liaisons » ; orange-rouge = force, violet = moment, bleu-vert = vitesse, rose = rotation ; {T 1→2} = action de 1 sur 2 ; dans le schéma cinématique, une couleur par groupe de pièces, 0 = bâti ; données dans `portail.js` |
 | `ressorts` | vous | orange = effort, vert = flèche, violet = couple ; formules écrites à deux endroits |
