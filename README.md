@@ -22,10 +22,11 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | [Du besoin à la solution](https://agrobost.github.io/CQPM-Modules/modules/besoin-solution/) | Analyse fonctionnelle, cahier des charges et choix d'une solution : cours en 11 chapitres, mémo et fiche de projet | [`besoin-solution`](modules/besoin-solution/README.md) |
 | [Planifier son projet](https://agrobost.github.io/CQPM-Modules/modules/planifier-projet/) | Découpage, PERT, Gantt, budget, revues et suivi : cours en 11 chapitres, mémo et planning à remplir | [`planifier-projet`](modules/planifier-projet/README.md) |
 | [Qualité et éco-conception](https://agrobost.github.io/CQPM-Modules/modules/qualite-eco-conception/) | Preuves, AMDEC, résolution de problème, cycle de vie et bilan carbone : cours en 12 chapitres, mémo et fiche de projet | [`qualite-eco-conception`](modules/qualite-eco-conception/README.md) |
+| [Rapport et oral](https://agrobost.github.io/CQPM-Modules/modules/rapport-oral/) | Ce qu'il faut garder du stage, le plan du rapport, les preuves et les questions : cours en 10 chapitres, liste à imprimer, rapport modèle de 34 pages et mémo | [`rapport-oral`](modules/rapport-oral/README.md) |
 
 ## Comment c'est rangé
 
-- `index.html` : la page d'accueil. Elle range les modules selon les six compétences du CQPM Concepteur modélisateur (MQ 1989 0056), de C1 à C6.
+- `index.html` : la page d'accueil. Elle range les modules selon les six compétences du CQPM Concepteur modélisateur (MQ 1989 0056), de C1 à C6, puis le rapport et l'oral.
 - `modules/<nom>/` : un dossier par module, avec tous ses fichiers et sa fiche `README.md`. Rien n'est partagé entre deux modules : chacun peut avancer sur le sien sans gêner les autres.
 - `AGENTS.md` : le contexte et les règles à donner aux IA.
 
