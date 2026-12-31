@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torseurs et liaisons</title>
-<meta name="claude:search" content="Cours interactif en français sur les torseurs, les liaisons et les schémas cinématiques, pour réviser un CQPM de dessinateur-projeteur. Vingt et un chapitres courts en six parties, avec un sommaire, des boutons précédent et suivant et une progression mémorisée ; des scènes 3D à faire tourner (clé, liaisons normalisées, moteur de portail et son schéma en calque, poutre, arbre, roue, poutre coupée) et des calculs pas à pas. Un espace séparé pour approfondir, une fiche mémo, des pièges, un quiz et un glossaire, sur fond blanc et bleu plan.">
+<meta name="claude:search" content="Cours interactif en français sur les torseurs, les liaisons et les schémas cinématiques, pour réviser un CQPM de dessinateur-projeteur. Vingt-six chapitres courts en sept parties, avec un sommaire, des boutons précédent et suivant et une progression mémorisée ; des scènes 3D à faire tourner (clé, liaisons normalisées, moteur de portail et son schéma en calque, poutre, arbre, roue, poutre coupée) des calculs pas à pas et la résolution graphique tracée à l’échelle (potence, élingue, vantail, funiculaire). Un espace séparé pour approfondir, une fiche mémo, des pièges, un quiz et un glossaire, sur fond blanc et bleu plan.">
 <script>document.documentElement.classList.add('js');(function(){var h=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(h))h='accueil';var s=document.createElement('style');s.id='boot';s.textContent='.js #'+h+'.view{display:block}';document.head.appendChild(s)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,7 +139,7 @@ svg text{font-family:Barlow,sans-serif}
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="side"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>Sommaire</button>
 <a class="brand" href="#accueil">Torseurs et liaisons</a>
 <span class="where" id="where"></span>
-<span class="pg" title="Chapitres marqués comme compris"><span><i id="pgb"></i></span><b id="pgt">0/21</b></span>
+<span class="pg" title="Chapitres marqués comme compris"><span><i id="pgb"></i></span><b id="pgt">0/26</b></span>
 </header>
 
 <div class="shell">
@@ -163,7 +163,7 @@ svg text{font-family:Barlow,sans-serif}
 .homebar{display:flex;align-items:center;gap:12px;margin:8px 0 20px;font-weight:600;color:var(--mute)}
 .homebar span{flex:1;max-width:340px;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.homebar i{display:block;height:100%;width:0;background:var(--V)}
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-#parts .part:nth-child(3),#parts .part:nth-child(4){grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:14px}#parts .part:nth-child(3) h3,#parts .part:nth-child(4) h3{grid-column:1/-1}
+#parts .part:nth-child(3),#parts .part:nth-child(4),#parts .part:nth-child(7){grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:14px}#parts .part:nth-child(3) h3,#parts .part:nth-child(4) h3,#parts .part:nth-child(7) h3{grid-column:1/-1}
 .part{background:var(--soft);border-radius:16px;padding:16px 16px 10px}
 .part h3{margin:0 0 6px;font-size:22px}
 .part a{display:flex;gap:11px;align-items:flex-start;padding:8px;border-radius:10px;text-decoration:none}
@@ -191,7 +191,7 @@ $$\{\T\}=\Tc{\vR\\ \cM{\vec M_A}}_A$$
 <div class="band">
 <div class="wrap">
 <h2 style="margin-top:0">Ton parcours</h2>
-<p>Vingt et un chapitres courts, rangés en six parties. Chacun se termine par l'essentiel à retenir&nbsp;; le bouton en bas de page mène au suivant. Le sommaire reste accessible en haut à gauche, et ta progression est gardée sur cet appareil.</p>
+<p>Vingt-six chapitres courts, rangés en sept parties. Chacun se termine par l'essentiel à retenir&nbsp;; le bouton en bas de page mène au suivant. Le sommaire reste accessible en haut à gauche, et ta progression est gardée sur cet appareil.</p>
 <div class="homebar"><span><i id="hb"></i></span><b id="hbt"></b></div>
 <div class="parts" id="parts"></div>
 <h2>Réviser et aller plus loin</h2>
@@ -932,6 +932,7 @@ $$\sum\{\T_{\bar S\to S}\}=\{0\}$$
 <li>Un résultat négatif n'est pas une erreur&nbsp;: l'effort est simplement dans le sens opposé à l'axe choisi.</li>
 <li><b>Isostatique ou hyperstatique</b>&nbsp;: si les équations utiles suffisent à trouver toutes les inconnues, le montage est isostatique. S'il y a plus d'inconnues que d'équations utiles, il est hyperstatique&nbsp;: la statique seule ne suffit plus.</li>
 <li><b>Actions réciproques</b>&nbsp;: une fois $\{\T_{0\to1}\}$ trouvé, l'action de 1 sur 0 est son opposé, $\{\T_{1\to0}\}=-\{\T_{0\to1}\}$.</li></ul></div>
+<a class="more" href="#force-dessinee"><span><b>L'autre méthode&nbsp;: la résolution graphique</b><span>Deux ou trois forces dans un plan&nbsp;? Une règle et une équerre suffisent.</span></span></a>
 <div class="box key"><b>À retenir</b><ul>
 <li>Équilibre ⇒ somme des torseurs extérieurs nulle, au même point et dans la même base.</li>
 <li>6 équations dans l'espace, 3 dans le plan.</li>
@@ -1011,6 +1012,7 @@ $$\{\T_A\}=\Tc{0 & 0\\ 0 & 0\\ 900 & 0}_A\qquad\{\T_B\}=\Tc{0 & 0\\ 0 & 0\\ 600 
 <div class="box ex"><b>Le bras de levier</b><p>$b$ est la distance de O à la droite (AE), mesurée perpendiculairement. Avec A(−100&nbsp;; 220) et E(900&nbsp;; 60), en mm, et AE = 1&nbsp;012,7&nbsp;mm&nbsp;:</p>$$b=\frac{|(-100)\times60-220\times900|}{1\,012{,}7}\approx201$$<p>C'est cinq fois plus court que le bras du vent, 1&nbsp;000&nbsp;mm&nbsp;: l'effort dans le vérin est <b>cinq fois plus grand</b> que celui du vent.</p></div>
 </div>
 <p>Le vérin sera donc dimensionné pour 3&nbsp;300&nbsp;N portail fermé à 60&nbsp;km/h, et pour 1&nbsp;500&nbsp;N en manœuvre à 40&nbsp;km/h&nbsp;: les valeurs calculées, arrondies au-dessus. Ce sont celles du choix de la vis dans <a href="../besoin-solution/index.html">Du besoin à la solution</a>.</p>
+<a class="more" href="#vantail-graphique"><span><b>Le même vantail, à la règle</b><span>Trois forces, un triangle, et on retrouve l'effort dans le vérin sans écrire de moment.</span></span></a>
 <div class="box def"><b>Ce que le schéma t'a donné</b><ul>
 <li>Le <b>graphe</b>&nbsp;: isole d'abord le vérin entier, il n'a que deux liaisons avec l'extérieur.</li>
 <li>Les <b>symboles</b>&nbsp;: un pivot en A, un pivot en E, donc deux forces et pas de moment dans le plan.</li>
@@ -1088,8 +1090,163 @@ $$\{\T_{coh}\}=-\{\T_{ext\to I}\}_G=\{\T_{ext\to II}\}_G$$</div>
 <div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
 </section>
 
+<!-- ======================= LA RÉSOLUTION GRAPHIQUE : styles communs aux chapitres de la partie 6 ======================= -->
+<style>
+/* la feuille quadrillée au centimètre : --pap = le papier, --q1 et --q5 = ses lignes ; bleu du plan = la règle et l'équerre ; les forces gardent leur couleur */
+:root{--pap:light-dark(#fdfdfa,#101a2b);--q1:light-dark(#cfdcec,#243550);--q5:light-dark(#e8eef6,#192640);--outil:light-dark(#1546a3,#8fb6ff);--mz:light-dark(#fff,#c9d4e4);--mo:light-dark(#22304d,#070d18)}
+.epu{margin:22px 0}.epu svg{display:block;max-width:100%;border-radius:8px}.epu .pap{fill:var(--pap)}.epu .q1{fill:none;stroke:var(--q1);stroke-width:1}.epu .q5{fill:none;stroke:var(--q5);stroke-width:1}.ep-d,.sg-d{box-shadow:0 0 0 1px var(--line);border-radius:8px}
+.epu .lb{paint-order:stroke;stroke:var(--pap);stroke-width:4px;stroke-linejoin:round}.epu .lb.mu{font-size:13.500px}.epu .lb.inc{font-size:24px;font-weight:700}
+.epu .act{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:16 4 3 4}.epu .outil{fill:none;stroke:var(--outil);stroke-width:2}.epu .ici{fill:none;stroke:var(--outil);stroke-width:2.200}.epu .cotl{fill:none;stroke:var(--ink);stroke-width:1.1}.epu .cotf{fill:none;stroke:var(--mute);stroke-width:.9}.epu .sepa{stroke:var(--line);stroke-width:1.500;fill:none}.epu .const{fill:none;stroke:var(--outil);stroke-width:1.700}.epu .ferm{fill:none;stroke:var(--outil);stroke-width:2.600}
+.rgl rect{fill:color-mix(in srgb,var(--outil) 15%,var(--pap));fill-opacity:.9;stroke:var(--outil);stroke-width:1}.rgl .g1{stroke:var(--outil);stroke-width:1.300;fill:none}.rgl .g5{stroke:var(--outil);stroke-width:.7;fill:none;opacity:.8}.rgl .rgm{stroke:var(--F);stroke-width:1.600;fill:none}.rgt,.rgv{text-anchor:middle;fill:var(--ink);font-size:12px;font-weight:600}.rgl .rgb{fill:var(--outil);fill-opacity:1;stroke:none}.rgv{fill:light-dark(#fff,#0a1120);font-size:14px;font-weight:700}
+.ep-n{display:flex;gap:8px;margin:12px 0 4px}.ep-n .seg{padding:8px 14px}.ep-n .seg:disabled{opacity:.4;cursor:default}.ep-c{display:flex;gap:6px;flex-wrap:wrap}.ep-c .seg{width:44px;padding:0}.ep-c .fait{border-color:light-dark(#1546a3,#6d97e6);color:light-dark(#1546a3,#9ec0ff)}
+@container (max-width:620px){.ep-n{gap:4px}.ep-n .seg{padding:8px 11px}.ep-c{flex:1;gap:3px;flex-wrap:nowrap}.ep-c .seg{flex:1;width:auto;padding:0}.ep-n>.seg:last-child{font-size:0}.ep-n>.seg:last-child::after{content:"→";font-size:15px}}
+.ep-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(14px,2.4vw,30px);align-items:start;margin-top:8px}.ep-b h3{margin:.5em 0 .3em}.ep-b p{margin:.5em 0}.ep-r{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:10px}.ep-q b{display:block;margin-bottom:3px}.ep-n2{font-size:15px;color:var(--mute)}
+@container (min-width:861px){.ep-b{min-height:250px}}@container (max-width:860px){.ep-b{grid-template-columns:minmax(0,1fr)}}
+.ep-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 30px;margin-top:10px}
+.bil{font-size:15.500px}.bil th,.bil td{padding:7px 8px}.bil thead th{font-size:16px;line-height:1.15}.bil tbody th{font-family:inherit;font-size:16px;white-space:nowrap}.bil td{font-variant-numeric:tabular-nums}.bil:not(.cmp) td:last-child,.cmp td{white-space:nowrap}.bil .inc{color:var(--F);font-weight:700;font-size:19px}.bil tr:last-child>*{border-bottom:0}
+@media(max-width:600px){.bil:not(.cmp) thead{display:none}.bil:not(.cmp) tr{display:grid;grid-template-columns:3em 1fr 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line)}.bil:not(.cmp) tr:last-child{border:0}.bil:not(.cmp) th,.bil:not(.cmp) td{border:0;padding:2px 0}.bil:not(.cmp) tbody th{grid-row:1/3;align-self:center;padding-right:8px}.bil:not(.cmp) td::before{content:attr(data-l) " ";display:block;font-size:12.500px;color:var(--mute);font-weight:500}.bil .inc{font-size:16px}}
+/* les pièces : une couleur par groupe, en volume. v-g = barre ou tôle, v-c = arête éclairée, v-f = foncé */
+.v-g0{fill:url(#sg0)}.v-g1{fill:url(#sg1)}.v-g2{fill:url(#sg2)}.v-g3{fill:url(#sg3)}.v-g0,.v-g1,.v-g2,.v-g3{stroke-width:1;stroke-linejoin:round}.v-g0{stroke:color-mix(in oklab,var(--c0) 80%,var(--mo))}.v-g1{stroke:color-mix(in oklab,var(--c1) 80%,var(--mo))}.v-g2{stroke:color-mix(in oklab,var(--c2) 80%,var(--mo))}.v-g3{stroke:color-mix(in oklab,var(--c3) 80%,var(--mo))}
+.v-c1{fill:color-mix(in oklab,var(--c1) 45%,var(--mz))}.v-f1{fill:color-mix(in oklab,var(--c1) 82%,var(--mo))}.v-g4{fill:url(#sg4);stroke:color-mix(in oklab,var(--c4) 80%,var(--mo));stroke-width:1}.v-c4{fill:color-mix(in oklab,var(--c4) 45%,var(--mz))}.epu .a3{stroke:var(--outil);stroke-width:1.700}.fus{fill:color-mix(in srgb,var(--outil) 16%,transparent);stroke:var(--outil);stroke-width:1;stroke-dasharray:4 4}.ep-g[hidden]{display:none}.v-f3{fill:color-mix(in oklab,var(--c3) 78%,var(--mo))}.v-f2{fill:color-mix(in oklab,var(--c2) 80%,var(--mo))}
+.v-s{fill:url(#sgs);stroke:light-dark(#66748c,#131c2c);stroke-width:.8}.v-n{fill:light-dark(#566379,#5b6a83);stroke:light-dark(#39455b,#0f1726);stroke-width:.7}.v-m{fill:url(#sgm);stroke:light-dark(#5a687f,#131c2c);stroke-width:.9}.v-m2{fill:url(#sgn);stroke:light-dark(#39455b,#0f1726);stroke-width:.8}.v-o{fill:url(#sgo);stroke:light-dark(#8d5200,#201300);stroke-width:.9;stroke-linejoin:round}.v-t{fill:none;stroke:light-dark(#4f5d75,#1a2436);stroke-width:1;opacity:.6}.v-r{fill:none;stroke:light-dark(#ffffffb0,#ffffff70);stroke-width:1;stroke-linecap:round}.v-vide{fill:var(--pap);stroke:none}
+.v-mur{fill:var(--p0);stroke:none}.v-hach{fill:url(#sgh)}.v-ar{fill:none;stroke:var(--c0);stroke-width:2}.an{fill:none;stroke:light-dark(#566379,#7f8fa9);stroke-width:2.400}.mail0{fill:none;stroke:light-dark(#6a778d,#a9b6ca)}.mail1{fill:none;stroke:light-dark(#4b576c,#7c8aa2);stroke-linecap:round}
+.cable{fill:none;stroke:light-dark(#4b576c,#8f9db3);stroke-width:4}.ann0{fill:none;stroke:color-mix(in oklab,var(--c1) 82%,var(--mo))}.ann1{fill:none;stroke:color-mix(in oklab,var(--c1) 30%,var(--mz))}.ep-al{color:var(--F)}
+.cab{fill:none;stroke:light-dark(#6a5230,#c9ab78);stroke-width:5;stroke-linecap:round}.cab.f{stroke-width:4}.ord{fill:none;stroke:var(--M);stroke-width:3}.fus.m{fill:color-mix(in srgb,var(--M) 20%,transparent);stroke:none}.v-ar.f{stroke-width:1.300}.cao-f{fill:light-dark(#f1f4f9,#141d2e);stroke:var(--line)}.cao-l{fill:light-dark(#1546a30d,#8fb6ff14);stroke:var(--ink);stroke-width:2.200;stroke-linejoin:round}.cao-p{fill:var(--outil);stroke:none}.cao-c{fill:light-dark(#dff0dc,#23401f);stroke:light-dark(#4b8b1d,#8cc756);stroke-width:1}.cao-i{fill:none;stroke:light-dark(#2f6410,#b7e38a);stroke-width:1.800;stroke-linecap:round}.cao-b{fill:light-dark(#fff,#0f1828);stroke:var(--mute);stroke-width:1}
+.st1{stop-color:light-dark(#fff,#e6edf8)}.st2{stop-color:light-dark(#c3ccd8,#9aa8bd)}.st3{stop-color:light-dark(#7d8ba2,#46546d)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sg0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab,var(--c0) 40%,var(--mz))"/><stop offset=".35" style="stop-color:color-mix(in oklab,var(--c0) 26%,var(--mz))"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--c0) 78%,var(--mz))"/></linearGradient>
+<linearGradient id="sg1" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab,var(--c1) 40%,var(--mz))"/><stop offset=".35" style="stop-color:color-mix(in oklab,var(--c1) 26%,var(--mz))"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--c1) 78%,var(--mz))"/></linearGradient>
+<linearGradient id="sg2" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab,var(--c2) 40%,var(--mz))"/><stop offset=".35" style="stop-color:color-mix(in oklab,var(--c2) 26%,var(--mz))"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--c2) 78%,var(--mz))"/></linearGradient>
+<linearGradient id="sg3" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab,var(--c3) 40%,var(--mz))"/><stop offset=".35" style="stop-color:color-mix(in oklab,var(--c3) 26%,var(--mz))"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--c3) 78%,var(--mz))"/></linearGradient>
+<linearGradient id="sg4" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in oklab,var(--c4) 40%,var(--mz))"/><stop offset=".35" style="stop-color:color-mix(in oklab,var(--c4) 26%,var(--mz))"/><stop offset="1" style="stop-color:color-mix(in oklab,var(--c4) 78%,var(--mz))"/></linearGradient>
+<linearGradient id="sgs" x2="0" y2="1"><stop class="st1" offset="0"/><stop class="st2" offset=".45"/><stop class="st3" offset="1"/></linearGradient>
+<linearGradient id="sgm" x2="0" y2="1"><stop class="st2" offset="0"/><stop class="st1" offset=".28"/><stop class="st2" offset=".6"/><stop class="st3" offset="1"/></linearGradient>
+<linearGradient id="sgn" x2="0" y2="1"><stop offset="0" style="stop-color:light-dark(#7c8aa1,#76859e)"/><stop offset=".3" style="stop-color:light-dark(#a9b5c7,#a2b0c6)"/><stop offset="1" style="stop-color:light-dark(#4a566c,#36435a)"/></linearGradient>
+<linearGradient id="sgo" x2="1" y2="0"><stop offset="0" style="stop-color:light-dark(#ffd488,#f5c469)"/><stop offset=".5" style="stop-color:light-dark(#f0a63a,#dc9427)"/><stop offset="1" style="stop-color:light-dark(#b9731a,#9a5d10)"/></linearGradient>
+<pattern id="sgh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" style="stroke:var(--c0);stroke-width:1.300;opacity:.55"/></pattern>
+</defs></svg>
+
+<section class="view" id="force-dessinee" data-kind="chap" data-group="Partie 6 · La résolution graphique" data-title="Dessiner une force à l'échelle" data-desc="Une flèche, une échelle, et le triangle d'une élingue.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Dessiner une force à l'échelle</h1><p class="goal">Objectif&nbsp;: représenter une force par une flèche à la bonne longueur, puis en additionner plusieurs sans calcul.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Jusqu'ici, tu as trouvé les efforts en écrivant des équations. On peut aussi les <b>tracer</b>. Avec une règle et une équerre, deux inconnues se lisent sur un dessin, et on voit d'un coup d'œil dans quel sens va chaque effort.</p>
+<p>La méthode vaut pour un <b>problème plan</b>&nbsp;: la pièce et toutes ses forces tiennent dans le même plan.</p>
+<h2>Une flèche, quatre informations</h2>
+<div class="epu sg-d" id="sg-fleche"></div>
+<p>La longueur de la flèche dépend de l'<b>échelle des forces</b>, que tu choisis. Avec 1&nbsp;cm pour 500&nbsp;N&nbsp;:</p>
+$$\text{longueur}=\frac{\cF{F}}{\text{échelle}}=\frac{2\,900}{500}=5{,}8\ \text{cm}\qquad\qquad \cF{F}=5{,}8\times500=2\,900\ \text{N}$$
+<div class="box warn"><b>Deux échelles sur la même feuille</b><p>L'<b>échelle des longueurs</b> sert pour la pièce&nbsp;: 1:20 veut dire que 1&nbsp;cm dessiné vaut 20&nbsp;cm en vrai. L'<b>échelle des forces</b> sert pour les flèches&nbsp;: 1&nbsp;cm vaut tant de newtons. Elles n'ont aucun rapport. Écris les deux, chacune à côté de son dessin.</p></div>
+<h2>Additionner des forces&nbsp;: bout à bout</h2>
+<p>Voici le cas le plus simple&nbsp;: trois forces qui se rejoignent dans un anneau.</p>
+<div class="epu" id="ep-elingue"></div>
+<p>L'INRS fixe la limite entre deux brins à <b>120°</b>, soit 60° entre chaque brin et la verticale (<a href="#sources">source</a>). Le triangle montre pourquoi&nbsp;: au-delà, l'effort dans les brins s'envole, alors que la charge n'a pas changé.</p>
+<div class="box key"><b>À retenir</b><ul>
+<li>Une force dessinée&nbsp;: un point, une droite d'action, un sens, une longueur à l'échelle.</li>
+<li>Pour additionner, on met les flèches bout à bout. Ce tracé s'appelle le <b>dynamique</b>.</li>
+<li>Équilibre&nbsp;: le dynamique est <b>fermé</b>, la dernière flèche revient au départ.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<section class="view" id="deux-forces" data-kind="chap" data-group="Partie 6 · La résolution graphique" data-title="Deux forces : la même droite" data-desc="Tirant, biellette, vérin : la direction est connue d'avance.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Deux forces&nbsp;: la même droite</h1><p class="goal">Objectif&nbsp;: reconnaître les pièces soumises à deux forces, et en déduire la direction de l'effort sans rien calculer.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Une pièce tenue par deux articulations, sans autre action entre les deux, ne reçoit que <b>deux forces</b>. Tire dessus de travers, puis lâche-la.</p>
+<div class="btns" id="df-b" role="group" aria-label="Pièce étudiée"></div>
+<div class="lab large epu" style="margin-top:6px">
+<div><div id="df-d" class="sg-d"></div><div class="ctl" style="margin-top:8px"><label for="df-a"><span>Inclinaison de la pièce</span> <output id="df-o"></output></label><input type="range" id="df-a" min="-40" max="40" step="1" value="24"></div></div>
+<div class="panel"><div id="df-t" aria-live="polite"></div><button type="button" class="seg" id="df-l" style="margin-top:8px">Lâcher la pièce</button></div>
+</div>
+<div class="box def"><b>La règle</b><p>Un solide soumis à deux forces est en équilibre si, et seulement si, ces deux forces ont la <b>même droite d'action</b>, la <b>même norme</b> et des <b>sens opposés</b>.</p>
+<p>La preuve tient en deux lignes de PFS. La résultante est nulle, donc $\vec{\cF B}=-\vec{\cF A}$. Le moment en A est nul, donc $\cF{F}\times d=0$&nbsp;: la force en B passe aussi par A.</p></div>
+<h2>Les reconnaître dans un mécanisme</h2>
+<div class="cartes trois" id="df-c"></div>
+<p>Ce sont les pièces à isoler <b>en premier</b>&nbsp;: elles ne donnent pas la valeur de l'effort, mais elles donnent sa direction. C'est cette direction qui rend le tracé suivant possible.</p>
+<div class="box key"><b>À retenir</b><ul>
+<li>Deux articulations, rien d'autre&nbsp;: l'effort suit la droite qui joint les deux axes.</li>
+<li>La forme de la pièce ne change pas cette droite, même si elle passe hors de la matière.</li>
+<li>On néglige son poids. S'il compte, il y a une troisième force.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<section class="view" id="trois-forces" data-kind="chap" data-group="Partie 6 · La résolution graphique" data-title="Trois forces : le triangle" data-desc="Une potence résolue à la règle, étape par étape.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Trois forces&nbsp;: le triangle</h1><p class="goal">Objectif&nbsp;: trouver deux efforts inconnus avec une règle et une équerre, puis vérifier par le calcul.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Dès que trois forces agissent sur une pièce, le dessin donne deux efforts inconnus d'un seul coup. Voici une potence d'atelier. Avance étape par étape, puis déplace le palan&nbsp;: tout se retrace.</p>
+<div class="epu" id="ep-potence"></div>
+<h2>La méthode, sur n'importe quel mécanisme</h2>
+<ol class="meth">
+<li><div><b>Isoler, puis compter</b>Il doit rester trois forces, dans un même plan.</div></li>
+<li><div><b>Remplir le tableau</b>Il faut une force connue en entier, et la droite d'action d'une autre.</div></li>
+<li><div><b>Prolonger les deux droites</b>Elles se coupent en I. La troisième force passe aussi par I.</div></li>
+<li><div><b>Tracer la force connue</b>À côté de la figure, à l'échelle des forces.</div></li>
+<li><div><b>Fermer le triangle</b>Une parallèle par la pointe, l'autre par l'origine.</div></li>
+<li><div><b>Flécher, mesurer, vérifier</b>Les flèches se suivent. Compare avec un calcul, même rapide.</div></li>
+</ol>
+<div class="two">
+<div class="box ex"><b>Ce que le curseur montre</b><p>Le palan près du mur&nbsp;: le tirant ne travaille presque plus, l'axe A porte tout. Le palan au bout, à 2,2&nbsp;m&nbsp;: le tirant tire avec <b>plus de deux fois la charge</b>. C'est ce cas-là qui sert à choisir son diamètre.</p></div>
+<div class="box ex"><b>Et la poutre&nbsp;?</b><p>Le tirant est de travers, donc il tire aussi la poutre vers le mur&nbsp;: 2&nbsp;500&nbsp;N avec le palan à 1,5&nbsp;m. La poutre est <b>fléchie et comprimée</b>. On le voit sur le triangle avant d'écrire une équation.</p></div>
+</div>
+<div class="box warn"><b>Avec du frottement</b><p>Un appui qui frotte peut pousser de travers. Sa force n'est plus perpendiculaire au contact&nbsp;: elle peut s'incliner jusqu'au bord du <a href="../frottement/index.html#cone-1">cône de frottement</a>. À la limite du glissement, cette droite est connue, et le même tracé marche.</p></div>
+<a class="more" href="../mecanismes/index.html#genouillere"><span><b>Un autre triangle dans Mécanismes&nbsp;: la genouillère</b><span>Deux biellettes presque alignées. Le triangle devient très long, et l'effort aussi.</span></span></a>
+<div class="box key"><b>À retenir</b><ul>
+<li>Trois forces non parallèles, à l'équilibre&nbsp;: elles sont dans un même plan et passent par un même point.</li>
+<li>Bout à bout, elles forment un triangle fermé.</li>
+<li>Le sens se lit sur le triangle&nbsp;: les flèches se suivent.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<section class="view" id="vantail-graphique" data-kind="chap" data-group="Partie 6 · La résolution graphique" data-title="Le vantail du portail, à la règle" data-desc="Le même résultat que par le calcul, et la limite du tracé.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le vantail du portail, à la règle</h1><p class="goal">Objectif&nbsp;: refaire par le dessin un calcul déjà fait, puis savoir quand se méfier d'un tracé.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Portail fermé, le vent pousse le vantail et le vérin le retient. C'est le cas qui dimensionne le vérin, et il n'y a que trois forces&nbsp;: la règle suffit.</p>
+<div class="epu" id="ep-vantail"></div>
+<h2>Dans une esquisse de CAO, le tracé devient exact</h2>
+<p>Un logiciel de CAO fait le même dessin sans crayon ni règle. Et une droite contrainte parallèle l'est <b>vraiment</b>&nbsp;: le triangle plat ne pose plus de problème.</p>
+<div class="epu"><div class="sg-d" id="va-cao"></div></div>
+<ol class="meth">
+<li><div><b>Dessiner la pièce en vraie grandeur</b>Des lignes de construction suffisent&nbsp;: les axes, les droites d'action, le point I.</div></li>
+<li><div><b>Tracer un triangle à côté</b>Mets une contrainte «&nbsp;parallèle&nbsp;» entre chaque côté et sa droite d'action.</div></li>
+<li><div><b>Coter la force connue</b>Avec 1&nbsp;mm pour 1&nbsp;N, le vent se cote à 653,3&nbsp;mm.</div></li>
+<li><div><b>Lire l'autre côté</b>Une cote pilotée affiche l'effort dans le vérin. Change l'implantation, il se recalcule.</div></li>
+</ol>
+<h2>Tracer ou calculer&nbsp;?</h2>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>Le tracé</th><th>Le calcul (PFS)</th></tr></thead><tbody>
+<tr><td><b>Il est bon pour</b></td><td>voir les sens, comprendre d'où vient un effort, contrôler un résultat</td><td>donner une valeur exacte, la refaire pour dix positions</td></tr>
+<tr><td><b>Il lui faut</b></td><td>un problème plan, deux ou trois forces</td><td>un bilan complet, dans le plan ou dans l'espace</td></tr>
+<tr><td><b>On se trompe quand</b></td><td>le triangle est plat, ou l'échelle trop petite</td><td>on oublie une action, ou un signe</td></tr>
+</tbody></table></div>
+<p>Les deux ne se trompent pas de la même façon. C'est pour cela qu'un croquis du triangle, même à main levée, est la meilleure vérification d'un PFS.</p>
+<div class="box key"><b>À retenir</b><ul>
+<li>Le tracé et le PFS donnent le même résultat&nbsp;: c'est le même principe.</li>
+<li>Plus le triangle est plat, plus une petite erreur de direction coûte cher.</li>
+<li>Pour gagner en précision&nbsp;: une plus grande échelle, ou une esquisse de CAO.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
+<section class="view" id="funiculaire" data-kind="chap" data-group="Partie 6 · La résolution graphique" data-title="Forces parallèles : le funiculaire" data-desc="Quand il n'y a pas de point de concours.">
+<header class="vh band"><div class="wrap"><p class="kick"></p><h1>Forces parallèles&nbsp;: le funiculaire</h1><p class="goal">Objectif&nbsp;: trouver les réactions de deux appuis quand toutes les forces sont parallèles, et obtenir en plus le moment fléchissant.</p></div></header>
+<div class="band"><div class="wrap">
+<p>Un arbre, une poutre, un pont&nbsp;: les charges et les appuis sont souvent tous verticaux. Le point I n'existe plus, il est rejeté à l'infini. On ajoute alors un second tracé, le <b>funiculaire</b>.</p>
+<div class="epu" id="ep-funi"></div>
+<h2>Pourquoi cela marche</h2>
+<p>Funiculaire vient du latin <i>funiculus</i>, la petite corde. Imagine une corde légère, attachée sous A et sous B, qui porterait la charge à elle seule.</p>
+<div class="cartes trois" id="fu-c"></div>
+<div class="box def"><b>Tracer ou calculer&nbsp;?</b><p>Pour une seule charge, la règle de trois est plus rapide. Le funiculaire devient intéressant avec plusieurs charges&nbsp;: un rayon de plus, un segment de corde de plus, et toujours une seule ligne de fermeture. C'est ainsi qu'on dimensionnait les ponts métalliques et les charpentes avant les ordinateurs.</p></div>
+<div class="box key"><b>À retenir</b><ul>
+<li>Forces parallèles&nbsp;: pas de point de concours, donc un dynamique <b>et</b> un funiculaire.</li>
+<li>La parallèle à la ligne de fermeture, menée par le pôle, partage la charge entre les appuis.</li>
+<li>La hauteur du funiculaire donne le moment fléchissant.</li></ul></div>
+</div></div>
+<div class="band end"><div class="wrap"><nav class="pn" aria-label="Chapitre précédent et suivant"></nav></div></div>
+</section>
+
 <!-- ======================= 12. CINEMATIQUE ======================= -->
-<section class="view" id="cinematique" data-kind="chap" data-group="Partie 6 · Les mouvements" data-title="Le torseur cinématique" data-desc="Les vitesses, avec le même outil.">
+<section class="view" id="cinematique" data-kind="chap" data-group="Partie 7 · Les mouvements" data-title="Le torseur cinématique" data-desc="Les vitesses, avec le même outil.">
 <header class="vh band"><div class="wrap"><p class="kick"></p><h1>Le torseur cinématique</h1><p class="goal">Objectif&nbsp;: décrire le mouvement d'une pièce et calculer la vitesse de n'importe lequel de ses points.</p></div></header>
 <div class="band"><div class="wrap">
 <p>Le même outil décrit aussi les mouvements. À la place de «&nbsp;force et moment&nbsp;», on a «&nbsp;vitesse de rotation et vitesse d'un point&nbsp;». Et la formule de transport est… la même.</p>
@@ -1139,7 +1296,7 @@ $$\omega=\frac{2\pi N}{60}=\frac{\pi N}{30}\qquad(\omega\ \text{en rad/s},\ N\ \
 .f2 .fh{stroke-dasharray:6 4}.f3{opacity:.75}
 .gri{stroke:var(--line);stroke-width:1;fill:none}.crb{fill:none;stroke:var(--W);stroke-width:3;stroke-linejoin:round}.crp{fill:var(--W);stroke:var(--bg);stroke-width:2.5}
 </style>
-<section class="view" id="vitesses-verin" data-kind="chap" data-group="Partie 6 · Les mouvements" data-title="Du moteur au vantail" data-desc="Suivre la vitesse, de liaison en liaison.">
+<section class="view" id="vitesses-verin" data-kind="chap" data-group="Partie 7 · Les mouvements" data-title="Du moteur au vantail" data-desc="Suivre la vitesse, de liaison en liaison.">
 <header class="vh band"><div class="wrap"><p class="kick"></p><h1>Du moteur au vantail</h1><p class="goal">Objectif&nbsp;: suivre le mouvement de groupe en groupe, et trouver la vitesse de sortie d'un mécanisme.</p></div></header>
 <div class="band"><div class="wrap">
 <p>Un schéma cinématique se lit comme une chaîne&nbsp;: chaque liaison transmet le mouvement à la suivante. Pour le portail, il y a quatre maillons.</p>
@@ -1183,7 +1340,7 @@ $$\cW{\omega}=\frac{\cV{V}}{b}$$
 .choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}@container (max-width:700px){.choix{grid-template-columns:minmax(0,1fr)}}.choix p{margin:0 0 6px;font-weight:600}
 #mo-c .plus{display:inline-block;background:var(--plan);color:#fff;font:700 16px/1.5 Barlow,sans-serif;border-radius:99px;padding:0 9px;vertical-align:2px}
 </style>
-<section class="view" id="mobilite" data-kind="chap" data-group="Partie 6 · Les mouvements" data-title="Mobilité et hyperstatisme" data-desc="Compter les liaisons pour juger un montage.">
+<section class="view" id="mobilite" data-kind="chap" data-group="Partie 7 · Les mouvements" data-title="Mobilité et hyperstatisme" data-desc="Compter les liaisons pour juger un montage.">
 <header class="vh band"><div class="wrap"><p class="kick"></p><h1>Mobilité et hyperstatisme</h1><p class="goal">Objectif&nbsp;: savoir, à partir du graphe, si un mécanisme bouge comme prévu et s'il sera difficile à monter.</p></div></header>
 <div class="band"><div class="wrap">
 <p>Pose un tabouret à trois pieds sur un sol bosselé&nbsp;: il tient toujours. Un tabouret à quatre pieds boite, sauf si le sol est bien plat. Le quatrième pied est <b>en trop</b> pour tenir debout, mais il rend l'assise plus stable. Un mécanisme avec des liaisons en trop est dit <b>hyperstatique</b>.</p>
@@ -1245,6 +1402,7 @@ $$h=m+I_s-6\,(n-1)$$
 <div><b>PFS</b>$$\sum\{\T_{\bar S\to S}\}=\{0\}$$<p>Au même point, même base. 6 équations (3 en plan).</p></div>
 <div><b>Liaisons</b><p>Mouvement libre ⇒ effort nul dans ce sens. Inconnues statiques = 6 − ddl. Forme simplifiée valable seulement au point indiqué.</p></div>
 <div><b>Schéma cinématique</b><p>Groupes de pièces, puis graphe des liaisons, puis schéma. Axe dans la feuille&nbsp;: rectangle. Axe qui sort de la feuille&nbsp;: cercle. Bâti hachuré, noté 0.</p></div>
+<div><b>Résolution graphique</b><p>Deux forces&nbsp;: même droite. Trois forces&nbsp;: même point I, et un triangle fermé. Forces parallèles&nbsp;: dynamique et funiculaire. Longueur = force ÷ échelle.</p></div>
 <div><b>Cohésion</b>$$\{\T_{coh}\}=-\{\T_{ext\to I}\}_G=\{\T_{ext\to II}\}_G$$<p>$N,\ T_y,\ T_z,\ M_t,\ M_{fy},\ M_{fz}$.</p></div>
 <div><b>Cinématique</b>$$\cV{\vec V_B}=\cV{\vec V_A}+\vect{BA}\wedge\cW{\vec\Omega}\qquad\omega=\frac{\pi N}{30}$$</div>
 <div><b>Vis et écrou</b>$$V=p\,N\qquad C=\frac{p}{2\pi}\,F\ \text{(parfaite)}$$<p>$N$ en tours par seconde. Un vrai filet frotte&nbsp;: compte plus de couple.</p></div>
@@ -1319,8 +1477,12 @@ $$h=m+I_s-6\,(n-1)$$
 <div><dt>Couple (torseur couple)</dt><dd>Torseur de résultante nulle&nbsp;; son moment est le même en tout point.</dd></div>
 <div><dt>Degré d'hyperstatisme</dt><dd>$h=m+I_s-6\,(n-1)$&nbsp;: nombre de conditions de géométrie que le montage impose.</dd></div>
 <div><dt>Degré de liberté (ddl)</dt><dd>Mouvement élémentaire possible entre deux pièces&nbsp;: translation $T$ ou rotation $R$ suivant un axe. 6 au maximum.</dd></div>
+<div><dt>Droite d'action</dt><dd>Droite qui porte une force. On dit aussi support, ou ligne d'action.</dd></div>
+<div><dt>Dynamique</dt><dd>Tracé des forces mises bout à bout, à l'échelle. À l'équilibre, il est fermé.</dd></div>
+<div><dt>Échelle des forces</dt><dd>Nombre de newtons que représente 1&nbsp;cm de flèche. Elle est indépendante de l'échelle du dessin.</dd></div>
 <div><dt>Éléments de réduction</dt><dd>Le couple de vecteurs $(\vR\,;\,\vec M_A)$ qui définit le torseur au point A.</dd></div>
 <div><dt>Équiprojectivité <span class="adv">· <a href="#equiprojectivite">approfondir</a></span></dt><dd>$\vec M_A\cdot\vect{AB}=\vec M_B\cdot\vect{AB}$&nbsp;: les moments en A et en B ont la même projection sur (AB).</dd></div>
+<div><dt>Funiculaire</dt><dd>Polygone tracé sous la figure, dont chaque côté est parallèle à un rayon du dynamique. Fermé, il traduit une somme des moments nulle.</dd></div>
 <div><dt>Glisseur</dt><dd>Torseur de résultante non nulle dont le moment est nul en au moins un point (donc sur tout son axe). Modèle d'une force seule.</dd></div>
 <div><dt>Graphe des liaisons</dt><dd>Dessin où chaque groupe de pièces est un rond et chaque liaison un trait.</dd></div>
 <div><dt>Hyperstatique</dt><dd>Montage avec plus d'inconnues de liaison que d'équations utiles&nbsp;: la statique seule ne suffit pas.</dd></div>
@@ -1332,6 +1494,8 @@ $$h=m+I_s-6\,(n-1)$$
 <div><dt>Moment</dt><dd>Effet de rotation d'une action autour d'un point&nbsp;: $\vec M_O(\vF)=\vect{OA}\wedge\vF$, en N·m.</dd></div>
 <div><dt>Pas (p)</dt><dd>Avance d'une vis par tour, en mm. Lie rotation et translation dans une liaison hélicoïdale.</dd></div>
 <div><dt>PFS</dt><dd>Principe fondamental de la statique&nbsp;: la somme des torseurs des actions extérieures sur un système en équilibre est nulle.</dd></div>
+<div><dt>Point de concours</dt><dd>Point I où se coupent les droites d'action de trois forces en équilibre, quand elles ne sont pas parallèles.</dd></div>
+<div><dt>Pôle</dt><dd>Point S choisi librement à côté du dynamique, pour tracer le funiculaire.</dd></div>
 <div><dt>Point de réduction</dt><dd>Point où l'on exprime le moment du torseur.</dd></div>
 <div><dt>Produit vectoriel</dt><dd>$\vec u\wedge\vec v$&nbsp;: vecteur perpendiculaire à $\vec u$ et $\vec v$, de norme $\|\vec u\|\|\vec v\||\sin\theta|$, de sens donné par la main droite.</dd></div>
 <div><dt>Repère orthonormé direct</dt><dd>Origine et trois vecteurs unitaires perpendiculaires, orientés selon la règle de la main droite.</dd></div>
@@ -1349,7 +1513,7 @@ $$h=m+I_s-6\,(n-1)$$
 
 <!-- ======================= SOURCES ======================= -->
 <section class="view" id="sources" data-kind="rev" data-group="Révisions" data-title="Sources et normes" data-desc="D'où viennent les symboles, les formules et les données.">
-<header class="vh band"><div class="wrap"><h1>Sources et normes</h1><p class="goal">D'où viennent les symboles, les formules et les données des chapitres sur le schéma cinématique.</p></div></header>
+<header class="vh band"><div class="wrap"><h1>Sources et normes</h1><p class="goal">D'où viennent les symboles, les formules et les données des chapitres sur le schéma cinématique et la résolution graphique.</p></div></header>
 <div class="band"><div class="wrap">
 <h2 style="margin-top:0">Les normes</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Norme</th><th>Ce qu'elle contient</th><th>État vérifié en décembre 2026</th></tr></thead><tbody>
@@ -1361,6 +1525,11 @@ $$h=m+I_s-6\,(n-1)$$
 <h2>Les formules</h2>
 <ul><li><b>Degré d'hyperstatisme</b>&nbsp;: méthode de calcul du cours de l'<a href="https://materiaux.ecam.fr/wp-content/uploads/2024/06/15-Statique-Degre-dhyperstatisme-Methode-de-calcul.pdf" rel="noopener">ECAM Lyon</a>, avec six équations par groupe, bâti exclu, et trois dans le plan. La valeur $h=6$ du portail a été contrôlée en calculant le rang des équations d'équilibre.</li>
 <li><b>Vis et écrou</b>&nbsp;: calcul classique du filet trapézoïdal à 30°, au diamètre moyen de 18&nbsp;mm, avec un frottement de 0,10. Détail dans <a href="../besoin-solution/index.html">Du besoin à la solution</a>.</li></ul>
+<h2>La résolution graphique</h2>
+<ul><li><b>Deux forces, trois forces</b>&nbsp;: cours <a href="https://materiaux.ecam.fr/wp-content/uploads/2024/06/11-Statique-Bases-de-la-statique-graphique.pdf" rel="noopener">Bases de la statique graphique</a> de l'ECAM Lyon.</li>
+<li><b>Dynamique, pôle et funiculaire</b>&nbsp;: article de Wikipédia repris par <a href="https://www.techno-science.net/fr/definitions/methode-du-dynamique-et-du-funiculaire" rel="noopener">Techno-science</a>. Le pôle s'y nomme P ou S&nbsp;: ici S, car P est la charge.</li>
+<li><b>Angle entre deux brins</b>&nbsp;: 120° au plus, soit 60° avec la verticale, d'après le <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3897/3897-memento-de-lelingueur-inrs.pdf" rel="noopener">Mémento de l'élingueur</a>, INRS ED&nbsp;919, page 57.</li>
+<li><b>Potence et groupe motopompe</b>&nbsp;: exemples inventés pour le cours, avec des valeurs rondes. Chaque lecture à la règle est arrondie au millimètre, puis comparée au calcul exact.</li></ul>
 <h2>L'outil de dessin</h2>
 <p><a href="https://schema-cinematique.com/" rel="noopener">schema-cinematique.com</a>, essayé le 30 décembre 2026 dans sa version gratuite, sans compte&nbsp;: dessin, vue 3D, analyse, simulation et export PNG. Ses menus et ses prix peuvent changer.</p>
 <h2>Les données du portail</h2>
@@ -1476,6 +1645,8 @@ $$\frac{dT_y}{dx}=-p(x)\qquad\qquad\frac{dM_{fz}}{dx}=-T_y$$
 <script src="cinematique.js"></script>
 <script src="lecture.js"></script>
 <script src="calculs.js"></script>
+<script src="graphique.js"></script>
+<script src="epures.js"></script>
 <script src="page.js"></script>
 </body>
 </html>
