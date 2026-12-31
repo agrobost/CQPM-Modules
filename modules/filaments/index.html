@@ -35,6 +35,7 @@ nav a{flex:none;position:relative;padding:15px 12px 17px;color:var(--ink);text-d
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
 nav a[aria-current]{text-decoration:none}
 nav a[aria-current]::after{content:"";position:absolute;inset:auto 10px 6px;height:6px;border-radius:3px;background:var(--hot);transform-origin:left;animation:pose .4s ease-out}
+nav a.gr{margin-left:13px}nav a.gr::before{content:"";position:absolute;left:-7px;top:16px;bottom:18px;width:2px;background:var(--line)}
 @keyframes pose{from{transform:scaleX(0)}}
 .btn{appearance:none;min-height:46px;padding:10px 20px;border:0;border-radius:23px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn:hover{background:var(--hot);color:#fff}
@@ -87,7 +88,7 @@ button.bar{cursor:pointer}button.bar:hover,.bar.hl{background:color-mix(in srgb,
 nav{display:flex;align-items:center;gap:8px;padding-inline:calc(max(0px,(100% - 1240px)/2) + max(16px,4vw)) max(0px,(100% - 1240px)/2)}nav #menu{position:relative;flex:1;max-width:none;margin:0;padding:0 8px 0 0}
 </style>
 <nav aria-label="Parties du guide"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a><div class="scroll" id="menu">
-<a href="#comprendre">Comprendre</a><a href="#materiaux">Matériaux</a><a href="#criteres">Critères</a><a href="#logiciels">Logiciels</a><a href="#comparatif">Comparatif</a><a href="#choisir">Choisir</a><a href="#demarrer">Démarrer</a><a href="#remplissage">Remplissage</a><a href="#recycler">Recycler</a><a href="#lexique">Lexique</a>
+<a href="#comprendre">Comprendre</a><a href="#materiaux">Matériaux</a><a href="#dessiner">Dessiner</a><a href="#remplissage">Remplissage</a><a href="#logiciels">Logiciels</a><a href="#demarrer">Démarrer</a><a href="#recycler">Recycler</a><a class="gr" href="#criteres">Critères</a><a href="#comparatif">Comparatif</a><a href="#choisir">Choisir</a><a class="gr" href="#lexique">Lexique</a>
 </div></nav>
 <main>
 <!-- ============ COMPRENDRE ============ -->
@@ -121,7 +122,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 </style>
 <div class="sun"><div class="wrap hero">
 <header><h1>L'impression 3D en partant de zéro</h1>
-<p>Une imprimante 3D fait fondre un fil de plastique et le dépose en traits fins, une couche sur l'autre, jusqu'à former un objet. Regarde-la faire, puis avance d'onglet en onglet : à la fin, tu sauras lire le comparatif et choisir ta machine.</p></header>
+<p>Une imprimante 3D fait fondre un fil de plastique et le dépose en traits fins, une couche sur l'autre, jusqu'à former un objet. Regarde-la faire, puis avance d'onglet en onglet. Tu choisiras une matière, tu dessineras une pièce qui s'imprime bien et tu la prépareras pour la machine. Le guide d'achat vient à la fin, si tu veux t'équiper.</p></header>
 <figure><svg id="imp" viewBox="40 0 440 516" role="img" aria-label="Imprimante 3D fermée vue de face : sous un boîtier de quatre bobines, la tête va et vient et dépose un cactus en pot couche par couche, pendant que le plateau descend.">
 <defs><clipPath id="cl"><rect id="clr" x="0" y="-60" width="520" height="700"/></clipPath></defs>
 <rect x="76" y="496" width="44" height="14" rx="5" fill="var(--m3)"/><rect x="400" y="496" width="44" height="14" rx="5" fill="var(--m3)"/>
@@ -295,7 +296,204 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <p>Une boîte hermétique et un sachet déshydratant suffisent pour le PLA et le PETG.</p>
 <p>L'AMS 2 Pro garde quatre bobines au sec et les sèche jusqu'à 65 °C : assez pour le PLA, le PETG et le TPU. Sécher pendant une impression demande un adaptateur vendu à part, environ 32 €.</p>
 <p>Nylon et polycarbonate veulent 80 °C : AMS HT, sécheur dédié, ou l'AMS 3H de la H3C, qui monte à 85 °C pour deux bobines. Sur la P3C, le séchoir est une option.</p></div></div></div>
-<div class="next"><div class="wrap"><p>Tu connais les plastiques. Voyons ce qui sépare une machine à 450 € d'une autre à 2 500 €.</p><a class="btn" href="#criteres">Voir les critères</a></div></div>
+<div class="next"><div class="wrap"><p>Tu connais les plastiques. Voyons comment dessiner une pièce qui sort bien du premier coup.</p><a class="btn" href="#dessiner">Dessiner une pièce</a></div></div>
+</section>
+<!-- ============ DESSINER ============ -->
+<section id="dessiner">
+<style>
+#dessiner{--ok:light-dark(#17774a,#5fd39b);--non:light-dark(#c01051,#ff8db2)}
+.dg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(22px,3vw,44px);align-items:start;margin-top:24px}
+@media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
+.dv{border-radius:16px;overflow:hidden;background:light-dark(#fffaf0,#2a2620)}
+#des-2{height:clamp(360px,54vw,600px)}#des-2 text{fill:var(--ink);font-size:17px}
+#des-3{position:relative;overflow:hidden;height:clamp(360px,54vw,600px)}
+.rep3{position:absolute;inset:0;pointer-events:none}.rep3 button{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#1f1f25;color:#fff;font-weight:700;font-size:16px;line-height:26px;text-align:center;pointer-events:auto;cursor:pointer}
+.rep3 button::after{content:"";position:absolute;inset:-9px}.rep3 button:hover,.rep3 button[aria-pressed=true]{background:#ffc730;color:#1f1f25;border-color:#1f1f25}.rep3 button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.rep3 .force{position:absolute;left:0;top:0;padding:2px 11px;border-radius:14px;background:#1f1f25;box-shadow:0 0 0 1.5px #fff9;color:#fff;font:800 18px/26px "M PLUS Rounded 1c",system-ui,sans-serif;white-space:nowrap}
+.dc{display:grid;gap:12px;align-content:start}
+#des-t{margin:0;min-height:4.8em}#des-t.mal{font-weight:700}
+#des-p{list-style:none;margin:2px 0 0;padding:0;border-bottom:2px solid color-mix(in srgb,var(--ink) 26%,transparent)}
+#des-p li{border-top:2px solid color-mix(in srgb,var(--ink) 26%,transparent)}
+#des-p button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:46px;padding:5px 0;font-weight:700;line-height:1.25;cursor:pointer}
+#des-p button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--sun)}
+#des-p button:hover span{text-decoration:underline;text-underline-offset:4px}#des-p button:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:8px}
+#des-p button[aria-expanded=true] b{background:var(--hot);color:light-dark(#fff,#1f1f25)}
+#des-p p{margin:0 0 14px 42px}#des-p a{color:inherit;font-weight:700}
+#dessiner h2 .nr{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.42em;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.86em;vertical-align:.02em}
+.steps.trois{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.steps.trois{grid-template-columns:minmax(0,1fr)}.steps.trois svg{max-width:420px}}
+.steps.trois svg{background:var(--air)}#dessiner .steps svg text{fill:#1f1f25}
+#dessiner .vd{font-weight:700;color:var(--ok)}#dessiner .vd.non{color:var(--non)}#dessiner .vd::before{content:"✓";margin-right:.4em}#dessiner .vd.non::before{content:"✗"}
+.qs{margin:14px 0 0}.qs dt{font-weight:700;margin-top:12px}.qs dd{margin:2px 0 0;max-width:68ch}
+.g2.large{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));margin-top:20px}.g2.large .fig svg{margin-top:0}.g2.large .fig h3+svg{margin-top:16px}
+.eq{font-size:21px;font-weight:700;margin:16px 0}.calcul{list-style:none;margin:14px 0 0;padding:0}.calcul li{margin:6px 0}
+#dessiner .grand{font-size:clamp(22px,2.4vw,28px);margin:18px 0 0}
+.dit{margin:16px 0;padding:18px 22px;border-radius:16px;background:var(--sun2);font-size:18px;max-width:60ch}#dessiner td{white-space:nowrap}#memo-dessin td{white-space:normal}
+.plus{margin:16px 0 0;padding:0 0 0 1.1em}.plus li{margin:0 0 10px;max-width:68ch}
+.jau{margin-top:26px}.jau .jl p{margin:.3em 0;max-width:none}.jau .ja{position:relative;display:flex;height:44px;margin-top:30px}
+.jau .ja i{display:flex;align-items:center;padding-left:12px;font-style:normal;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}.jau .j1{background:#17774a;border-radius:12px 0 0 12px}.jau .j2{background:#a86400}.jau .j3{flex:1;background:#b30d4a;border-radius:0 12px 12px 0}
+.jau .ja b{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:var(--ink);box-shadow:0 0 0 2px var(--sun2);border-radius:3px;transition:left .15s}.jau .ja b::before{content:"";position:absolute;left:-7px;top:-12px;border:10px solid transparent;border-top:13px solid var(--ink);border-bottom:0}
+@media(max-width:560px){.jau .ja i{padding-left:8px;font-size:15px}}
+.jau .je{position:relative;height:24px;font-size:15px}.jau .je span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+</style>
+<div class="sun"><div class="wrap">
+<h1 style="max-width:20ch">Dessiner une pièce qui s'imprime bien</h1>
+<p style="font-size:18.5px">Ce support tient un capteur en face d'un chariot. Il est imprimé deux fois, à la même taille. La première version est dessinée comme une pièce usinée, et elle casse. La seconde est pensée pour l'imprimante. Passe de l'une à l'autre, puis pousse dessus.</p>
+<div class="dg"><div>
+<div class="dv"><svg id="des-2" viewBox="0 0 560 310" role="img" aria-label="Le même support de capteur en deux versions. Ratée : les couches sont empilées de bas en haut, en travers de l'effort. Corrigée : les couches suivent le profil de la pièce, les angles sont arrondis."></svg><div id="des-3" hidden></div></div>
+<div class="chips" id="des-vues" role="group" aria-label="Où est la pièce ?" hidden style="margin-top:12px"><button class="chip" type="button" data-v="place" aria-pressed="true">En place sur la machine</button><button class="chip" type="button" data-v="plateau" aria-pressed="false">Sur le plateau d'impression</button></div>
+</div>
+<div class="dc">
+<fieldset class="seg" id="des-v"><legend>Version du support</legend><label><input type="radio" name="des-ver" value="r" checked><span>Ratée</span></label><label><input type="radio" name="des-ver" value="c"><span>Corrigée</span></label></fieldset>
+<div id="des-lf"><label class="lab"><span>Le chariot pousse le capteur</span><output id="des-fo">0 N</output></label><input type="range" class="des-f" min="0" max="100" step="1" value="0" aria-label="Effort du chariot sur le capteur, en newtons"></div>
+<div id="des-lh" hidden><label class="lab"><span>Couche en cours</span><output id="des-ho">1 sur 108</output></label><input type="range" class="des-h" min="1" max="108" step="1" value="1" aria-label="Couche en cours d'impression"></div>
+<p id="des-t" aria-live="polite"></p>
+<ol id="des-p"></ol>
+</div></div>
+<p class="note" style="margin-top:18px">Un trait vaut trois couches réelles. Dimensions choisies pour l'exemple ; efforts calculés pour une pièce pleine en PETG, <a href="#angles" style="color:inherit">calcul détaillé à la règle 2</a>.</p>
+</div></div>
+<div class="wrap" id="couches"><h2><b class="nr">1</b>Choisis d'abord le côté posé sur le plateau</h2>
+<p>Entre deux couches, le plastique est seulement soudé. C'est là qu'une pièce imprimée cède en premier. Avant de dessiner, décide donc quel côté touchera le plateau : ce choix fixe la solidité, les supports et l'aspect.</p>
+<ol class="steps trois">
+<li><svg id="des-s1" viewBox="0 0 320 240" role="img" aria-label="Le support imprimé debout : les couches sont horizontales, l'effort du chariot est en travers, des supports gris tiennent la visière et le clip"></svg><h3>Debout</h3><p>L'effort tire sur les soudures, au pied de la paroi. Il faut des supports sous la visière et sous le clip.</p><p class="vd non">À éviter ici</p></li>
+<li><svg id="des-s2" viewBox="0 0 320 240" role="img" aria-label="Le support imprimé sur le dos : la paroi est à plat, la semelle et la visière sont dressées, des supports remplissent tout le dessous"></svg><h3>Sur le dos</h3><p>La paroi devient solide, mais la semelle se décolle à son tour. Et le clip soulève la pièce : il faut des supports partout.</p><p class="vd non">À éviter ici</p></li>
+<li><svg id="des-s3" viewBox="0 0 320 240" role="img" aria-label="Le support imprimé couché sur le côté : chaque couche a la forme complète du profil, sans aucun support"></svg><h3>Couché sur le côté</h3><p>Chaque couche contient tout le profil. L'effort suit les fils et rien ne dépasse dans le vide.</p><p class="vd">Le bon choix</p></li>
+</ol>
+<div class="g2" style="margin-top:44px">
+<div><h3>Ce qui reste de la résistance entre deux couches</h3>
+<div class="bars" id="des-b1" style="--bn:12.5em;--bv:4.2em"></div>
+<p>L'écart dépend de la matière, de la marque et des réglages, mais il va toujours dans le même sens. Le choc l'aggrave. Le module <a href="../materiaux/index.html#imprimer">Matériaux</a> cite même des éprouvettes trois fois moins solides entre les couches.</p>
+<p class="note">Fiches techniques Prusament et Bambu Lab, éprouvettes pleines, recuites chez Bambu Lab. 100 % : l'éprouvette imprimée à plat, tirée le long des fils.</p></div>
+<div><h3>Quatre questions avant de dessiner</h3>
+<dl class="qs"><dt>D'où vient l'effort ?</dt><dd>Couche la pièce pour que les fils le suivent. Si deux efforts se croisent, coupe-la en deux et visse les morceaux.</dd>
+<dt>Quelle face doit être belle ?</dt><dd>Celle du plateau est lisse, les côtés montrent les couches, une pente douce montre des marches.</dd>
+<dt>Qu'est-ce qui dépasse dans le vide ?</dt><dd>Retourne la pièce ou change la forme : c'est la règle 3.</dd>
+<dt>Combien de fils dans l'épaisseur ?</dt><dd>Donne à une paroi fine un nombre entier de fils : 0,9 mm, 1,35 mm ou 1,8 mm avec une buse de 0,4 mm. Entre les deux, il reste un vide, ou le slicer élargit ses fils pour le combler.</dd></dl>
+<div class="fig"><svg id="des-ep" viewBox="0 0 440 156" role="img" aria-label="Trois parois fines vues de dessus. À 0,9 mm, deux fils se touchent. À 1,1 mm, il reste un vide entre deux fils. À 1,35 mm, trois fils se touchent."></svg></div></div>
+</div></div>
+
+<div class="sun2" id="angles"><div class="wrap"><h2><b class="nr">2</b>Arrondis l'angle qui travaille</h2>
+<div class="g2 large">
+<div class="fig"><svg id="des-an" viewBox="0 0 440 300" role="img" aria-label="Le pied de la paroi, en coupe. Des lignes blanches montrent le chemin de l'effort : elles se serrent dans un angle vif et s'écartent quand le congé grandit."></svg>
+<label class="lab"><span>Rayon du congé</span><output id="des-ro">angle vif</output></label><input type="range" id="des-r" min="0" max="7" step="0.5" value="0" aria-label="Rayon du congé, en millimètres">
+<dl class="read"><dt>Contrainte dans l'angle</dt><dd class="num" id="des-k">× 3,05</dd><dt>Effort supporté, pièce couchée</dt><dd class="num" id="des-fe">48 N</dd></dl></div>
+<div><p style="margin-top:16px">Dans un angle rentrant, le chemin de l'effort se resserre et la contrainte grimpe. Un congé l'étale. Le coefficient K dit par combien la contrainte est multipliée. Il dépend du rayon comparé à l'épaisseur de la paroi.</p>
+<div class="fig"><svg id="des-ck" viewBox="0 0 440 212" role="img" aria-label="Courbe du coefficient K selon le rayon divisé par l'épaisseur : 3 pour un angle presque vif, 1,55 à 0,6, 1,4 à 1. Après 0,6, la courbe ne descend presque plus."></svg></div>
+<p><strong>La règle :</strong> un rayon d'au moins la moitié de l'épaisseur. Après 0,6 fois l'épaisseur, on ne gagne presque plus rien.</p></div>
+</div>
+<div class="g2 large" style="margin-top:40px">
+<div><h3>Le calcul du support</h3>
+<p>Au pied de la paroi, la contrainte vaut K × 6 × F × L / (b × e²). La paroi cède quand elle atteint la résistance R du plastique. L'effort maximal est donc :</p>
+<p class="eq"><i>F</i> = <i>R</i> × <i>b</i> × <i>e</i>² / (6 × <i>L</i> × <i>K</i>)</p>
+<p>La paroi a une largeur b de 30 mm et une épaisseur e de 5 mm. Le chariot pousse à L = 40 mm au-dessus de la semelle. En PETG, R vaut 47 MPa le long des fils et 30 MPa entre les couches.</p>
+<ul class="calcul"><li><strong>Ratée :</strong> 30 × 30 × 5² / (6 × 40 × 3,05) = <strong>31 N</strong></li><li><strong>Corrigée :</strong> 47 × 30 × 5² / (6 × 40 × 1,42) = <strong>103 N</strong></li></ul>
+<div class="bars" id="des-b2" style="--bn:12.5em;--bv:4em"></div>
+<p class="note">Pièce pleine, effort lent, résistances de la fiche Prusament PETG. C'est un ordre de grandeur : une vraie pièce dépend de tes réglages. Imprime-la et essaie-la. La formule vient de la flexion, expliquée dans <a href="../materiaux/index.html#rdm">Matériaux, résistance des matériaux</a>.</p></div>
+<div class="fig"><h3>Contre le plateau, préfère un chanfrein</h3>
+<svg id="des-ch" viewBox="0 0 440 214" role="img" aria-label="Deux bords posés sur le plateau, en coupe. Avec un congé, les premiers fils débordent presque à plat dans le vide. Avec un chanfrein à 45°, chaque fil repose sur le précédent."></svg>
+<p>Un congé tourné vers le plateau démarre presque à plat : ses premiers fils, en jaune, n'ont rien dessous. Un chanfrein à 45° passe toujours.</p>
+<p>Mets-en aussi un petit au bord des trous posés sur le plateau. La première couche y est écrasée et s'élargit : on appelle ça le pied d'éléphant. Le chanfrein lui laisse la place.</p></div>
+</div></div></div>
+
+<div class="wrap" id="vide"><h2><b class="nr">3</b>Ne dépasse pas 45° dans le vide</h2>
+<div class="g2 large">
+<div class="fig"><svg id="des-pe" viewBox="0 0 440 304" role="img" aria-label="Une paroi penchée, en coupe : chaque fil dépasse un peu du fil d'en dessous. La partie jaune est dans le vide."></svg>
+<label class="lab"><span>Pente de la paroi</span><output id="des-ao">45°</output></label><input type="range" id="des-a" min="0" max="80" step="5" value="45" aria-label="Angle de la paroi avec la verticale, en degrés"></div>
+<div><p style="margin-top:16px">Un fil se pose sur le fil d'en dessous. Quand la paroi penche, il dépasse un peu, et cette partie-là est dans le vide.</p>
+<p class="num grand" id="des-pv"></p><p id="des-pt" aria-live="polite"></p>
+<p>Le calcul est simple : le dépassement vaut 0,2 mm × tan(pente), pour un fil de 0,45 mm de large. À 45°, il vaut 0,2 mm, et plus de la moitié du fil est portée.</p>
+<p class="note">Limites courantes : 45° chez Protolabs et UltiMaker, 45 à 60° chez Prusa selon les réglages, jusqu'à 75° sur ses machines les plus récentes.</p></div>
+</div>
+<h3 style="margin-top:44px;font-size:24px">Quatre formes qui évitent les supports</h3>
+<ol class="steps">
+<li><svg id="des-q1" viewBox="0 0 240 170" role="img" aria-label="Un trou rond dont le sommet s'affaisse, et un trou en goutte d'eau, net"></svg><h3>Le trou en goutte</h3><p>Le sommet d'un grand trou horizontal s'affaisse. Une pointe à 45° le remplace, à 1,41 fois le rayon. En dessous de 7 mm, un trou rond passe.</p></li>
+<li><svg id="des-q2" viewBox="0 0 240 170" role="img" aria-label="Un pont de fils entre deux piliers"></svg><h3>Le pont</h3><p>Entre deux appuis, le fil est tendu dans le vide. Jusqu'à 5 mm, il reste propre. Jusqu'à 10 mm, il passe encore, avec quelques traces.</p></li>
+<li><svg id="des-q3" viewBox="0 0 240 170" role="img" aria-label="Un rebord plat dont le dessous pend, et le même rebord porté par une pente à 45°"></svg><h3>La pente sous le rebord</h3><p>Sous un rebord ou une tête, remplace le plafond plat par un chanfrein à 45°. Il porte la suite et renforce la pièce.</p></li>
+<li><svg id="des-q4" viewBox="0 0 240 170" role="img" aria-label="Une pièce en T coupée en deux morceaux imprimés à plat, réunis par une vis"></svg><h3>La coupe en deux</h3><p>Deux morceaux imprimés à plat, puis vissés ou collés, sont souvent plus solides et plus rapides qu'un seul avec des supports.</p></li>
+</ol>
+<p class="note" style="max-width:none">Les 7 mm viennent d'un calcul : la partie du cercle plus plate que 45° mesure 0,71 fois le diamètre, soit 5 mm de pont pour un trou de 7 mm.</p>
+</div>
+
+<div class="sun2" id="jeux"><div class="wrap"><h2><b class="nr">4</b>Laisse du jeu autour de ce qui entre</h2>
+<div class="g2 large">
+<div class="fig"><svg id="des-je" viewBox="0 0 440 280" role="img" aria-label="Un axe en acier dans un trou imprimé, vu de dessus, avec une loupe sur le jeu entre les deux"></svg></div>
+<div><p style="margin-top:16px">Deux pièces de la même cote ne rentrent pas l'une dans l'autre. Dis ce qui entre et comment il doit tenir.</p>
+<label class="lab"><span>Diamètre de ce qui entre</span><output id="des-do">12 mm</output></label><input type="range" id="des-d" min="3" max="40" step="0.5" value="12" aria-label="Diamètre de l'axe ou du capteur, en millimètres">
+<fieldset class="seg" id="des-j" style="margin-top:8px"><legend>Il doit</legend><label><input type="radio" name="des-jeu" id="des-j0" value="0.1"><span>rester serré</span></label><label><input type="radio" name="des-jeu" id="des-j1" value="0.25"><span>se monter à la main</span></label><label><input type="radio" name="des-jeu" id="des-j2" value="0.4" checked><span>se démonter facilement</span></label><label><input type="radio" name="des-jeu" id="des-j3" value="0.5"><span>tourner librement</span></label></fieldset>
+<p class="num grand" id="des-jr" aria-live="polite"></p><p id="des-jt" style="margin-top:0"></p></div>
+</div>
+<div class="g2 large" style="margin-top:40px">
+<div class="fig"><h3>Pourquoi le trou rétrécit</h3>
+<svg id="des-tr" viewBox="0 0 440 190" role="img" aria-label="La buse tourne autour du trou : le fil encore mou est tiré vers le centre, et le trou imprimé est plus petit que le trou dessiné"></svg>
+<p>La buse tourne et tire le plastique encore mou vers le centre. En refroidissant, la matière se rétracte aussi. Une étude a mesuré des trous de 3 à 80 mm : jusqu'à 18 mm, ils sortent tous trop petits. Pour un ajustement précis, dessine le trou plus petit et termine au foret.</p></div>
+<div class="fig"><h3>Imprime une jauge avant la pièce</h3>
+<svg id="des-ja" viewBox="0 0 440 190" role="img" aria-label="Une barrette imprimée percée de six trous de 10,0 à 10,5 mm, et un axe de 10 mm qu'on essaie dans chaque trou"></svg>
+<p>Une barrette de six trous, de 10,0 à 10,5 mm, et un axe de 10. Le premier trou qui te convient donne ton jeu, pour ta machine et ta matière. Une petite pièce d'essai évite une grande pièce ratée.</p></div>
+</div>
+<p class="note">Jeux comptés sur le diamètre. Beaucoup de guides les donnent par côté : 0,2 mm de chaque côté font 0,4 mm sur le diamètre. Pour coter un ajustement sur un plan, va voir <a href="../tolerances-geometriques/index.html">Cotation et tolérances</a>.</p>
+</div></div>
+
+<div class="wrap" id="inserts"><h2><b class="nr">5</b>Donne du métal aux vis</h2>
+<p>Une vis qui taille son filet dans le plastique l'use à chaque démontage, puis tourne dans le vide. Pour une pièce qu'on démonte, on pose un insert : une petite douille en laiton, filetée dedans et moletée dehors.</p>
+<ol class="steps trois">
+<li><svg id="des-i1" viewBox="0 0 320 240" role="img" aria-label="Coupe d'un trou borgne dans une pièce imprimée, plus profond que l'insert posé à côté"></svg><h3>Le trou</h3><p>Un peu plus étroit que l'insert, et plus profond que lui de deux pas de vis. Autour, garde un bossage plein, large de deux fois l'insert.</p></li>
+<li><svg id="des-i2" viewBox="0 0 320 240" role="img" aria-label="Un fer à souder enfonce l'insert : le plastique fond et remplit le moletage"></svg><h3>La pose à chaud</h3><p>Un fer à souder, réglé 10 à 20 °C au-dessus de la température d'impression, enfonce l'insert. Le plastique fond et remplit le moletage. On s'arrête à fleur.</p></li>
+<li><svg id="des-i3" viewBox="0 0 320 240" role="img" aria-label="Une vis serre une tôle contre l'insert : le trou de la tôle est plus petit que l'insert, qui ne peut pas sortir"></svg><h3>Le serrage</h3><p>Le trou de l'autre pièce est plus grand que la vis, mais plus petit que l'insert. La vis tire l'insert contre la tôle : il ne peut pas sortir.</p></li>
+</ol>
+<table class="stack" style="margin-top:36px"><thead><tr><th>Vis</th><th>Trou à dessiner</th><th>Profondeur mini</th><th>Bossage</th><th>Trou de l'autre pièce</th></tr></thead><tbody>
+<tr><th>M3</th><td>Ø 4,0 mm</td><td>6,7 mm</td><td>Ø 9 mm</td><td>Ø 3,4 mm</td></tr>
+<tr><th>M4</th><td>Ø 5,6 mm</td><td>9,5 mm</td><td>Ø 13 mm</td><td>Ø 4,5 mm</td></tr>
+<tr><th>M5</th><td>Ø 6,4 mm</td><td>11,1 mm</td><td>Ø 14 mm</td><td>Ø 5,5 mm</td></tr>
+</tbody></table>
+<p class="note">Inserts longs de 5,7, 8,1 et 9,5 mm. Les cotes changent d'une marque à l'autre : prends toujours celles du fabricant.</p>
+<h3 style="margin-top:44px;font-size:24px">Et sans insert ?</h3>
+<ol class="steps trois">
+<li><svg id="des-i4" viewBox="0 0 320 196" role="img" aria-label="Coupe d'un écrou logé dans une poche de la pièce, sous la vis"></svg><h3>L'écrou prisonnier</h3><p>Une poche à la forme de l'écrou, avec 0,3 mm de jeu. On y glisse l'écrou, il ne peut plus tourner. Pas de fer à souder, et un vrai filetage en acier.</p></li>
+<li><svg id="des-i5" viewBox="0 0 320 196" role="img" aria-label="Coupe d'une vis dont le filet mord directement dans le plastique"></svg><h3>La vis dans le plastique</h3><p>Pour une pièce qu'on ne démonte presque jamais. C'est le choix de la version ratée : un trou de 2,5 mm pour une vis M3.</p></li>
+<li><svg id="des-i6" viewBox="0 0 320 196" role="img" aria-label="Coupe d'une vis qui traverse toute la pièce, avec une rondelle et un écrou dessous"></svg><h3>La vis traversante</h3><p>Un trou de passage, une rondelle et un écrou de l'autre côté : le plastique est seulement serré. La plus simple quand on a la place.</p></li>
+</ol>
+</div>
+
+<div class="sun2" id="clips"><div class="wrap"><h2><b class="nr">6</b>Un clip se calcule</h2>
+<div class="g2 large">
+<div class="fig"><svg id="des-cl" viewBox="0 0 440 262" role="img" aria-label="Un doigt de clip vu de côté : il plie pour passer le bord, puis revient derrière"></svg>
+<div class="chips"><button type="button" class="btn" id="des-cp">Enfoncer le clip</button></div></div>
+<div><p style="margin-top:16px">Pour passer, le doigt plie. Sa racine s'étire, et chaque plastique a sa limite. Règle le doigt pour rester dessous.</p>
+<label class="lab"><span>Longueur du doigt L</span><output id="des-clo"></output></label><input type="range" id="des-cll" min="5" max="30" step="1" value="14" aria-label="Longueur du doigt, en millimètres">
+<label class="lab"><span>Épaisseur à la racine h</span><output id="des-cho"></output></label><input type="range" id="des-clh" min="1" max="4" step="0.1" value="1.8" aria-label="Épaisseur du doigt à la racine, en millimètres">
+<label class="lab"><span>Hauteur du crochet à passer y</span><output id="des-cyo"></output></label><input type="range" id="des-cly" min="0.3" max="2.5" step="0.1" value="0.8" aria-label="Hauteur du crochet à passer, en millimètres">
+<fieldset class="seg" style="margin-top:6px"><legend>Matière</legend><label><input type="radio" name="des-cm" id="des-cm0" value="PETG" checked><span>PETG</span></label><label><input type="radio" name="des-cm" id="des-cm1" value="PLA"><span>PLA</span></label></fieldset></div>
+</div>
+<div class="jau" id="des-jg"></div>
+<div class="g2 large" style="margin-top:36px">
+<div><p class="eq"><i>ε</i> = 1,5 × <i>h</i> × <i>y</i> / <i>L</i>²</p>
+<p>L'étirement ε dépend surtout de la longueur : un doigt deux fois plus long s'étire quatre fois moins. Un doigt deux fois plus épais s'étire deux fois plus.</p>
+<div class="fig"><svg id="des-c2" viewBox="0 0 440 176" role="img" aria-label="Trois doigts de clip. Imprimé debout, il casse entre deux couches dès 1,8 % d'étirement. Couché, il accepte 3,6 %. Aminci vers le bout, il plie 60 % de plus."></svg></div></div>
+<ul class="plus"><li><strong>Imprime le doigt couché.</strong> Debout, entre les couches, la limite descend à 1,8 % pour le PETG et 1,3 % pour le PLA.</li><li><strong>Arrondis sa racine,</strong> d'au moins la moitié de l'épaisseur : c'est la règle 2.</li><li><strong>Amincis-le vers le bout.</strong> Moitié moins épais à la pointe, il accepte 60 % de course en plus.</li><li><strong>Laisse-le au repos.</strong> Une fois en place, il ne doit plus être plié : le plastique se fatigue et se détend.</li></ul>
+</div>
+<p class="note">Limite : 70 % de l'allongement au seuil pour un montage unique, 60 % de cette valeur pour des ouvertures répétées, d'après le guide de Bayer. Allongements au seuil : 5,1 % pour le PETG et 2,9 % pour le PLA, fiches Prusament.</p>
+</div></div>
+
+<div class="wrap" id="memo-dessin"><h2>L'aide-mémoire du dessinateur</h2>
+<p>Des valeurs de départ, pour une buse de 0,4 mm et des couches de 0,2 mm. Ta jauge et tes essais ont toujours le dernier mot.</p>
+<table class="stack" style="margin-top:18px"><thead><tr><th>Tu dessines</th><th>Valeur de départ</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><th>Une paroi fine</th><td>0,9, 1,35 ou 1,8 mm</td><td>Un nombre entier de fils de 0,45 mm</td></tr>
+<tr><th>Un angle rentrant</th><td>Rayon ≥ 0,5 × l'épaisseur</td><td>La contrainte y est triplée quand il est vif</td></tr>
+<tr><th>Une pente dans le vide</th><td>45° au plus</td><td>Chaque fil doit reposer sur le précédent</td></tr>
+<tr><th>Un pont</th><td>5 mm, 10 mm au plus</td><td>Au-delà, le fil pend</td></tr>
+<tr><th>Un trou horizontal</th><td>En goutte au-delà de 7 mm</td><td>Le sommet du cercle est un pont trop long</td></tr>
+<tr><th>Un bord sur le plateau</th><td>Un chanfrein à 45°</td><td>La première couche s'écrase et s'élargit</td></tr>
+<tr><th>Un logement</th><td>+ 0,4 mm sur le diamètre</td><td>Les trous sortent trop petits</td></tr>
+<tr><th>Un insert M3</th><td>Trou de 4,0 mm, profond de 6,7 mm</td><td>Un filetage en métal, démontable</td></tr>
+<tr><th>Un clip</th><td>Étirement ≤ 2 % en PETG, 1,2 % en PLA</td><td>Au-delà, il casse ou reste plié</td></tr>
+</tbody></table>
+<div class="g2" style="margin-top:44px">
+<div><h3>Dans ton dossier, dis pourquoi</h3>
+<blockquote class="dit">« La pièce est imprimée couchée, pour que l'effort suive les fils. Avec un congé de 5 mm, elle tient environ 100 N, contre 30 N pour la première version. Le logement du capteur a 0,4 mm de jeu, vérifié avec une jauge. »</blockquote>
+<p>Une forme, une raison, un chiffre : c'est ce qu'un jury attend quand il demande pourquoi la pièce est dessinée comme ça.</p></div>
+<div><h3>Ces règles ne valent que pour l'impression</h3>
+<p>Une pièce moulée demande des dépouilles et une épaisseur constante. Une pièce usinée demande le passage de l'outil. Si ton prototype doit partir en série, redessine-le pour le procédé final : va voir <a href="../procedes-fabrication/index.html">Procédés de fabrication</a>.</p></div>
+</div></div>
+<div class="next"><div class="wrap"><p>Ta pièce est bien dessinée. Reste à décider ce qu'il y a dedans.</p><a class="btn" href="#remplissage">Voir le remplissage</a></div></div>
 </section>
 <!-- ============ CRITÈRES ============ -->
 <section id="criteres">
@@ -390,7 +588,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <p>Bambu Lab publie une date de fin pour les nouveautés, puis deux ans de correctifs de sécurité. La P1S, sortie en 2023, s'arrête la première.</p>
 <div class="vie" id="vie"></div>
 <p class="note">Framboise plein : nouveautés et corrections. Framboise clair : sécurité seulement. Trait pointillé : aujourd'hui.</p></div>
-<div class="next"><div class="wrap"><p>Tu sais lire une fiche technique. Et au quotidien, ça se passe comment ?</p><a class="btn" href="#logiciels">Voir les logiciels</a></div></div>
+<div class="next"><div class="wrap"><p>Tu sais lire une fiche technique. Place aux machines.</p><a class="btn" href="#comparatif">Ouvrir le comparatif</a></div></div>
 </section>
 <!-- ============ LOGICIELS ============ -->
 <section id="logiciels">
@@ -530,7 +728,7 @@ svg text{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink
 <p><strong>Exporte en STEP, pas en STL.</strong> Les arrondis restent propres et tu sautes une conversion à chaque version.</p>
 <p><strong>Enregistre un réglage « prototype ».</strong> 0,28 mm, deux parois, 10 % en motif Éclair. Ensuite, un clic suffit.</p>
 <p><strong>Tu dessines sous SolidWorks ?</strong> Une <a href="https://jeromedemers.com/2025/08/solidworks-to-bambu-studio-in-one-click-create-a-time-saving-macro/">macro gratuite</a> envoie la pièce ouverte dans Bambu Studio en un clic.</p></div></div>
-<div class="next"><div class="wrap"><p>Tu sais ce qui t'attend au quotidien. Place aux machines.</p><a class="btn" href="#comparatif">Ouvrir le comparatif</a></div></div>
+<div class="next"><div class="wrap"><p>Ton fichier est prêt pour la machine. Combien va coûter la pièce ?</p><a class="btn" href="#demarrer">Préparer mes premiers essais</a></div></div>
 </section>
 <!-- ============ COMPARATIF ============ -->
 <section id="comparatif">
@@ -654,7 +852,15 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <div><p><strong>Produire et vendre du multicolore</strong></p><p class="num">H3C, 2 499 €, ou H2C, 1 899 €</p><p>La H3C change de matière sept fois plus vite. La H2C garde pour elle 600 € d'économie et l'option laser.</p></div>
 <div><p><strong>À éviter pour une première machine</strong></p><p class="num">H2D Pro, H2C, H3C, X1C neuve</p><p>Les trois premières font payer des fonctions qui ne servent pas la première année. La X1C n'est plus au catalogue.</p></div>
 </div></div>
-<div class="next"><div class="wrap"><p>Ta machine est choisie. Avant de payer, regarde le vrai budget.</p><a class="btn" href="#demarrer">Préparer mon démarrage</a></div></div>
+<div class="sun"><div class="wrap"><h2>Avant de payer</h2>
+<ul class="ck" id="ck">
+<li><label><input type="checkbox" id="k-place"><span><strong>J'ai mesuré la place.</strong> P2S et X2D : 39 × 41 × 48 cm, plus le chargeur posé dessus. P3C avec le sien : 41 × 54 × 94 cm. Série H2 : 49 × 51 × 63 cm sans chargeur.</span></label></li>
+<li><label><input type="checkbox" id="k-stock"><span><strong>J'ai vérifié le stock.</strong> Le 29 décembre, les P1S, P2S et X2D en Combo étaient en réapprovisionnement.</span></label></li>
+<li><label><input type="checkbox" id="k-promo"><span><strong>Je connais la fin des promotions.</strong> Ventes de fin d'année Bambu Lab : jusqu'au 5 janvier 2027. Après, la X2D Combo passe de 789 à 849 €. La Snapmaker U1 et la Creator 5 Pro sont ici à leur prix du 1er janvier 2027, après leur promotion à 699 €.</span></label></li>
+<li><label><input type="checkbox" id="k-port"><span><strong>J'ai comparé le prix livré,</strong> pas le prix affiché, et la garantie. Boutique Bambu Lab : deux ans, retour sous 30 jours.</span></label></li>
+<li><label><input type="checkbox" id="k-carton"><span><strong>Je garde le carton.</strong> Sans lui, renvoyer une machine de 15 à 40 kg devient un casse-tête.</span></label></li>
+</ul></div></div>
+<div class="next"><div class="wrap"><p>Un mot t'échappe, ou tu veux vérifier un chiffre ?</p><a class="btn" href="#lexique">Lexique et sources</a></div></div>
 </section>
 <!-- ============ DÉMARRER ============ -->
 <section id="demarrer">
@@ -726,15 +932,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <div><dt>Le laser, c'est un autre outil</dt><dd>Jamais sans surveillance, jamais capot ouvert, et toujours avec une évacuation des fumées vers l'extérieur.</dd></div>
 </dl></div>
 
-<div class="sun"><div class="wrap"><h2>Avant de payer</h2>
-<ul class="ck" id="ck">
-<li><label><input type="checkbox" id="k-place"><span><strong>J'ai mesuré la place.</strong> P2S et X2D : 39 × 41 × 48 cm, plus le chargeur posé dessus. P3C avec le sien : 41 × 54 × 94 cm. Série H2 : 49 × 51 × 63 cm sans chargeur.</span></label></li>
-<li><label><input type="checkbox" id="k-stock"><span><strong>J'ai vérifié le stock.</strong> Le 29 décembre, les P1S, P2S et X2D en Combo étaient en réapprovisionnement.</span></label></li>
-<li><label><input type="checkbox" id="k-promo"><span><strong>Je connais la fin des promotions.</strong> Ventes de fin d'année Bambu Lab : jusqu'au 5 janvier 2027. Après, la X2D Combo passe de 789 à 849 €. La Snapmaker U1 et la Creator 5 Pro sont ici à leur prix du 1er janvier 2027, après leur promotion à 699 €.</span></label></li>
-<li><label><input type="checkbox" id="k-port"><span><strong>J'ai comparé le prix livré,</strong> pas le prix affiché, et la garantie. Boutique Bambu Lab : deux ans, retour sous 30 jours.</span></label></li>
-<li><label><input type="checkbox" id="k-carton"><span><strong>Je garde le carton.</strong> Sans lui, renvoyer une machine de 15 à 40 kg devient un casse-tête.</span></label></li>
-</ul></div></div>
-<div class="next"><div class="wrap"><p>Le réglage qui joue le plus sur le temps, le poids et la solidité : le remplissage.</p><a class="btn" href="#remplissage">Voir les 22 motifs</a></div></div>
+<div class="next"><div class="wrap"><p>Tes ratés et tes supports finissent à la poubelle ? On peut faire mieux.</p><a class="btn" href="#recycler">Moins racheter de bobines</a></div></div>
 </section>
 <!-- ============ REMPLISSAGE ============ -->
 <section id="remplissage">
@@ -788,7 +986,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <p class="note">Notes du wiki OrcaSlicer. Nid d'abeille : environ 25 % de matière en plus selon le wiki Bambu Lab.</p></div>
 </div>
 <div id="pal" hidden><i style="color:light-dark(#fffaf0,#2a2620)"></i><i style="color:light-dark(#e6d6ac,#4a4334)"></i><i style="color:light-dark(#2c2d36,#f4f0e6)"></i><i style="color:light-dark(#d3185c,#e8437f)"></i><i style="color:light-dark(#4b4d59,#c9c4d3)"></i><i style="color:var(--ink)"></i><i style="color:var(--mute)"></i></div>
-<div class="next"><div class="wrap"><p>Imprimer plus léger, c'est déjà racheter moins de fil. On peut aller plus loin.</p><a class="btn" href="#recycler">Moins racheter de bobines</a></div></div>
+<div class="next"><div class="wrap"><p>Le motif, les parois et les supports se règlent dans le slicer. À quoi ressemble ce logiciel ?</p><a class="btn" href="#logiciels">Voir les logiciels</a></div></div>
 </section>
 <!-- ============ RECYCLER ============ -->
 <section id="recycler">
@@ -852,7 +1050,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 </dl>
 <h3 style="margin-top:10px">Ce que tu peux faire dès aujourd'hui</h3>
 <p>Trois bacs étiquetés PLA, PETG et ASA à côté de l'imprimante. Propres et triés, tes ratés gardent leur valeur pour une collecte, un fablab équipé ou ta future machine.</p></div>
-<div class="next"><div class="wrap"><p>Un mot t'échappe, ou tu veux vérifier un chiffre ?</p><a class="btn" href="#lexique">Lexique et sources</a></div></div>
+<div class="next"><div class="wrap"><p>Tu veux t'équiper ? Voyons ce qui sépare une machine à 450 € d'une autre à 2 500 €.</p><a class="btn" href="#criteres">Voir les critères</a></div></div>
 </section>
 <!-- ============ LEXIQUE ============ -->
 <section id="lexique">
@@ -868,7 +1066,9 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <div><dt>3MF, STL, STEP</dt><dd>Les fichiers d'objets 3D. Le STL ne garde que la forme. Le 3MF y ajoute la taille, les couleurs et les réglages. Le STEP vient des logiciels de CAO. <a href="#formats">Voir les formats</a></dd></div>
 <div><dt>AMS</dt><dd>Le chargeur de bobines de Bambu Lab. L'AMS 2 Pro tient quatre bobines et les sèche. L'AMS HT en sèche une seule, plus chaud.</dd></div>
 <div><dt>Bordure</dt><dd>Un anneau d'une couche autour de la pièce, pour mieux la tenir au plateau. On l'arrache après.</dd></div>
+<div><dt>Bossage</dt><dd>Un petit cylindre plein qui dépasse d'une pièce, pour y loger une vis ou un insert.</dd></div>
 <div><dt>Carbure de tungstène</dt><dd>Matière de buse très dure, faite pour durer avec les fils chargés en fibres.</dd></div>
+<div><dt>Chanfrein, congé</dt><dd>Deux façons de supprimer un angle vif : le chanfrein le coupe droit, le congé l'arrondit.</dd></div>
 <div><dt>Combo</dt><dd>Machine vendue avec son chargeur de bobines.</dd></div>
 <div><dt>CoreXY</dt><dd>Architecture où la tête bouge à plat pendant que le plateau descend. Rapide et stable. Toutes les machines du guide l'utilisent.</dd></div>
 <div><dt>Étalonnage</dt><dd>Les réglages automatiques du départ : hauteur, vibrations, débit.</dd></div>
@@ -876,10 +1076,13 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <div><dt>G-code</dt><dd>La liste d'ordres que le slicer envoie à l'imprimante.</dd></div>
 <div><dt>HEPA</dt><dd>Filtre à particules fines. H12 retient plus que H11.</dd></div>
 <div><dt>Hotend</dt><dd>L'ensemble bloc chauffant et buse.</dd></div>
+<div><dt>Insert</dt><dd>Une douille en laiton, filetée, qu'on enfonce à chaud dans le plastique pour y visser. <a href="#inserts">Voir la règle 5</a></dd></div>
 <div><dt>Micrologiciel</dt><dd>Le programme interne de la machine, firmware en anglais.</dd></div>
 <div><dt>OrcaSlicer</dt><dd>Un slicer libre et gratuit qui pilote presque toutes les marques. Beaucoup de fabricants en livrent une version à leur nom.</dd></div>
 <div><dt>Parois</dt><dd>Les contours pleins de la pièce. Ce sont elles qui font la solidité, plus que le remplissage.</dd></div>
 <div><dt>PEI</dt><dd>Le revêtement doré et granuleux de la plaque. Il accroche à chaud et relâche à froid.</dd></div>
+<div><dt>Pied d'éléphant</dt><dd>Le bord de la première couche, écrasé contre le plateau, qui déborde un peu.</dd></div>
+<div><dt>Porte-à-faux, pont</dt><dd>Une partie imprimée dans le vide : tenue d'un seul côté, c'est un porte-à-faux ; tenue des deux côtés, c'est un pont. <a href="#vide">Voir la règle 3</a></dd></div>
 <div><dt>Réseau local, LAN</dt><dd>Envoyer un fichier à la machine sans passer par Internet.</dd></div>
 <div><dt>Slicer</dt><dd>Le logiciel qui coupe un modèle en couches et règle l'impression.</dd></div>
 <div><dt>Support</dt><dd>Béquille imprimée sous une partie en l'air, à casser ensuite.</dd></div>
@@ -907,6 +1110,14 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <li>LV3D, prix après le 31 décembre : <a href="https://lv3dofficiel.fr/post/prix-imprimante-3d-snapmaker-u1">Snapmaker U1</a>, <a href="https://www.lv3dofficiel.fr/product-page/imprimante-3d-flashforge-creator-5-pro">Creator 5 Pro</a></li>
 <li>Bambu Lab : <a href="https://all3dp.com/fr/4/black-friday-bambu-lab-la-x2d-tombe-a-549-e-jusqua-47-sur-le-filament/">prix habituel de la X2D Combo</a>, <a href="https://3dprintingindustry.com/news/bambu-lab-launches-year-end-sale-with-3d-printers-starting-at-199-257708/">fin des ventes de fin d'année</a></li>
 <li>Snapmaker, <a href="https://eu.snapmaker.com/collections/snapmaker-u1-series/products/top-cover-for-snapmaker-u1">capot de la U1</a>, 159 €</li>
+</ul>
+<h3 style="margin-top:22px">Dessiner une pièce</h3><ul>
+<li>Résistance le long des fils et entre les couches : fiches <a href="https://cdn.shopify.com/s/files/1/1745/6181/files/PRUSA_PLA_TechSheet_ENG.pdf">PLA</a> et <a href="https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf">PETG</a> de Prusament, fiche <a href="https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf">PLA Basic</a> et <a href="https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA-CF_Technical_Data_Sheet.pdf">PLA-CF</a> de Bambu Lab</li>
+<li>Congés et clips : <a href="https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf">guide de Bayer sur les clips en plastique</a>, figure 9 pour la courbe de K</li>
+<li>Pentes, ponts et parois : <a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135">Prusa</a>, <a href="https://www.hubs.com/knowledge-base/how-design-parts-fdm-3d-printing/">Protolabs Network (Hubs)</a>, <a href="https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/">UltiMaker</a></li>
+<li>Jeux : <a href="https://all3dp.com/2/3d-printing-tolerances-test-fdm/">All3DP, sur le diamètre</a>, <a href="https://wiki.cci.arts.ac.uk/books/digital-fabrication-lab/page/design-the-clearance-and-tolerance">University of the Arts London, par côté</a></li>
+<li>Trous trop petits : <a href="https://utw10945.utweb.utexas.edu/sites/default/files/2017/Manuscripts/GeometricalAccuracyofHolesandCylindersManufa.pdf">Knoop et Schöppner, 2017</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/xy-hole-contour-compensation">Bambu Lab Wiki</a></li>
+<li>Inserts : <a href="https://uk.spirol.com/assets/files/ins-wp-how-to-design-the-proper-hole-for-heat-ultrasonic-inserts-uk.pdf">SPIROL, dessiner le trou</a> et <a href="https://www.spirol.com/assets/files/inserts-for-3d-printed-assemblies-us.pdf">pièces imprimées</a>, <a href="https://qidi3d.com/blogs/guides/heat-set-inserts-3d-prints">Qidi, diamètres et température</a>. Trous de passage des vis : <a href="https://www.trfastenings.com/Knowledge-Base/Engineering-Data/tapping-sizes-and-clearance-holes">TR Fastenings</a></li>
 </ul></div>
 <div><h3>Tests et guides</h3><ul>
 <li>P3C : <a href="https://www.cnckitchen.com/blog/bambu-lab-p3c-review">CNC Kitchen</a>, <a href="https://www.tomshardware.com/3d-printing/bambu-lab-p3c-review">Tom's Hardware</a>, <a href="https://3dpz.net/2026/11/25/bambu-lab-p3c-vs-snapmaker-u1-which-multicolor-3d-printer-is-better/">3DPZ face à la U1</a></li>
@@ -924,10 +1135,10 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 <li>Qidi : <a href="https://www.3dtechvalley.com/qidi-q2-3d-printer-review/">3DTechValley</a>. Flashforge : <a href="https://mizumakes.com/posts/creator-5-pro-vs-bambu-x2d/">Mizu Makes</a>, <a href="https://www.antonmansson.com/3d-printing-blog/flashforge-creator-5-breakdown">Anton Månsson</a>. Elegoo : <a href="https://www.notebookcheck.net/Elegoo-Centauri-Carbon-2-3D-printer-review-Lot-of-features-for-not-a-lot-of-money.1239803.0.html">Notebookcheck</a></li>
 </ul>
 <h3 style="margin-top:22px">Formats de fichier</h3><ul>
-<li>Ce que les slicers ouvrent : <a href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">Bambu Studio</a>, <a href="https://www.orcaslicer.com/wiki/general_settings/import_export.html">OrcaSlicer</a>, <a href="https://help.prusa3d.com/fr/article/formats-de-fichiers-pris-en-charge_1772">PrusaSlicer</a>, relevé du 30 décembre</li>
-<li>Bambu Lab Wiki : <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">ouvrir un STEP</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/import_obj">OBJ en couleurs</a></li>
-<li>Bibliothèque du Congrès : <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">STL</a>, <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000448.shtml">STEP (ISO 10303-21)</a></li>
-<li><a href="https://3mf.io/">Consortium 3MF</a>, norme ISO/IEC 25422:2025. Prusa : <a href="https://blog.prusa3d.com/3mf-file-format-and-why-its-great_30986/">ce que garde un 3MF, face au STL</a></li>
+<li>Ce que les slicers ouvrent : <a href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">Bambu Studio</a>, <a href="https://www.orcaslicer.com/wiki/general_settings/import_export.html">OrcaSlicer</a>, <a href="https://help.prusa3d.com/fr/article/formats-de-fichiers-pris-en-charge_1772">PrusaSlicer</a>, relevé du 30 décembre</li>
+<li>Bambu Lab Wiki : <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">ouvrir un STEP</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/import_obj">OBJ en couleurs</a></li>
+<li>Bibliothèque du Congrès : <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000504.shtml">STL</a>, <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000448.shtml">STEP (ISO 10303-21)</a></li>
+<li><a href="https://3mf.io/">Consortium 3MF</a>, norme ISO/IEC 25422:2025. Prusa : <a href="https://blog.prusa3d.com/3mf-file-format-and-why-its-great_30986/">ce que garde un 3MF, face au STL</a></li>
 </ul>
 <h3 style="margin-top:22px">Recyclage</h3><ul>
 <li><a href="https://eu.store.bambulab.com/fr/products/pla-basic-filament?id=42911327977691">Bambu Lab, PLA Basic et prix en gros</a></li>
@@ -942,7 +1153,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
 </ul>
 <h3 style="margin-top:22px">Santé</h3><ul><li><a href="https://inrs.fr/dam/inrs/CataloguePapier/HST/TI-DC-29.pdf">INRS, émissions des imprimantes 3D</a></li></ul></div>
 </div></div>
-<div class="next"><div class="wrap"><p>Tu as tout. Retour aux machines ?</p><a class="btn" href="#comparatif">Revoir le comparatif</a></div></div>
+<div class="next"><div class="wrap"><p>Tu as fait le tour. Et si tu dessinais ta première pièce ?</p><a class="btn" href="#dessiner">Dessiner une pièce</a></div></div>
 </section>
 </main>
 <script src="motifs.js"></script>
@@ -1725,5 +1936,6 @@ aller(true);
 const hot=window.claude?.hot;hot?.snapshot?.(etat);hot?.ready?.(d=>{if(d&&Object.keys(d).length)remettre(d)});
 }
 </script>
+<script src="dessiner.js"></script>
 </body>
 </html>
