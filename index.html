@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modules CQPM</title>
-<meta name="claude:search" content="Page d’accueil de 14 modules interactifs pour préparer un CQPM de concepteur modélisateur en bureau d’études. Les modules sont rangés selon les six compétences du référentiel : analyse fonctionnelle, cahier des charges et solutions techniques (C1 à C3), conception détaillée (C4), qualité et environnement (C5), planning (C6). Un plan d’ensemble bleu montre une machine animée (courroie, engrenages, croix de Malte, bielle, ressort et son appui qui plie) dont chaque pièce, repérée par un numéro, ouvre son module. La résistance des matériaux (RDM) a sa propre entrée. Aussi : hub, sommaire, portail de cours, lanceur.">
+<meta name="claude:search" content="Page d’accueil de 15 modules interactifs pour préparer un CQPM de concepteur modélisateur en bureau d’études. Les modules sont rangés selon les six compétences du référentiel : analyse fonctionnelle, cahier des charges et solutions techniques (C1 à C3), conception détaillée (C4), qualité et environnement (C5), planning (C6), puis le rapport et l’oral devant la commission. Un plan d’ensemble bleu montre une machine animée (courroie, engrenages, croix de Malte, bielle, ressort et son appui qui plie) dont chaque pièce, repérée par un numéro, ouvre son module. La résistance des matériaux (RDM) a sa propre entrée. Aussi : hub, sommaire, portail de cours, lanceur.">
 <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
 <link rel="icon" href="icone/icone.svg" type="image/svg+xml">
 <link rel="icon" href="icone/icone-192.png" type="image/png" sizes="192x192">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
 <style>
 /* Une feuille de plan bleu, qui suit les six compétences du CQPM. C1 à C4 s’enchaînent comme les étages d’un arbre, de plus en plus gros ;
-   C5 et C6 couvrent toute l’étude, comme une cote. En C4, le plan d’ensemble : une machine qui tourne, dont chaque pièce est un module,
+   C5 et C6 couvrent toute l’étude, comme une cote. Le rapport et l’oral viennent en dernier : une flèche les mène au cartouche. En C4, le plan d’ensemble : une machine qui tourne, dont chaque pièce est un module,
    et la nomenclature : une ligne par module, même repère que sur le plan, icône en couleur. En bas à droite, le cartouche.
    Un carré blanc porte une compétence (C4), un rond porte le repère d’une pièce (4).
    La résistance des matériaux a sa ligne et sa pièce, mais c’est une partie du module Matériaux : elle ne compte pas parmi les modules.
@@ -57,6 +57,12 @@ background:linear-gradient(#fff,#fff) 0 var(--h)/100% 1.5px no-repeat,linear-gra
 .cote::before{clip-path:polygon(0 50%,15px 0,15px 44%,100% 44%,100% 58%,15px 58%,15px 100%)}
 .cote::after{clip-path:polygon(100% 50%,calc(100% - 15px) 0,calc(100% - 15px) 44%,0 44%,0 58%,calc(100% - 15px) 58%,calc(100% - 15px) 100%)}
 
+/* La dernière étape : la flèche descend au cartouche sur téléphone, et le rejoint de côté sur grand écran */
+.bout{position:relative;padding-right:24px}.bout h2{font-size:21px}
+.bout::before,.bout::after{content:"";position:absolute;pointer-events:none}
+.bout::after{right:5px;top:12px;bottom:-14px;width:calc(100% - 190px);border:solid var(--rule);border-width:1.5px 1.5px 0 0}
+.bout::before{right:0;bottom:-24px;width:11px;height:14px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+
 /* Le plan d’ensemble */
 .plan{position:relative;margin:4px 0 0;--k:1.5}
 .plan svg{display:block;width:100%;height:auto;overflow:visible;fill:var(--piece);stroke:#fff;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
@@ -91,7 +97,7 @@ li{border-bottom:1px solid var(--fin)}
 li a{display:grid;grid-template-columns:28px var(--s) minmax(0,1fr);align-items:center;gap:12px;padding:9px 0;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .rep{width:28px;height:28px;display:grid;place-items:center;border:1.5px solid #fff;border-radius:50%;font-size:16px;font-weight:600;line-height:1;transition:background-color .2s,border-color .2s,color .2s}
 .on .rep{background:var(--c);border-color:var(--c);color:#08213f}
-.avant li a{grid-template-columns:var(--s) minmax(0,1fr)}.toute li a{grid-template-columns:32px var(--s) minmax(0,1fr)}.avant li:last-child,.toute li:last-child{border:0}
+.avant li a{grid-template-columns:var(--s) minmax(0,1fr)}.toute li a{grid-template-columns:32px var(--s) minmax(0,1fr)}.avant li:last-child,.toute li:last-child{border:0}.toute .bout li a{grid-template-columns:var(--s) minmax(0,1fr)}
 .txt b{display:block;font-size:20.5px;font-weight:600;line-height:1.1}.txt small{display:block;margin-top:3px;color:var(--soft);font-size:14.5px;line-height:1.3;text-wrap:pretty}
 .i{position:relative;display:block;height:var(--s);border-radius:calc(var(--s)*.22);overflow:hidden;isolation:isolate;box-shadow:0 2px 0 rgba(3,20,44,.28),0 6px 12px rgba(3,20,44,.24);transition:transform .18s cubic-bezier(.2,.8,.3,1)}
 .i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1.5px 0 rgba(255,255,255,.4)}
@@ -112,7 +118,7 @@ dt{color:var(--soft);font-size:13.5px;line-height:1.2}dd{margin:2px 0 0;font-siz
 main{padding:26px 24px 24px;gap:28px}ul{--s:76px}h1{font-size:clamp(60px,8.6vw,84px)}
 .arbre{font-size:clamp(18px,2.4vw,20px)}.avant .arbre>*{flex-direction:row;justify-content:center;gap:9px}.avant::after{top:32px}
 .nom,.toute ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-.nom{grid-template-rows:auto 1fr auto}.nom section:nth-child(2){grid-area:1/2/3}.nom section:nth-child(3){grid-area:2/1/4}.nom section:nth-child(4){grid-area:3/2}.toute li{border:0}
+.nom{grid-template-rows:auto 1fr auto}.nom section:nth-child(2){grid-area:1/2/3}.nom section:nth-child(3){grid-area:2/1/4}.nom section:nth-child(4){grid-area:3/2}.toute li{border:0}.toute .bout ul{display:block}
 .plan{--k:1.2;width:100%;max-width:600px;margin:0 auto}
 }
 @media(min-width:1240px){
@@ -122,6 +128,8 @@ h1{font-size:clamp(56px,5.4vw,84px)}header p{font-size:18px}
 .avant{grid-column:2/-1}.arbre{font-size:clamp(17px,1.4vw,20px)}.etude,.toute{grid-column:1/-1;column-gap:var(--e)}.etude{grid-template-columns:var(--col)}.etude h2,.toute h2{grid-column:1/-1}
 .nom{grid-column:2/-1;column-gap:var(--e)}.plan{--k:1;max-width:max(640px,calc((100svh - 440px)*1.22));margin:auto}.plan svg{stroke-width:1.7}.plan #pl-cv{font-size:21px}
 .toute{grid-template-columns:2fr minmax(0,1fr);row-gap:14px}.toute ul{column-gap:var(--e);align-content:center}
+.bout{padding:0}.bout::after{right:calc(12px - var(--e));top:11px;bottom:auto;border-width:1.5px 0 0;width:calc(100% - 184px + var(--e) - 12px)}.bout::before{right:calc(-1*var(--e));top:6px;bottom:auto;width:15px;height:11px;clip-path:polygon(0 0,0 100%,100% 50%)}
+dl{grid-area:2/2/4;align-self:end}
 }
 @media(min-width:1240px) and (max-height:1000px){ul{--s:68px}li a{padding:7px 0}}
 @media(min-width:1640px) and (min-height:860px){ul{--s:90px}.txt b{font-size:23px}.txt small{font-size:16px}h3{font-size:24px}header p{font-size:20px}}
@@ -226,11 +234,17 @@ h1{font-size:clamp(56px,5.4vw,84px)}header p{font-size:18px}
 <li data-m="qualite-eco-conception" style="--c:#8fe89a"><a href="modules/qualite-eco-conception/index.html"><span class="num">C5</span> <span class="i" style="background:#1f9a5c"><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(60 60)"><g class="r" style="--t:16s"><path d="M-42.3 -7.5A43 43 0 0 1 -3.0 -42.9" fill="none" stroke="#e9fff0" stroke-width="10"/><path d="M-2.7 -30.9L-4.8 -54.8L13.3 -40.9Z" fill="#e9fff0"/><path d="M27.6 -32.9A43 43 0 0 1 38.6 18.8" fill="none" stroke="#e9fff0" stroke-width="10"/><path d="M28.1 13.1L49.8 23.2L28.8 32.0Z" fill="#e9fff0"/><path d="M14.7 40.4A43 43 0 0 1 -35.6 24.0" fill="none" stroke="#e9fff0" stroke-width="10"/><path d="M-25.4 17.8L-45.1 31.5L-42.1 8.9Z" fill="#e9fff0"/></g></g><g transform="translate(60 60) rotate(-38)"><circle cx="-47" cy="0" r="6.5" fill="#dfe7ea" stroke="#0b3f4a" stroke-width="3" stroke-linejoin="round"/><circle cx="-47" cy="0" r="1.8" fill="#0b3f4a"/><rect x="10" y="-4.5" width="33" height="9" fill="#dfe7ea" stroke="#0b3f4a" stroke-width="3" stroke-linejoin="round"/><rect x="-41" y="-12.5" width="25" height="25" rx="4" fill="#ffc72c" stroke="#0b3f4a" stroke-width="3" stroke-linejoin="round"/><rect x="-17" y="-9.5" width="34" height="19" rx="2" fill="#ffd85e" stroke="#0b3f4a" stroke-width="3" stroke-linejoin="round"/><path d="M-36 -7.5H-21M-13 -5.5H13" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><circle cx="47" cy="0" r="6.5" fill="#dfe7ea" stroke="#0b3f4a" stroke-width="3" stroke-linejoin="round"/><circle cx="47" cy="0" r="1.8" fill="#0b3f4a"/></g><g class="p" style="--a:0px;--b:-3px;--t:3.6s"><circle cx="91" cy="91" r="19" fill="#fff" stroke="#0b3f4a" stroke-width="3"/><path d="M82 91.5L88.8 98.5L101 84.5" fill="none" stroke="#1f5fd0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="txt"><b>Qualité et éco-&#8288;conception</b> <small>AMDEC, cycle de vie et bilan carbone, en 12&nbsp;chapitres</small></span></a></li>
 <li data-m="planifier-projet" style="--c:#c9ec8f"><a href="modules/planifier-projet/index.html"><span class="num">C6</span> <span class="i" style="background:#123f38"><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="pp-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#bfe0d5" stroke-width="3.4"/></pattern></defs><path d="M36 0V120M60 0V120M84 0V120" stroke="#2b6558" stroke-width="2"/><g fill="none" stroke="#ff8d79" stroke-width="3.6" stroke-linejoin="round"><path d="M44 25H51V42"/><path d="M92 51H97V84"/></g><rect x="12" y="14" width="34" height="22" rx="5" fill="#ef5b44"/><rect x="42" y="41" width="50" height="22" rx="5" fill="#ef5b44"/><rect x="42" y="68" width="26" height="22" rx="5" fill="#8fc1f0"/><path d="M68 69.5H90V88.5H68Z" fill="url(#pp-h)" stroke="#bfe0d5" stroke-width="2.4" stroke-dasharray="5 3"/><path d="M97 83L111 97L97 111L83 97Z" fill="#fff"/><g class="p" style="--a:54px;--b:0px;--t:9s"><path d="M24 10V114" stroke="#5fe0a8" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="10" r="6.5" fill="#5fe0a8"/></g></svg></span><span class="txt"><b>Planifier son projet</b> <small>Tâches, PERT, Gantt et suivi, en 11&nbsp;chapitres</small></span></a></li>
 </ul>
+<div class="bout">
+<h2>Devant la commission</h2>
+<ul>
+<li data-m="rapport-oral" style="--c:#ffe3bd"><a href="modules/rapport-oral/index.html"><span class="i" style="background:#5b1a2c"><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#2a0a13" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(16 26) rotate(-7)"><path d="M6 6H72V100H6Z" fill="#d9c3c9"/><path d="M0 0H66V94H0Z" fill="#fff"/><path d="M1.500 1.500H64.500V30H1.500Z" fill="#a8324f" stroke="none"/><path d="M10 12H44M10 21H34" stroke="#fff" stroke-width="4"/><circle cx="11" cy="51" r="3.500" fill="#dfe7ea" stroke-width="2.400"/><circle cx="56" cy="51" r="3.500" fill="#dfe7ea" stroke-width="2.400"/><path d="M42 48.500H52V53.500H42Z" fill="#dfe7ea" stroke-width="2.400"/><path d="M15 44H43V58H15Z" fill="#ffc72c" stroke-width="2.400"/><path d="M10 71H54M10 80H40" stroke="#cbb8bd" stroke-width="4"/></g><g class="p" style="--a:0px;--b:-4px;--t:3.6s"><path d="M70 14H104Q112 14 112 22V46Q112 54 104 54H90L78 67L79 54H70Q62 54 62 46V22Q62 14 70 14Z" fill="#ffe3bd"/><path d="M80.500 28.500Q81 22 87.500 22Q94 22 94 28Q94 32 90 34Q87.500 35.300 87.500 39" fill="none" stroke="#5b1a2c" stroke-width="5"/><path d="M87.500 46.500V46.600" stroke="#5b1a2c" stroke-width="6"/></g></g></svg></span><span class="txt"><b>Rapport et oral</b> <small>La liste à emporter en stage, un rapport entier à feuilleter et les questions de la commission, en 10&nbsp;chapitres</small></span></a></li>
+</ul>
+</div>
 <dl>
 <div class="proj"><dt class="cache">Projection</dt><dd><svg viewBox="0 0 84 40" role="img" aria-label="Symbole de la projection européenne, premier dièdre"><path d="M8 13L36 6V34L8 27Z"/><circle cx="62" cy="20" r="14"/><circle cx="62" cy="20" r="7"/><path class="axe" d="M2 20H42M44 20H80M62 2V38"/></svg></dd></div>
 <div><dt>CQPM</dt><dd>Concepteur modélisateur de produits ou de systèmes mécaniques</dd></div>
 <div><dt>Référentiel</dt><dd>MQ 1989 0056</dd></div>
-<div><dt>Contenu</dt><dd>14 modules</dd></div>
+<div><dt>Contenu</dt><dd>15 modules</dd></div>
 <div><dt>Mise à jour</dt><dd>31/12/2026</dd></div>
 </dl>
 </section>
