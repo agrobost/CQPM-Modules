@@ -57,7 +57,6 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `besoin-solution` | tu | jaune = produit et solution, bleu = fonction principale FP, gris = contrainte FC, vert = besoin et but ; F0 à F3 = flexibilité ; un cours sans QCM ni score ; exemple du moteur de portail, données inventées et calculs sourcés |
 | `planifier-projet` | tu | bleu = tâche, corail = chemin critique, hachures = marge, vert = fait ou date promise, ocre = argent, losange noir = jalon ; jours ouvrés écoulés ; un cours sans QCM ni score ; dates calculées dans `calcul.js` |
 | `qualite-eco-conception` | tu | jaune = produit, bleu = preuve, rouge = défaillance, vert = environnement ; quatre couleurs fixes pour les étapes de la vie ; F = fréquence dans l'AMDEC ; un cours sans QCM ni score ; données et calculs dans `produit.js`, normes datées |
-| `rapport-oral` | tu | quatre gestes, toujours avec leur icône : bleu = noter, magenta = photographier, ocre = demander, vert = faire valider ; jaune = moteur de portail, grenat = chemise du dossier ; rapport modèle de 34 pages dans `pages.js`, avec les chiffres des trois modules de méthode ; un cours sans QCM ni score |
 
 Exemples de pièges : le violet est un moment dans Torseurs, un couple dans Ressorts, le cône de frottement dans Frottement. L'entraxe s'écrit a dans Engrenages et E dans Courroies. Les deux sont justes.
 
@@ -73,9 +72,8 @@ L'accueil range les modules selon les six compétences du CQPM Concepteur modél
 | | Définir la pièce | `materiaux`, `tolerances-geometriques`, `procedes-fabrication` |
 | | Modéliser et prototyper | `filaments`, `cao-simulation-pdm` |
 | C5 et C6 | Pendant toute l'étude | `qualite-eco-conception` (C5), `planifier-projet` (C6) |
-| Les six | Devant la commission | `rapport-oral` : la dernière étape, qui montre comment prouver les six compétences |
 
-Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièce du plan (4). C1 à C4 sont les étages d'un arbre, de plus en plus gros ; C5 et C6 sont sous une cote, car elles couvrent toute l'étude. Le rapport et l'oral forment la dernière étape, sous C5 et C6 : une flèche les mène au cartouche. N'annonce sur l'accueil aucun module qui n'existe pas encore. Une seule ligne ouvre une partie d'un module : « Résistance des matériaux » (`data-m="rdm"`). Elle a son repère et sa pièce sur le plan, mais elle ne compte pas dans le nombre de modules.
+Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièce du plan (4). C1 à C4 sont les étages d'un arbre, de plus en plus gros ; C5 et C6 sont sous une cote, car elles couvrent toute l'étude. N'annonce sur l'accueil aucun module qui n'existe pas encore. Une seule ligne ouvre une partie d'un module : « Résistance des matériaux » (`data-m="rdm"`). Elle a son repère et sa pièce sur le plan, mais elle ne compte pas dans le nombre de modules.
 
 ## Conventions communes
 
