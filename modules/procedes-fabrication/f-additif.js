@@ -15,9 +15,9 @@ P({ id: 'fdm', n: 'Dépôt de fil', a: 'FDM, FFF, impression 3D à filament', k:
  m: 'th', fo: 'int mas coq cre', qt: 'up', px: 1, ou: 0,
  c: [['Précision', '±0,5 % (au mieux ±0,5 mm) sur une machine de bureau', 'hub3'], ['Épaisseur de couche', '0,05 à 0,4 mm', 'hub3']],
  oui: ['La machine la plus simple et la moins chère', 'Vraies matières plastiques'], non: ['Traces de couches', 'Moins solide entre les couches', 'Supports sous les porte-à-faux'],
- be: ['Oriente la pièce pour que l’effort ne tire pas sur les couches.', 'Le module sur l’impression 3D détaille les réglages, les matières et les machines.'],
+ be: ['Oriente la pièce pour que l’effort ne tire pas sur les couches.', 'Le module sur l’impression 3D détaille les règles de dessin, les matières et les machines.'],
  cf: [['resine', 'La résine est plus fine et plus lisse.'], ['sls', 'La poudre n’a pas besoin de supports.'], ['extrusion', 'L’extrusion pousse aussi du plastique fondu, mais dans une filière fixe.']],
- li: [['filaments/index.html', 'Tout le détail dans Impression 3D']], src: 'hub3 wk:Fused_filament_fabrication',
+ li: [['filaments/index.html#dessiner', 'Dessiner une pièce qui s’imprime bien'], ['filaments/index.html', 'Tout le détail dans Impression 3D']], src: 'hub3 wk:Fused_filament_fabrication',
  dessin(t, s) {
   const N = 15, z = U(t, .06, .9) * N, i = Math.min(N - 1, Math.floor(z)), q = z - i, e = H0 / N, sg = tr((i + .5) / N), dr = i % 2, a0 = sg[0][0], b0 = sg[sg.length - 1][1], x = mix(dr ? b0 : a0, dr ? a0 : b0, Math.min(1, q * 1.1)), act = t > .06 && t < .9, yb = 238, yy = yb - (i + 1) * e, cx = 230, xb = act ? cx + x : 400, yn = act ? yy : 70;
   return sol() + R(90, yb, 290, 12, 'o', 2) + R(110, yb + 12, 250, 22, 'b', 3) + G(`translate(${cx} ${yb})`, tranches(N, act ? i : N, () => 'p'), act ? sg.map(([a, b]) => { const l = dr ? Math.max(a, x) : a, r = dr ? b : Math.min(b, x); return r > l ? `<rect x="${n(l)}" y="${n(-(i + 1) * e)}" width="${n(r - l)}" height="${n(e)}" fill="url(#k-hv)" rx="4"/>` : ''; }).join('') : '')
