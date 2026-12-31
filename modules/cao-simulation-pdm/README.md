@@ -76,7 +76,7 @@ Contrôle à la main de la patte : moment 3 259 × 26 = 84 700 N·mm, module 7 �
 
 ## Les liens avec les autres modules
 
-Le cours ne refait pas les autres : les liaisons sont dans « Torseurs et liaisons », les tolérances dans « Cotation et tolérances », les matières dans « Matériaux », l'impression dans « Choisir son imprimante 3D », l'AMDEC dans « Qualité et éco-conception ». Si l'implantation du vérin ou le vent change dans `besoin-solution`, change aussi `o-mouvement.js` et les cas de charge.
+Le cours ne refait pas les autres : les liaisons sont dans « Torseurs et liaisons », les tolérances dans « Cotation et tolérances », les matières dans « Matériaux », l'impression dans « Impression 3D », l'AMDEC dans « Qualité et éco-conception ». Si l'implantation du vérin ou le vent change dans `besoin-solution`, change aussi `o-mouvement.js` et les cas de charge.
 
 ## À garder tel quel
 
