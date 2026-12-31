@@ -9,7 +9,7 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 | Module | Contenu | Dossier et fiche |
 |---|---|---|
 | [Engrenages](https://agrobost.github.io/CQPM-Modules/modules/engrenages/) | Cours animé, formules et exercices | [`engrenages`](modules/engrenages/README.md) |
-| [Mécanismes](https://agrobost.github.io/CQPM-Modules/modules/mecanismes/) | 10 mécanismes animés | [`mecanismes`](modules/mecanismes/README.md) |
+| [Mécanismes](https://agrobost.github.io/CQPM-Modules/modules/mecanismes/) | 14 mécanismes animés, dont les quatre bases avec leur calcul | [`mecanismes`](modules/mecanismes/README.md) |
 | [Courroies et chaînes](https://agrobost.github.io/CQPM-Modules/modules/courroies-chaines/) | Cours et quiz | [`courroies-chaines`](modules/courroies-chaines/README.md) |
 | [Torseurs et liaisons](https://agrobost.github.io/CQPM-Modules/modules/torseurs/) | Cours en 21 chapitres, dont le schéma cinématique | [`torseurs`](modules/torseurs/README.md) |
 | [Ressorts](https://agrobost.github.io/CQPM-Modules/modules/ressorts/) | Cours 3D et 17 exercices | [`ressorts`](modules/ressorts/README.md) |
