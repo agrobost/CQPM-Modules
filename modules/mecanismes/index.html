@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mécanismes de génie</title>
+<title>Mécanismes</title>
 <meta name="claude:search" content="Page interactive en français qui présente dix mécanismes ingénieux sans engrenage, chacun animé dans son onglet : vis à billes, croix de Malte, moteur Wankel, jambe de Jansen, joint homocinétique, variateur CVT, roue libre à galets, échappement à ancre, régulateur à boules et serrure à goupilles. On choisit un onglet, on règle la vitesse ou le mode, et on lit le principe, la nomenclature et la fiche technique. Style planche de dessin industriel, bandeau jaune. Aussi : encyclopédie de mécanismes, explicateur technique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@ a{color:inherit}
 .top p{margin:0;max-width:64ch;font-size:17px}
 </style>
 <header class="top"><div class="in">
-<h1>Mécanismes de génie</h1>
+<h1>Mécanismes</h1>
 <p>Dix inventions sans engrenage qui transforment, transmettent ou maîtrisent un mouvement. Chaque onglet montre la pièce en marche, numérotée comme sur un plan.</p>
 </div></header>
 
@@ -198,7 +198,7 @@ caption{text-align:left;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;p
 <div class="txt">
 <section><h3>Comment ça marche</h3><ol class="steps">
 <li>La noix, sur l’arbre, et le bol, côté roue, portent chacun six chemins de roulement courbes, face à face.</li>
-<li>Six billes tenues par une cage passent le couple d’un chemin à l’autre, comme les dents de deux engrenages coniques identiques.</li>
+<li><span>Six billes tenues par une cage passent le couple d’un chemin à l’autre, comme les dents de deux <a href="../engrenages/index.html#conique-droit">engrenages coniques</a> identiques.</span></li>
 <li>La forme des chemins oblige les billes à rester dans le plan bissecteur, en pointillés. Par symétrie, les deux arbres tournent à la même vitesse, quel que soit l’angle. La courbe du dessous compare la vitesse de sortie sur un tour&nbsp;: elle ondule avec un cardan simple, elle reste plate ici.</li>
 </ol></section>
 <table class="cart"><caption>Fiche technique</caption><tbody>
@@ -239,7 +239,7 @@ caption{text-align:left;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;p
 <tr><th scope="row">Lancement</th><td>1958, DAF&nbsp;600 «&nbsp;Variomatic&nbsp;»</td></tr>
 <tr><th scope="row">Rapports</th><td>une infinité, entre deux butées</td></tr>
 <tr><th scope="row">Atout</th><td>régime moteur constant pendant l’accélération</td></tr>
-<tr><th scope="row">Courroie</th><td>aujourd’hui en acier, poussée plutôt que tirée</td></tr>
+<tr><th scope="row">Courroie</th><td>aujourd’hui en acier, poussée plutôt que tirée&nbsp;; les courroies à gorge fixe sont dans <a href="../courroies-chaines/index.html#courroies">Courroies et chaînes</a></td></tr>
 </tbody></table>
 <section><h3>On le trouve dans</h3><ul class="uses"><li>Scooters et maxi-scooters</li><li>Citadines et SUV à boîte CVT</li><li>Quads et motoneiges</li><li>Tondeuses autoportées</li></ul></section>
 <p class="fact"><b>À savoir.</b> Présentée au salon d’Amsterdam en 1958, la DAF&nbsp;600 a été la première voiture à boîte CVT à connaître le succès. Les brevets de van Doorne ont été repris par Bosch en 1995.</p>
@@ -274,9 +274,12 @@ caption{text-align:left;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;p
 <tr><th scope="row">Ici</th><td>4 rainures&nbsp;: un quart de tour par tour de plateau</td></tr>
 <tr><th scope="row">Mouvement</th><td>pendant 90° sur 360°, soit un quart du cycle</td></tr>
 <tr><th scope="row">Repos</th><td>les trois autres quarts, verrouillée</td></tr>
+<tr><th scope="row">Avec n&nbsp;rainures</th><td>pas de 360°&nbsp;/&nbsp;n, pendant 180°&nbsp;−&nbsp;360°&nbsp;/&nbsp;n du tour de plateau</td></tr>
+<tr><th scope="row">Entraxe</th><td>R&nbsp;/&nbsp;sin(180°&nbsp;/&nbsp;n), avec R le rayon du doigt&nbsp;: il entre dans l’axe de la rainure, et la croix part sans vitesse</td></tr>
+<tr><th scope="row">Limite</th><td>l’accélération saute au début et à la fin de chaque pas&nbsp;: garde une vitesse et une masse entraînée faibles</td></tr>
 </tbody></table>
 <section><h3>On le trouve dans</h3><ul class="uses"><li>Projecteurs et caméras argentiques</li><li>Tables d’indexation en usine</li><li>Machines d’emballage</li><li>Changeurs d’outils</li></ul></section>
-<p class="fact"><b>À savoir.</b> Au cinéma, chaque image doit rester parfaitement immobile devant l’objectif, puis avancer très vite pendant que l’obturateur est fermé. La lumière ne passe que pendant les phases de repos&nbsp;: c’est ce que montre la fenêtre éclairée.</p>
+<p class="fact"><b>À savoir.</b> Au cinéma, 24&nbsp;fois par seconde, chaque image doit rester parfaitement immobile devant l’objectif, puis avancer très vite pendant que l’obturateur est fermé. La lumière ne passe que pendant les phases de repos&nbsp;: c’est ce que montre la fenêtre éclairée.</p>
 <nav class="pn" aria-label="Mécanisme précédent ou suivant"></nav>
 </div>
 </article>
@@ -337,7 +340,7 @@ caption{text-align:left;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;p
 <section><h3>Comment ça marche</h3><ol class="steps">
 <li>Le rotor tourne autour de l’excentrique&nbsp;; ses trois sommets glissent contre le carter et découpent trois chambres.</li>
 <li>En tournant, chaque chambre grandit puis rétrécit&nbsp;: admission, compression, explosion, détente, échappement. Pas de soupapes&nbsp;: le rotor découvre lui-même les lumières.</li>
-<li>Un engrenage intérieur de rapport 3&nbsp;:&nbsp;2 règle la cadence&nbsp;: l’arbre fait trois tours quand le rotor en fait un, et reçoit une explosion à chaque tour.</li>
+<li><span>Un <a href="../engrenages/index.html#interieur">engrenage intérieur</a> de rapport 3&nbsp;:&nbsp;2 règle la cadence&nbsp;: l’arbre fait trois tours quand le rotor en fait un, et reçoit une explosion à chaque tour.</span></li>
 </ol></section>
 <table class="cart"><caption>Fiche technique</caption><tbody>
 <tr><th scope="row">Inventeur</th><td>Felix Wankel, avec NSU</td></tr>
@@ -407,7 +410,7 @@ caption{text-align:left;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif;p
 <li>Quand la bague extérieure va plus vite, parce qu’on arrête de pédaler, elle chasse les galets vers la partie large&nbsp;: ils roulent sur place et plus rien n’est transmis.</li>
 </ol></section>
 <table class="cart"><caption>Fiche technique</caption><tbody>
-<tr><th scope="row">Principe</th><td>coincement par effet de coin, ou arc-boutement</td></tr>
+<tr><th scope="row">Principe</th><td>coincement par effet de coin, ou <a href="../frottement/index.html#arc-boutement-1">arc-boutement</a></td></tr>
 <tr><th scope="row">Sens bloqué</th><td>verrouillage instantané, sans jeu</td></tr>
 <tr><th scope="row">Sens libre</th><td>aucun couple transmis, les galets roulent</td></tr>
 <tr><th scope="row">Bruit</th><td>silencieuse, contrairement à une roue libre à cliquets</td></tr>

@@ -1,4 +1,4 @@
-# Mécanismes de génie
+# Mécanismes
 
 Dix mécanismes animés, numérotés comme sur un plan : vis à billes, joint homocinétique, variateur CVT, croix de Malte, échappement, moteur Wankel, jambe de Jansen, roue libre, régulateur à boules, serrure à goupilles.
 
