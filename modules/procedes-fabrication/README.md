@@ -79,7 +79,7 @@ Quand une source ne donne pas de chiffre sûr, la fiche n'en met pas. N'en ajout
 
 ## Les liens avec les autres modules
 
-Ce module ne refait pas les autres cours : l'impression 3D par dépôt de fil est détaillée dans « Choisir son imprimante 3D », les matières dans « Matériaux », les ajustements et la rugosité dans « Cotation et tolérances ». Le moteur de portail est celui de « Du besoin à la solution » et de « Qualité et éco-conception » : si une pièce y change de matière, change-la aussi dans `exemple.js`.
+Ce module ne refait pas les autres cours : l'impression 3D par dépôt de fil est détaillée dans « Impression 3D », les matières dans « Matériaux », les ajustements et la rugosité dans « Cotation et tolérances ». Le moteur de portail est celui de « Du besoin à la solution » et de « Qualité et éco-conception » : si une pièce y change de matière, change-la aussi dans `exemple.js`.
 
 ## À garder tel quel
 
