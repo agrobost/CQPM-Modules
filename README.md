@@ -8,13 +8,13 @@ Cours de mécanique interactifs, en français, pour préparer un CQPM de technic
 
 | Module | Contenu | Dossier et fiche |
 |---|---|---|
-| [Types d'engrenages](https://agrobost.github.io/CQPM-Modules/modules/engrenages/) | Cours animé, formules et exercices | [`engrenages`](modules/engrenages/README.md) |
-| [Mécanismes de génie](https://agrobost.github.io/CQPM-Modules/modules/mecanismes/) | 10 mécanismes animés | [`mecanismes`](modules/mecanismes/README.md) |
+| [Engrenages](https://agrobost.github.io/CQPM-Modules/modules/engrenages/) | Cours animé, formules et exercices | [`engrenages`](modules/engrenages/README.md) |
+| [Mécanismes](https://agrobost.github.io/CQPM-Modules/modules/mecanismes/) | 10 mécanismes animés | [`mecanismes`](modules/mecanismes/README.md) |
 | [Courroies et chaînes](https://agrobost.github.io/CQPM-Modules/modules/courroies-chaines/) | Cours et quiz | [`courroies-chaines`](modules/courroies-chaines/README.md) |
 | [Torseurs et liaisons](https://agrobost.github.io/CQPM-Modules/modules/torseurs/) | Cours en 21 chapitres, dont le schéma cinématique | [`torseurs`](modules/torseurs/README.md) |
 | [Ressorts](https://agrobost.github.io/CQPM-Modules/modules/ressorts/) | Cours 3D et 17 exercices | [`ressorts`](modules/ressorts/README.md) |
-| [Matériaux](https://agrobost.github.io/CQPM-Modules/modules/materiaux/) | 55 leçons, 99 fiches, RDM, examen blanc | [`materiaux`](modules/materiaux/README.md) |
-| [Choisir son imprimante 3D](https://agrobost.github.io/CQPM-Modules/modules/filaments/) | Guide d'impression 3D : 18 machines comparées, logiciels, filaments, remplissage et recyclage | [`filaments`](modules/filaments/README.md) |
+| [Matériaux](https://agrobost.github.io/CQPM-Modules/modules/materiaux/) | 55 leçons, dont la résistance des matériaux (RDM), 99 fiches et un examen blanc | [`materiaux`](modules/materiaux/README.md) |
+| [Impression 3D](https://agrobost.github.io/CQPM-Modules/modules/filaments/) | Matières, réglages, logiciels, recyclage et 18 machines comparées | [`filaments`](modules/filaments/README.md) |
 | [CAO, simulation et PDM](https://agrobost.github.io/CQPM-Modules/modules/cao-simulation-pdm/) | Modèle 3D, éléments finis et gestion des révisions, en 20 chapitres, sur une seule pièce suivie du premier trait à la version validée | [`cao-simulation-pdm`](modules/cao-simulation-pdm/README.md) |
 | [Cotation et tolérances](https://agrobost.github.io/CQPM-Modules/modules/tolerances-geometriques/) | Ajustements, chaînes de cotes, tolérances géométriques, états de surface, dessin complet et quiz | [`tolerances-geometriques`](modules/tolerances-geometriques/README.md) |
 | [Procédés de fabrication](https://agrobost.github.io/CQPM-Modules/modules/procedes-fabrication/) | 136 procédés animés en 15 familles, dont 12 en 3D ; choix, comparaison, coûts et règles de dessin | [`procedes-fabrication`](modules/procedes-fabrication/README.md) |

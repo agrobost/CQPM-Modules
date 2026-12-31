@@ -48,8 +48,8 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 | `courroies-chaines` | vous | corail = efforts et résultats ; entraxe E ; r = n2/n1 et i = n1/n2 ; angle de gorge α |
 | `torseurs` | tu | page « Torseurs et liaisons » ; orange-rouge = force, violet = moment, bleu-vert = vitesse, rose = rotation ; {T 1→2} = action de 1 sur 2 ; dans le schéma cinématique, une couleur par groupe de pièces, 0 = bâti ; données dans `portail.js` |
 | `ressorts` | vous | orange = effort, vert = flèche, violet = couple ; formules écrites à deux endroits |
-| `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` |
-| `filaments` | tu | page « Choisir son imprimante 3D » ; framboise = fil imprimé et Bambu Lab, bleu = autres marques ; sous les fiches de filaments, vert, orange, framboise = oui, avec réserves, non ; un seul tableau `MACH` pour les 18 machines ; prix datés |
+| `materiaux` | tu | une couleur par famille de matériaux ; lettres définies dans `LETTRES` ; ses neuf chapitres s'appellent des parties, « module » est réservé aux pages du site |
+| `filaments` | tu | page « Impression 3D » ; framboise = fil imprimé et Bambu Lab, bleu = autres marques ; sous les fiches de filaments, vert, orange, framboise = oui, avec réserves, non ; un seul tableau `MACH` pour les 18 machines ; prix datés |
 | `cao-simulation-pdm` | tu | bleu = libre ou en travail, ambre = en cours, vert = fixé ou validé, rouge = problème, violet = effort ; du bleu au rouge en 9 bandes = contrainte ; version 1, 2, 3 = pas de travail, révision A, B = validée ; une seule pièce, la patte MP-014 ; `patte3d.js` est généré ; un cours sans QCM ni score |
 | `tolerances-geometriques` | tu | page « Cotation et tolérances » ; orange = condition fonctionnelle (jeu, serrage, effort), bleu = zone de tolérance, rouge = hors tolérance ; vocabulaire ISO exact |
 | `procedes-fabrication` | tu | bleu = la pièce, orange = chaud, fondu ou énergie, gris = outil, moule ou machine, rose = matière ajoutée, bleu clair = eau, air ou gaz, blanc = mouvement ; une fiche par procédé dans les fichiers `f-*.js` ; un cours sans QCM ni score ; chaque chiffre porte sa source |
@@ -68,12 +68,12 @@ L'accueil range les modules selon les six compétences du CQPM Concepteur modél
 |---|---|---|
 | C1, C2, C3 | Analyse fonctionnelle, Cahier des charges, Solutions techniques | `besoin-solution` ; les trois titres ouvrent ses chapitres `#besoin`, `#cahier` et `#idees` |
 | C4 Conception détaillée | Transmettre le mouvement | `engrenages`, `courroies-chaines`, `mecanismes` |
-| | Calculer les efforts | `torseurs`, `frottement`, `ressorts` |
+| | Calculer les efforts | `torseurs`, `frottement`, `ressorts`, et la ligne « Résistance des matériaux », qui ouvre la partie 7 de `materiaux` (`#rdm`) |
 | | Définir la pièce | `materiaux`, `tolerances-geometriques`, `procedes-fabrication` |
 | | Modéliser et prototyper | `filaments`, `cao-simulation-pdm` |
 | C5 et C6 | Pendant toute l'étude | `qualite-eco-conception` (C5), `planifier-projet` (C6) |
 
-Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièce du plan (4). C1 à C4 sont les étages d'un arbre, de plus en plus gros ; C5 et C6 sont sous une cote, car elles couvrent toute l'étude. Un module sur le rapport et l'oral formera une dernière étape, sous C5 et C6. N'annonce sur l'accueil aucun module qui n'existe pas encore.
+Un carré blanc porte une compétence (C4). Un rond porte le repère d'une pièce du plan (4). C1 à C4 sont les étages d'un arbre, de plus en plus gros ; C5 et C6 sont sous une cote, car elles couvrent toute l'étude. Un module sur le rapport et l'oral formera une dernière étape, sous C5 et C6. N'annonce sur l'accueil aucun module qui n'existe pas encore. Une seule ligne ouvre une partie d'un module : « Résistance des matériaux » (`data-m="rdm"`). Elle a son repère et sa pièce sur le plan, mais elle ne compte pas dans le nombre de modules.
 
 ## Conventions communes
 
