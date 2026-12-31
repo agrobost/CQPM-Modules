@@ -21,7 +21,7 @@ Aucun QCM, aucun score, rien d'enregistré sur l'élève. On vient chercher un p
 | `sources.js` | les sources citées, par clé |
 | `page.js` | adresses, lecteur d'animations, recherche, accueil, familles, fiches |
 | `vue3d.js` | le bouton « À plat / En 3D » et les douze scènes |
-| `choisir.js` | « Choisir » : quatre questions, et la liste des procédés qui restent |
+| `choisir.js` | « Choisir » : quatre questions, et la liste des procédés qui restent, parmi les 82 qui donnent sa forme à une pièce |
 | `comparer.js` | « Comparer » : deux procédés côte à côte, et les échelles communes |
 | `couts.js` | « Coûts » : la formule, trois cas, et des champs à remplir |
 | `dessiner.js` | « Dessiner » : 17 règles (à éviter, mieux) et une équerre refaite de cinq façons |

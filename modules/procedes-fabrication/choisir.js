@@ -31,7 +31,7 @@ const EX = [['Un axe en acier, 50 pièces, au centième', 'ac/rev/p/4'], ['Un ca
 const page = (r, x) => {
   const E0 = ['ac', 'tol', 'p', '2'], S = E0.map((d, i) => x[i] || d);
   const radio = (nom, L, i) => `<fieldset><legend>${nom}</legend><div class="opt o${i}">${L.map(([v, t, extra]) => `<label><input type="radio" name="q${i}" value="${v}"${S[i] === v ? ' checked' : ''}><span>${extra || ''}${t}</span></label>`).join('')}</div></fieldset>`;
-  r.innerHTML = `<div class="cadre"><h1 tabindex="-1" style="margin-top:26px">Choisir un procédé</h1><p class="chapo">Quatre questions suffisent pour passer de ${BASE.length} procédés à quelques-uns : la matière, la forme, la quantité et la précision.</p>
+  r.innerHTML = `<div class="cadre"><h1 tabindex="-1" style="margin-top:26px">Choisir un procédé</h1><p class="chapo">Quatre questions suffisent pour passer de ${BASE.length} procédés à quelques-uns : la matière, la forme, la quantité et la précision. Ce sont ceux qui donnent sa forme à une pièce. Les ${PP.length - BASE.length} autres, comme le perçage, le soudage ou la trempe, sont dans <a href="#accueil">la liste complète</a>.</p>
 <p class="exs"><b>Essaie avec</b> ${EX.map(([t, h]) => `<a href="#choisir/${h}">${fr(t)}</a>`).join('')}</p>
 <div class="choix"><form>${radio('En quelle matière ?', Object.keys(MO.m).map(k => [k, MO.m[k].replace(/ \(.*/, '').replace('cuivre, laiton, bronze', 'cuivre, bronze').replace('carbure et aciers très durs', 'carbure, acier très dur')]), 0)}
 ${radio('Quelle forme ?', Object.entries(FORME).map(([k, [t, d]]) => [k, t, `<svg viewBox="0 0 96 64" aria-hidden="true">${d}</svg>`]), 1)}
