@@ -45,6 +45,7 @@ Aucun fichier n'est partagé entre deux modules. C'est un choix : deux personnes
 |---|---|---|
 | `engrenages` | vous | orange = roue menante, acier = roue menée, jaune = efforts ; entraxe a ; i = z2/z1 ; un treuil suivi dans trois onglets de calcul, ses données sourcées sont dans la fiche |
 | `mecanismes` | tu | orange = entrée, bleu = sortie, hachures = pièce fixe ; numéros de la nomenclature ; quatre bases avec leur calcul, dont les lettres changent d'un onglet à l'autre |
+| `composants` | tu | page « Composants mécaniques » ; bleu = ce qui tourne, gris = ce qui est fixe, laiton = le composant étudié, orange = l'effort, bordeaux = le cadre du catalogue ; repères 1 à 16 = la nomenclature du treuil ; L, d et C changent de sens selon la formule, qui les définit ; un cours sans QCM ni score ; cotes de catalogue dans `donnees.js`, sourcées |
 | `courroies-chaines` | vous | corail = efforts et résultats ; entraxe E ; r = n2/n1 et i = n1/n2 ; angle de gorge α |
 | `torseurs` | tu | page « Torseurs et liaisons » ; orange-rouge = force, violet = moment, bleu-vert = vitesse, rose = rotation ; {T 1→2} = action de 1 sur 2 ; dans le schéma cinématique, une couleur par groupe de pièces, 0 = bâti ; données dans `portail.js` ; résolution graphique : tracés à l'échelle, I = point de concours, S = pôle |
 | `ressorts` | vous | orange = effort, vert = flèche, violet = couple ; formules écrites à deux endroits |
@@ -67,7 +68,7 @@ L'accueil range les modules selon les six compétences du CQPM Concepteur modél
 | Compétence | Sur l'accueil | Modules |
 |---|---|---|
 | C1, C2, C3 | Analyse fonctionnelle, Cahier des charges, Solutions techniques | `besoin-solution` ; les trois titres ouvrent ses chapitres `#besoin`, `#cahier` et `#idees` |
-| C4 Conception détaillée | Transmettre le mouvement | `engrenages`, `courroies-chaines`, `mecanismes` |
+| C4 Conception détaillée | Transmettre le mouvement | `engrenages`, `courroies-chaines`, `mecanismes`, `composants` |
 | | Calculer les efforts | `torseurs`, `frottement`, `ressorts`, et la ligne « Résistance des matériaux », qui ouvre la partie 7 de `materiaux` (`#rdm`) |
 | | Définir la pièce | `materiaux`, `tolerances-geometriques`, `procedes-fabrication` |
 | | Modéliser et prototyper | `filaments`, `cao-simulation-pdm` |
