@@ -219,6 +219,15 @@ footer{margin-top:40px}
 #t-def dt{font-weight:600;margin-top:10px}#t-def dd{margin:2px 0 0;color:var(--ink)}#t-def h3{font-size:22px}
 .ld{list-style:none;counter-reset:l;margin:10px 0 0;padding:0}.ld li{counter-increment:l;border-top:1px solid var(--rule)}.ld button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;min-height:40px;padding:6px 0;cursor:pointer;font-size:15.5px;line-height:1.3}.ld button::before{content:counter(l);flex:none;width:20px;font-weight:600;color:var(--zone);text-align:right}.ld button:hover{color:var(--zone)}.ld button:focus-visible{outline:3px solid var(--zone);outline-offset:-2px;border-radius:6px}
 #t-qui h4{color:var(--ink);font-size:19px;margin-bottom:6px}
+/* lire un plan : le vert est le plan de coupe */
+:root{--cou:light-dark(#0a7f62,#55d1a8);--couf:light-dark(rgba(10,127,98,.12),rgba(85,209,168,.16))}
+.coupl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:12px 20px;align-items:center}@media(max-width:820px){.coupl{grid-template-columns:minmax(0,1fr)}}
+.feuille{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px}.feuille .sc{max-width:none}
+.cl.co{stroke:var(--cou);stroke-width:1.1}.co-f{fill:none;stroke:var(--cou);stroke-width:3}.co-a{fill:none;stroke:var(--cou);stroke-width:1.6}.co-l{font:600 16px "Barlow Semi Condensed",Barlow,sans-serif;fill:var(--cou)}.co-t{font:600 17px "Barlow Semi Condensed",Barlow,sans-serif;fill:var(--draw)}
+.vitre{fill:var(--couf);stroke:var(--cou);stroke-width:1.4;stroke-linejoin:round}.so-t{fill:none;stroke:#2a3037;stroke-width:.8;stroke-linecap:round}.so-b{fill:none;stroke:var(--draw);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}@media(prefers-color-scheme:dark){.so-v{filter:brightness(.82)}}
+.m-alur{fill:url(#hc-lr)}.leg li::marker{color:var(--draw)}.leg b{font-weight:600}.fautes.seule{grid-template-columns:minmax(0,1fr);margin-top:0}@media(max-width:600px){.feuille .ft{font-size:16px}.feuille .co-l{font-size:20px}.feuille .co-t{font-size:21px}}.f-blanc{fill:var(--bg)}.f-trou{fill:var(--panel)}.cache{fill:none;stroke:var(--draw);stroke-width:.8;stroke-dasharray:5 3}.inv{direction:rtl}.qcp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;margin-top:14px;padding:0 4px}.qcp b{display:block;margin-bottom:2px}@media(max-width:820px){.qcp{grid-template-columns:minmax(0,1fr)}}.leg.quatre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px;margin-top:14px}@media(max-width:820px){.leg.quatre{grid-template-columns:minmax(0,1fr)}}
+.defile{overflow-x:auto}.ens{display:block;width:100%;min-width:860px;height:auto}.rep{cursor:pointer}.rep .bu,.rep .bt{transition:none}.rep:hover .bu,.rep:focus-visible .bu{stroke-width:2.6}.eteint{opacity:.13}.rep.eteint{opacity:.3}.tri .aj{opacity:.3}.cp-t{font:500 11px Barlow,sans-serif;fill:var(--mute)}
+.gras .k{stroke-width:2}.gras .tn{stroke-width:.9}.leg.quatre li{margin:0}.fg p+p{margin-top:12px}.nomen td{padding:5px 12px 5px 0;vertical-align:middle}@media(max-width:600px){.seg.multi{flex-wrap:wrap;gap:6px;border:0;border-radius:0;overflow:visible}.seg.multi button{border:1.5px solid var(--draw);border-radius:10px;min-height:42px;padding:0 13px}.feuille svg.sc .bu{r:14px}.feuille svg.sc .bt{font-size:17px}.nomen tr{display:grid;grid-template-columns:44px minmax(0,1fr);padding:9px 0}.nomen td{display:block;padding:0}.nomen td::before{content:none}.nomen td:first-child{grid-row:1/5;align-self:center}.nomen td:nth-child(2)::after{content:" pièce"}.nomen td:nth-child(3){grid-row:1;grid-column:2}.nomen td.vide{display:none}.nomen td:nth-child(n+4),.nomen td:nth-child(2){color:var(--mute);font-size:15px}.nomen td:nth-child(2){display:none}}.nomen tbody tr{cursor:pointer}.nomen tbody tr.on{background:var(--zf)}.ro{font:600 15px Barlow,sans-serif;width:32px;height:32px;border-radius:50%;border:1.4px solid var(--draw);background:var(--bg);color:var(--ink);cursor:pointer}.liens{margin:0;padding-left:18px}.liens li+li{margin-top:8px}.tn.co{stroke:var(--draw)}.pt.co{fill:var(--draw);stroke:none}
 .barp{fill:var(--zone);opacity:.8}.bon{fill:var(--zone)}.mal{fill:var(--bad)}
 </style>
 </head>
@@ -231,11 +240,13 @@ footer{margin-top:40px}
 <pattern id="hc-a" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--aci)"/><path d="M0 0V5" style="stroke:var(--edge)" stroke-width="1"/></pattern>
 <pattern id="hc-b" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="5" height="5" style="fill:var(--aci2)"/><path d="M0 0V5" style="stroke:var(--edge)" stroke-width="1"/></pattern>
 <pattern id="hc-l" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7.5" height="7.5" style="fill:var(--alu)"/><path d="M0 0V7.5" style="stroke:var(--edge)" stroke-width=".9"/></pattern>
+<pattern id="hc-lr" width="7.5" height="7.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7.5" height="7.5" style="fill:var(--alu)"/><path d="M0 0V7.5" style="stroke:var(--edge)" stroke-width=".9"/></pattern>
 <pattern id="hc-z" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="4.5" height="4.5" style="fill:var(--bro)"/><path d="M0 0V4.5" style="stroke:var(--broh)" stroke-width="1"/></pattern>
 <linearGradient id="cyv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--steel2)"/><stop offset=".3" style="stop-color:var(--steelhi)"/><stop offset="1" style="stop-color:var(--steel2)"/></linearGradient>
 <radialGradient id="bil" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" style="stop-color:var(--steelhi)"/><stop offset="1" style="stop-color:var(--steel2)"/></radialGradient>
 <marker id="ahf" viewBox="0 0 10 10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3L10 5L0 8.7Z" style="fill:var(--fn)"/></marker>
 <marker id="ahz" viewBox="0 0 10 10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3L10 5L0 8.7Z" style="fill:var(--zone)"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3L10 5L0 8.7Z" style="fill:var(--bad)"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1.3L10 5L0 8.7Z" style="fill:var(--cou)"/></marker>
 <marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3L10 5L0 8.7Z" fill="currentColor"/></marker>
 <symbol id="s-flat" viewBox="0 0 24 24"><path d="M8 7H21L16 17H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="s-circ" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
@@ -261,10 +272,10 @@ footer{margin-top:40px}
  <div class="top wrap">
   <div>
    <h1>Cotation et tolérances</h1>
-   <p class="lead">Coter, c'est dire ce qui compte pour la fonction, et de combien on a le droit de se tromper. Ajustements, chaînes de cotes, tolérances géométriques et états de surface&nbsp;: tout le cours se retrouve, à la fin, sur un même dessin.</p>
+   <p class="lead">Un plan se lit d'abord&nbsp;: coupes, filetages, repères. Puis il se cote&nbsp;: dire ce qui compte pour la fonction, et de combien on a le droit de se tromper. Tout le cours se retrouve, à la fin, sur un même dessin.</p>
   </div>
   <table class="cart" aria-label="Cartouche"><tbody>
-   <tr><td>Normes</td><td>ISO 286, 1101, 5459, 21920</td></tr>
+   <tr><td>Normes</td><td>ISO 128, 286, 1101, 5459, 21920</td></tr>
    <tr><td>Unités</td><td>mm</td></tr>
    <tr><td>Défauts</td><td>très exagérés pour être visibles</td></tr>
   </tbody></table>
@@ -283,11 +294,14 @@ footer{margin-top:40px}
 <div class="tabs" id="tabs">
  <div class="rang"><a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a>
  <div class="mtr wrap" role="tablist" aria-label="Parties">
-  <button type="button" class="mt" role="tab" data-g="fonction" aria-selected="true">Fonction</button><button type="button" class="mt" role="tab" data-g="ajustements" aria-selected="false" tabindex="-1">Ajustements</button><button type="button" class="mt" role="tab" data-g="chaines" aria-selected="false" tabindex="-1">Chaînes de cotes</button><button type="button" class="mt" role="tab" data-g="cours" aria-selected="false" tabindex="-1">Géométrie</button><button type="button" class="mt" role="tab" data-g="etats" aria-selected="false" tabindex="-1">États de surface</button><button type="button" class="mt" role="tab" data-g="dessin" aria-selected="false" tabindex="-1">Dessin complet</button><button type="button" class="mt" role="tab" data-g="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+  <button type="button" class="mt" role="tab" data-g="fonction" aria-selected="true">Fonction</button><button type="button" class="mt" role="tab" data-g="plan" aria-selected="false" tabindex="-1">Lire un plan</button><button type="button" class="mt" role="tab" data-g="ajustements" aria-selected="false" tabindex="-1">Ajustements</button><button type="button" class="mt" role="tab" data-g="chaines" aria-selected="false" tabindex="-1">Chaînes de cotes</button><button type="button" class="mt" role="tab" data-g="cours" aria-selected="false" tabindex="-1">Géométrie</button><button type="button" class="mt" role="tab" data-g="etats" aria-selected="false" tabindex="-1">États de surface</button><button type="button" class="mt" role="tab" data-g="dessin" aria-selected="false" tabindex="-1">Dessin complet</button><button type="button" class="mt" role="tab" data-g="quiz" aria-selected="false" tabindex="-1">Quiz</button>
  </div>
  </div>
  <div class="str" data-g="fonction" role="tablist" aria-label="Chapitres sur la fonction">
   <button type="button" class="st" role="tab" data-v="fonction-depart">Le vérin</button><button type="button" class="st" role="tab" data-v="fonction-surfaces">Les surfaces qui comptent</button>
+ </div>
+ <div class="str" data-g="plan" role="tablist" aria-label="Chapitres pour lire un plan" hidden>
+  <button type="button" class="st" role="tab" data-v="plan-coupe">La coupe</button><button type="button" class="st" role="tab" data-v="plan-pleins">Ce qu'on ne coupe pas</button><button type="button" class="st" role="tab" data-v="plan-types">Choisir sa coupe</button><button type="button" class="st" role="tab" data-v="plan-sections">Les sections</button><button type="button" class="st" role="tab" data-v="plan-filets">Les filetages</button><button type="button" class="st" role="tab" data-v="plan-ensemble">Le plan d'ensemble</button>
  </div>
  <div class="str" data-g="ajustements" role="tablist" aria-label="Chapitres sur les ajustements" hidden>
   <button type="button" class="st" role="tab" data-v="ajustements-lire">Lire</button><button type="button" class="st" role="tab" data-v="ajustements-calculer">Calculer</button><button type="button" class="st" role="tab" data-v="ajustements-choisir">Choisir</button><button type="button" class="st" role="tab" data-v="ajustements-guidage">Guider la tige</button><button type="button" class="st" role="tab" data-v="ajustements-roulement">Monter un roulement</button>
@@ -361,6 +375,194 @@ footer{margin-top:40px}
   </table>
  </div>
  <div class="memo"><h3>À retenir</h3><ul><li>On cote une fonction, pas une forme. D'abord ce que la surface doit faire, ensuite la valeur.</li><li>Une surface qui ne touche rien ne mérite aucune tolérance serrée.</li><li>Le même jeu peut demander deux outils&nbsp;: un pour la taille, un pour la forme ou la position.</li></ul></div>
+</section>
+
+<section class="view wrap" id="plan-coupe" data-g="plan" hidden>
+ <div class="sh"><h2>La coupe&nbsp;: ouvrir la pièce pour la lire</h2>
+ <p>Tout ce qui compte dans le carter du palier est à l'intérieur&nbsp;: les logements, les épaulements, l'âme. Alors on le coupe par la pensée, on enlève l'avant, et on dessine ce qui reste. Fais avancer le plan.</p></div>
+ <figure class="stage">
+  <div class="coupl"><div id="d-cou3"></div><div class="feuille" id="d-cou2"></div></div>
+  <div class="sl"><label for="g-cou">Plan de coupe <output id="o-cou">devant la pièce</output></label><input type="range" id="g-cou" class="inv" min="0" max="28" step="0.5" value="28"></div>
+  <div class="ctl"><button type="button" class="btn" id="b-cou">Couper jusqu'à l'axe</button></div>
+  <p class="read plein" id="t-cou" aria-live="polite"></p>
+ </figure>
+ <div class="cb">
+  <h3>Cinq signes, toujours les mêmes</h3>
+  <div class="fg">
+   <figure class="stage"><div class="feuille" id="d-signes"></div></figure>
+   <ol class="num leg">
+    <li><b>La trace du plan.</b> Un trait fin, tiret long et point, avec les deux bouts épais. Elle est sur une autre vue que la coupe&nbsp;: elle dit où l'on a coupé.</li>
+    <li><b>Les flèches et la lettre.</b> Les flèches montrent le sens du regard. Elles pointent vers la partie qu'on garde.</li>
+    <li><b>Le nom, A-A.</b> La même lettre, deux fois, juste au-dessus de la coupe.</li>
+    <li><b>Les hachures.</b> Des traits fins, à 45° de préférence, partout où le plan a touché de la matière. Rien d'autre.</li>
+    <li><b>Les arêtes derrière le plan.</b> On les voit, donc on les trace en trait fort. En revanche, on laisse de côté les traits interrompus, sauf s'ils sont indispensables.</li>
+   </ol>
+  </div>
+  <p class="note">Si la coupe passe par l'axe et qu'aucun doute n'est possible, la trace et les lettres peuvent être omises. Dans l'exemple, le vert montre le plan&nbsp;; sur un vrai plan, tout est noir.</p>
+ </div>
+ <div class="cb">
+  <h3>Quatre fautes qui se voient de loin</h3>
+  <div class="fautes" id="d-fcoupe"></div>
+ </div>
+ <div class="memo"><h3>À retenir</h3><ul><li>Une coupe montre ce que le plan touche, en hachures, et ce qu'on voit derrière, en trait fort.</li><li>Une pièce, un seul dessin de hachures. Deux pièces voisines, deux dessins.</li><li>Les hachures ne donnent pas la matière. C'est la nomenclature ou le cartouche qui la dit.</li></ul></div>
+</section>
+
+<section class="view wrap" id="plan-pleins" data-g="plan" hidden>
+ <div class="sh"><h2>Un arbre plein ne se coupe pas</h2>
+ <p>Le plan passe en plein milieu de la vis et des billes. Pourtant, sur tous les dessins du vérin, elles sont entières. Ce n'est pas un oubli, c'est une règle&nbsp;: compare les deux façons de faire.</p></div>
+ <figure class="stage">
+  <div class="coupl"><div id="d-plein3"></div><div class="feuille" id="d-plein2"></div></div>
+  <div class="ctl"><div class="seg" id="b-plein" role="group" aria-label="Choisir la façon de couper"><button type="button" data-k="regle">Selon la règle</button><button type="button" data-k="tout">Si on coupait tout</button></div></div>
+  <p class="read plein" id="t-plein" aria-live="polite"></p>
+ </figure>
+ <div class="cb">
+  <h3>Six familles de pièces restent entières</h3>
+  <p class="cp">L'idée est toujours la même. Si couper la pièce n'apprend rien, on la laisse entière&nbsp;: son contour la fait reconnaître d'un coup d'œil.</p>
+  <div class="trio" id="d-pleins" style="margin-top:16px"></div>
+ </div>
+ <div class="two cb">
+  <div><h3>Le piège de la nervure</h3><div class="fautes seule" id="d-nerv"></div></div>
+  <div><h3>En travers, l'arbre se hachure</h3>
+   <p>La règle ne vaut que <b>dans le sens de la longueur</b>. La coupe B-B traverse la vis comme une tranche de saucisson&nbsp;: là, on la hachure. Seules les billes restent entières.</p>
+   <div class="feuille" id="d-travers" style="margin-top:14px"></div></div>
+ </div>
+ <div class="memo"><h3>À retenir</h3><ul><li>Arbres pleins, visserie, billes, clavettes, nervures et bras&nbsp;: jamais coupés dans leur longueur.</li><li>Un tube, une bague ou un écrou en bronze se coupent&nbsp;: leur intérieur compte.</li><li>En travers, un arbre plein se hachure.</li></ul></div>
+ <p class="note">Règle générale&nbsp;: ISO&nbsp;128-3, annexe D. Elle cite les nervures, les éléments de fixation, les arbres et les bras de roue, «&nbsp;et autres éléments analogues&nbsp;». Les billes, les clavettes et les goupilles suivent le même usage.</p>
+</section>
+
+<section class="view wrap" id="plan-types" data-g="plan" hidden>
+ <div class="sh"><h2>Choisir sa coupe</h2>
+ <p>Couper toute la pièce n'est pas toujours la bonne idée. Il existe cinq façons de placer le plan, et chacune répond à une situation. Passe de l'une à l'autre.</p></div>
+ <figure class="stage">
+  <div class="ctl" style="margin:0 0 12px"><div class="seg multi" id="b-typ" role="group" aria-label="Choisir une sorte de coupe"><button type="button" data-k="complete">Complète</button><button type="button" data-k="demi">Demi-coupe</button><button type="button" data-k="locale">Locale</button><button type="button" data-k="paralleles">Plans parallèles</button><button type="button" data-k="secants">Plans sécants</button></div></div>
+  <div class="coupl"><div id="d-typ3"></div><div class="feuille" id="d-typ2"></div></div>
+  <div class="qcp" id="t-typ" aria-live="polite"></div>
+ </figure>
+ <div class="cb">
+  <h3>Laquelle prendre ?</h3>
+  <table class="tbl stack"><thead><tr><th>Ta situation</th><th>La coupe</th><th>Ce qu'on dessine pour le plan</th></tr></thead><tbody>
+   <tr><td data-l="Situation">L'intérieur est compliqué, l'extérieur est simple</td><td data-l="La coupe"><b>Complète</b></td><td data-l="Le plan">Une trace droite, deux flèches, deux lettres</td></tr>
+   <tr><td data-l="Situation">La pièce est symétrique, et son dehors compte aussi</td><td data-l="La coupe"><b>Demi-coupe</b></td><td data-l="Le plan">La même trace droite, d'un bout à l'autre</td></tr>
+   <tr><td data-l="Situation">Un seul petit détail caché, dans une pièce pleine</td><td data-l="La coupe"><b>Locale</b></td><td data-l="Le plan">Rien&nbsp;: un trait fin à main levée suffit</td></tr>
+   <tr><td data-l="Situation">Plusieurs détails, en rangées décalées</td><td data-l="La coupe"><b>Plans parallèles</b></td><td data-l="Le plan">Une trace en marche d'escalier</td></tr>
+   <tr><td data-l="Situation">Plusieurs détails, autour d'un axe</td><td data-l="La coupe"><b>Plans sécants</b></td><td data-l="Le plan">Une trace coudée sur l'axe</td></tr>
+  </tbody></table>
+ </div>
+ <div class="cb">
+  <h3>Deux façons de gagner de la place</h3>
+  <div class="duo" style="margin-top:0">
+   <figure class="stage"><div class="feuille" id="d-demivue"></div><p class="read plein"><b>La demi-vue.</b> Une pièce symétrique peut n'être dessinée qu'à moitié. Deux petits traits parallèles, à chaque bout de l'axe, préviennent le lecteur.</p></figure>
+   <figure class="stage"><div class="feuille" id="d-detail"></div><p class="read plein"><b>Le détail agrandi.</b> La gorge du circlip mesure 1,1&nbsp;mm&nbsp;: impossible à coter sur la vue. On l'entoure d'un cercle fin, on lui donne une lettre, et on la redessine à côté avec son échelle.</p></figure>
+  </div>
+ </div>
+ <div class="memo"><h3>À retenir</h3><ul><li>Dans tous les cas, on fait passer le plan par l'axe des trous&nbsp;: sinon leur diamètre est faux.</li><li>Le moins de vues possible, mais chaque détail visible en trait fort quelque part.</li><li>Trois trous identiques, une seule coupe&nbsp;: on ne montre pas trois fois la même chose.</li></ul></div>
+</section>
+
+<section class="view wrap" id="plan-sections" data-g="plan" hidden>
+ <div class="sh"><h2>Une section ne garde que la tranche</h2>
+ <p>Une coupe montre la matière touchée et tout ce qu'on voit derrière. Une section s'arrête à la matière touchée. Promène le plan dans la chape du vérin, et compare les deux.</p></div>
+ <figure class="stage">
+  <div class="coupl"><div id="d-sec3"></div><div class="feuille" id="d-sec2"></div></div>
+  <div class="ctl"><div class="seg" id="b-sec" role="group" aria-label="Section ou coupe"><button type="button" data-k="section">Section</button><button type="button" data-k="coupe">Coupe</button></div></div>
+  <div class="sl"><label for="g-sec">Plan <output id="o-sec"></output></label><input class="inv" type="range" id="g-sec" min="-44" max="15" step="0.5" value="8"></div>
+  <p class="read plein" id="t-sec" aria-live="polite"></p>
+ </figure>
+ <div class="cb">
+  <h3>Où poser la section ?</h3>
+  <div class="fautes" id="d-secpos"></div>
+ </div>
+ <div class="memo"><h3>À retenir</h3><ul><li>Section&nbsp;: seulement la tranche. Coupe&nbsp;: la tranche et ce qu'il y a derrière.</li><li>La section est faite pour un arbre, un bras ou un profilé, dont la forme change en longueur.</li><li>Si elle tombe en morceaux séparés, dessine plutôt une coupe.</li></ul></div>
+ <p class="note">Rainure de l'arbre Ø12&nbsp;: clavette 4 × 4, profondeur 2,5&nbsp;mm, donc 12 − 2,5 = 9,5&nbsp;mm (ISO&nbsp;773). Règles de tracé&nbsp;: ISO&nbsp;128-3.</p>
+</section>
+
+<section class="view wrap" id="plan-filets" data-g="plan" hidden>
+ <div class="sh"><h2>Un filetage se dessine avec quatre traits</h2>
+ <p>Dessiner une vraie hélice prendrait une heure et n'apprendrait rien. Tout le monde utilise donc le même code&nbsp;: un trait fort pour le sommet du filet, un trait fin pour le fond.</p></div>
+ <figure class="stage">
+  <div class="coupl"><div id="d-fil3"></div><div class="feuille" id="d-fil2"></div></div>
+  <div class="ctl"><div class="seg" id="b-fil" role="group" aria-label="Vis ou trou"><button type="button" data-k="vis">La vis</button><button type="button" data-k="trou">Le trou taraudé</button></div></div>
+  <p class="read plein" id="t-fil" aria-live="polite"></p>
+  <ol class="num leg quatre">
+   <li><b>Le sommet du filet</b>, en trait fort. C'est ce que ton doigt touche.</li>
+   <li><b>Le fond du filet</b>, en trait fin. C'est le creux.</li>
+   <li><b>La limite du filetage</b>, en trait fort. Après elle, il n'y a plus de filet complet.</li>
+   <li><b>En bout</b>, le fond devient un cercle fin ouvert, sur trois quarts de tour environ.</li>
+  </ol>
+ </figure>
+ <div class="cb">
+  <h3>La vis passe devant le trou</h3>
+  <p class="cp">Dans un assemblage, deux filets occupent la même place. La règle est simple&nbsp;: la vis cache le trou. Fais-la entrer, et regarde les traits changer.</p>
+  <figure class="stage">
+   <div class="feuille" id="d-vist"></div>
+   <div class="sl"><label for="g-vis">Vis <output id="o-vis"></output></label><input class="inv" type="range" id="g-vis" min="0" max="30" step="0.5" value="0"></div>
+   <div class="ctl"><button type="button" class="btn" id="b-vis">Visser</button></div>
+   <p class="read plein" id="t-vis" aria-live="polite"></p>
+  </figure>
+ </div>
+ <div class="cb">
+  <h3>Quatre fautes classiques</h3>
+  <div class="fautes" id="d-ffil"></div>
+ </div>
+ <div class="cb">
+  <h3>Lire la désignation d'un trou taraudé</h3>
+  <div class="fg">
+   <figure class="stage"><div class="feuille" id="d-desi"></div></figure>
+   <div>
+    <p>Le Ø nominal, ici 10, est toujours le grand diamètre&nbsp;: le sommet sur la vis, le fond dans le trou. C'est lui qu'on cote.</p>
+    <p>On perce toujours plus profond qu'on ne taraude, car le bout du taraud ne fait pas de filet complet. Si le plan ne donne pas la profondeur percée, elle vaut 1,25 fois la longueur filetée&nbsp;: 1,25 × 20 = 25&nbsp;mm.</p>
+    <p>Le cône du fond est la trace du foret. On le dessine à 120°, et on ne le cote pas.</p>
+   </div>
+  </div>
+  <table class="tbl stack" style="margin-top:22px"><thead><tr><th>Écrit sur le plan</th><th>Filet</th><th>Où on le trouve</th></tr></thead><tbody>
+   <tr><td data-l="Écrit"><b>M10</b></td><td data-l="Filet">Métrique, pas gros&nbsp;: 1,5&nbsp;mm, sans l'écrire</td><td data-l="Où">Presque toute la visserie</td></tr>
+   <tr><td data-l="Écrit"><b>M10 × 1</b></td><td data-l="Filet">Métrique, pas fin&nbsp;: il est écrit</td><td data-l="Où">Tube mince, réglage précis</td></tr>
+   <tr><td data-l="Écrit"><b>Tr 20 × 4</b></td><td data-l="Filet">Trapézoïdal, pas de 4&nbsp;mm</td><td data-l="Où">La vis du vérin&nbsp;: elle pousse, elle ne serre pas</td></tr>
+   <tr><td data-l="Écrit"><b>G 1/2</b></td><td data-l="Filet">Gaz, en pouces</td><td data-l="Où">Raccords de tuyauterie</td></tr>
+   <tr><td data-l="Écrit"><b>M20 × 2 - LH</b></td><td data-l="Filet">LH&nbsp;: filet à gauche. À droite, on ne l'écrit pas</td><td data-l="Où">Pièce qui se dévisserait en tournant</td></tr>
+  </tbody></table>
+ </div>
+ <div class="memo"><h3>À retenir</h3><ul><li>Fort au sommet, fin au fond, pour la vis comme pour le trou.</li><li>Dans l'assemblage, la vis cache le trou.</li><li>Les hachures vont jusqu'au trait fort.</li></ul></div>
+ <p class="note">Tracé et désignation&nbsp;: ISO&nbsp;6410-1. Diamètres calculés pour un pas de 1,5&nbsp;: 10 − 1,2269 × 1,5 = 8,16&nbsp;mm au fond de la vis, 10 − 1,0825 × 1,5 = 8,38&nbsp;mm au sommet du trou, percé à 8,5&nbsp;mm.</p>
+</section>
+
+<section class="view wrap" id="plan-ensemble" data-g="plan" hidden>
+ <div class="sh"><h2>Lire le plan d'ensemble du vérin</h2>
+ <p>Un plan d'ensemble montre toutes les pièces à leur place, montées. Chacune porte un numéro, son repère, qu'on retrouve dans un tableau&nbsp;: la nomenclature.</p></div>
+ <figure class="stage">
+  <div class="feuille defile" id="d-ens" tabindex="0" role="group" aria-label="Plan d'ensemble, à faire défiler sur un petit écran"></div>
+  <div class="ctl"><div class="seg multi" id="b-ens" role="group" aria-label="Choisir ce qu'on montre"><button type="button" data-k="tout">Tout</button><button type="button" data-k="fixe">Le corps</button><button type="button" data-k="tourne">Ce qui tourne</button><button type="button" data-k="avance">Ce qui avance</button><button type="button" data-k="effort">Le chemin de l'effort</button></div></div>
+  <p class="read plein" id="t-ens" aria-live="polite"></p>
+ </figure>
+ <div class="cb">
+  <h3>La nomenclature</h3>
+  <p class="cp">Une ligne par repère. Touche une ligne pour retrouver la pièce sur le plan.</p>
+  <table class="tbl stack nomen"><thead><tr><th>Repère</th><th>Nombre</th><th>Désignation</th><th>Matière</th><th>Référence</th></tr></thead><tbody id="ens-nom"></tbody></table>
+  <p class="note">Une pièce achetée se désigne par sa référence&nbsp;: elle n'a pas de dessin à elle. Les vis, les joints et les petites pièces ne sont pas montrés, pour garder le plan lisible.</p>
+ </div>
+ <div class="two cb">
+  <div><h3>Six questions, dans l'ordre</h3>
+   <ol class="num">
+    <li><b>Qu'est-ce que c'est&nbsp;?</b> Le cartouche donne le titre, l'échelle et l'indice du plan.</li>
+    <li><b>De quoi c'est fait&nbsp;?</b> La nomenclature donne les pièces, leur nombre et leur matière.</li>
+    <li><b>Par où ça entre, par où ça sort&nbsp;?</b> Ici, le moteur entre en rotation, la chape sort en translation.</li>
+    <li><b>Qu'est-ce qui bouge ensemble&nbsp;?</b> Suis les hachures d'une pièce des deux côtés de l'axe, puis groupe celles qui sont liées.</li>
+    <li><b>Par où passe l'effort&nbsp;?</b> De la chape à l'œil d'attache, une pièce après l'autre.</li>
+    <li><b>Où sont les ajustements&nbsp;?</b> Ils montrent ce qui glisse et ce qui est serré.</li>
+   </ol></div>
+  <div><h3>Ce qu'on trouve ailleurs dans le cours</h3>
+   <ul class="liens">
+    <li><a href="../cao-simulation-pdm/index.html#plan-3">Le cartouche, ligne par ligne</a> et <a href="../cao-simulation-pdm/index.html#nomenclature-1">la nomenclature en CAO</a>, avec ses niveaux et ses révisions.</li>
+    <li><a href="../torseurs/index.html#classes">Regrouper les pièces</a> qui bougent ensemble&nbsp;: c'est le départ du schéma cinématique.</li>
+    <li><a href="#ajustements-choisir">Choisir un ajustement</a>&nbsp;: d'où viennent H7/s6 et F8/f7.</li>
+    <li><a href="#chaines-palier">Le jeu de la vis</a>&nbsp;: la chaîne de cotes cachée dans ce plan.</li>
+   </ul></div>
+ </div>
+ <div class="cb">
+  <h3>Deux plans, deux métiers</h3>
+  <div class="fautes" id="d-deux"></div>
+ </div>
+ <div class="memo"><h3>À retenir</h3><ul><li>Un repère, une ligne de nomenclature. Deux pièces identiques portent le même repère, et leur nombre est dans le tableau.</li><li>Les repères sont rangés en ligne, dehors, et leurs traits ne se croisent pas.</li><li>Le plan d'ensemble dit comment c'est monté. Le dessin de définition dit comment c'est fait.</li></ul></div>
+ <p class="note">Repères&nbsp;: ISO&nbsp;6433. Nomenclature&nbsp;: ISO&nbsp;7573. Cartouche&nbsp;: ISO&nbsp;7200. Vérin d'étude&nbsp;: longueurs raccourcies, diamètres à l'échelle.</p>
 </section>
 
 <section class="view wrap" id="ajustements-lire" data-g="ajustements" hidden>
@@ -1721,7 +1923,7 @@ footer{margin-top:40px}
 
 <section class="view wrap" id="dessin-vis" data-g="dessin" hidden>
  <div class="sh"><h2>Le dessin de la vis, cote par cote</h2>
- <p>Tout le cours tient sur cette feuille. Chaque signe répond à une fonction du vérin, chaque valeur vient d'un calcul, d'un catalogue ou d'une norme. Devant un jury, c'est ce qu'il faut savoir expliquer. Les vues et les coupes d'un plan sont expliquées dans <a href="../cao-simulation-pdm/index.html#plan">CAO, simulation et PDM</a>.</p></div>
+ <p>Tout le cours tient sur cette feuille. Chaque signe répond à une fonction du vérin, chaque valeur vient d'un calcul, d'un catalogue ou d'une norme. Devant un jury, c'est ce qu'il faut savoir expliquer. Les coupes et les filetages sont expliqués dans <a href="#plan-coupe">Lire un plan</a>, les vues et le cartouche dans <a href="../cao-simulation-pdm/index.html#plan">CAO, simulation et PDM</a>.</p></div>
  <div class="fd">
   <figure class="stage"><div id="d-def"></div><div class="pts" id="b-def" role="group" aria-label="Choisir une cotation"></div></figure>
   <div id="t-def" aria-live="polite"></div>
@@ -1793,6 +1995,9 @@ footer{margin-top:40px}
   <table class="tbl stack">
    <thead><tr><th>Norme</th><th>Ce qu'elle règle</th><th>À savoir</th></tr></thead>
    <tbody>
+    <tr><td data-l="Norme"><a href="https://www.iso.org/standard/83356.html">ISO&nbsp;128-3</a></td><td data-l="Règle">Vues, coupes et sections</td><td data-l="À savoir">Édition de 2022. Elle réunit les anciennes parties 30, 34, 40, 44 et 50</td></tr>
+    <tr><td data-l="Norme"><a href="https://www.iso.org/standard/12750.html">ISO&nbsp;6410-1</a></td><td data-l="Règle">Dessin et désignation des filetages</td><td data-l="À savoir">Édition de 1993, confirmée en 2024</td></tr>
+    <tr><td data-l="Norme"><a href="https://www.iso.org/standard/51527.html">ISO&nbsp;6433</a></td><td data-l="Règle">Repères d'un plan d'ensemble</td><td data-l="À savoir">Édition de 2012. La nomenclature suit l'ISO&nbsp;7573, le cartouche l'ISO&nbsp;7200</td></tr>
     <tr><td data-l="Norme"><a href="https://www.iso.org/standard/45975.html">ISO&nbsp;286-1 et 286-2</a></td><td data-l="Règle">Ajustements&nbsp;: H7, j6, s6…</td><td data-l="À savoir">Éditions de 2010, en vigueur</td></tr>
     <tr><td data-l="Norme"><a href="https://www.boutique.afnor.org/en-gb/standard/iso-1440512025/geometrical-product-specifications-gps-dimensional-tolerancing-part-1-linea/xs145506/448924">ISO&nbsp;14405-1</a></td><td data-l="Règle">Ce qu'est une taille, et l'enveloppe <svg class="mi" viewBox="0 0 24 24" role="img" aria-label="E entouré"><use href="#m-E" width="24" height="24"/></svg></td><td data-l="À savoir">Édition de 2025. La partie 2 explique pourquoi ± est ambigu sur une distance</td></tr>
     <tr><td data-l="Norme">ISO&nbsp;1101 et <a href="https://www.boutique.afnor.org/en-gb/standard/nf-en-iso-5459/geometrical-product-specifications-gps-geometrical-tolerancing-datums-and-d/fa208789/426315">ISO&nbsp;5459</a></td><td data-l="Règle">Cadres de tolérance, et références</td><td data-l="À savoir">Éditions de 2017 et de 2024</td></tr>
@@ -2311,9 +2516,9 @@ $('again').addEventListener('click', () => { got = {}; render(); });
 render();
 {
  const views = [...document.querySelectorAll('.view')], tabsEl = $('tabs');
- const last = { fonction: 'fonction-depart', ajustements: 'ajustements-lire', chaines: 'chaines-methode', cours: 'cours-bases', etats: 'etats-profil', dessin: 'dessin-vis', quiz: 'quiz' };
+ const last = { fonction: 'fonction-depart', plan: 'plan-coupe', ajustements: 'ajustements-lire', chaines: 'chaines-methode', cours: 'cours-bases', etats: 'etats-profil', dessin: 'dessin-vis', quiz: 'quiz' };
  const tronc = g => g === 'ex' ? 'cours' : g; /* l'onglet Géométrie porte deux rangées : le cours et ses exemples */
- const labels = { quiz: 'Quiz' }, gname = { fonction: 'Fonction', ajustements: 'Ajustements', chaines: 'Chaînes de cotes', cours: 'Géométrie', ex: 'Exemples', etats: 'États de surface', dessin: 'Dessin complet', quiz: '' };
+ const labels = { quiz: 'Quiz' }, gname = { fonction: 'Fonction', plan: 'Lire un plan', ajustements: 'Ajustements', chaines: 'Chaînes de cotes', cours: 'Géométrie', ex: 'Exemples', etats: 'États de surface', dessin: 'Dessin complet', quiz: '' };
  document.querySelectorAll('.st').forEach(b => { labels[b.dataset.v] = b.textContent; });
  const show = (id, jump) => {
   let el = id ? document.getElementById(id) : null;
@@ -2362,6 +2567,11 @@ render();
 <script src="verin.js"></script>
 <script src="cotation.js"></script>
 <script src="fonction.js"></script>
+<script src="solide.js"></script>
+<script src="plan.js"></script>
+<script src="coupes.js"></script>
+<script src="filets.js"></script>
+<script src="ensemble.js"></script>
 <script src="ajustements.js"></script>
 <script src="chaines.js"></script>
 <script src="etats.js"></script>
