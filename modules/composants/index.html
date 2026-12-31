@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants mécaniques</title>
+<meta name="claude:search" content="Cours en français sur les composants mécaniques du commerce, pour un CQPM de concepteur ou de technicien en bureau d’études. Un treuil de 500 kg motorisé sert de fil conducteur : sa ligne d’arbre se garnit pièce par pièce, jusqu’à la nomenclature. 3D et coupes à l’échelle : arbre, coussinets, huit familles de roulements, désignation, durée de vie et choix jusqu’à la référence, montage fixe et libre, clavettes, frettage, accouplements, visserie, précharge, circlips, joints toriques et à lèvres, graissage, moteurs, motoréducteur. Valeurs de catalogue sourcées.">
+<script>document.documentElement.classList.add('js');(function(){var h=location.hash.slice(1);if(!/^[a-z0-9-]+$/.test(h))h='accueil';var s=document.createElement('style');s.id='boot';s.textContent='.js #'+h+'.view{display:block}';document.head.appendChild(s)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;700;800&family=Sofia+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE   un projeteur qui ouvre le catalogue avec toi et te montre pourquoi c'est cette ligne-là ; tutoiement, phrases courtes, aucune question notée
+   IDEA    une seule ligne d'arbre, celle du treuil, se garnit pièce par pièce ; chaque chapitre ajoute une ligne à la nomenclature, avec sa référence et sa raison
+   PICTURE les vraies pièces en 3D, écorchées comme dans un catalogue, et la coupe du treuil aux vraies cotes ; un chapitre recadre la même coupe
+   COLOUR  bordeaux pour le cadre du catalogue seulement ; dans toutes les figures, bleu = ce qui tourne, gris = ce qui est fixe, laiton = le composant étudié, orange = l'effort
+   TYPE    Sofia Sans Condensed 700 et 800 pour les titres et les références, Sofia Sans pour le texte
+   LAYOUT  un catalogue de fournisseur : onglets de tranche A à G à gauche, pages blanches, tableaux serrés ; en bas de chaque page, la ligne qui rejoint la nomenclature */
+:root{color-scheme:light dark;
+--bg:light-dark(#e4e6ea,#121316);--pap:light-dark(#ffffff,#1c1e22);--ink:light-dark(#1b1c20,#ecedf0);--mute:light-dark(#575b65,#a9adb7);--line:light-dark(#cfd3da,#3a3d45);--soft:light-dark(#f1f3f6,#25282d);
+--bd:light-dark(#7a1b2d,#f2a3b0);--bdf:#6d1828;--bdt:light-dark(#f7ebed,#33232a);
+--vp:light-dark(#eceff3,#25282e);--vp2:light-dark(#d6dbe3,#16181b);
+--rotf:light-dark(#bfd4ec,#33587f);--rot:light-dark(#1d4a7c,#a3c8f0);--fixf:light-dark(#dcdee1,#484c53);--fix:light-dark(#3c4047,#c3c8d0);--laif:light-dark(#ecc55f,#b0852a);--lai:light-dark(#6d4d08,#f7dc98);--eff:light-dark(#c9480a,#ff9552);--efff:light-dark(#fbe3d5,#4a2a17);
+--ok:light-dark(#1d6b43,#86d6a6);--no:light-dark(#b3261e,#ff9d8f);--surtag:light-dark(#ffffff,#1b1c20);
+--ti:"Sofia Sans Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.55 "Sofia Sans","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--ti);line-height:1.06;margin:0;text-wrap:balance}h1{font-weight:800;font-size:clamp(34px,4.6vw,54px)}h1:focus{outline:none}
+h2{font-weight:700;font-size:clamp(25px,2.7vw,32px);margin:1.5em 0 .4em}h3{font-weight:700;font-size:21.5px;margin:1.1em 0 .3em}
+p,ul,ol{margin:0 0 .8em}p,li{max-width:66ch}ul,ol{padding-left:1.2em}li{margin-bottom:.3em}figure{margin:0}
+a{color:var(--bd);text-underline-offset:3px;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--bd);outline-offset:2px;border-radius:4px}
+.js .view{display:none}.js .view.on{display:block}
+.mu{color:var(--mute)}.nb{white-space:nowrap}
+.cR{color:var(--rot);font-weight:600}.cF{color:var(--fix);font-weight:600}.cL{color:var(--lai);font-weight:600}.cE{color:var(--eff);font-weight:600}
+sup a{text-decoration:none;font-size:12.5px;padding:0 2px}sup{line-height:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+/* Barre, tranche du catalogue et sommaire */
+.haut{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:56px;padding:0 max(14px,2vw);background:var(--bdf);color:#fff}
+.haut b{font:800 23px/1 var(--ti);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.haut :focus-visible{outline-color:#fff}
+.haut .ou{flex:1;font-size:15.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.som{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 13px;border:1.5px solid #ffffff70;border-radius:7px;background:none;color:#fff;font-weight:600}
+.som i{display:block;width:17px;height:2px;background:currentColor;box-shadow:0 5px,0 -5px}
+.corps{display:grid;grid-template-columns:minmax(0,1fr)}
+.cote{background:var(--pap);padding:14px 0 50px;font-size:16px;line-height:1.25}
+.cote>a,.cote li a{display:flex;gap:9px;align-items:center;min-height:40px;padding:5px 12px 5px 6px;color:var(--ink);text-decoration:none;border-radius:0 7px 7px 0}
+.cote ul{list-style:none;margin:0;padding:0}.cote li{margin:0}
+.gr{display:grid;grid-template-columns:34px 1fr;margin-top:10px}.gr>span{align-self:stretch;background:var(--bdf);color:#fff;font:800 20px/1 var(--ti);display:grid;place-items:center;border-radius:0 7px 7px 0;margin-right:8px}.gr p{grid-column:2;margin:0;padding:2px 6px 3px;font:700 18px/1.15 var(--ti);color:var(--bd)}.gr ul{grid-column:2}.gr>span{grid-row:1/3}
+.cote a:hover{background:var(--soft)}.cote a[aria-current=true]{background:var(--bdt);font-weight:700}
+.cote a small{flex:none;width:21px;text-align:right;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.cote .fin{margin-top:16px;padding:10px 0 0 42px;border-top:1px solid var(--line)}
+@media(min-width:1120px){.corps{grid-template-columns:292px minmax(0,1fr)}.cote{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;border-right:1px solid var(--line)}.som,.voile{display:none}}
+@media(max-width:1119px){.cote{position:fixed;z-index:29;inset:56px auto 0 0;width:min(344px,90vw);overflow:auto;transform:translateX(-103%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 14px 44px #0007}.cote.ouvert{transform:none;visibility:visible}.voile{position:fixed;inset:56px 0 0;background:#0007;z-index:28}.voile[hidden]{display:none}}
+@media(max-width:560px){.haut{gap:10px}.haut .ou{display:none}.haut b{flex:1;font-size:21px}}@media(max-width:420px){.haut b{font-size:18px}}@media(max-width:350px){.haut b{white-space:normal}}
+</style>
+<!-- Retour à l'accueil : le même bouton discret dans tous les modules, voir AGENTS.md. Seule la partie « Sa place ici » change d'un module à l'autre. -->
+<style>
+#retour-accueil{all:unset;position:relative;flex:none;display:block;width:22px;height:22px;opacity:.6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#retour-accueil::before{content:none}#retour-accueil::after{content:"";position:absolute;inset:-11px -8px -11px -14px}
+#retour-accueil svg{all:unset;display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#retour-accueil:hover,#retour-accueil:focus-visible{opacity:1}#retour-accueil:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+/* Sa place ici */
+#retour-accueil{margin-left:4px}
+</style>
+<header class="haut">
+<a id="retour-accueil" href="../../index.html" aria-label="Retour à l'accueil" title="Retour à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6M10 20v-5.5h4V20"/></svg></a>
+<b>Composants mécaniques</b><span class="ou" id="ou"></span>
+<button type="button" class="som" id="som" aria-expanded="false" aria-controls="cote"><i></i>Sommaire</button>
+</header>
+<style>
+/* Une page du catalogue */
+.view{background:var(--pap);min-height:calc(100svh - 56px)}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.tete{border-bottom:5px solid var(--bdf);padding-block:clamp(22px,3vw,40px) 18px;margin-bottom:26px}
+.tete .nu{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 18px/1 var(--ti);color:var(--bd)}.tete .nu i{font-style:normal;background:var(--bdf);color:#fff;padding:5px 9px 4px;border-radius:4px;font-weight:800}
+.tete .ch{font-size:clamp(19px,2vw,21.5px);line-height:1.42;margin:.6em 0 0;max-width:58ch}
+.duo{display:grid;gap:22px 38px}@media(min-width:860px){.duo{grid-template-columns:1fr 1fr}.duo.l{grid-template-columns:1.35fr 1fr}.duo.r{grid-template-columns:1fr 1.35fr}}.duo>div>h2:first-child,.duo>div>h3:first-child{margin-top:0}
+.trio{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.trio h3{margin:.5em 0 .2em}.trio p{margin:0}
+/* figures */
+.fig{margin:1.2em 0}.scene{position:relative;background:linear-gradient(180deg,var(--vp),var(--vp2));border-radius:10px;overflow:hidden}
+.v3{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.v3.tient{cursor:grabbing}.v3 canvas{position:absolute;inset:0;width:100%;height:100%}.v3:focus-visible{outline-offset:-4px}
+.v3.sans3d{height:auto!important;aspect-ratio:auto!important;cursor:default}.v3 .fail{margin:0;padding:26px;max-width:none}
+.pla{background:var(--pap);border:1.5px solid var(--line);border-radius:10px;padding:10px;overflow:hidden}
+.leg{font-size:15.5px;line-height:1.45;color:var(--mute);margin:.6em 0 0;max-width:78ch}
+.cde{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:12px}
+.seg{display:flex;flex-wrap:wrap;gap:7px}.seg button,.btn{min-height:44px;padding:7px 14px;border:1.5px solid var(--line);border-radius:7px;background:var(--pap);font-weight:600;line-height:1.2}.seg button:hover,.btn:hover{border-color:var(--bd)}.seg button[aria-pressed=true],.btn[aria-pressed=true]{background:var(--bdf);border-color:var(--bdf);color:#fff}
+.cur{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;flex:1 1 230px;font-size:16.5px}.cur output{font:700 19px/1.2 var(--ti);font-variant-numeric:tabular-nums}.cur input{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--bd)}
+.curs{display:grid;gap:8px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.cle{display:flex;flex-wrap:wrap;gap:5px 20px;list-style:none;padding:0;margin:10px 0 0;font-size:15.5px}.cle li{display:flex;align-items:center;gap:7px;margin:0}.cle i{width:18px;height:14px;border-radius:3px;border:1.5px solid}
+.cle .r{background:var(--rotf);border-color:var(--rot)}.cle .f{background:var(--fixf);border-color:var(--fix)}.cle .l{background:var(--laif);border-color:var(--lai)}.cle .e{background:var(--eff);border-color:var(--eff)}
+/* dessins à plat */
+.ds{display:block;width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round}.ds text{font-family:"Sofia Sans","Segoe UI",sans-serif;font-weight:600;fill:var(--ink)}
+.rot{--fd:var(--rotf);--tr:var(--rot)}.fix{--fd:var(--fixf);--tr:var(--fix)}.lai{--fd:var(--laif);--tr:var(--lai)}
+.coupe,.ep{--ep:.35}.ds .pl{fill:var(--fd);stroke:var(--tr);stroke-width:var(--ep)}.hl{stroke:light-dark(#0000004d,#ffffff45);fill:none}
+.ds .bille{fill:light-dark(#fff,#dfe3e8);stroke:light-dark(#3c4047,#1b1c20);stroke-width:var(--ep)}.ds .gom{fill:light-dark(#2b2d31,#08090a);stroke:light-dark(#2b2d31,#a4a8b0);stroke-width:calc(var(--ep)*.6)}.ds .gom.j{fill:#d8b24c;stroke:#6d4d08}.ds .vide{fill:var(--pap);stroke:none}.ds .fi{fill:none;stroke:var(--tr);stroke-width:calc(var(--ep)*.6)}
+.ds .ax{fill:none;stroke:light-dark(#8a2a3b,#f0a0ad);stroke-width:calc(var(--ep)*.75);stroke-dasharray:7 1.4 1.4 1.4;stroke-linecap:butt}.ds .jt{stroke:light-dark(#1c1d21,#000);stroke-width:.8;fill:none}.lai .gom{fill:var(--fd);stroke:var(--tr)}
+.ds .h1,.ds .h2{fill:url(#hRa)}.ds .h3{fill:url(#hRb)}.ds .halo{paint-order:stroke;stroke:var(--pap)}
+.rep path{stroke:var(--ink);fill:none}.rep circle{fill:var(--pap);stroke:var(--ink)}.rep .pt{fill:var(--ink)}.rep text{text-anchor:middle;font-weight:700}
+.ds .cot{fill:none;stroke:var(--mute)}.ds .cof{fill:var(--mute)}.ds .ef{fill:none;stroke:var(--eff)}.ds .eff{fill:var(--eff)}.ds text.te{fill:var(--eff)}.ds text.tm{fill:var(--mute)}
+/* graphes */
+.gph .gr0{stroke:var(--line);stroke-width:1}.gph .axe{stroke:var(--mute);stroke-width:1.4;fill:none}.gph .l1{fill:none;stroke-width:3}.gph text{font-size:14px}.gph .tk{font-size:13px;fill:var(--mute);font-weight:400}
+/* tableaux */
+.defile{overflow-x:auto;margin:1em 0}.tab{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.32;font-variant-numeric:tabular-nums}.tab th{font:700 17px/1.15 var(--ti);text-align:left;vertical-align:bottom;color:var(--bd);border-bottom:2.5px solid var(--bdf)}.tab th,.tab td{padding:8px 12px 7px 8px;vertical-align:top}.tab tbody tr:nth-child(odd){background:var(--soft)}.tab .n{text-align:right;white-space:nowrap}.tab tr.on,.tab tbody tr.on{background:var(--laif);color:light-dark(#1b1c20,#fff)}.tab td b{font-weight:700}
+@media(max-width:620px){.empile thead{display:none}.empile tr{display:grid;padding:9px 0}.empile td{padding:2px 10px}.empile td[data-l]::before{content:attr(data-l) " : ";color:var(--mute)}.empile .n{text-align:left;white-space:normal}}
+/* le résultat d'un calcul */
+.res{display:grid;gap:2px;padding:14px 18px;background:var(--soft);border-radius:9px;margin:14px 0}.res .g{font:800 clamp(30px,4vw,42px)/1.05 var(--ti);font-variant-numeric:tabular-nums}.res p{margin:0}.res.bon .g{color:var(--ok)}.res.mau .g{color:var(--no)}
+.calc{list-style:none;padding:0;margin:1em 0;counter-reset:e}.calc li{counter-increment:e;position:relative;max-width:none;padding:11px 0 11px 46px;border-top:1px solid var(--line);margin:0}.calc li::before{content:counter(e);position:absolute;left:4px;top:11px;width:27px;height:27px;border-radius:50%;background:var(--bdf);color:#fff;font:800 17px/28px var(--ti);text-align:center}.calc b{font-weight:700}.calc .f{display:block;font-size:18.5px;margin:3px 0}
+.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.25;margin:0 3px}.frac>span:first-child{border-bottom:1.5px solid;padding:0 5px}.frac>span:last-child{padding:0 5px}
+/* la ligne qui rejoint la nomenclature */
+.ligne{margin:2.2em 0 0;border:2px solid var(--bdf);border-radius:10px;overflow:hidden}.ligne h2{margin:0;padding:9px 16px 8px;background:var(--bdf);color:#fff;font-size:20px}.ligne dl{margin:0}.ligne dl>div{display:grid;grid-template-columns:40px 1fr;gap:2px 14px;padding:13px 16px;border-top:1px solid var(--line);align-items:start}.ligne dl>div:first-child{border:0}
+.ligne dt{grid-column:2;font:700 21px/1.15 var(--ti)}.ligne dt i{font-style:normal;color:var(--bd)}.ligne dd{grid-column:2;margin:0;max-width:78ch}.ligne .bu{grid-row:1/3;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 18px/1 var(--ti)}
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:1.6em 0}.note p{margin:0}.note b{font-weight:700}
+.pn{display:flex;justify-content:space-between;gap:16px;padding:26px 0 46px;margin-top:34px;border-top:1px solid var(--line)}.pn a{font:700 20px/1.2 var(--ti);text-decoration:none}.pn a:hover{text-decoration:underline}.pn small{display:block;font:400 15px/1.3 "Sofia Sans",sans-serif;color:var(--mute)}.pn a:last-child{text-align:right;margin-left:auto}
+</style>
+<div class="corps">
+<nav class="cote" id="cote" aria-label="Sommaire du module"></nav>
+<div class="voile" id="voile" hidden></div>
+<main id="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hRa" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V1.4" class="hl" stroke-width=".26"/></pattern><pattern id="hRb" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V1.4" class="hl" stroke-width=".26"/></pattern></defs></svg>
+
+<section class="view" id="accueil" data-title="Vue d’ensemble">
+<style>
+.hero{background:linear-gradient(180deg,var(--vp),var(--vp2));border-bottom:5px solid var(--bdf)}
+.hero .wrap{max-width:1240px;padding-block:clamp(22px,3vw,40px) 0}
+.hero h1{font-size:clamp(42px,7.4vw,92px);letter-spacing:-.012em;line-height:.94}
+.hero .ch{font-size:clamp(19px,2vw,22px);line-height:1.42;max-width:54ch;margin:14px 0 0}
+#hv{height:clamp(220px,34vw,460px);margin-top:-8px}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border-radius:8px;background:var(--bdf);color:#fff;font:700 21px/1.1 var(--ti);text-decoration:none;margin:18px 0 0}.go:hover{background:#8a2338}
+.ran{border-top:3px solid var(--bdf);margin-top:34px;padding-top:12px}.ran h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--bd);font-size:26px}.ran h2 i{font-style:normal;background:var(--bdf);color:#fff;border-radius:4px;padding:5px 10px 4px;font-weight:800;line-height:1}
+.ran ul{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr))}.ran li{margin:0;max-width:none}
+.ran a{display:grid;grid-template-rows:auto auto 1fr;gap:4px;height:100%;color:inherit;text-decoration:none;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;padding-bottom:13px;background:var(--pap)}.ran a:hover{border-color:var(--bd)}
+.ran .vg{display:block;aspect-ratio:3/2;background:linear-gradient(180deg,var(--vp),var(--vp2));position:relative;overflow:hidden;border-bottom:1.5px solid var(--line);margin-bottom:6px;--pap:var(--vp)}.ran .vg svg{position:absolute;inset:0;width:100%;height:100%}.ran .vg.v3{cursor:inherit;touch-action:auto;pointer-events:none}
+.ran b{font:700 21px/1.12 var(--ti);padding:0 14px}.ran small{font-size:15.5px;line-height:1.38;color:var(--mute);padding:0 14px}
+@media(max-width:560px){.ran ul{gap:12px}.ran a{grid-template-columns:124px 1fr;grid-template-rows:auto 1fr;gap:2px 0;padding:0}.ran .vg{grid-row:1/3;aspect-ratio:auto;height:100%;min-height:104px;border-bottom:0;border-right:1.5px solid var(--line);margin:0}.ran b{padding:12px 12px 0;font-size:20px}.ran small{padding:0 12px 12px;font-size:15px}}
+#acl a{cursor:pointer}#acl a:hover circle:last-of-type,#acl a:focus-visible circle:last-of-type{fill:var(--laif)}#acl a:focus-visible{outline:none}
+.nomt{columns:2;column-gap:34px;list-style:none;padding:0;margin:14px 0 0;font-size:16.5px}.nomt li{break-inside:avoid;margin:0;max-width:none}.nomt a{display:flex;gap:9px;padding:4px 0;color:inherit;text-decoration:none}.nomt a:hover{color:var(--bd)}.nomt i{font-style:normal;font-weight:700;width:24px;text-align:right;flex:none;color:var(--bd)}@media(max-width:520px){.nomt{columns:1}}
+</style>
+<div class="hero"><div class="wrap">
+<h1>Composants mécaniques</h1>
+<p class="ch">Sur un treuil, on dessine l’arbre et le bâti. Presque tout le reste s’achète : roulements, clavettes, vis, joints, moteur. Ce cours suit une seule ligne d’arbre et choisit chaque pièce, jusqu’à sa référence au catalogue.</p>
+<a class="go" href="#ligne">Ouvrir la ligne d’arbre</a>
+</div><div id="hv" data-fig="hero"></div></div>
+<div class="wrap" style="max-width:1240px">
+<h2>Touche un numéro : il ouvre la page qui choisit cette pièce</h2>
+<figure class="fig"><div class="pla" id="acl" data-fig="plan"></div>
+<ul class="cle"><li><i class="r"></i>ce qui tourne</li><li><i class="f"></i>ce qui est fixe</li></ul></figure>
+<ol class="nomt" id="nomt"></ol>
+<div data-fig="tuiles"></div>
+<p style="margin:34px 0 50px" class="mu">Pour retrouver une formule ou un mot : <a href="#memo">le mémo</a>, <a href="#lexique">le lexique</a> et <a href="#sources">les sources</a>.</p>
+</div></section>
+
+<section class="view" id="ligne" data-g="A" data-title="La ligne d’arbre" data-desc="Seize repères en 3D, à éclater et à ouvrir.">
+<header class="tete"><div class="wrap"><h1>Une ligne d’arbre, seize repères</h1>
+<p class="ch">Le treuil du module Engrenages levait 500 kg à la manivelle. Ici, un moteur remplace la main. Entre le moteur et la dent du pignon, il faut un arbre et tout ce qui le tient.</p></div></header>
+<div class="wrap">
+<style>
+#l3{height:clamp(300px,44vw,500px)}
+.pcs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}.pcs li{margin:0}.pcs button{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 11px 4px 5px;border:1.5px solid var(--line);border-radius:22px;background:var(--pap);font-size:15.5px;line-height:1.1}.pcs button i{font:700 15px/24px var(--ti);font-style:normal;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;text-align:center;background:var(--pap);color:var(--ink)}.pcs button:hover{border-color:var(--bd)}.pcs button[aria-pressed=true]{background:var(--laif);border-color:var(--lai);color:light-dark(#1b1c20,#fff)}
+.fpc{min-height:138px;margin-top:14px;padding:14px 18px;background:var(--soft);border-radius:9px}.fpc h3{margin:0 0 2px;font-size:24px}.fpc p{margin:0 0 5px;max-width:76ch}.fpc .rf{font:700 19px/1.25 var(--ti);color:var(--bd)}
+</style>
+<figure class="fig"><div class="scene" id="l3" data-fig="ligne"></div>
+<div class="cde" id="l3c"></div>
+<ul class="pcs" id="l3p"></ul>
+<div class="fpc" id="l3f" aria-live="polite"></div></figure>
+
+<h2>Chaque composant répond à une question</h2>
+<p>Un arbre seul ne sert à rien. Il faut le guider, le faire tourner, l’empêcher de partir de côté, et garder la graisse dedans. Chaque question a sa famille de composants.</p>
+<div class="trio" data-fig="fonctions"></div>
+
+<h2>Ce que la ligne doit supporter</h2>
+<div class="duo l"><div>
+<div class="defile"><table class="tab"><thead><tr><th>Donnée</th><th class="n">Valeur</th><th>D’où elle vient</th></tr></thead><tbody>
+<tr><td>Charge levée</td><td class="n">500 kg</td><td>le treuil du module <a href="../engrenages/index.html#effort-dent">Engrenages</a></td></tr>
+<tr><td>Couple sur l’arbre</td><td class="n"><b>50 N·m</b></td><td>la charge, le tambour et le rapport 4,5</td></tr>
+<tr><td>Effort sur le palier A</td><td class="n"><b>1 592 N</b></td><td>la dent pousse l’arbre à 25 mm de ce palier</td></tr>
+<tr><td>Effort sur le palier B</td><td class="n"><b>379 N</b></td><td>le reste de l’effort, voir <a href="../engrenages/index.html#effort-arbre">L’effort sur l’arbre</a></td></tr>
+<tr><td>Vitesse de l’arbre</td><td class="n">98,3 tr/min</td><td>le <a href="#motoreducteur">motoréducteur</a> choisi</td></tr>
+<tr><td>Durée de vie voulue</td><td class="n">8 000 h</td><td>haut de la plage conseillée pour un palan d’atelier<sup><a href="#s5">5</a></sup></td></tr>
+</tbody></table></div></div>
+<div><h3>Deux conséquences de ces chiffres</h3>
+<p>À chaque tour d’arbre, la charge monte de 46 mm. À 98,3 tr/min, elle monte de <b class="nb">4,5 m par minute</b>.</p>
+<p>La puissance suit : 50 × 2π × 98,3 ÷ 60 = <b class="nb">515 W</b>. C’est peu, et l’arbre tourne lentement. Le couple, lui, est grand. Ce sont les composants chargés à basse vitesse, pas les composants rapides, qui vont nous occuper.</p></div></div>
+<div class="note"><p><b>Un exercice, pas un plan d’exécution.</b> Les efforts viennent d’un treuil réel, la motorisation est inventée pour le cours. Un vrai appareil de levage demande en plus un limiteur de charge, des fins de course et une évaluation des risques.</p></div>
+</div></section>
+
+<section class="view" id="arbre" data-g="A" data-title="Les étages de l’arbre" data-desc="Six diamètres, six raisons, et des arrondis qui comptent.">
+<header class="tete"><div class="wrap"><h1>Un arbre a des étages, et chacun a sa raison</h1>
+<p class="ch">Un arbre n’est presque jamais une barre lisse. Chaque diamètre porte une pièce, l’arrête, ou laisse passer la suivante au montage.</p></div></header>
+<div class="wrap">
+<figure class="fig"><div class="pla" data-fig="arbre"></div>
+<div class="cde" id="arc"></div>
+<div class="fpc" id="arf" aria-live="polite"></div></figure>
+
+<div class="duo"><div><h2>D’abord résister, ensuite rester droit</h2>
+<p>Sous le pignon, l’arbre plie et se tord en même temps. Le calcul demande au moins 16,6 mm. On retient 22 mm, car un arbre qui plie trop fait pencher les dents. Les deux calculs sont dans <a href="../engrenages/index.html#effort-arbre">Engrenages</a> et la méthode dans <a href="../materiaux/index.html#combiner">Matériaux</a>.</p>
+<p>Le bout d’arbre ne fait que se tordre. Le couple de 50 N·m y donne</p>
+<p class="nb" style="font-size:clamp(16px,4.8vw,19px)">τ = <span class="frac"><span>16 · C</span><span>π · d³</span></span> = <span class="frac"><span>16 × 50 000</span><span>π × 18³</span></span> = <b>43,7 MPa</b></p>
+<p>Un C45 trempé et revenu accepte 71 MPa en torsion avec un coefficient 3 (430 × 0,5 ÷ 3). Ø 18 suffit, et l’accouplement ne le fait pas plier.</p></div>
+<div><h2>Ensuite, pouvoir monter</h2>
+<p>Les diamètres descendent du milieu vers les bouts. Chaque pièce passe librement au-dessus des portées qui ne sont pas les siennes, et ne force que sur sa place.</p>
+<ul><li>Par la gauche : la clavette, le pignon, l’entretoise, le roulement A, son circlip.</li><li>Par la droite : le roulement B et son circlip.</li><li>Un chanfrein à chaque bout guide la pièce et protège le joint.</li></ul>
+<p>L’ordre complet se joue en 3D dans <a href="#nomenclature">Monter la ligne</a>.</p></div></div>
+
+<h2>Le congé de l’arbre reste plus petit que celui de la bague</h2>
+<p>Un angle vif casse : la contrainte s’y concentre. On met donc un arrondi au pied de l’épaulement, le congé. Mais s’il est plus grand que celui du roulement, la bague monte dessus et ne touche plus l’épaulement. Elle se met de travers.</p>
+<figure class="fig"><div class="pla" data-fig="conge"></div>
+<div class="cde" id="cgc"></div>
+<p class="leg">Pour un 6004, le catalogue donne un arrondi de 0,6 mm sur la bague et un épaulement d’au moins Ø 23,2. La bague intérieure s’arrête vers Ø 27,2 : au-delà, l’épaulement toucherait le joint ou la cage.<sup><a href="#s22">22</a></sup> Notre Ø 25 tombe entre les deux.</p></figure>
+<div class="note"><p><b>Pourquoi une rainure ou un épaulement affaiblit l’arbre.</b> À chaque tour, la matière est tirée puis comprimée. C’est la fatigue, et elle commence toujours dans un angle : la page <a href="../materiaux/index.html#fatigue">Fatigue</a> du module Matériaux la montre.</p></div>
+
+<div class="ligne"><h2>Dans la nomenclature</h2><dl><div><span class="bu">1</span><dt>Arbre <i>C45 trempé et revenu, Ø 28 × 208</i></dt><dd>Tourné dans une barre de 30. Ø 22 sous le pignon pour rester droit, Ø 20 k5 aux roulements, Ø 18 j6 à l’accouplement.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="glisser-rouler" data-g="B" data-title="Glisser ou rouler" data-desc="La bague en bronze ou le roulement à billes : lequel, et quand.">
+<header class="tete"><div class="wrap"><h1>Un arbre peut glisser ou rouler</h1>
+<p class="ch">Pour guider un arbre, il n’y a que deux idées : le laisser glisser dans une bague, ou mettre des billes entre lui et le bâti.</p></div></header>
+<div class="wrap">
+<style>
+.jau{display:grid;gap:8px;margin-top:14px}.jau>div{display:grid;grid-template-columns:104px 1fr 190px;gap:12px;align-items:center;font-size:16px}.jau i{height:16px;background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden}.jau i b{display:block;height:100%;background:var(--ok)}.jau .dep i b{background:var(--no)}.jau .dep .v{color:var(--no)}.jau .v{font-variant-numeric:tabular-nums}@media(max-width:560px){.jau>div{grid-template-columns:1fr auto;gap:3px 10px}.jau i{grid-column:1/3;grid-row:2}}
+</style>
+<div class="duo fig" data-fig="glisser"></div>
+<div class="duo"><div><p>L’arbre frotte sur un film d’huile. Une bague en bronze fritté est poreuse : elle contient son huile et la rend quand elle chauffe. Elle est simple, mince, silencieuse, et elle aime les chocs à basse vitesse.<sup><a href="#s8">8</a></sup></p></div>
+<div><p>Les billes roulent entre deux pistes. Le frottement tombe autour de 0,001 à 0,0015.<sup><a href="#s6">6</a></sup> Le roulement tourne vite, reste précis, et son catalogue permet de prévoir sa durée.</p></div></div>
+
+<h2>Une bague a trois limites : p, V et leur produit</h2>
+<p>La pression p écrase, la vitesse V arrache l’huile, et leur produit p·V chauffe. Les limites ci-dessous sont celles d’un bronze fritté courant, le BP25.<sup><a href="#s8">8</a></sup> Au départ, ce sont les chiffres du palier A.</p>
+<figure class="fig"><div data-fig="pv"></div>
+<p class="leg">p = F ÷ (d · L) avec d = 20 mm. V = π · d · n ÷ 60 000. Au-dessous de 0,3 m/s, le film d’huile se forme mal et la limite de p·V tombe à 0,9. Le µ de 0,12 vient du tableau du module <a href="../frottement/index.html">Frottement</a>, celui du roulement du catalogue Koyo.</p></figure>
+
+<h2>Pour le treuil, les deux passent</h2>
+<p>La bague tient : 3,98 MPa et 0,1 m/s. Elle perd 20 W, le roulement 0,25 W. À cette vitesse, ce n’est pas ce qui décide. On prend le roulement pour trois autres raisons : il est livré graissé et étanche, il bloque aussi l’arbre en long, et il ne s’use pas au point de rapprocher le pignon de la roue.</p>
+<div class="defile"><table class="tab"><thead><tr><th></th><th>Coussinet</th><th>Roulement à billes</th></tr></thead><tbody>
+<tr><td><b>Frottement µ</b></td><td>0,12 à 0,20, acier sur bronze</td><td>0,001 à 0,0015</td></tr>
+<tr><td><b>Place autour de l’arbre de 20</b></td><td>3 mm d’épaisseur</td><td>11 mm d’épaisseur (6004)</td></tr>
+<tr><td><b>Vitesse</b></td><td>limitée par l’échauffement</td><td>11 000 tr/min pour un 6004 étanche</td></tr>
+<tr><td><b>Bruit et chocs</b></td><td>silencieux, encaisse bien</td><td>les chocs marquent les pistes</td></tr>
+<tr><td><b>Fin de vie</b></td><td>le jeu augmente peu à peu</td><td>la piste s’écaille, durée calculable</td></tr>
+<tr><td><b>Exemples</b></td><td>charnières, articulations, petits moteurs</td><td>réducteurs, moteurs, roues, broches</td></tr>
+</tbody></table></div>
+<p>Un exemple complet de bague en bronze, avec ses ajustements, est dans <a href="../tolerances-geometriques/index.html#ajustements-guidage">Cotation et tolérances</a>.</p>
+</div></section>
+
+<section class="view" id="familles" data-g="B" data-title="Huit familles de roulements" data-desc="Ce que chacune supporte, en 3D et ouverte en quart.">
+<header class="tete"><div class="wrap"><h1>Huit familles, chacune pour une charge</h1>
+<p class="ch">Billes, rouleaux, aiguilles, tonneaux : la forme de ce qui roule décide de ce que le roulement supporte.</p></div></header>
+<div class="wrap">
+<figure class="fig" data-fig="familles"></figure>
+<div class="duo"><div><h3>Un point ou une ligne</h3><p>Une bille touche sa piste en un point. Un rouleau la touche sur une ligne : la charge s’étale, et il porte plus à taille égale. En échange, il tourne moins vite et supporte mal un arbre de travers, sauf s’il a une forme de tonneau.</p></div>
+<div><h3>Droit ou en biais</h3><p>Quand les éléments portent en biais, le roulement tient aussi la poussée le long de l’arbre. Mais il pousse lui-même sur le côté. C’est pourquoi les contacts obliques et les coniques se montent par paires, face à face.</p></div></div>
+<h2>Le tableau pour choisir</h2>
+<div class="defile"><table class="tab"><thead><tr><th>Famille</th><th>Série</th><th>Charge radiale</th><th>Poussée axiale</th><th>Les deux</th><th>Vitesse</th><th>Arbre penché</th><th>L’arbre glisse dedans</th></tr></thead><tbody>
+<tr class="on"><td><b>Rigide à billes</b></td><td>6000</td><td>+</td><td>+ ↔</td><td>+</td><td>+++</td><td>−</td><td>−−</td></tr>
+<tr><td><b>Contact oblique</b></td><td>7000</td><td>+</td><td>+ →</td><td>++</td><td>++</td><td>−</td><td>−−</td></tr>
+<tr><td><b>Rotule sur billes</b></td><td>1000</td><td>+</td><td>−</td><td>−</td><td>++</td><td>+++</td><td>−−</td></tr>
+<tr><td><b>Rouleaux cylindriques</b></td><td>NU 200</td><td>++</td><td>−−</td><td>−−</td><td>+++</td><td>−</td><td>+++</td></tr>
+<tr><td><b>Rotule sur rouleaux</b></td><td>22000</td><td>+++</td><td>+ ↔</td><td>+++</td><td>+</td><td>+++</td><td>−−</td></tr>
+<tr><td><b>Rouleaux coniques</b></td><td>30000</td><td>++</td><td>++ →</td><td>+++</td><td>+</td><td>−</td><td>−−</td></tr>
+<tr><td><b>Aiguilles</b></td><td>NA 4900</td><td>++</td><td>−−</td><td>−−</td><td>+</td><td>−−</td><td>+++</td></tr>
+<tr><td><b>Butée à billes</b></td><td>51000</td><td>−−</td><td>+ →</td><td>−−</td><td>+</td><td>−−</td><td>−−</td></tr>
+</tbody></table></div>
+<p class="leg">+++ excellent, ++ bon, + satisfaisant, − peu adapté, −− inadapté. ↔ dans les deux sens, → dans un seul sens. Notations du catalogue Michaud Chailly.<sup><a href="#s7">7</a></sup> « Arbre penché » reprend les défauts d’alignement en fonctionnement.</p>
+<div class="note"><p><b>Pour le treuil : rigide à billes.</b> Le pignon est droit, donc il ne pousse presque pas en long. La charge est moyenne, le bâti est alésé en une fois, donc les paliers sont alignés. Rien ne justifie une famille plus chère.</p></div>
+</div></section>
+
+<section class="view" id="reference" data-g="B" data-title="Lire une référence" data-desc="6004-2RSH : quatre morceaux qui disent tout.">
+<header class="tete"><div class="wrap"><h1>6004-2RSH se lit en quatre morceaux</h1>
+<p class="ch">Le type, la série, l’alésage, puis ce qui s’ajoute. Tous les fabricants utilisent la même base. Seuls les suffixes changent un peu.</p></div></header>
+<div class="wrap">
+<style>
+.refb{display:grid;gap:10px 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:6px 0 18px}.refb>div{border-left:4px solid var(--bdf);padding:2px 12px 4px}.refb b{display:block;font:800 clamp(50px,8vw,84px)/.95 var(--ti);font-variant-numeric:tabular-nums}.refb i{display:block;font:700 19px/1.2 var(--ti);color:var(--bd);margin:5px 0 3px}.refb span{display:block;font-size:16px;line-height:1.35}.refb .non{border-color:var(--no);color:var(--no);align-self:end;font-weight:600}
+@media(max-width:560px){.refb{grid-template-columns:1fr 1fr;gap:16px 0}.refb b{font-size:clamp(38px,12.5vw,50px)}}
+</style>
+<figure class="fig"><div data-fig="decode"></div>
+<p class="leg">Cotes et charges du catalogue SKF des roulements rigides à billes.<sup><a href="#s1">1</a></sup> Règles de désignation du manuel SKF.<sup><a href="#s2">2</a></sup> C est la charge dynamique, celle du calcul de durée. C₀ est la charge à l’arrêt : au-delà, les billes marquent la piste.</p></figure>
+
+<h2>Même arbre, six roulements</h2>
+<p>Pour un arbre de 20, le catalogue propose six tailles. La charge C est multipliée par quatre du plus mince au plus gros. Un petit alésage ne veut donc pas dire un roulement faible.</p>
+<figure class="fig"><div class="pla" data-fig="series"></div></figure>
+
+<div class="duo"><div><h2>L’alésage</h2><p>À partir de 04, multiplie par 5 : 04 donne 20, 05 donne 25, 12 donne 60. Quatre codes font exception.</p>
+<div class="defile"><table class="tab"><thead><tr><th>Code</th><th class="n">00</th><th class="n">01</th><th class="n">02</th><th class="n">03</th><th class="n">04</th><th class="n">05</th></tr></thead><tbody><tr><td>Alésage, mm</td><td class="n">10</td><td class="n">12</td><td class="n">15</td><td class="n">17</td><td class="n">20</td><td class="n">25</td></tr></tbody></table></div></div>
+<div><h2>Le type</h2><p>Le premier chiffre, ou la première lettre, donne la famille.</p>
+<div class="defile"><table class="tab"><tbody><tr><td><b>1</b></td><td>rotule sur billes</td><td><b>5</b></td><td>butée à billes</td></tr><tr><td><b>2</b></td><td>rotule sur rouleaux</td><td><b>6</b></td><td>rigide à billes</td></tr><tr><td><b>3</b></td><td>rouleaux coniques</td><td><b>7</b></td><td>contact oblique</td></tr><tr><td><b>4</b></td><td>rigide à deux rangées</td><td><b>N</b></td><td>rouleaux cylindriques</td></tr></tbody></table></div></div></div>
+<h2>D’autres exemples, à lire à voix haute</h2>
+<div class="defile"><table class="tab"><tbody>
+<tr><td><b>6205-2Z/C3</b></td><td>rigide à billes, série 2, alésage 25, deux flasques en tôle, jeu interne augmenté</td></tr>
+<tr><td><b>NU 208</b></td><td>rouleaux cylindriques, bague intérieure sans épaulement, série 2, alésage 40</td></tr>
+<tr><td><b>30206</b></td><td>rouleaux coniques, série 02, alésage 30</td></tr>
+<tr><td><b>22210</b></td><td>rotule sur rouleaux, série 22, alésage 50</td></tr>
+<tr><td><b>51106</b></td><td>butée à billes à simple effet, série 11, alésage 30</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="view" id="choisir-roulement" data-g="B" data-title="Choisir un roulement" data-desc="Le calcul de durée, jusqu’à la référence à commander.">
+<header class="tete"><div class="wrap"><h1>De l’effort à la référence</h1>
+<p class="ch">Un roulement ne casse pas d’un coup. Il s’use par fatigue, après un certain nombre de tours. Le choisir, c’est calculer combien d’heures il tiendra.</p></div></header>
+<div class="wrap">
+<style>
+.chx{margin-top:18px;align-items:start}.gt{font-weight:600;margin:4px 4px 10px}.bars{display:grid;gap:9px;position:relative;font-size:16px;font-variant-numeric:tabular-nums}.bars>div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center}.bars i{display:block;height:20px;position:relative;background:var(--soft);border-radius:0 4px 4px 0;font-style:normal}.bars i b{display:block;height:100%;background:light-dark(#8a929e,#767d88);border-radius:0 4px 4px 0;min-width:2px}.bars .on i b{background:light-dark(#c79a2c,#d0a33c)}.bars .on span{font-weight:700}.bars .np{opacity:.42}.bars .v{text-align:right;white-space:nowrap}
+.bars .ech{font-size:13.5px;color:var(--mute);align-items:start}.bars .ech i{height:18px;background:none}.bars .ech em{position:absolute;top:0;transform:translateX(-50%);font-style:normal;white-space:nowrap}.bars u{position:absolute;bottom:19px;width:2px;height:calc((20px + 9px)*6);background:var(--eff);text-decoration:none}.bars u span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);color:var(--eff);font-weight:700;font-size:14.5px}
+@media(max-width:560px){.bars>div{grid-template-columns:54px 1fr 82px;gap:6px;font-size:15px}.bars .ech em:nth-child(odd){display:none}}
+</style>
+<figure class="fig"><div data-fig="choix"></div>
+<p class="leg">Charges C et C₀, vitesses limites : catalogue SKF.<sup><a href="#s1">1</a></sup> Facteurs X et Y et formule de durée : NTN-SNR.<sup><a href="#s3">3</a></sup> Coefficient de chocs f<sub>w</sub> : 1 à 1,2 sans gros choc, 1,2 à 1,5 pour des chocs modérés, 1,5 à 3 pour des chocs importants.<sup><a href="#s4">4</a></sup></p></figure>
+
+<div class="duo"><div><h2>Ce que veut dire L₁₀</h2>
+<p>Prends cent roulements identiques, chargés pareil. L₁₀ est la durée que <b>90 d’entre eux dépassent</b>. Les 10 autres lâchent avant. C’est une statistique, pas une date de panne.</p>
+<p>Dans la réalité, la plupart ne meurent pas de fatigue. D’après SKF, 90 % des roulements vivent plus longtemps que la machine.<sup><a href="#s2">2</a></sup> Ceux qui lâchent ont souvent manqué de graisse, avalé de la poussière ou pris un coup au montage.</p></div>
+<div><h2>Le cube change tout</h2>
+<p>La durée suit le cube du rapport C ÷ P. Double la charge, et la durée est divisée par huit. Baisse-la de 20 %, et la durée double presque : 1 ÷ 0,8³ = 1,95.</p>
+<p>Pour les rouleaux, l’exposant est 10/3 au lieu de 3.</p></div></div>
+<h2>Quelle durée demander</h2>
+<div class="defile"><table class="tab"><thead><tr><th>Machine</th><th class="n">Durée L₁₀ₕ conseillée</th></tr></thead><tbody>
+<tr class="on"><td>Palan et grue d’atelier, service par moments</td><td class="n">4 000 à 8 000 h</td></tr>
+<tr><td>Ascenseur, service par moments mais sûr</td><td class="n">8 000 à 15 000 h</td></tr>
+<tr><td>Réducteur et moteur électrique, 8 h par jour</td><td class="n">15 000 à 30 000 h</td></tr>
+<tr><td>Machine qui tourne jour et nuit</td><td class="n">40 000 à 60 000 h</td></tr>
+</tbody></table></div>
+<p class="leg">Valeurs guides d’Autodesk Inventor.<sup><a href="#s5">5</a></sup></p>
+<div class="note"><p><b>Le palier B aussi reçoit un 6004.</b> Il ne porte que 379 N et un 61804 suffirait. Mais avec deux roulements identiques, on achète une seule référence, on alèse les deux logements au même diamètre en une seule passe, et on ne risque pas de les inverser au montage.</p></div>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl><div><span class="bu">5</span><dt>Roulement rigide à billes <i>6004-2RSH</i>, 2 pièces</dt><dd>1 592 N à 98,3 tr/min avec un coefficient 1,2. Il tient environ 24 000 h pour 8 000 demandées. Le 61904, plus mince, s’arrête à 6 300 h. Le 16004 suffirait, mais il n’est pas vendu étanche dans ce catalogue.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="monter-roulement" data-g="B" data-title="Monter un roulement" data-desc="Quelle bague serrer, quel palier laisser libre, où pousser.">
+<header class="tete"><div class="wrap"><h1>Un bon roulement mal monté ne tient pas</h1>
+<p class="ch">Quatre décisions restent à prendre : quelle bague serrer, quel palier laisser libre, dans quel sens opposer les roulements en biais, et où pousser au montage.</p></div></header>
+<div class="wrap">
+<h2 style="margin-top:0">On serre la bague qui voit tourner la charge</h2>
+<div class="duo l"><figure><div class="pla" data-fig="tourne"></div><div class="cde" id="trc"></div></figure>
+<div><p id="trt" aria-live="polite" style="min-height:8em"></p>
+<p>Une bague chargée sur tout son tour, et montée avec du jeu, roule sur sa portée comme un cerceau. Elle use l’arbre, et le jeu augmente. Un serrage de quelques microns l’en empêche.</p>
+<p>La même règle, avec une charge dans l’axe, est traitée dans <a href="../tolerances-geometriques/index.html#ajustements-roulement">Cotation et tolérances</a>.</p></div></div>
+<div class="defile"><table class="tab"><thead><tr><th>Sur le treuil</th><th>Tolérance</th><th>Ce qu’on obtient</th></tr></thead><tbody>
+<tr><td>Arbre Ø 20, bague intérieure (0/−10 µm)</td><td><b>k5</b> (+11/+2 µm)</td><td>serrage de 2 à 21 µm</td></tr>
+<tr><td>Logement Ø 42, bague extérieure (0/−11 µm)</td><td><b>H7</b> (+25/0 µm)</td><td>jeu de 0 à 36 µm, elle entre à la main</td></tr>
+</tbody></table></div>
+<p class="leg">SKF conseille k5 pour un arbre de 17 à 100 mm quand la charge dépasse 0,05 C, et H7 pour un logement à charge fixe.<sup><a href="#s2">2</a></sup> Ici, P = 1 910 N, soit 0,19 C.</p>
+
+<h2>Un palier fixe, un palier libre</h2>
+<p>Au palier A, les deux bagues sont bloquées : il tient l’arbre dans les deux sens. Au palier B, la bague extérieure peut glisser dans son logement. Regarde ce qui se passe quand l’arbre chauffe.</p>
+<figure class="fig"><div class="pla" data-fig="libre"></div><div class="cde" id="lbc"></div><p id="lbt" aria-live="polite" style="margin-top:12px"></p>
+<p class="leg">Allongement grossi 20 fois. 12 × 10⁻⁶ par degré pour l’acier, 130 mm entre les paliers. L’effort est un maximum théorique, pour un arbre de Ø 20 et un bâti qui ne céderait pas du tout : F = E · S · α · ΔT.</p></figure>
+
+<h2>Deux roulements en biais : en O ou en X</h2>
+<p>Les contacts obliques et les coniques vont par deux, opposés. Les lignes d’effort, en orange, coupent l’axe en deux points. Plus ces points sont loin l’un de l’autre, mieux l’arbre résiste au basculement.</p>
+<div class="duo fig" data-fig="ox"></div>
+
+<h2>On pousse toujours sur la bague serrée</h2>
+<div class="duo l"><figure><div class="pla" data-fig="pousser"></div><div class="cde" id="psc"></div></figure>
+<div><p>Le roulement entre en force sur l’arbre. L’effort doit passer par la bague qui force, jamais par les billes. Un tube à la bonne taille suffit.</p>
+<ul><li>Jamais de coup de marteau direct sur une bague : elle est très dure et elle s’ébrèche.</li><li>On peut chauffer le roulement pour qu’il glisse sans effort : <b>120 °C au plus</b> s’il est ouvert, <b>80 °C au plus</b> s’il est étanche, pour ne pas abîmer la graisse et les joints.<sup><a href="#s2">2</a></sup></li><li>Jamais de flamme.</li><li>On sort le roulement de sa boîte au dernier moment. La poussière est son pire ennemi.</li></ul></div></div>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl><div><span class="bu">7</span><dt>Bâti <i>S235 soudé, alésages Ø 42 H7 et Ø 38</i></dt><dd>Les deux logements sont alésés après soudage, dans la même prise de pièce, pour être alignés. Au palier A, une collerette de Ø 38 arrête la bague extérieure. Au palier B, rien ne l’arrête.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="clavette" data-g="C" data-title="Les clavettes" data-desc="Une barrette d’acier qui passe le couple, et le calcul de sa longueur.">
+<header class="tete"><div class="wrap"><h1>Une barrette d’acier passe 50 N·m</h1>
+<p class="ch">Le pignon doit tourner avec l’arbre. On creuse une rainure dans les deux, et on y glisse une clavette. C’est un obstacle : pour que ça glisse, il faudrait l’écraser.</p></div></header>
+<div class="wrap">
+<figure class="fig"><div class="scene"><div data-fig="clav3" style="height:clamp(240px,36vw,400px)"></div></div><div class="cde" id="c3c"></div></figure>
+<h2>Le diamètre donne la section, le couple donne la longueur</h2>
+<p>La norme fixe la largeur et la hauteur selon le diamètre de l’arbre. Il ne reste qu’une chose à calculer : la longueur, pour que le flanc ne s’écrase pas.</p>
+<figure class="fig"><div data-fig="clavc"></div>
+<p class="leg">Sections : DIN 6885 et NF E 22-177.<sup><a href="#s10">10</a></sup> Pressions admises pour un arbre et un moyeu en acier : 75 MPa avec des chocs, 115 MPa avec un couple constant. Avec un moyeu en fonte, de 45 à 65 MPa.<sup><a href="#s9">9</a></sup></p></figure>
+<div class="duo"><div><h2>Et si le résultat est entre les deux ?</h2>
+<p>Pour le pignon, on trouve 82,6 MPa. C’est au-dessus de la limite avec chocs et au-dessous de l’autre. Il faut alors décider, et savoir dire pourquoi.</p>
+<p>Ici, on accepte : la montée est lente, et l’étoile en élastomère de l’accouplement amortit les démarrages. Pour plus de marge, une clavette à bouts droits porterait sur ses 28 mm entiers et descendrait à 4 545 ÷ (2,5 × 28) = 64,9 MPa.</p></div>
+<div><h2>Trois formes, trois rainures</h2><div class="pla" data-fig="formes"></div>
+<p class="leg">La forme A va dans une rainure faite à la fraise deux tailles. La forme B porte sur toute sa longueur. La clavette disque se place toute seule dans sa rainure, mais elle affaiblit beaucoup l’arbre.</p></div></div>
+<h2>Les cotes à mettre sur le dessin</h2>
+<div class="defile"><table class="tab"><thead><tr><th>Montage</th><th>Rainure de l’arbre</th><th>Rainure du moyeu</th><th>Quand</th></tr></thead><tbody>
+<tr class="on"><td><b>Normal</b></td><td>N9</td><td>JS9</td><td>le cas courant, celui du treuil</td></tr>
+<tr><td><b>Serré</b></td><td>P9</td><td>P9</td><td>couple qui change de sens</td></tr>
+<tr><td><b>Libre</b></td><td>H9</td><td>D10</td><td>moyeu qui coulisse ; on visse alors la clavette dans l’arbre</td></tr>
+</tbody></table></div>
+<p class="leg">Clavette en h9.<sup><a href="#s9">9</a></sup> Le moyeu est toujours un peu plus long que la clavette : 30 mm pour une clavette de 28.</p>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl>
+<div><span class="bu">2</span><dt>Pignon <i>18 dents, module 3, largeur 30, alésage Ø 22 H7</i></dt><dd>Calculé dans le module <a href="../engrenages/index.html#choix-module">Engrenages</a>. Rainure de moyeu 6 JS9, profonde de 2,8 mm.</dd></div>
+<div><span class="bu">3</span><dt>Clavette du pignon <i>A 6 × 6 × 28</i></dt><dd>La plus longue qui tienne sous un pignon de 30 mm. 82,6 MPa sur le flanc.</dd></div>
+<div><span class="bu">14</span><dt>Clavettes de l’accouplement <i>A 6 × 6 × 32</i>, 2 pièces</dt><dd>Moyeux de 35 mm. Au bout Ø 18, l’effort monte à 5 556 N, soit 85,5 MPa. La même clavette sert côté motoréducteur.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="sans-clavette" data-g="C" data-title="Lier sans clavette" data-desc="Frettage, cône, bague de serrage, goupille, vis, cannelures.">
+<header class="tete"><div class="wrap"><h1>Six autres façons d’accrocher un moyeu</h1>
+<p class="ch">La clavette est la plus courante, pas la seule. On en change quand le couple est très fort, quand l’arbre doit rester intact, ou quand il faut démonter souvent.</p></div></header>
+<div class="wrap">
+<div class="trio fig" data-fig="sansc"></div>
+<h2>Obstacle ou adhérence</h2>
+<div class="duo"><div><h3>Par obstacle</h3><p>Clavette, goupille, cannelures. Quelque chose devrait se casser pour que ça tourne. C’est sûr, mais on entaille l’arbre, et il y a toujours un peu de jeu.</p></div>
+<div><h3>Par adhérence</h3><p>Frettage, cône, bague de serrage. Seule la pression retient. L’arbre reste entier et le centrage est parfait. En cas de surcharge, ça glisse au lieu de casser.</p></div></div>
+<h2>Le couple qu’un serrage peut passer</h2>
+<p>L’effort de frottement s’exerce sur toute la surface serrée. Il suffit de le multiplier par le rayon.</p>
+<figure class="fig"><div data-fig="frette"></div>
+<p class="leg">µ = 0,12, prudent pour de l’acier sur de l’acier à sec d’après le module <a href="../frottement/index.html">Frottement</a>. Compte au moins un coefficient 2 sur le glissement.</p></figure>
+<div class="note"><p><b>Pour le treuil, on garde la clavette.</b> Le pignon s’use avant le reste : il faut pouvoir le changer avec un simple arrache-moyeu, dans un atelier ordinaire. Un frettage tiendrait mieux, mais il condamnerait l’arbre avec le pignon.</p></div>
+</div></section>
+
+<section class="view" id="accouplement" data-g="C" data-title="L’accouplement" data-desc="Relier deux arbres jamais parfaitement alignés, et choisir la taille.">
+<header class="tete"><div class="wrap"><h1>Deux arbres ne sont jamais en face</h1>
+<p class="ch">Le motoréducteur est posé d’un côté, le palier de l’autre. Il restera toujours un petit décalage. L’accouplement l’avale, au lieu de le faire porter aux roulements.</p></div></header>
+<div class="wrap">
+<figure class="fig"><div class="scene"><div data-fig="acc3" style="height:clamp(230px,34vw,380px)"></div></div>
+<div class="curs" id="acc" style="margin-top:12px"></div><div id="acj"></div>
+<p class="leg">Défauts très grossis sur la vue. Limites pour un ROTEX taille 28 à 1 500 tr/min.<sup><a href="#s12">12</a></sup> Elles ne s’ajoutent pas librement : la part de décalage et la part d’angle, additionnées, restent sous 100 %.</p></figure>
+<div class="duo"><div><h2>Pourquoi une étoile en caoutchouc</h2><p>Les doigts des deux moyeux ne se touchent pas : l’étoile jaune passe le couple entre eux. Elle plie un peu, donc elle accepte les défauts. Elle amortit aussi le coup du démarrage et du frein. Et si elle s’use complètement, les doigts en acier se rejoignent et continuent d’entraîner. Le catalogue appelle cela une sécurité positive.</p></div>
+<div><h2>Ce qu’un accouplement ne fait pas</h2><p>Il ne porte pas le poids de l’arbre, et il ne remplace pas un palier. Il ne corrige pas non plus un mauvais alignement : plus le défaut est grand, plus l’étoile chauffe et plus elle pousse sur les roulements.</p></div></div>
+<h2>Choisir la taille</h2>
+<p>On multiplie le couple par un facteur de service, puis on prend la première taille dont le couple nominal suffit et dont l’alésage accepte les deux arbres.</p>
+<figure class="fig"><div data-fig="accc"></div><p class="leg">Couples et cotes : catalogue KTR ROTEX.<sup><a href="#s12">12</a></sup> Facteur de service pour un moteur électrique : 1, 1,25 ou 1,5 selon les chocs, d’après Michaud Chailly.<sup><a href="#s13">13</a></sup></p></figure>
+<h2>Trois familles d’accouplements</h2>
+<div class="trio" data-fig="accf"></div>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl><div><span class="bu">15</span><dt>Accouplement élastique <i>ROTEX 28, anneau 92 Sh A, alésages Ø 18 et Ø 20 H7</i></dt><dd>51 × 1,5 = 76,5 N·m, sous les 95 N·m de la taille 28. La taille 24 s’arrête à 35 N·m avec le même anneau.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="visserie" data-g="D" data-title="La visserie" data-desc="Les têtes, la classe 8.8 et la désignation complète.">
+<header class="tete"><div class="wrap"><h1>CHC M6 × 20 – 8.8 : tout est dit</h1>
+<p class="ch">Une vis se désigne par sa tête, son diamètre, sa longueur et sa classe de qualité. Ces quatre mots suffisent pour la commander et pour la calculer.</p></div></header>
+<div class="wrap">
+<figure class="fig" data-fig="visst"></figure>
+<h2>La classe se calcule de tête</h2>
+<p>Les deux nombres gravés sur la tête donnent la résistance de l’acier. Le premier, fois cent, donne la contrainte de rupture. Le produit des deux, fois dix, donne la limite élastique.</p>
+<figure class="fig" data-fig="classe"></figure>
+<h2>Combien de filets en prise</h2>
+<div class="duo l"><figure><div class="pla" data-fig="visco"></div></figure>
+<div><p>La vis doit casser avant que le taraudage ne s’arrache : une vis se remplace, un bâti non. Pour une vis 8.8, il faut visser au moins sur</p>
+<ul><li><b>1 × d</b> dans un acier courant comme le S235, ou dans la fonte,</li><li><b>1,1 × d</b> dans un aluminium dur.<sup><a href="#s9">9</a></sup></li></ul>
+<p>Nos M6 sont vissées sur 10 mm dans le bâti en S235. Il en fallait 6. Les 4 mm de plus évitent de descendre à une vis de 16 et ne coûtent rien.</p>
+<p>Le trou est percé plus profond que le taraudage, et le taraudage plus profond que la vis. Sinon, la vis touche le fond et ne serre plus le couvercle.</p></div></div>
+<h2>Une vis serre, elle ne centre pas</h2>
+<p>Le trou de passage est toujours plus grand que la vis : 6,6 mm pour une M6. Le couvercle bouge donc de quelques dixièmes autour de ses vis. C’est son <b>centrage</b> de Ø 42 dans l’alésage qui le met à sa place, pas les vis. Quand deux pièces doivent se retrouver exactement, on ajoute deux goupilles.</p>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl><div><span class="bu">13</span><dt>Vis des couvercles <i>CHC M6 × 20 – 8.8</i>, 8 pièces</dt><dd>10 mm de couvercle et 10 mm de filet en prise. Quatre par couvercle, à 90°, sur un diamètre de 64 mm.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="serrage-vis" data-g="D" data-title="Serrer une vis" data-desc="Pourquoi une vis bien serrée ne fatigue pas.">
+<header class="tete"><div class="wrap"><h1>Une vis serrée est un ressort tendu</h1>
+<p class="ch">En la serrant, on l’allonge de quelques centièmes. Elle tire alors sur les pièces et les comprime. Cette traction permanente s’appelle la précharge, et c’est elle qui fait tenir l’assemblage.</p></div></header>
+<div class="wrap">
+<figure class="fig"><div data-fig="ressort"></div><div class="cde" id="rsc"></div><div id="rst" aria-live="polite"></div>
+<p class="leg">Deux plaques d’acier de 12 mm. Raideurs de la vis et des plaques calculées avec les formules du cours de l’Université de Liège.<sup><a href="#s9">9</a></sup> Les déformations sont très grossies.</p></figure>
+<div class="duo"><div><h2>Deux ressorts qui se partagent l’effort</h2>
+<p>La vis est longue et fine, donc souple. Les plaques sont larges et courtes, donc raides. Quand une force veut les séparer, elle commence par <b>détendre les plaques</b>. La vis, elle, ne sent presque rien.</p>
+<p>Tout s’arrête si les plaques se décollent. La vis prend alors chaque à-coup en entier et casse par fatigue. C’est pourquoi une vis desserrée finit par casser, alors qu’une vis bien serrée tient.</p></div>
+<div><h2>On règle un couple, on obtient une fourchette</h2>
+<p>Une clé dynamométrique mesure l’effort de la main, pas la traction dans la vis. La plus grande part du couple se perd en frottement sous la tête et dans les filets. Selon l’état des surfaces, la précharge réelle varie du simple au double.</p>
+<p>D’où vient cette perte ? Le module <a href="../frottement/index.html#serrage">Frottement</a> suit le couple étape par étape.</p></div></div>
+<h2>Couples pour des vis de classe 8.8</h2>
+<div data-fig="couples"></div>
+<p class="leg">Emile Maurin, d’après NF E 25-030-1, serrage à la clé dynamométrique précise à 20 %. À sec : µ entre 0,12 et 0,18. Huilée : µ entre 0,08 et 0,14.<sup><a href="#s14">14</a></sup> Le même couple sur une vis huilée la tire beaucoup plus : il faut baisser le réglage.</p>
+<div class="note"><p><b>Pour nos couvercles :</b> M6 à sec, 7,8 N·m. Chaque vis tire au moins 4 402 N, et quatre vis plaquent le couvercle avec plus de 17 kN. On serre en croix, en deux passes, pour écraser les joints également.</p></div>
+</div></section>
+
+<section class="view" id="arret-axial" data-g="D" data-title="Arrêter le long de l’arbre" data-desc="Épaulement, entretoise, circlip, écrou : qui retient quoi.">
+<header class="tete"><div class="wrap"><h1>Chaque pièce est arrêtée deux fois, pas trois</h1>
+<p class="ch">Une pièce montée sur un arbre peut partir à gauche ou à droite. Il faut un appui de chaque côté. Avec un de plus, les pièces se battent entre elles.</p></div></header>
+<div class="wrap">
+<figure class="fig" data-fig="axial"></figure>
+<h2>Six moyens d’arrêter</h2>
+<div class="trio" data-fig="arrets"></div>
+<h2>Le circlip et sa gorge</h2>
+<p>Un circlip coûte très peu et se pose avec une pince. Ce qui compte est la gorge : son diamètre, sa largeur, et la matière qu’on laisse au bout de l’arbre.</p>
+<figure class="fig" data-fig="circlip"></figure>
+<p class="leg">Cotes : DIN 471 pour les arbres, DIN 472 pour les alésages.<sup><a href="#s11">11</a></sup></p>
+<div class="note"><p><b>Un détail qui évite une casse :</b> la gorge enlève 0,5 mm de matière tout autour et concentre les contraintes. Sur notre arbre, les deux gorges sont hors de la zone la plus chargée, à l’extérieur des roulements.</p></div>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl>
+<div><span class="bu">4</span><dt>Entretoise <i>tube Ø 20 × Ø 25, long de 4 mm</i></dt><dd>Elle touche le pignon d’un côté et la bague intérieure du roulement A de l’autre. Ø 25, comme l’épaulement du palier B, pour ne pas frotter sur le joint.</dd></div>
+<div><span class="bu">6</span><dt>Circlips d’arbre <i>20 × 1,2, DIN 471</i>, 2 pièces</dt><dd>Gorge de Ø 19, large de 1,3 mm. Il reste 2,7 mm de matière au bout de l’arbre, pour 1,5 mm demandés.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="joints" data-g="E" data-title="Les joints" data-desc="À lèvres, torique, plat : lequel frotte, lequel s’écrase.">
+<header class="tete"><div class="wrap"><h1>Ce qui bouge frotte, ce qui ne bouge pas s’écrase</h1>
+<p class="ch">Un joint sépare deux mondes : la graisse d’un côté, la pluie et la poussière de l’autre. Une seule question le choisit : les deux pièces bougent-elles l’une par rapport à l’autre ?</p></div></header>
+<div class="wrap">
+<h2 style="margin-top:0">Le joint à lèvres suit l’arbre qui tourne</h2>
+<div class="duo l"><figure class="scene"><div data-fig="levres3" style="height:clamp(240px,30vw,340px)"></div></figure>
+<div><p>Une armature en acier se loge serrée dans le couvercle. Une lèvre souple frotte sur l’arbre, plaquée par un petit ressort. Un film très mince de graisse passe dessous : sans lui, la lèvre brûle.</p>
+<p>En nitrile, il accepte 12 m/s et 100 °C.<sup><a href="#s17">17</a></sup> Notre arbre en est loin : π × 20 × 98,3 ÷ 60 000 = <b>0,1 m/s</b>.</p>
+<p>Le catalogue demande aussi un arbre dur, de 45 à 60 HRC. Notre C45 trempé et revenu est plus tendre. On ajoute donc une trempe superficielle, seulement sous la lèvre.</p></div></div>
+<h3>Dans quel sens le monter</h3>
+<p>La lèvre regarde ce qu’elle doit arrêter. C’est l’erreur la plus courante au montage.</p>
+<div class="duo fig" data-fig="sens"></div>
+
+<h2>Le joint torique se laisse écraser</h2>
+<p>Entre le couvercle et le bâti, rien ne bouge. Un simple anneau de caoutchouc suffit, à condition de l’écraser juste assez.</p>
+<figure class="fig"><div data-fig="torique"></div>
+<p class="leg">Taux d’écrasement conseillés par ERIKS : 15 à 25 % en statique, 8 à 20 % en dynamique. Pour un tore de 2 mm serré entre deux faces, la gorge conseillée est profonde de 1,51 mm et large de 2,90 mm.<sup><a href="#s16">16</a></sup></p></figure>
+
+<h2>Lequel pour quoi</h2>
+<div class="defile"><table class="tab"><thead><tr><th>Joint</th><th>Mouvement</th><th>Sur le treuil</th></tr></thead><tbody>
+<tr><td><b>À lèvres</b></td><td>un arbre qui tourne</td><td>sortie de l’arbre, couvercle A</td></tr>
+<tr><td><b>Torique</b></td><td>rien ne bouge, ou une tige qui coulisse</td><td>entre le couvercle A et le bâti</td></tr>
+<tr><td><b>Plat, papier ou fibre</b></td><td>rien ne bouge</td><td>sous le couvercle B, loin de la pluie</td></tr>
+<tr><td><b>Chicane</b></td><td>un arbre rapide, sans contact</td><td>non : elle n’arrête pas l’eau à l’arrêt</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>Pourquoi un joint, alors que les roulements sont étanches ?</b> Le joint 2RSH du roulement garde sa graisse. Le joint à lèvres empêche l’eau d’arriver jusqu’à lui. Dehors, deux barrières valent mieux qu’une.</p></div>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl>
+<div><span class="bu">8</span><dt>Couvercle traversé <i>S235, Ø 80, centrage Ø 42</i></dt><dd>Il plaque la bague extérieure du roulement A, porte le joint à lèvres et reçoit la gorge du joint torique.</dd></div>
+<div><span class="bu">9</span><dt>Couvercle borgne <i>S235, Ø 80, centrage Ø 42</i></dt><dd>Il ferme le palier B et s’arrête à 2 mm du roulement.</dd></div>
+<div><span class="bu">10</span><dt>Joint à lèvres <i>20 × 35 × 7, nitrile</i></dt><dd>Diamètre d’arbre, diamètre de logement, largeur. Lèvre vers l’extérieur.</dd></div>
+<div><span class="bu">11</span><dt>Joint torique <i>45 × 2, nitrile</i></dt><dd>Diamètre intérieur 45, tore de 2, écrasé de 24,5 % dans une gorge de 1,51 mm.</dd></div>
+<div><span class="bu">12</span><dt>Joint plat <i>papier, épaisseur 0,5</i></dt><dd>Découpé à la forme du couvercle. Il se change à chaque démontage.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="graissage" data-g="E" data-title="Le graissage" data-desc="Graisse ou huile, quelle quantité, et ce qu’un joint 2RS évite.">
+<header class="tete"><div class="wrap"><h1>Trop de graisse tue aussi un roulement</h1>
+<p class="ch">Le lubrifiant sépare les billes de la piste, évacue la chaleur et protège de la rouille. Il en faut assez, et pas plus.</p></div></header>
+<div class="wrap">
+<div class="fig" data-fig="graisse"></div>
+<p class="leg">Palier dessiné ici avec un roulement ouvert. SKF conseille de remplir le roulement en entier, et la place libre du palier de 30 à 50 %. Un palier plein peut chauffer de 50 °C en plus.<sup><a href="#s2">2</a></sup> À très basse vitesse et dans la poussière, on peut monter à 90 %.</p>
+<h2>Graisse ou huile</h2>
+<p>La graisse est de l’huile tenue dans une sorte d’éponge, l’épaississant. Moins de 20 % des roulements sont lubrifiés à l’huile.<sup><a href="#s2">2</a></sup></p>
+<div class="defile"><table class="tab"><thead><tr><th></th><th>Graisse</th><th>Huile</th></tr></thead><tbody>
+<tr><td><b>Étanchéité</b></td><td>elle aide à fermer le palier</td><td>elle fuit au moindre défaut</td></tr>
+<tr><td><b>Chaleur</b></td><td>elle ne refroidit pas</td><td>elle emporte la chaleur</td></tr>
+<tr><td><b>Vitesse</b></td><td>limitée</td><td>élevée</td></tr>
+<tr><td><b>Installation</b></td><td>rapide et bon marché</td><td>bain, pompe, niveau à surveiller</td></tr>
+<tr><td><b>On la choisit pour</b></td><td>paliers isolés, moteurs, roues</td><td>réducteurs : la même huile sert aux dents</td></tr>
+</tbody></table></div>
+<p>Pour la plupart des roulements, une graisse au lithium à base d’huile minérale, de consistance <b>NLGI 2</b>, suffit.<sup><a href="#s2">2</a></sup> Deux graisses différentes ne se mélangent pas sans vérifier : leurs épaississants peuvent se détruire.</p>
+<h2>Trois façons de protéger un roulement</h2>
+<figure class="fig"><div class="pla" data-fig="barr"></div></figure>
+<div class="trio"><div><h3>Ouvert</h3><p>On le graisse soi-même, et on recommence. Il lui faut un palier fermé.</p></div><div><h3>2Z, deux flasques</h3><p>Une tôle laisse une fente fine. Elle arrête les copeaux et garde la graisse, mais pas l’eau.</p></div><div><h3>2RS, deux joints</h3><p>Une lèvre frotte sur la bague. Graissé en usine pour toute sa vie. La vitesse limite baisse de moitié.</p></div></div>
+<div class="note"><p><b>Pour le treuil : aucun graisseur.</b> Les deux 6004-2RSH sont graissés à vie. On met juste un peu de graisse sur la lèvre du joint avant de passer l’arbre. Sur le plan de maintenance, il reste une ligne : écouter les paliers et contrôler les joints une fois par an.</p></div>
+</div></section>
+
+<section class="view" id="moteurs" data-g="F" data-title="Quatre moteurs" data-desc="Asynchrone, courant continu, pas à pas, brushless : en marche.">
+<header class="tete"><div class="wrap"><h1>Quatre moteurs, quatre caractères</h1>
+<p class="ch">Tous font tourner un rotor avec des aimants et des bobines. Ce qui les sépare, c’est la façon dont le couple change quand la vitesse monte.</p></div></header>
+<div class="wrap">
+<style>
+.mot{display:grid;gap:14px 22px;padding:20px 0;border-top:1px solid var(--line);grid-template-columns:210px 1fr 250px;align-items:center}.mot:first-child{border:0;padding-top:0}.mot h3{margin:0 0 4px;font-size:25px}.mot p{margin:0 0 6px}
+@media(max-width:900px){.mot{grid-template-columns:190px 1fr}.mot .mtx{grid-column:1/3;order:-1}}.mot .all{margin:2px 0 0;text-align:center;font-size:14px;line-height:1.3;font-weight:600}@media(max-width:460px){.mot{grid-template-columns:1fr 1.15fr;gap:10px}.mot .pla{padding:5px}.mot .m2 .tk{font-size:18px}}
+.ds .bob{fill:light-dark(#d06a1c,#f08a3c)}.ds .bar{fill:var(--laif);stroke:var(--lai);stroke-width:.6}.ds .aim{fill:light-dark(#8a2338,#a63a50)}.ds .aim2{fill:light-dark(#c4cdd8,#56606d);stroke:var(--fix);stroke-width:.4}.ds .bal{fill:var(--ink)}
+</style>
+<div class="fig" data-fig="mots"></div>
+<ul class="cle"><li><i style="background:light-dark(#d06a1c,#f08a3c);border-color:light-dark(#8a430d,#ffc08f)"></i>bobine alimentée</li><li><i style="background:light-dark(#8a2338,#a63a50);border-color:light-dark(#5a1022,#f2a3b0)"></i>aimant nord</li><li><i style="background:light-dark(#c4cdd8,#56606d);border-color:var(--fix)"></i>aimant sud</li><li><i class="r"></i>rotor</li><li><i class="f"></i>partie fixe</li></ul>
+<p class="leg">Les quatre courbes montrent une allure, pas des valeurs. Le trait pointillé est le couple nominal. Principe du moteur asynchrone, à courant continu et brushless : guide technique publié sur Éduscol.<sup><a href="#s20">20</a></sup></p>
+
+<h2>Le moteur du treuil, avec ses vrais chiffres</h2>
+<p>Un moteur asynchrone triphasé de 0,55 kW à quatre pôles. Son champ tourne à 1 500 tr/min, son rotor à 1 440.</p>
+<figure class="fig"><div class="pla" data-fig="courbe"></div>
+<p class="leg">Couple nominal 3,65 N·m à 1 440 tr/min, démarrage 2 fois, maximum 3 fois : catalogue Mecaline, moteur 80 de 0,55 kW.<sup><a href="#s19">19</a></sup> La courbe passe par ces trois points ; entre eux, c’est une allure.</p></figure>
+<div class="duo"><div><h3>Il démarre chargé</h3><p>Au démarrage, il donne 7,3 N·m alors que la charge en demande 3,6. Il reste de quoi accélérer. Un moteur qui démarre sous le trait pointillé ronfle sans partir, et chauffe.</p></div>
+<div><h3>Il tient sa vitesse</h3><p>Entre la charge pleine et le crochet vide, la vitesse ne change que de 4 %. C’est le glissement : (1 500 − 1 440) ÷ 1 500. Le treuil monte donc presque toujours à la même allure.</p></div></div>
+<div class="note"><p><b>Un moteur ne se choisit pas par sa puissance seule.</b> 0,55 kW à 1 440 tr/min ne donne que 3,65 N·m, et il en faut 50. La page suivante ajoute ce qui manque : <a href="#motoreducteur">le réducteur et le frein</a>.</p></div>
+</div></section>
+
+<section class="view" id="motoreducteur" data-g="F" data-title="Le motoréducteur" data-desc="De la charge à la ligne du catalogue, avec le frein.">
+<header class="tete"><div class="wrap"><h1>Ralentir pour pousser plus fort</h1>
+<p class="ch">Un réducteur échange de la vitesse contre du couple. Ici, le moteur tourne quatorze fois plus vite que l’arbre, et l’arbre pousse quatorze fois plus fort que le moteur.</p></div></header>
+<div class="wrap">
+<figure class="fig"><div data-fig="chaine"></div>
+<p class="leg">Lignes du catalogue Leroy-Somer Compabloc, taille Cb 3032, de 0,18 à 0,55 kW.<sup><a href="#s18">18</a></sup> K<sub>p</sub> est la réserve du réducteur. Le catalogue demande 1,4 dans son exemple à 8 h par jour et 300 démarrages par heure ; on garde cette valeur.</p></figure>
+<h2>Un treuil doit tenir sa charge tout seul</h2>
+<div class="duo l"><figure data-fig="frein"></figure>
+<div><p>Si le courant saute, la charge ne doit pas redescendre. On prend donc un <b>frein à manque de courant</b>, monté au bout du moteur. Des ressorts serrent le disque en permanence. C’est le courant qui l’ouvre.</p>
+<p>Avec un frein qui aurait besoin de courant pour serrer, la moindre panne lâcherait 500 kg.</p>
+<p>La loi le demande : les charges ne doivent ni glisser dangereusement, ni tomber en chute libre, même si l’énergie manque.<sup><a href="#s21">21</a></sup></p></div></div>
+<h2>Ce que la plaque ne dit pas</h2>
+<div class="trio"><div><h3>La fixation</h3><p>À pattes, comme ici, ou à bride. Avec des pattes, il faut aligner et caler. Avec une bride, le centrage est donné par l’usinage.</p></div><div><h3>Le bout d’arbre</h3><p>Ø 20 j6, long de 40, avec une clavette de 6 × 6 et un trou M6 au bout. C’est lui qui fixe l’alésage du moyeu et la hauteur d’axe : 75 mm.</p></div><div><h3>L’environnement</h3><p>IP55 : protégé de la poussière et des jets d’eau. Le premier chiffre parle des corps solides, le second de l’eau.</p></div></div>
+<div class="ligne"><h2>Dans la nomenclature</h2><dl><div><span class="bu">16</span><dt>Motoréducteur à frein <i>Compabloc Cb 3032, 0,55 kW, 98,3 tr/min, à pattes</i></dt><dd>51 N·m en sortie pour 50 demandés, avec une réserve K<sub>p</sub> de 1,75. Frein à manque de courant.</dd></div></dl></div>
+</div></section>
+
+<section class="view" id="nomenclature" data-g="G" data-title="Monter la ligne" data-desc="Huit étapes en 3D et la nomenclature complète.">
+<header class="tete"><div class="wrap"><h1>Huit étapes, et tout s’emboîte</h1>
+<p class="ch">Une ligne d’arbre bien dessinée ne se monte que d’une façon. Si une pièce ne passe pas, c’est maintenant qu’il faut le voir, pas à l’atelier.</p></div></header>
+<div class="wrap">
+<figure class="fig" data-fig="monte"></figure>
+<h2>La nomenclature complète</h2>
+<p>À chaque étape, les lignes concernées s’allument. Neuf lignes sur seize sortent d’un catalogue. Le concepteur ne dessine que les sept autres.</p>
+<style>#nomc td:first-child{width:44px}#nomc tr{transition:opacity .25s}@media(max-width:620px){#nomc tr{display:grid;grid-template-columns:34px 1fr auto;column-gap:8px}#nomc td{padding:0}#nomc td:nth-child(3){grid-column:2/4;grid-row:2}#nomc td:nth-child(4){grid-column:3;grid-row:1}#nomc td:nth-child(5){display:none}#nomc td:nth-child(3)::before{content:none}}</style>
+<table class="tab empile" id="nomc"><thead><tr><th class="n">Rep.</th><th>Désignation</th><th>Référence</th><th class="n">Qté</th><th>Origine</th></tr></thead><tbody></tbody></table>
+<h2>Relire avant de lancer</h2>
+<div class="duo"><div><ul><li>Chaque pièce est arrêtée des deux côtés.</li><li>Un seul palier est fixe, l’autre peut glisser.</li><li>Chaque portée tolérancée a sa pièce, et une seule.</li><li>Les chanfreins sont là où une pièce entre.</li></ul></div><div><ul><li>Une clé passe sur chaque vis, une pince sur chaque circlip.</li><li>Le roulement peut se démonter sans casser l’arbre.</li><li>Le joint à lèvres ne passe pas sur une arête vive.</li><li>Chaque référence existe et se trouve en stock.</li></ul></div></div>
+<p>La suite se passe dans d’autres modules : <a href="../tolerances-geometriques/index.html#plan-ensemble">lire un plan d’ensemble</a>, coter l’arbre avec <a href="../tolerances-geometriques/index.html#ajustements-choisir">les bons ajustements</a>, et trouver les efforts sur deux paliers avec <a href="../torseurs/index.html#exercice">l’exercice corrigé de Torseurs et liaisons</a>.</p>
+</div></section>
+
+<section class="view" id="memo" data-title="Mémo" data-desc="Les formules et les valeurs du module.">
+<header class="tete"><div class="wrap"><h1>Le mémo</h1><p class="ch">Les formules du module, avec le résultat du treuil en face pour t’en souvenir.</p></div></header>
+<div class="wrap">
+<table class="tab empile"><thead><tr><th>Pour choisir</th><th>Formule</th><th>Sur le treuil</th></tr></thead><tbody>
+<tr><td><a href="#glisser-rouler">Un coussinet</a></td><td>p = F ÷ (d · L) ; V = π · d · n ÷ 60 000 ; p · V</td><td data-l="Sur le treuil">3,98 MPa ; 0,103 m/s ; 0,41 MPa·m/s</td></tr>
+<tr><td><a href="#choisir-roulement">Un roulement</a></td><td>P = (X · F<sub>r</sub> + Y · F<sub>a</sub>) · f<sub>w</sub> ; L<sub>10h</sub> = 10⁶ ÷ (60 · n) · (C ÷ P)³</td><td data-l="Sur le treuil">1 910 N ; 24 000 h</td></tr>
+<tr><td><a href="#reference">Son alésage</a></td><td>deux derniers chiffres × 5 ; 00, 01, 02, 03 = 10, 12, 15, 17</td><td data-l="Sur le treuil">04 : Ø 20</td></tr>
+<tr><td><a href="#monter-roulement">La dilatation</a></td><td>ΔL = 12 × 10⁻⁶ · L · ΔT pour l’acier</td><td data-l="Sur le treuil">0,047 mm pour 130 mm et 30 °C</td></tr>
+<tr><td><a href="#clavette">Une clavette</a></td><td>F = 2 · C ÷ d ; p = F ÷ [(h − t₁) · l], avec l = L − b en forme A</td><td data-l="Sur le treuil">4 545 N ; 82,6 MPa</td></tr>
+<tr><td><a href="#sans-clavette">Un frettage</a></td><td>C = p · µ · π · d² · l ÷ 2</td><td data-l="Sur le treuil">40 MPa sur Ø 22 × 30 : 109 N·m</td></tr>
+<tr><td><a href="#accouplement">Un accouplement</a></td><td>C nominal ≥ C × facteur de service</td><td data-l="Sur le treuil">51 × 1,5 = 76,5 N·m</td></tr>
+<tr><td><a href="#visserie">Une vis</a></td><td>classe a.b : R<sub>m</sub> = 100 · a ; R<sub>e</sub> = 10 · a · b</td><td data-l="Sur le treuil">8.8 : 800 et 640 MPa</td></tr>
+<tr><td><a href="#serrage-vis">Son serrage</a></td><td>F<sub>vis</sub> = F₀ + φ · F<sub>E</sub> ; φ = k<sub>vis</sub> ÷ (k<sub>vis</sub> + k<sub>plaques</sub>)</td><td data-l="Sur le treuil">M6 à sec : 7,8 N·m</td></tr>
+<tr><td><a href="#joints">Un joint torique</a></td><td>écrasement = (tore − gorge) ÷ tore ; 15 à 25 % en statique</td><td data-l="Sur le treuil">(2 − 1,51) ÷ 2 = 24,5 %</td></tr>
+<tr><td><a href="#motoreducteur">Un motoréducteur</a></td><td>P = C · 2π · n ÷ 60</td><td data-l="Sur le treuil">50 N·m à 98,3 tr/min : 515 W</td></tr>
+</tbody></table>
+<h2>Les sept réflexes</h2>
+<ol><li>On serre la bague de roulement qui voit tourner la charge.</li><li>Un palier fixe, un palier libre.</li><li>On pousse sur la bague qui force, jamais à travers les billes.</li><li>La clavette passe le couple, l’ajustement centre.</li><li>Une vis serre, un centrage positionne.</li><li>La lèvre du joint regarde ce qu’elle doit arrêter.</li><li>Un frein de levage serre quand le courant manque.</li></ol>
+</div></section>
+
+<section class="view" id="lexique" data-title="Lexique" data-desc="Les mots du métier.">
+<header class="tete"><div class="wrap"><h1>Le lexique</h1></div></header>
+<div class="wrap"><style>.lex{columns:2;column-gap:44px;margin:0}.lex div{break-inside:avoid;padding:0 0 12px}.lex dt{font:700 20px/1.2 var(--ti)}.lex dd{margin:2px 0 0}@media(max-width:760px){.lex{columns:1}}</style>
+<dl class="lex">
+<div><dt>Alésage</dt><dd>Trou cylindrique précis. Pour un roulement, son diamètre intérieur.</dd></div>
+<div><dt>Arrache-moyeu</dt><dd>Outil à griffes qui retire un pignon ou un roulement de son arbre.</dd></div>
+<div><dt>Bague intérieure, extérieure</dt><dd>Les deux anneaux d’un roulement, celui de l’arbre et celui du logement.</dd></div>
+<div><dt>Cage</dt><dd>Pièce qui garde les billes ou les rouleaux à distance régulière.</dd></div>
+<div><dt>Charge dynamique C</dt><dd>Charge qui donne une durée L₁₀ d’un million de tours.</dd></div>
+<div><dt>Charge statique C₀</dt><dd>Charge à l’arrêt au-delà de laquelle les billes marquent la piste.</dd></div>
+<div><dt>Circlip</dt><dd>Anneau élastique ouvert, logé dans une gorge pour arrêter une pièce. La norme dit « anneau élastique ».</dd></div>
+<div><dt>Clavette</dt><dd>Barrette d’acier logée à moitié dans l’arbre et à moitié dans le moyeu.</dd></div>
+<div><dt>Collerette</dt><dd>Petit épaulement intérieur au fond d’un alésage.</dd></div>
+<div><dt>Congé</dt><dd>Arrondi au pied d’un épaulement, pour éviter l’angle vif.</dd></div>
+<div><dt>Coussinet</dt><dd>Bague dans laquelle un arbre tourne en glissant.</dd></div>
+<div><dt>Désalignement</dt><dd>Écart entre deux axes : ils sont décalés, penchés, ou les deux.</dd></div>
+<div><dt>Écaillage</dt><dd>Usure de fatigue d’un roulement : la piste perd de petits morceaux de métal.</dd></div>
+<div><dt>Entretoise</dt><dd>Tube qui tient deux pièces à distance sur un arbre.</dd></div>
+<div><dt>Épaulement</dt><dd>Changement de diamètre qui arrête une pièce.</dd></div>
+<div><dt>Flasque</dt><dd>Tôle fixée sur un roulement, qui ne touche pas la bague intérieure.</dd></div>
+<div><dt>Frettage</dt><dd>Assemblage serré obtenu en chauffant le moyeu ou en refroidissant l’arbre.</dd></div>
+<div><dt>Glissement</dt><dd>Retard du rotor d’un moteur asynchrone sur le champ qui l’entraîne.</dd></div>
+<div><dt>Lamage</dt><dd>Creux cylindrique à fond plat qui cache la tête d’une vis.</dd></div>
+<div><dt>Moyeu</dt><dd>Partie centrale d’une roue ou d’un pignon, montée sur l’arbre.</dd></div>
+<div><dt>Nomenclature</dt><dd>Liste numérotée de toutes les pièces d’un ensemble.</dd></div>
+<div><dt>Palier</dt><dd>L’endroit où un arbre est guidé, avec son roulement ou son coussinet.</dd></div>
+<div><dt>Portée</dt><dd>Partie d’un arbre usinée avec précision pour recevoir une pièce.</dd></div>
+<div><dt>Précharge</dt><dd>Traction permanente d’une vis serrée. Pour des roulements, serrage qui supprime le jeu.</dd></div>
+<div><dt>Repère</dt><dd>Numéro d’une pièce sur le plan d’ensemble et dans la nomenclature.</dd></div>
+<div><dt>Suffixe</dt><dd>Lettres après la référence d’un roulement : joints, jeu, cage.</dd></div>
+</dl></div></section>
+
+<section class="view" id="sources" data-title="Sources" data-desc="Les catalogues et les normes utilisés.">
+<header class="tete"><div class="wrap"><h1>Les sources</h1><p class="ch">Chaque valeur du module vient d’un catalogue, d’une norme ou d’un calcul montré sur la page. Les numéros renvoient à cette liste.</p></div></header>
+<div class="wrap"><style>.src{padding-left:2em}.src li{max-width:80ch;margin-bottom:.7em}.src li::marker{font-weight:700;color:var(--bd)}.src li:target{background:var(--bdt)}</style>
+<ol class="src">
+<li id="s1">SKF, <a href="https://docs.rs-online.com/3dfa/0900766b8155d5af.pdf">Deep groove ball bearings</a>. Cotes, charges C et C₀, vitesses limites des roulements rigides à billes.</li>
+<li id="s2">SKF, <a href="https://cdn.skfmediahub.skf.com/api/public/0901d196807f8872/pdf_preview_medium/0901d196807f8872_pdf_preview_medium.pdf">Manuel de maintenance pour roulements</a>. Désignation, ajustements, palier fixe et libre, montage, graissage.</li>
+<li id="s3">NTN-SNR, <a href="https://www.ntn-snr.com/sites/default/files/2017-01/03-Duree_de_vie.pdf">Durée de vie</a>, pages 58 à 61. Formule L₁₀ et facteurs X et Y.</li>
+<li id="s4">NTN, <a href="https://www.ntn-snr.com/sites/default/files/2017-06/ntn_ball-and-roller-bearings_fr.pdf">Roulements à billes et à rouleaux</a>, tableau 4.1. Coefficients de charge f<sub>w</sub>.</li>
+<li id="s5">Autodesk Inventor, <a href="https://help.autodesk.com/cloudhelp/2020/ENU/Inventor-Help/files/GUID-D48016B4-90DC-42B2-8D0E-5DA01A36713A.htm">Guiding Values of Basic Bearing Life</a>. Durées conseillées par type de machine.</li>
+<li id="s6">Koyo, <a href="https://koyo.jtekt.co.jp/en/support/bearing-knowledge/8-4000.html">Friction coefficient of bearings</a>.</li>
+<li id="s7">Michaud Chailly, « Roulements : caractéristiques techniques », pages 54 à 56 du catalogue Éléments de transmission. Tableau de choix des familles.</li>
+<li id="s8">Métafram, coussinets autolubrifiants : <a href="https://shop.hpceurope.com/docTech/fr/MEFtech%2Epdf">fiche HPC Europe</a> et <a href="https://cdn.shopify.com/s/files/1/0589/7532/2275/files/PORAL_Brochure_Metafram_FR_EN_a40e8914-3b00-467e-88a3-fa40ffae9250.pdf">brochure Poral</a>. Limites p, V et p·V du bronze BP25.</li>
+<li id="s9">J.-F. Debongnie, Université de Liège, <a href="https://orbi.uliege.be/bitstream/2268/112342/1/elmach.pdf">Éléments de machines II</a>. Pressions admises sur les clavettes, tolérances des rainures, classes de vis, raideurs, longueurs en prise.</li>
+<li id="s10"><a href="https://fasten.it/norms/norm/din_6885-1">DIN 6885-1</a>, équivalente à NF E 22-177. Sections de clavettes et profondeurs de rainures.</li>
+<li id="s11">DIN 471 et DIN 472, tables de Fasten.it. Circlips d’arbre et d’alésage.</li>
+<li id="s12">KTR, <a href="https://www.hellopro.fr//documentation/pdf_prod/1/5/1/1335665_4b71f83d2d3803b8d4cd2e6c53698990_5908151.pdf">catalogue ROTEX</a> et <a href="https://www.ktr.com/dam/jcr:6326fd53-8bf6-4156-9a88-2cb1f81a028c/40212FR000000.PDF">notice de montage 40212</a>, tableau 4. Tailles, couples, défauts d’alignement.</li>
+<li id="s13">Michaud Chailly, <a href="https://michaud-chailly.fr/custom/docs/produit/g_tr06_tr/principe-generaux-accouplement-fami_acc-lfam1.pdf">Principes généraux des accouplements</a>. Facteurs de service.</li>
+<li id="s14">Emile Maurin, <a href="https://fixation.emile-maurin.fr/custom/images/rtf/couple-serrage-fix-ldoc18.pdf">Couples de serrage</a>, d’après NF E 25-030-1.</li>
+<li id="s15">Emile Maurin, vis à tête cylindrique six pans creux, ISO 4762. Dimensions des têtes.</li>
+<li id="s16">ERIKS, <a href="https://o-ring.info/fr/manual-technique/eriks%20-%20documentation%20technique%20-%20joints%20toriques%20de%20precision.pdf">Joints toriques de précision</a>. Taux d’écrasement et gorges.</li>
+<li id="s17">Michaud Chailly, <a href="https://michaud-chailly.fr/custom/images/rtf/bague-etancheite-pdf-mc_selection_bagues_etancheite-lmod1.pdf">Choix des bagues d’étanchéité</a>. Vitesse, température, dureté de l’arbre.</li>
+<li id="s18">Leroy-Somer, <a href="https://www.motralec.com/public/fichiers/docs/Leroy-Somer-COMPABLOC-3000.pdf">Compabloc 3000</a>. Puissances, vitesses, couples et dimensions du Cb 3032.</li>
+<li id="s19">Mecaline, <a href="https://bnl.rubix.com/resources/media/Exclusive%20Brands/Mecaline%20FR/Moteurs%20Catalogue_FR.pdf">catalogue de moteurs</a>. Couples de démarrage et maximum du moteur de 0,55 kW.</li>
+<li id="s20">Éduscol STI, <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/688/688-gt-commande-mot.pdf">guide technique sur la commande des moteurs</a>. Principe des moteurs.</li>
+<li id="s21">Directive Machines 2006/42/CE, annexe I, § 4.1.2.6 c, sur <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0042-20190726">EUR-Lex</a>. Le règlement (UE) 2023/1230 la remplace le 20 janvier 2027.</li>
+<li id="s22">SKF, <a href="https://cdn.shopify.com/s/files/1/0749/0302/8007/files/SKF_6004_specification.pdf">fiche du roulement 6004</a>. Cotes de montage : épaulements et congés.</li>
+</ol>
+<h2>Les données du treuil</h2>
+<p>La charge, le tambour, le rapport 4,5 et les 46 mm par tour viennent du treuil haacon étudié dans <a href="../engrenages/index.html#effort-arbre">Engrenages</a>. La motorisation, le bâti et les couvercles sont inventés pour l’exercice.</p>
+<h2>Les bibliothèques</h2>
+<p>La 3D utilise three.js 0.149. Les pièces sont construites à leurs cotes de catalogue ; la forme des cages et l’habillage du moteur sont simplifiés.</p>
+</div></section>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="kit.js"></script>
+<script src="formes.js"></script>
+<script src="donnees.js"></script>
+<script src="treuil.js"></script>
+<script src="ch-ligne.js"></script>
+<script src="ch-paliers.js"></script>
+<script src="ch-liaisons.js"></script>
+<script src="ch-fluides.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
