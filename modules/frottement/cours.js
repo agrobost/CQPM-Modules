@@ -162,7 +162,7 @@ window.CHAPITRES = [
   { t: 'Réversible ou non ?', h: `<p>Lâche le volant. Si $i<\\cS{\\varphi'}$, la charge ne redescend pas : la vis est <b>irréversible</b>, comme dans un cric ou un étau.</p>`, reg: ['pas', 'mu'], e: p => etat(!C.vis(p).bloque, 'Irréversible : elle tient', 'Réversible : elle redescend'), note: 'Passe le pas à 20 mm : la charge fait tourner la vis.',
     f: p => { const r = C.vis(p); return [[`i\\ \\text{comparé à}\\ \\cS{\\varphi'}`, `${deg(r.id, 1)}\\ ${r.bloque ? '<' : '\\ge'}\\ ${res(deg(r.phid, 1))}`]]; },
     s: { on: { Q: 1, lache: 1 }, p: { pas: 4, mu: .15, der: 0, d2: 18, fl: 15, Q: 10000 }, cam: { cy: .4, h: 4.4, w: 4 } } },
-  { t: 'Le rendement', h: `<p>Une vis irréversible perd <b>plus de la moitié</b> de l’énergie. Une vis à billes roule : elle dépasse 90 %, mais il faut un frein pour la tenir.</p>`, choix: [['Trapézoïdale', { pas: 4, mu: .15 }], ['À billes', { pas: 5, mu: .004 }]], fig: 'rendement',
+  { t: 'Le rendement', h: `<p>Une vis irréversible perd <b>plus de la moitié</b> de l’énergie. Une vis à billes roule : elle dépasse 90 %, mais il faut un frein pour la tenir.</p>`, choix: [['Trapézoïdale', { pas: 4, mu: .15 }], ['À billes', { pas: 5, mu: .004 }]], fig: 'rendement', note: 'Vis Tr 20 × 4 calculée avec μ = 0,15. Bien huilée (0,10), elle rend 40 %. Mal graissée (0,20), seulement 25 %.',
     f: p => { const r = C.vis(p); return [[`\\eta=\\dfrac{\\tan i}{\\tan(i+\\cS{\\varphi'})}`, `\\dfrac{\\tan ${deg(r.id, 1)}}{\\tan ${deg(r.id + r.phid, 1)}}=${res(n(r.eta * 100, 0) + '\\,\\%')}`, 1]]; },
     s: { on: { Q: 1, monte: 1, C: 1 }, p: { pas: 4, mu: .15, der: 0, d2: 18, fl: 15, Q: 10000 }, cam: { cy: .4, h: 4.4, w: 4 } } }
 ] },
