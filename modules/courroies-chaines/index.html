@@ -227,6 +227,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <tr><td>Coût</td><td data-l="Courroie">Faible</td><td data-l="Synchrone">Moyen</td><td data-l="Chaîne">Moyen</td><td data-l="Engrenages">Élevé</td></tr>
    </tbody>
   </table></div>
+  <p style="margin-top:12px">Si vous partez sur des engrenages, ce <a href="../engrenages/index.html#comparatif">tableau</a> compare tous leurs types.</p>
  </div></div>
 
  <div class="sec"><div class="wrap band">
@@ -427,6 +428,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <p>Dans une gorge d'angle α, la charge radiale Q due à la tension plaque la courroie contre les deux flancs. Chaque flanc reçoit un effort normal N, et c'est lui qui produit le frottement.</p>
     <div class="eq"><i>N</i> = <span class="fr"><span><i>Q</i></span><span>2 sin(α/2)</span></span> &nbsp;&nbsp;⇒&nbsp;&nbsp; <i>f</i>′ = <span class="fr"><span><i>f</i></span><span>sin(α/2)</span></span><small>La courroie trapézoïdale se calcule comme une courroie plate avec un coefficient apparent f′. Pour α = 38° et f = 0,3 : f′ ≈ 0,92, soit environ 3 fois plus d'adhérence.</small></div>
     <p>La courroie a un angle de 40°, mais les gorges font 34° à 38° : en s'enroulant, la section se déforme et son angle se ferme. Plus la poulie est petite, plus la gorge est fermée.</p>
+    <p>Le module <a href="../frottement/index.html#courroie-3">Frottement</a> montre cette gorge en 3D. L'angle y est noté β au lieu de α.</p>
    </div>
    <div class="bp box">
     <div class="fig" id="fWedge"><svg role="img" aria-label="Courroie coincée dans une gorge en V, efforts normaux sur les flancs"></svg></div>
@@ -894,13 +896,14 @@ details[open]{padding-bottom:12px}
     <p>Sur un petit élément d'arc dθ, l'équilibre donne d<i>T</i> = <i>f</i>·d<i>N</i> et d<i>N</i> = <i>T</i>·dθ. En intégrant sur l'arc d'enroulement :</p>
     <div class="eq"><span class="fr"><span><i>T</i></span><span><i>t</i></span></span> ≤ e<sup><i>f</i>·θ</sup> &nbsp;&nbsp; (trapézoïdale : <i>f</i>′ = <i>f</i>/sin(α/2) à la place de <i>f</i>)<small>θ en radians, pris sur la poulie au plus petit enroulement (en général la petite). L'égalité correspond à la limite du glissement.</small></div>
     <p>En service normal, seule une partie de l'arc « travaille » (arc de glissement élastique) : c'est l'origine du glissement de 1 à 2 %. Les fabricants retiennent un rapport T/t prudent, de l'ordre de 5 pour une trapézoïdale enroulée à 180°.</p>
+    <p>Pour comprendre cette formule sans calcul, regardez une corde <a href="../frottement/index.html#courroie-1">retenir un bateau</a>, dans Frottement.</p>
    </div>
    <div>
     <h2>Tension de pose et effort sur les arbres</h2>
     <p>À l'arrêt, les deux brins portent la tension de pose T₀. En charge, l'un se tend et l'autre se détend : <i>T</i> + <i>t</i> ≈ 2<i>T</i>₀. À la limite du glissement :</p>
     <div class="eq"><i>T</i> = <i>F</i><sub>u</sub>·<span class="fr"><span>e<sup><i>f</i>θ</sup></span><span>e<sup><i>f</i>θ</sup> − 1</span></span> &nbsp;&nbsp; <i>t</i> = <span class="fr"><span><i>F</i><sub>u</sub></span><span>e<sup><i>f</i>θ</sup> − 1</span></span></div>
     <div class="eq"><i>F</i><sub>arbre</sub> = √(<i>T</i>² + <i>t</i>² − 2·<i>T</i>·<i>t</i>·cos θ) ≈ <i>T</i> + <i>t</i><small>L'approximation vaut pour θ proche de 180°. Au repos : F₀ = 2·T₀·sin(θ/2).</small></div>
-    <div class="key"><h4>Conséquence en conception</h4><p>L'effort sur l'arbre vaut souvent 2 à 3 fois l'effort utile : il dimensionne les roulements. Montez la poulie au plus près du palier pour limiter le porte-à-faux, et ne tendez pas plus que nécessaire.</p></div>
+    <div class="key"><h4>Conséquence en conception</h4><p>L'effort sur l'arbre vaut souvent 2 à 3 fois l'effort utile : il dimensionne les roulements. Montez la poulie au plus près du palier pour limiter le porte-à-faux, et ne tendez pas plus que nécessaire. Le diamètre de l'arbre se calcule dans <a href="../materiaux/index.html#combiner">Matériaux</a>.</p></div>
    </div>
   </div>
  </div>
