@@ -763,7 +763,7 @@ dl.res2{grid-template-columns:1fr 1fr}
 </ul>
 </div>
 </div>
-<p class="note">Même vis tournant à n<sub>1</sub> = 120 tr/min, roue de z<sub>2</sub> = 30 dents. Rendement estimé avec d<sub>1</sub> = 10 · m et μ = 0,05 : γ ≈ 5,7°, 11,3° et 16,7°.</p>
+<p class="note">Même vis tournant à n<sub>1</sub> = 120 tr/min, roue de z<sub>2</sub> = 30 dents. Rendement estimé avec d<sub>1</sub> = 10 · m et μ = 0,05 : γ ≈ 5,7°, 11,3° et 16,7°. L’angle de frottement φ ≈ 2,9° est plus petit : aucune de ces trois vis n’est irréversible en marche. Une vis irréversible a toujours un rendement inférieur à 50 %.</p>
 <table class="cmp stack fil">
 <thead><tr><th>Filets</th><th>Pas hélicoïdal</th><th>Rapport i = z₂/z₁</th><th>Roue n₂</th><th>Roue ω₂</th><th>Un tour de roue</th><th>Rendement η</th></tr></thead>
 <tbody>
@@ -2816,7 +2816,7 @@ const READ = {
   'vis-sans-fin': P => {
     const z1 = P.starts ?? 1, g = Math.atan(z1 / 10), eta = Math.tan(g) / Math.tan(g + Math.atan(0.05));
     return `<b>${z1} filet${z1 > 1 ? 's' : ''}</b>, roue de 30 dents : i = 30/${z1} = ${fmt(30 / z1, 1)} · angle d’inclinaison γ ≈ ${fmt(g / DEG, 1)}° (d<sub>1</sub> = 10 m) · rendement estimé ≈ ${Math.round(eta * 100)} % avec μ = 0,05 · ` +
-      (z1 === 1 ? 'proche de la limite d’irréversibilité' : 'réversible');
+      (z1 === 1 ? 'réversible en marche, car γ dépasse φ ≈ 2,9°' : 'réversible');
   },
   epicycloidal: P => ({
     couronne: '<b>Couronne fixe</b> : entrée par le planétaire (18 dents), sortie par le porte-satellites. i = 1 + 48/18 ≈ 3,67, même sens de rotation.',
