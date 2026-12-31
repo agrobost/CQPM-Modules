@@ -57,7 +57,7 @@ P({ id: 'cementation', n: 'Cémentation', a: 'carbonitruration, case hardening',
  oui: ['Dents très résistantes à l’usure et à la fatigue', 'Cœur qui encaisse les chocs'], non: ['Des heures de four', 'Déforme : on rectifie ensuite'],
  be: ['Sur un engrenage, la profondeur suit la taille de la dent : 0,75 mm pour un module 5, 1,5 mm pour un module 10. La peau vise 58 à 62 HRC.', 'Écris la profondeur et la dureté, et indique les surfaces à protéger, comme les filetages.', 'Laisse une surépaisseur de rectification plus petite que la couche durcie.'],
  cf: [['nitruration', 'Moins chaude, sans trempe : presque pas de déformation.'], ['induction', 'L’induction n’ajoute rien : il faut déjà un acier assez riche en carbone.']],
- li: [['engrenages/index.html', 'Les dents que l’on durcit'], ['materiaux/index.html#surface', 'Les traitements de surface comparés']], src: 'tm gear wk:Case-hardening',
+ li: [['engrenages/index.html#choix-module', 'Quand une dent doit être durcie'], ['materiaux/index.html#surface', 'Les traitements de surface comparés']], src: 'tm gear wk:Case-hardening',
  dessin: (t, s) => scDent(t, s, { pts: [[0, 0], [.14, .9], [.6, .9], [.68, .06], [1, 0]], noms: [[.36, .5, 'des heures dans le gaz'], [.76, .5, 'trempe']], at: 'a', nom: 'carbone', k: U(t, .16, .6) * 15, dur: u(t, .62, .7), tr: 1 }) });
 
 P({ id: 'nitruration', n: 'Nitruration', a: 'nitriding',
@@ -86,7 +86,8 @@ P({ id: 'induction', n: 'Trempe par induction', a: 'trempe superficielle, trempe
  c: [['Fréquence du courant', '1 à 400 kHz en général', 'wk:Induction_hardening'], ['Profondeur durcie', 'jusqu’à 8 mm', 'wk:Induction_hardening']],
  oui: ['Rapide, propre, facile à automatiser', 'Seulement là où il faut'], non: ['Il faut un acier assez riche en carbone', 'Une bobine par forme'],
  be: ['Repère sur le plan la zone à durcir, avec un trait mixte fort et sa longueur.', 'Arrête la zone durcie avant un épaulement ou une gorge.'],
- cf: [['cementation', 'La cémentation durcit toute la surface d’un acier doux.']], src: 'wk:Induction_hardening',
+ cf: [['cementation', 'La cémentation durcit toute la surface d’un acier doux.']],
+ li: [['engrenages/index.html#choix-module', 'Quand une dent doit être durcie']], src: 'wk:Induction_hardening',
  dessin(t, s) {
   const k = U(t, .12, .88), y = 150, r = 40, x = mix(96, 384, k), on = t > .1 && t < .9, tours = s * 1.2;
   const tr = q => D(rd(70, y + q * r - (q > 0 ? 8 : 0), Math.max(0, x - 26 - 70), 8), 'pl', NT) + D(rd(Math.max(70, x - 26), y + q * r - (q > 0 ? 8 : 0), Math.max(0, Math.min(x + 14, 420) - Math.max(70, x - 26)), 8), 'h', NT);
