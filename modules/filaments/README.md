@@ -1,4 +1,4 @@
-# Choisir son imprimante 3D
+# Impression 3D
 
 Guide d'impression 3D pour débutant, en dix onglets : comment une imprimante travaille, dix familles de filaments, les critères qui font le prix, les logiciels marque par marque et les formats de fichier, dix-huit machines comparées, un questionnaire, le budget et les premiers essais, les 22 motifs de remplissage de Bambu Studio en 3D, couche par couche, le recyclage du fil, un lexique et les sources.
 
