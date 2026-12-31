@@ -1,6 +1,6 @@
 # Matériaux
 
-Cours complet sur les matériaux, de zéro au CQPM : 9 modules, 55 leçons, exercices corrigés, quiz, examen blanc, 99 fiches, mémo et glossaire.
+Cours complet sur les matériaux, de zéro au CQPM : 9 parties, 55 leçons, exercices corrigés, quiz, examen blanc, 99 fiches, mémo et glossaire.
 
 - **En ligne** : https://agrobost.github.io/CQPM-Modules/modules/materiaux/
 - **Ton** : tutoiement, français simple, un exemple par idée
@@ -50,6 +50,6 @@ Le bandeau est bleu de Prusse. Le carmin (`--car`) signale un danger ou une erre
 
 ## Pour modifier
 
-- Nouvelle leçon : une entrée dans `PROG`, une section `c-<id>` dans `index.html`, ses questions dans `QB`. Le nombre de leçons s'affiche tout seul ; « Neuf modules », dans l'introduction, est écrit à la main.
+- Nouvelle leçon : une entrée dans `PROG`, une section `c-<id>` dans `index.html`, ses questions dans `QB`. Le nombre de leçons s'affiche tout seul ; « Neuf parties », dans l'introduction, est écrit à la main.
 - Nouvelle fiche : une ligne dans `FI`, avec les champs décrits en tête de `donnees.js`. Chaque valeur vient d'une norme ou d'un catalogue ; la partie Sources de la page les cite.
-- La page renvoie vers le module Filaments pour les prix et les réglages d'impression.
+- La page renvoie vers le module Impression 3D (`filaments`) pour les prix et les réglages d'impression.

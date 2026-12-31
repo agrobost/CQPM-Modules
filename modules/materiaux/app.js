@@ -1314,13 +1314,13 @@ function lance3(k) {
   $("#qz-m").value = k;
   const T = PROG[k].l.flatMap(x => QB[x.i].map((_, i) => [x.i, i]));
   jeu(box, {
-    plus: PROG[k + 1] ? `<button type="button" class="btn" data-mod="${k + 1}">Module suivant</button>` : "",
-    accueil: `<p class="big">Module ${k + 1} : ${esc(PROG[k].t)}</p><p>${Math.min(10, T.length)} questions${T.length > 10 ? ` tirées parmi ${T.length}` : ""}.</p>`,
+    plus: PROG[k + 1] ? `<button type="button" class="btn" data-mod="${k + 1}">Partie suivante</button>` : "",
+    accueil: `<p class="big">Partie ${k + 1} : ${esc(PROG[k].t)}</p><p>${Math.min(10, T.length)} questions${T.length > 10 ? ` tirées parmi ${T.length}` : ""}.</p>`,
     tire: () => melange(T).slice(0, 10).map(([a, b]) => qDe(a, b)), vu: (q, ok) => { P.q[q.id] = ok ? 1 : 0; note(); },
     fin: (s, n, F) => { meilleur("qz" + k, Math.round(s / n * 10)); return `<p class="note20">${s}<small> / ${n}</small></p><p>${appre(s, n)}</p>${fautes(F)}`; }
   });
 }
-$("#qz-m").innerHTML = PROG.map((m, k) => `<option value="${k}">Module ${k + 1} : ${esc(m.t)}</option>`).join("");
+$("#qz-m").innerHTML = PROG.map((m, k) => `<option value="${k}">Partie ${k + 1} : ${esc(m.t)}</option>`).join("");
 $("#qz-m").addEventListener("change", () => lance3(+$("#qz-m").value));
 document.addEventListener("click", ev => { const m = ev.target.closest("[data-mod]"), v = ev.target.closest("[data-niv]"); if (m) lance3(+m.dataset.mod); if (v) { E.lv = +v.dataset.niv; lance2(); } });
 lance3(0);
@@ -1335,7 +1335,7 @@ jeu($("#xm-j"), {
     P.n = {d: s, b: Math.max(s, P.n ? P.n.b : 0), f: (P.n ? P.n.f : 0) + 1}; note(); activites();
     const M = {}; F.forEach(([q]) => { M[q.k] = (M[q.k] || 0) + 1; });
     const rev = Object.entries(M).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><b>${+k + 1}. ${esc(PROG[k].t)}</b> : ${v} erreur${v > 1 ? "s" : ""}</li>`).join("");
-    return `<p class="note20">${s}<small> / ${n}</small></p><p>${s >= 14 ? "C'est solide. Entraîne-toi maintenant à expliquer tes réponses à voix haute." : s >= 10 ? "La moyenne est là. Revois les modules ci-dessous, puis recommence." : "Pas encore. Reprends les leçons signalées, une par jour, puis reviens."}</p>${rev ? `<h3>Modules à revoir</h3><ul>${rev}</ul>` : ""}${fautes(F)}`;
+    return `<p class="note20">${s}<small> / ${n}</small></p><p>${s >= 14 ? "C'est solide. Entraîne-toi maintenant à expliquer tes réponses à voix haute." : s >= 10 ? "La moyenne est là. Revois les parties ci-dessous, puis recommence." : "Pas encore. Reprends les leçons signalées, une par jour, puis reviens."}</p>${rev ? `<h3>Parties à revoir</h3><ul>${rev}</ul>` : ""}${fautes(F)}`;
   }
 });
 
@@ -1346,7 +1346,7 @@ function activites() {
     ["symboles", "Le jeu des symboles", "Cr, Mo, Ni, Sn… associer chaque symbole à son nom.", P.s.sy != null ? `Meilleur score : ${P.s.sy} sur 10` : "Pas encore joué"],
     ["lire", "Lire des noms", "Quatre niveaux, de S235 à la recette à l'envers.", lb.length ? `${lb.length} niveau${lb.length > 1 ? "x" : ""} sur 4 essayé${lb.length > 1 ? "s" : ""}, meilleur : ${Math.max(...lb)} sur 10` : "Pas encore joué"],
     ["exercices", "Exercices corrigés", "Masse, essais, RDM, soudage : des calculs avec indice et corrigé.", `${fx} sur ${nx} réussis`],
-    ["quiz", "Quiz par module", "Les questions des leçons, dans le désordre.", qz.length ? `${qz.length} module${qz.length > 1 ? "s" : ""} sur 9 essayé${qz.length > 1 ? "s" : ""}` : "Pas encore joué"],
+    ["quiz", "Quiz par partie", "Les questions des leçons, dans le désordre.", qz.length ? `${qz.length} partie${qz.length > 1 ? "s" : ""} sur 9 essayée${qz.length > 1 ? "s" : ""}` : "Pas encore joué"],
     ["examen", "Examen blanc", "20 questions sur tout le programme, avec une note.", P.n ? `Meilleure note : ${P.n.b} sur 20` : "Pas encore passé"]
   ].map(([h, t, d, s]) => `<a href="#${h}"><b>${t}</b>${d}<small>${s}</small></a>`).join(""));
 }
